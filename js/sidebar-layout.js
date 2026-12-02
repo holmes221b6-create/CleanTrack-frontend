@@ -1479,10 +1479,21 @@ existingChildren.forEach(function (node) {
     main.prepend(toolbar);
 
     toggle.addEventListener("click", function () {
-      const collapsed = shell.classList.toggle("ct-sidebar-collapsed");
-      toggle.setAttribute("aria-expanded", String(!collapsed));
-      toggle.setAttribute("aria-label", collapsed ? "Open navigation" : "Close navigation");
-      toggle.title = collapsed ? "Open navigation" : "Close navigation";
+      if (media.matches) {
+        // On mobile, keep the existing off-canvas drawer behavior.
+        const closed = shell.classList.toggle("ct-sidebar-collapsed");
+        toggle.setAttribute("aria-expanded", String(!closed));
+        toggle.setAttribute("aria-label", closed ? "Open navigation" : "Close navigation");
+        toggle.title = closed ? "Open navigation" : "Close navigation";
+        return;
+      }
+      // Desktop presentation mode: remove the sidebar entirely and give
+      // the workspace content the full viewport width.
+      const hidden = shell.classList.toggle("ct-sidebar-hidden");
+      toggle.setAttribute("aria-expanded", String(!hidden));
+      toggle.setAttribute("aria-label", hidden ? "Show navigation" : "Hide navigation");
+      toggle.title = hidden ? "Show navigation" : "Hide navigation";
+      toggle.classList.toggle("is-sidebar-hidden", hidden);
     });
 
     // Keep the active navigation page highlighted by the existing navigation renderer.
