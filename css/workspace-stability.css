@@ -504,107 +504,77 @@ html, body { min-width: 320px; }
 
 
 
-/* The launcher is a temporary full-screen navigation state. The actual
-   sidebar is moved conceptually into the centre; the page chrome appears
-   only after a route has been selected. */
-@media (min-width: 761px) {
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode {
-    display: block !important;
-    min-height: calc(100vh - 0px) !important;
-    height: 100vh !important;
-    overflow: auto !important;
-    background:
-      radial-gradient(ellipse at 50% 20%, rgba(93,67,125,.17), transparent 58%),
-      linear-gradient(145deg,#0b0c12,#101019 58%,#0b0c12) !important;
-  }
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-sidebar,
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main > .ct-workspace-toolbar {
-    display: none !important;
-  }
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main {
-    display: block !important;
-    width: 100% !important;
-    min-height: 100vh !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-  }
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
-    display: block !important;
-    width: 100% !important;
-    min-height: 100vh !important;
-    height: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    background: transparent !important;
-  }
+
+
+/* Launcher state: only the central page buttons are visible. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode {
+  display:block!important;
+  width:100%!important;
+  min-height:100vh!important;
+  height:100vh!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  background:radial-gradient(ellipse at 50% 15%,rgba(93,67,125,.15),transparent 58%),linear-gradient(145deg,#0b0c12,#101019 58%,#0b0c12)!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-sidebar {
+  display:none!important;
+  visibility:hidden!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:0!important;
+  flex:0 0 0!important;
+  grid-column:1/-1!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  min-height:100vh!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main > .ct-workspace-toolbar {
+  display:none!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  min-height:100vh!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
 }
 #workspace-view .ct-page-launcher {
-  width: min(100%, 920px);
-  min-height: 100vh;
-  margin: 0 auto;
-  padding: clamp(34px,6vh,72px) 24px 56px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  box-sizing: border-box;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+  width:min(100%,720px);
+  min-height:100vh;
+  margin:0 auto;
+  padding:42px 22px 54px;
 }
-#workspace-view .ct-page-launcher-heading { width:100%; text-align:center; }
-#workspace-view .ct-page-launcher-eyebrow {
-  color:#ad91d7; font:700 10px/1.4 Inter,system-ui,sans-serif;
-  letter-spacing:.28em; text-transform:uppercase;
-}
-#workspace-view .ct-page-launcher-heading h1 {
-  margin:12px 0 0; color:#f4effb;
-  font:650 clamp(30px,4vw,42px)/1.1 Inter,system-ui,sans-serif;
-  letter-spacing:-.04em;
-}
-#workspace-view .ct-page-launcher-heading p {
-  margin:10px 0 0; color:#aaa2b8; font:400 13px/1.5 Inter,system-ui,sans-serif;
-}
-#workspace-view .ct-page-launcher-list {
-  display:flex; flex-direction:column; gap:20px;
-  width:min(100%,620px); max-height:none; overflow:visible;
-  padding:0; scrollbar-width:thin;
-}
-#workspace-view .ct-page-launcher-group { display:flex; flex-direction:column; gap:8px; }
-#workspace-view .ct-page-launcher-group h2 {
-  margin:0 0 2px; padding:0 4px; color:#8f829f;
-  font:700 10px/1.4 Inter,system-ui,sans-serif;
-  letter-spacing:.16em; text-transform:uppercase;
-}
-#workspace-view .ct-page-launcher-group-items { display:flex; flex-direction:column; gap:6px; }
-#workspace-view .ct-page-launcher-item {
-  display:grid; grid-template-columns:34px minmax(0,1fr) 18px;
-  align-items:center; gap:12px; width:100%; min-height:48px;
-  padding:8px 14px; border:1px solid rgba(168,146,198,.15);
-  border-radius:9px; background:rgba(26,25,37,.78);
-  color:#e9e2f2; text-align:left; cursor:pointer;
-  transition:background .16s ease,border-color .16s ease,transform .16s ease;
-}
-#workspace-view .ct-page-launcher-item:hover,
-#workspace-view .ct-page-launcher-item:focus-visible {
-  border-color:rgba(177,145,222,.58);
-  background:rgba(65,48,85,.48); transform:translateX(3px); outline:none;
-}
-#workspace-view .ct-page-launcher-icon {
-  display:grid; place-items:center; width:30px; height:30px;
-  border:1px solid rgba(174,147,211,.2); border-radius:7px;
-  color:#c1a5e8; font-size:16px;
-}
-#workspace-view .ct-page-launcher-label {
-  min-width:0; color:inherit; font:550 13px/1.35 Inter,system-ui,sans-serif;
-}
-#workspace-view .ct-page-launcher-arrow { color:#8e7ba8; font-size:19px; text-align:right; }
-@media (max-width:760px) {
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode { display:block!important; }
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-sidebar,
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main > .ct-workspace-toolbar { display:none!important; }
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main { display:block!important;width:100%!important; }
-  #workspace-view .ct-page-launcher { min-height:100vh; padding:30px 16px 42px; justify-content:flex-start; }
+#workspace-view .ct-page-launcher-heading {width:100%;text-align:center}
+#workspace-view .ct-page-launcher-eyebrow {color:#ad91d7;font:700 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:.28em}
+#workspace-view .ct-page-launcher-heading h1 {margin:12px 0 0;color:#f4effb;font:650 clamp(30px,4vw,42px)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.04em}
+#workspace-view .ct-page-launcher-heading p {margin:10px 0 0;color:#aaa2b8;font:400 13px/1.5 Inter,system-ui,sans-serif}
+#workspace-view .ct-page-launcher-list {display:flex;flex-direction:column;gap:7px;width:min(100%,560px);max-height:none;overflow:visible;padding:0}
+#workspace-view .ct-page-launcher-item {display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 14px;border:1px solid rgba(168,146,198,.15);border-radius:9px;background:rgba(26,25,37,.78);color:#e9e2f2;text-align:left;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+#workspace-view .ct-page-launcher-item:hover,#workspace-view .ct-page-launcher-item:focus-visible {border-color:rgba(177,145,222,.58);background:rgba(65,48,85,.48);transform:translateX(3px);outline:none}
+#workspace-view .ct-page-launcher-icon {display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(174,147,211,.2);border-radius:7px;color:#c1a5e8;font-size:16px}
+#workspace-view .ct-page-launcher-label {min-width:0;color:inherit;font:550 13px/1.35 Inter,system-ui,sans-serif}
+#workspace-view .ct-page-launcher-arrow {color:#8e7ba8;font-size:19px;text-align:right}
+@media(max-width:760px){
+ #workspace-view .ct-workspace-shell.ct-page-launcher-mode {display:block!important}
+ #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-sidebar {display:none!important}
+ #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main {display:block!important;width:100%!important}
+ #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main > .ct-workspace-toolbar {display:none!important}
+ #workspace-view .ct-page-launcher {justify-content:flex-start;padding:30px 16px 42px}
 }
