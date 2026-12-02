@@ -640,3 +640,59 @@ html, body { min-width: 320px; }
     padding: 10px 14px !important;
   }
 }
+
+
+/* Fit the complete page launcher into one viewport without scrolling. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#workspace-view .ct-page-launcher {
+  box-sizing: border-box !important;
+  width: min(100%, 900px) !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  max-height: 100vh !important;
+  margin: 0 auto !important;
+  padding: clamp(14px, 3vh, 30px) 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+}
+#workspace-view .ct-page-launcher-list {
+  width: min(100%, 820px) !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: clamp(5px, 1vh, 9px) !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+#workspace-view .ct-page-launcher-item {
+  min-height: 0 !important;
+  height: clamp(38px, 6.2vh, 58px) !important;
+  flex: 1 1 0 !important;
+  padding: 5px 18px !important;
+}
+@media (max-height: 700px) {
+  #workspace-view .ct-page-launcher { padding-block: 8px !important; }
+  #workspace-view .ct-page-launcher-list { gap: 4px !important; }
+  #workspace-view .ct-page-launcher-item { height: clamp(32px, 5.5vh, 44px) !important; }
+}
+@media (max-width: 760px) {
+  #workspace-view .ct-page-launcher { padding: 16px 12px !important; }
+  #workspace-view .ct-page-launcher-list { width: 100% !important; }
+  #workspace-view .ct-page-launcher-item { height: clamp(38px, 6vh, 54px) !important; padding-inline: 12px !important; }
+}
