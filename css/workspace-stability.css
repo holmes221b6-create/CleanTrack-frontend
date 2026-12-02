@@ -902,3 +902,55 @@ html, body { min-width: 320px; }
     max-height: calc(100dvh - 32px) !important;
   }
 }
+
+
+/* Correct the actual cause of the horizontal offset: launcher mode must
+   collapse the hidden sidebar's grid track, not merely hide its element. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-sidebar {
+  display: none !important;
+  grid-column: 1 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  width: min(700px, calc(100% - 64px)) !important;
+  margin: 0 auto !important;
+}
+@media (max-width: 760px) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher {
+    width: calc(100% - 32px) !important;
+  }
+}
