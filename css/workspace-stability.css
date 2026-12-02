@@ -1105,3 +1105,64 @@ html, body { min-width: 320px; }
     height: 36px !important;
   }
 }
+
+
+/* MECHNAR launcher utilities: dedicated side rail, separate from the centred page-button group. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utilities {
+  position: fixed !important;
+  top: 24px !important;
+  right: 24px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  z-index: 200 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utility {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(173,151,207,.26) !important;
+  border-radius: 12px !important;
+  background: rgba(18,20,34,.88) !important;
+  color: #d9c8f2 !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.16) !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utility:hover {
+  border-color: rgba(183,157,222,.55) !important;
+  background: rgba(42,34,57,.96) !important;
+}
+@media (max-width: 760px) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utilities {
+    top: 12px !important;
+    right: 12px !important;
+    gap: 7px !important;
+  }
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utility {
+    flex-basis: 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+  }
+}
