@@ -114,6 +114,9 @@
     // The return-to-pages control is intentionally not part of individual pages.
     const button = document.getElementById("ct-all-pages-button");
     if (button) button.remove();
+    const launcherButton = document.getElementById("ct-page-launcher-button");
+    if (launcherButton) launcherButton.remove();
+    workspace.querySelectorAll('button[aria-label="Pages"], button[title="Pages"], button[aria-label="Back to Pages"], button[title="Back to Pages"]').forEach(node => node.remove());
 
     const shell = workspace.querySelector(".ct-workspace-shell");
     if (shell) {
@@ -170,29 +173,6 @@
       }
     });
 
-    const guideUtility = document.createElement("button");
-    guideUtility.type = "button";
-    guideUtility.className = "ct-page-launcher-utility";
-    guideUtility.textContent = "?";
-    guideUtility.setAttribute("aria-label", "Guide");
-    guideUtility.title = "Guide";
-    guideUtility.addEventListener("click", function () {
-      const currentUser = auth.getCurrentUser && auth.getCurrentUser();
-      if (!currentUser) return;
-      const rolePages = window.CleanTrackNavigation && window.CleanTrackNavigation.getMenu(currentUser.role);
-      const currentPage = window.CleanTrackNavigation && window.CleanTrackNavigation.getActivePage();
-      const currentIndex = Array.isArray(rolePages) ? rolePages.findIndex(item => item.id === currentPage) : 0;
-      utilities.remove();
-      shell.classList.remove("ct-page-launcher-mode");
-      sidebar.style.removeProperty("display");
-      if (toolbar) toolbar.style.removeProperty("display");
-      window.__mechnarPageLauncherVisible = false;
-      const launcherButton = document.getElementById("ct-page-launcher-button");
-      if (launcherButton) launcherButton.hidden = false;
-      showSetupGuide(currentUser, Math.max(0, currentIndex));
-    });
-    utilities.append(settingsUtility, guideUtility);
-
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
       const pageId = sourceItem.dataset.page;
       if (pageId === "settings" || pageId === "org-settings" || pageId === "guide") return;
@@ -227,7 +207,7 @@
           ensureAllPagesButton(user);
           shell.classList.remove("ct-sidebar-collapsed");
           const launcherButton = document.getElementById("ct-page-launcher-button");
-          if (launcherButton) launcherButton.hidden = false;
+          if (launcherButton) launcherButton.remove();
         }
       });
       list.appendChild(button);
@@ -275,7 +255,7 @@
     }
     window.__mechnarPageLauncherVisible = false;
     const launcherButton = document.getElementById("ct-page-launcher-button");
-    if (launcherButton) launcherButton.hidden = false;
+    if (launcherButton) launcherButton.remove();
   });
 
   function showAuthenticatedLayout(user) {
