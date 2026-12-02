@@ -465,3 +465,35 @@ html, body { min-width: 320px; }
 #workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .nav-item-icon {
   flex-basis: 20px !important;
 }
+
+
+/* Desktop presentation mode: the hamburger completely removes navigation. */
+@media (min-width: 761px) {
+  #workspace-view .ct-workspace-shell.ct-sidebar-hidden {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #workspace-view .ct-workspace-shell.ct-sidebar-hidden > .ct-sidebar {
+    display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  #workspace-view .ct-workspace-shell.ct-sidebar-hidden > .ct-workspace-main {
+    grid-column: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  #workspace-view .ct-workspace-shell.ct-sidebar-hidden .ct-workspace-toolbar {
+    width: 100% !important;
+  }
+  #workspace-view .ct-sidebar-toggle.is-sidebar-hidden .ct-hamburger {
+    transform: rotate(90deg);
+  }
+}
