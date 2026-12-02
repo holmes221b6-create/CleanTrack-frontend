@@ -467,16 +467,25 @@ html, body { min-width: 320px; }
 }
 
 
-/* Desktop presentation mode: the hamburger completely removes navigation. */
+
+
+/* Original in-place presentation behaviour.
+   The hamburger hides the entire navigation column; it does not create
+   another panel, overlay, or 72px icon rail. The current page remains mounted
+   and expands into the space on the same workspace surface. */
 @media (min-width: 761px) {
-  #workspace-view .ct-workspace-shell.ct-sidebar-hidden {
-    grid-template-columns: minmax(0, 1fr) !important;
+  #workspace-view .ct-workspace-shell.ct-sidebar-collapsed {
+    --ct-sidebar-width: 0px !important;
+    grid-template-columns: 0 minmax(0, 1fr) !important;
   }
-  #workspace-view .ct-workspace-shell.ct-sidebar-hidden > .ct-sidebar {
+  #workspace-view .ct-workspace-shell.ct-sidebar-collapsed > .ct-sidebar {
     display: none !important;
     width: 0 !important;
     min-width: 0 !important;
     max-width: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
@@ -484,16 +493,10 @@ html, body { min-width: 320px; }
     visibility: hidden !important;
     pointer-events: none !important;
   }
-  #workspace-view .ct-workspace-shell.ct-sidebar-hidden > .ct-workspace-main {
-    grid-column: 1 !important;
+  #workspace-view .ct-workspace-shell.ct-sidebar-collapsed > .ct-workspace-main {
+    grid-column: 2 !important;
     width: 100% !important;
     min-width: 0 !important;
     max-width: none !important;
-  }
-  #workspace-view .ct-workspace-shell.ct-sidebar-hidden .ct-workspace-toolbar {
-    width: 100% !important;
-  }
-  #workspace-view .ct-sidebar-toggle.is-sidebar-hidden .ct-hamburger {
-    transform: rotate(90deg);
   }
 }
