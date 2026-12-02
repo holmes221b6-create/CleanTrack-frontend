@@ -2527,8 +2527,9 @@ function bindNavigation() {
       const panel = document.createElement("section");
       panel.className = "ct-page-render-recovery";
       panel.setAttribute("role", "alert");
-      panel.innerHTML = '<h2></h2><p>This page could not finish loading. Your workspace and navigation are still available.</p><button type="button" class="ct-page-render-retry">Retry page</button>';
+      panel.innerHTML = '<h2></h2><p class="ct-page-render-error-copy"></p><button type="button" class="ct-page-render-retry">Retry page</button>';
       panel.querySelector("h2").textContent = (getElement("page-title") && getElement("page-title").textContent) || "Workspace";
+      panel.querySelector(".ct-page-render-error-copy").textContent = "This page failed while rendering: " + String(error && error.message || error || "Unknown rendering error") + ". Your account and other pages remain available.";
       panel.querySelector(".ct-page-render-retry").addEventListener("click", function () {
         renderPage(pageId).catch(function (retryError) {
           console.error("MECHNAR page retry failed:", pageId, retryError);
