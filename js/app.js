@@ -253,6 +253,8 @@
   });
 
   function showAuthenticatedLayout(user) {
+    // Clear any previous launcher-only controls before rendering the authenticated shell.
+    document.querySelectorAll("body > .ct-page-launcher-utilities").forEach(node => node.remove());
     const workspaceElement = getElement("workspace-view");
     setVisible(getElement("auth-view"), false);
     if (workspaceElement) {
@@ -1000,6 +1002,8 @@
   // The Workspace guide is mounted by renderPage after the real page DOM is ready.
   window.CleanTrackSetupGuide = Object.freeze({ open: function(){ const user = auth.getCurrentUser(); if (user) { const page=window.CleanTrackNavigation.getActivePage(); const menu=window.CleanTrackNavigation.getMenu(user.role); const index=menu.findIndex(item=>item.id===page); showSetupGuide(user,Math.max(0,index)); } } });
   function showUnauthenticatedLayout() {
+    // Launcher utilities must never appear on login, registration, or recovery screens.
+    document.querySelectorAll("body > .ct-page-launcher-utilities").forEach(node => node.remove());
     // Do not let a late startup callback return an authenticated user to auth.
     const signedInUser = auth.getCurrentUser && auth.getCurrentUser();
     if (signedInUser) {
