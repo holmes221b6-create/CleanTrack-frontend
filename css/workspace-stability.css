@@ -213,3 +213,255 @@ html, body { min-width: 320px; }
     padding: 20px 14px 36px !important;
   }
 }
+
+
+/* Navigation repair: explicit geometry for the generated group/item markup.
+   The navigation renderer creates section > heading + items > button > icon/label.
+   Earlier CSS styled generic buttons but never defined this nested structure. */
+#workspace-view .ct-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  padding: 18px 12px 16px !important;
+}
+#workspace-view .ct-sidebar-brand {
+  position: relative !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  margin: 0 0 14px !important;
+  padding: 8px 10px 14px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+#workspace-view .ct-sidebar .workspace-identity {
+  position: relative !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 0 18px !important;
+  padding: 0 10px 14px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+#workspace-view .ct-sidebar .workspace-identity #workspace-organization {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+  line-height: 1.35 !important;
+}
+#workspace-view .ct-sidebar .workspace-identity #workspace-role {
+  position: static !important;
+  display: inline-flex !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  white-space: normal !important;
+}
+#workspace-view .ct-sidebar-label {
+  position: static !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-height: 20px !important;
+  margin: 0 0 8px !important;
+  padding: 0 10px !important;
+  box-sizing: border-box !important;
+}
+#workspace-view #workspace-navigation {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 16px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#workspace-view #workspace-navigation > .ct-nav-group {
+  position: relative !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 4px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#workspace-view #workspace-navigation .ct-nav-group-toggle {
+  position: relative !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 30px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 5px 10px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #9c91b5 !important;
+  box-shadow: none !important;
+  font: 700 10px/1.35 Inter, system-ui, sans-serif !important;
+  letter-spacing: .13em !important;
+  text-align: left !important;
+  text-transform: uppercase !important;
+  white-space: normal !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+}
+#workspace-view #workspace-navigation .ct-nav-group-label {
+  position: static !important;
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  color: inherit !important;
+  font: inherit !important;
+  line-height: 1.35 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#workspace-view #workspace-navigation .ct-nav-group-chevron {
+  position: static !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 14px !important;
+  text-align: center !important;
+  transform: none !important;
+}
+#workspace-view #workspace-navigation .ct-nav-group-items {
+  position: relative !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 3px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#workspace-view #workspace-navigation .ct-nav-group-items[hidden] {
+  display: none !important;
+}
+#workspace-view #workspace-navigation .nav-item {
+  position: relative !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: #c5c0d1 !important;
+  font: 500 12px/1.35 Inter, system-ui, sans-serif !important;
+  text-align: left !important;
+  white-space: normal !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+}
+#workspace-view #workspace-navigation .nav-item-icon {
+  position: static !important;
+  display: inline-flex !important;
+  flex: 0 0 18px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  font-size: 15px !important;
+}
+#workspace-view #workspace-navigation .nav-item-label,
+#workspace-view #workspace-navigation .nav-label {
+  position: static !important;
+  display: block !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  color: inherit !important;
+  font: inherit !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  text-overflow: ellipsis !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+#workspace-view #workspace-navigation .nav-item:hover {
+  background: rgba(255,255,255,.055) !important;
+  color: #f5f1ff !important;
+}
+#workspace-view #workspace-navigation .nav-item.active,
+#workspace-view #workspace-navigation .nav-item[aria-current="page"] {
+  border-color: rgba(157,128,211,.24) !important;
+  background: linear-gradient(90deg,rgba(139,112,188,.2),rgba(139,112,188,.07)) !important;
+  box-shadow: inset 2px 0 #a88bd8 !important;
+  color: #f5f0ff !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .ct-nav-group-toggle {
+  justify-content: center !important;
+  padding-inline: 0 !important;
+  font-size: 0 !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .ct-nav-group-label,
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .ct-nav-group-chevron,
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .nav-item-label {
+  display: none !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .nav-item {
+  justify-content: center !important;
+  gap: 0 !important;
+  padding: 8px 4px !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .nav-item-icon {
+  flex-basis: 20px !important;
+}
