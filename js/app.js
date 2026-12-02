@@ -118,6 +118,25 @@
     if (launcherButton) launcherButton.remove();
     workspace.querySelectorAll('button[aria-label="Pages"], button[title="Pages"], button[aria-label="Back to Pages"], button[title="Back to Pages"]').forEach(node => node.remove());
 
+    // Keep a dedicated close control on every individual page. This is
+    // intentionally separate from the old "▦ Pages" button.
+    let closeButton = document.getElementById("ct-page-launcher-close-button");
+    if (!closeButton) {
+      closeButton = document.createElement("button");
+      closeButton.id = "ct-page-launcher-close-button";
+      closeButton.type = "button";
+      closeButton.className = "ct-page-launcher-close";
+      closeButton.textContent = "×";
+      closeButton.setAttribute("aria-label", "Back to navigation");
+      closeButton.title = "Back to navigation";
+      closeButton.addEventListener("click", function () {
+        const activeUser = auth.getCurrentUser && auth.getCurrentUser();
+        if (activeUser) showPageLauncher(activeUser);
+      });
+    }
+    if (closeButton.parentElement !== workspace) workspace.appendChild(closeButton);
+    closeButton.hidden = false;
+
     const shell = workspace.querySelector(".ct-workspace-shell");
     if (shell) {
       shell.classList.add("ct-single-page-mode");
