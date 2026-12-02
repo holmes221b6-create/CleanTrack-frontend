@@ -124,8 +124,53 @@
     // visible sidebar, menu rail, or set of nested navigation panels.
     const list = document.createElement("div");
     list.className = "ct-page-launcher-list";
+    const utilities = document.createElement("nav");
+    utilities.className = "ct-page-launcher-utilities";
+    utilities.setAttribute("aria-label", "Workspace utilities");
+
+    const settingsUtility = document.createElement("button");
+    settingsUtility.type = "button";
+    settingsUtility.className = "ct-page-launcher-utility";
+    settingsUtility.textContent = "⚙";
+    settingsUtility.setAttribute("aria-label", "Settings");
+    settingsUtility.title = "Settings";
+    settingsUtility.addEventListener("click", function () {
+      if (navigation.setActivePage("settings")) {
+        window.__mechnarPageLauncherVisible = false;
+        shell.classList.remove("ct-page-launcher-mode");
+        sidebar.style.removeProperty("display");
+        if (toolbar) toolbar.style.removeProperty("display");
+        shell.classList.remove("ct-sidebar-collapsed");
+        const launcherButton = document.getElementById("ct-page-launcher-button");
+        if (launcherButton) launcherButton.hidden = false;
+      }
+    });
+
+    const guideUtility = document.createElement("button");
+    guideUtility.type = "button";
+    guideUtility.className = "ct-page-launcher-utility";
+    guideUtility.textContent = "?";
+    guideUtility.setAttribute("aria-label", "Guide");
+    guideUtility.title = "Guide";
+    guideUtility.addEventListener("click", function () {
+      const currentUser = auth.getCurrentUser && auth.getCurrentUser();
+      if (!currentUser) return;
+      const rolePages = window.CleanTrackNavigation && window.CleanTrackNavigation.getMenu(currentUser.role);
+      const currentPage = window.CleanTrackNavigation && window.CleanTrackNavigation.getActivePage();
+      const currentIndex = Array.isArray(rolePages) ? rolePages.findIndex(item => item.id === currentPage) : 0;
+      shell.classList.remove("ct-page-launcher-mode");
+      sidebar.style.removeProperty("display");
+      if (toolbar) toolbar.style.removeProperty("display");
+      window.__mechnarPageLauncherVisible = false;
+      const launcherButton = document.getElementById("ct-page-launcher-button");
+      if (launcherButton) launcherButton.hidden = false;
+      showSetupGuide(currentUser, Math.max(0, currentIndex));
+    });
+    utilities.append(settingsUtility, guideUtility);
+
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
       const pageId = sourceItem.dataset.page;
+      if (pageId === "settings" || pageId === "org-settings") return;
       const sourceLabel = sourceItem.querySelector(".nav-item-label");
       const sourceIcon = sourceItem.querySelector(".nav-item-icon");
       if (!pageId || !sourceLabel) return;
@@ -159,7 +204,7 @@
       list.appendChild(button);
     });
 
-    screen.append(list);
+    screen.append(list, utilities);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
     pageContent.replaceChildren(screen);
     shell.classList.add("ct-page-launcher-mode");
