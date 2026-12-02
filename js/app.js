@@ -120,17 +120,6 @@
     screen.className = "ct-page-launcher";
     screen.setAttribute("aria-label", "Choose a workspace page");
 
-    const heading = document.createElement("div");
-    heading.className = "ct-page-launcher-heading";
-    const eyebrow = document.createElement("span");
-    eyebrow.className = "ct-page-launcher-eyebrow";
-    eyebrow.textContent = "MECHNAR";
-    const title = document.createElement("h1");
-    title.textContent = "Workspace";
-    const subtitle = document.createElement("p");
-    subtitle.textContent = "Select a page to open.";
-    heading.append(eyebrow, title, subtitle);
-
     // Flat list only: these are the role-authorized page buttons, not a
     // visible sidebar, menu rail, or set of nested navigation panels.
     const list = document.createElement("div");
@@ -170,7 +159,7 @@
       list.appendChild(button);
     });
 
-    screen.append(heading, list);
+    screen.append(list);
     pageContent.replaceChildren(screen);
     shell.classList.add("ct-page-launcher-mode");
     shell.classList.remove("ct-sidebar-collapsed");
