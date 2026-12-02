@@ -1424,3 +1424,32 @@ body > .ct-page-launcher-utilities[hidden] {
 #workspace-view {
   position: relative !important;
 }
+
+
+/* Dedicated close control for returning from an individual page to navigation. */
+#workspace-view > #ct-page-launcher-close-button {
+  position: absolute !important;
+  top: 16px !important;
+  right: 18px !important;
+  z-index: 1000 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(190, 160, 235, .38);
+  border-radius: 10px;
+  background: rgba(30, 24, 42, .92);
+  color: #eadfff;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+}
+#workspace-view > #ct-page-launcher-close-button:hover {
+  background: rgba(75, 52, 100, .96);
+  border-color: rgba(210, 185, 250, .75);
+}
+#workspace-view > #ct-page-launcher-close-button[hidden] {
+  display: none !important;
+}
