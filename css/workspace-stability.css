@@ -1225,3 +1225,46 @@ html, body { min-width: 320px; }
     min-height: 36px !important;
   }
 }
+
+
+/* Launcher utilities belong in the page's far top-right corner, independent
+   of the centred launcher buttons and their layout. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utilities {
+  position: fixed !important;
+  top: 22px !important;
+  right: 24px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  z-index: 300 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utility {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+}
+@media (max-width: 760px) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utilities {
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+  }
+}
