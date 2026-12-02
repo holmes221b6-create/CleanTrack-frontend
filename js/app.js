@@ -109,23 +109,12 @@
   function ensureAllPagesButton(user) {
     const workspace = getElement("workspace-view");
     const main = workspace && workspace.querySelector(".ct-workspace-main, .workspace-main");
-    if (!main) return;
-    let button = document.getElementById("ct-all-pages-button");
-    if (!button) {
-      button = document.createElement("button");
-      button.id = "ct-all-pages-button";
-      button.type = "button";
-      button.className = "ct-all-pages-button";
-      button.textContent = "← All Pages";
-      button.setAttribute("aria-label", "Return to all pages");
-      button.addEventListener("click", function () {
-        const currentUser = auth.getCurrentUser && auth.getCurrentUser();
-        if (currentUser) showPageLauncher(currentUser);
-      });
-    }
-    // Keep the return control on the workspace root. Do not use insertBefore:
-    // the content wrapper is replaced during route rendering and may move.
-    if (button.parentElement !== workspace) workspace.appendChild(button);
+    if (!workspace || !main) return;
+
+    // The return-to-pages control is intentionally not part of individual pages.
+    const button = document.getElementById("ct-all-pages-button");
+    if (button) button.remove();
+
     const shell = workspace.querySelector(".ct-workspace-shell");
     if (shell) {
       shell.classList.add("ct-single-page-mode");
