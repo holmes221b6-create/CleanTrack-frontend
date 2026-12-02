@@ -258,7 +258,10 @@
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
     // Keep utility controls inside the workspace launcher. They must never
     // be portalled to document.body, where they float over login and splash UI.
-    pageContent.replaceChildren(screen, utilities);
+    pageContent.replaceChildren(screen);
+    // Mount the utility dock directly on the workspace root so it cannot be
+    // clipped or covered by page-content stacking/overflow rules.
+    workspaceElement.appendChild(utilities);
     shell.classList.add("ct-page-launcher-mode");
     shell.classList.remove("ct-sidebar-collapsed");
     // Enforce the requested launcher state at the element level as well as
