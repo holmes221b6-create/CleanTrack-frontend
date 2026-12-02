@@ -696,3 +696,62 @@ html, body { min-width: 320px; }
   #workspace-view .ct-page-launcher-list { width: 100% !important; }
   #workspace-view .ct-page-launcher-item { height: clamp(38px, 6vh, 54px) !important; padding-inline: 12px !important; }
 }
+
+
+/* Final launcher layout: true viewport centering, fixed viewport, no scroll. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode {
+  display: block !important; width: 100% !important;
+  height: 100dvh !important; min-height: 100dvh !important;
+  max-height: 100dvh !important; overflow: hidden !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main {
+  display: block !important; width: 100% !important;
+  height: 100dvh !important; min-height: 100dvh !important;
+  max-height: 100dvh !important; padding: 0 !important;
+  overflow: hidden !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+  box-sizing: border-box !important; display: flex !important;
+  align-items: center !important; justify-content: center !important;
+  width: 100% !important; height: 100dvh !important;
+  min-height: 100dvh !important; max-height: 100dvh !important;
+  margin: 0 !important; padding: 12px 20px !important;
+  overflow: hidden !important;
+}
+#workspace-view .ct-page-launcher {
+  box-sizing: border-box !important; display: flex !important;
+  align-items: stretch !important; justify-content: center !important;
+  width: min(100%, 900px) !important; height: 100% !important;
+  min-height: 0 !important; max-height: 100% !important;
+  margin: 0 auto !important; padding: 0 !important;
+  overflow: hidden !important;
+}
+#workspace-view .ct-page-launcher-heading { display: none !important; }
+#workspace-view .ct-page-launcher-list {
+  box-sizing: border-box !important; display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: repeat(var(--ct-launcher-count, 1), minmax(0, 1fr)) !important;
+  align-content: center !important; justify-content: stretch !important;
+  gap: clamp(3px, .65vh, 7px) !important;
+  width: 100% !important; height: 100% !important;
+  max-height: 100% !important; min-height: 0 !important;
+  margin: 0 auto !important; padding: 0 !important;
+  overflow: hidden !important;
+}
+#workspace-view .ct-page-launcher-item {
+  box-sizing: border-box !important; display: grid !important;
+  grid-template-columns: 36px minmax(0, 1fr) 20px !important;
+  align-items: center !important; width: 100% !important;
+  height: 100% !important; min-height: 0 !important;
+  max-height: none !important; margin: 0 !important;
+  padding: 3px 16px !important; overflow: hidden !important;
+}
+#workspace-view .ct-page-launcher-icon { width: 28px !important; height: 28px !important; }
+@media (max-width: 760px) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content { padding: 8px 10px !important; }
+  #workspace-view .ct-page-launcher { width: 100% !important; }
+  #workspace-view .ct-page-launcher-item {
+    grid-template-columns: 30px minmax(0, 1fr) 16px !important;
+    padding-inline: 9px !important;
+  }
+}
