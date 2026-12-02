@@ -1268,3 +1268,43 @@ html, body { min-width: 320px; }
     left: auto !important;
   }
 }
+
+
+/* Utilities are mounted directly under <body> so fixed coordinates are
+   relative to the viewport, never the launcher or a transformed workspace. */
+body > .ct-page-launcher-utilities {
+  position: fixed !important;
+  top: 18px !important;
+  right: 18px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 2147483000 !important;
+}
+body > .ct-page-launcher-utilities .ct-page-launcher-utility {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (max-width: 760px) {
+  body > .ct-page-launcher-utilities {
+    top: 12px !important;
+    right: 12px !important;
+  }
+}
