@@ -123,15 +123,9 @@
         if (currentUser) showPageLauncher(currentUser);
       });
     }
-    const pageContent = getElement("page-content");
-    // Insert relative to page-content's actual parent; it is nested inside
-    // the main wrapper and is not necessarily a direct child of main.
-    const contentParent = pageContent && pageContent.parentElement;
-    if (contentParent && button.parentElement !== contentParent) {
-      contentParent.insertBefore(button, pageContent);
-    } else if (!contentParent && button.parentElement !== main) {
-      main.appendChild(button);
-    }
+    // Keep the return control on the workspace root. Do not use insertBefore:
+    // the content wrapper is replaced during route rendering and may move.
+    if (button.parentElement !== workspace) workspace.appendChild(button);
     const shell = workspace.querySelector(".ct-workspace-shell");
     if (shell) {
       shell.classList.add("ct-single-page-mode");
@@ -1019,7 +1013,7 @@
     if(heading&&heading.parentElement===page){
       if(trigger.parentElement!==page||trigger.previousElementSibling!==heading)heading.insertAdjacentElement("afterend",trigger);
     }else if(trigger.parentElement!==page||trigger!==page.firstElementChild){
-      page.insertBefore(trigger,page.firstChild);
+      page.prepend(trigger);
     }
   }
   function watchPageGuideMounts(pageId){
