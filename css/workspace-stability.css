@@ -1411,3 +1411,16 @@ body > .ct-page-launcher-utilities[hidden] {
   width: min(100%, 900px) !important;
   margin: 24px auto !important;
 }
+
+
+/* The return control is anchored to the workspace, outside replaceable page DOM. */
+#workspace-view > #ct-all-pages-button {
+  position: absolute !important;
+  top: 16px !important;
+  left: 20px !important;
+  z-index: 100 !important;
+  margin: 0 !important;
+}
+#workspace-view {
+  position: relative !important;
+}
