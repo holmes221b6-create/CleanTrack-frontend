@@ -174,10 +174,10 @@
 
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
       const pageId = sourceItem.dataset.page;
-      if (pageId === "settings" || pageId === "org-settings") return;
+      if (pageId === "settings" || pageId === "org-settings" || pageId === "guide") return;
       const sourceLabel = sourceItem.querySelector(".nav-item-label");
       const sourceIcon = sourceItem.querySelector(".nav-item-icon");
-      if (!pageId || !sourceLabel) return;
+      if (!pageId || !sourceLabel || sourceLabel.textContent.trim().toLowerCase() === "guide") return;
       const button = document.createElement("button");
       button.type = "button";
       button.className = "ct-page-launcher-item";
