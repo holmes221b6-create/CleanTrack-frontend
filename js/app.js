@@ -124,7 +124,14 @@
       });
     }
     const pageContent = getElement("page-content");
-    if (pageContent && button.parentElement !== main) main.insertBefore(button, pageContent);
+    // Insert relative to page-content's actual parent; it is nested inside
+    // the main wrapper and is not necessarily a direct child of main.
+    const contentParent = pageContent && pageContent.parentElement;
+    if (contentParent && button.parentElement !== contentParent) {
+      contentParent.insertBefore(button, pageContent);
+    } else if (!contentParent && button.parentElement !== main) {
+      main.appendChild(button);
+    }
     const shell = workspace.querySelector(".ct-workspace-shell");
     if (shell) {
       shell.classList.add("ct-single-page-mode");
