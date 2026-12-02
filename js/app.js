@@ -109,15 +109,9 @@
   function showPageLauncher(user) {
     const pageContent = getElement("page-content");
     const menuElement = getElement("workspace-navigation");
-    if (!pageContent || !menuElement || !user) return;
-
-    const pages = Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).map(function (item) {
-      return {
-        id: item.dataset.page,
-        label: (item.querySelector(".nav-item-label") || item).textContent.trim(),
-        icon: (item.querySelector(".nav-item-icon") || {}).textContent || "•"
-      };
-    }).filter(function (item) { return item.id && item.label; });
+    const workspaceElement = getElement("workspace-view");
+    const shell = workspaceElement && workspaceElement.querySelector(".ct-workspace-shell");
+    if (!pageContent || !menuElement || !user || !shell) return;
 
     const screen = document.createElement("section");
     screen.className = "ct-page-launcher";
@@ -127,61 +121,88 @@
     heading.className = "ct-page-launcher-heading";
     const eyebrow = document.createElement("span");
     eyebrow.className = "ct-page-launcher-eyebrow";
-    eyebrow.textContent = "MECHNAR WORKSPACE";
+    eyebrow.textContent = "MECHNAR";
     const title = document.createElement("h1");
-    title.textContent = "Choose a page";
+    title.textContent = "Workspace";
     const subtitle = document.createElement("p");
-    subtitle.textContent = "Select a workspace to open it.";
+    subtitle.textContent = "Choose where you want to go.";
     heading.append(eyebrow, title, subtitle);
 
+    // Reuse the actual role-filtered sidebar groups. This keeps the launcher
+    // in sync with permissions and avoids maintaining a second page catalogue.
     const list = document.createElement("div");
     list.className = "ct-page-launcher-list";
-    list.setAttribute("role", "list");
-    pages.forEach(function (page, index) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "ct-page-launcher-item";
-      button.setAttribute("role", "listitem");
-      button.dataset.page = page.id;
-      const icon = document.createElement("span");
-      icon.className = "ct-page-launcher-icon";
-      icon.setAttribute("aria-hidden", "true");
-      icon.textContent = page.icon;
-      const label = document.createElement("span");
-      label.className = "ct-page-launcher-label";
-      label.textContent = page.label;
-      const number = document.createElement("span");
-      number.className = "ct-page-launcher-number";
-      number.textContent = String(index + 1).padStart(2, "0");
-      const arrow = document.createElement("span");
-      arrow.className = "ct-page-launcher-arrow";
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
-      button.append(number, icon, label, arrow);
-      button.addEventListener("click", function () {
-        window.__mechnarPageLauncherVisible = false;
-        const launcherButton = document.getElementById("ct-page-launcher-button");
-        if (launcherButton) launcherButton.hidden = false;
-        if (!navigation.setActivePage(page.id)) {
-          window.__mechnarPageLauncherVisible = true;
-          if (launcherButton) launcherButton.hidden = true;
-        }
+    Array.from(menuElement.querySelectorAll(":scope > .ct-nav-group")).forEach(function (sourceGroup) {
+      const sourceHeading = sourceGroup.querySelector(".ct-nav-group-label");
+      const sourceItems = sourceGroup.querySelector(".ct-nav-group-items");
+      if (!sourceHeading || !sourceItems) return;
+      const group = document.createElement("section");
+      group.className = "ct-page-launcher-group";
+      const groupTitle = document.createElement("h2");
+      groupTitle.textContent = sourceHeading.textContent.trim();
+      group.appendChild(groupTitle);
+      const groupItems = document.createElement("div");
+      groupItems.className = "ct-page-launcher-group-items";
+      Array.from(sourceItems.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
+        const pageId = sourceItem.dataset.page;
+        const sourceLabel = sourceItem.querySelector(".nav-item-label");
+        const sourceIcon = sourceItem.querySelector(".nav-item-icon");
+        if (!pageId || !sourceLabel) return;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "ct-page-launcher-item";
+        button.dataset.page = pageId;
+        const icon = document.createElement("span");
+        icon.className = "ct-page-launcher-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = sourceIcon ? sourceIcon.textContent : "•";
+        const label = document.createElement("span");
+        label.className = "ct-page-launcher-label";
+        label.textContent = sourceLabel.textContent.trim();
+        const arrow = document.createElement("span");
+        arrow.className = "ct-page-launcher-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+        button.append(icon, label, arrow);
+        button.addEventListener("click", function () {
+          if (navigation.setActivePage(pageId)) {
+            window.__mechnarPageLauncherVisible = false;
+            shell.classList.remove("ct-page-launcher-mode");
+            const launcherButton = document.getElementById("ct-page-launcher-button");
+            if (launcherButton) launcherButton.hidden = false;
+          }
+        });
+        groupItems.appendChild(button);
       });
-      list.appendChild(button);
+      if (groupItems.childElementCount) {
+        group.appendChild(groupItems);
+        list.appendChild(group);
+      }
     });
 
     screen.append(heading, list);
     pageContent.replaceChildren(screen);
-    const pageTitle = getElement("page-title");
-    if (pageTitle) pageTitle.textContent = "All Pages";
+    shell.classList.add("ct-page-launcher-mode");
+    shell.classList.remove("ct-sidebar-collapsed");
     window.__mechnarPageLauncherVisible = true;
     const launcherButton = document.getElementById("ct-page-launcher-button");
     if (launcherButton) launcherButton.hidden = true;
+    const pageTitle = getElement("page-title");
+    if (pageTitle) pageTitle.textContent = "Workspace";
   }
 
   window.addEventListener("mechnar:show-page-launcher", function () {
     const currentUser = auth.getCurrentUser && auth.getCurrentUser();
     if (currentUser) showPageLauncher(currentUser);
+  });
+  window.addEventListener("cleantrack:navigate", function () {
+    const shell = document.querySelector("#workspace-view .ct-workspace-shell");
+    if (shell && shell.classList.contains("ct-page-launcher-mode")) {
+      shell.classList.remove("ct-page-launcher-mode");
+      window.__mechnarPageLauncherVisible = false;
+      const launcherButton = document.getElementById("ct-page-launcher-button");
+      if (launcherButton) launcherButton.hidden = false;
+    }
   });
 
   function showAuthenticatedLayout(user) {
