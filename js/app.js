@@ -1354,9 +1354,9 @@
     settingsOpenToken++;
     if(settingsOverlay)settingsOverlay.remove();
     settingsOverlay=null;
-    const previous=settingsPreviousPage||"workspace";
     settingsPreviousPage=null;
-    if(window.CleanTrackNavigation)window.CleanTrackNavigation.setActivePage(previous);
+    const activeUser = auth.getCurrentUser && auth.getCurrentUser();
+    if (activeUser) showPageLauncher(activeUser);
   }
 
   async function openSettingsOverlay(previousPage){
