@@ -160,6 +160,7 @@
     });
 
     screen.append(list);
+    screen.style.setProperty("--ct-launcher-count", String(list.children.length));
     pageContent.replaceChildren(screen);
     shell.classList.add("ct-page-launcher-mode");
     shell.classList.remove("ct-sidebar-collapsed");
@@ -169,8 +170,6 @@
     if (toolbar) toolbar.style.setProperty("display", "none", "important");
     main.style.setProperty("display", "block", "important");
     main.style.setProperty("width", "100%", "important");
-    pageContent.style.setProperty("display", "block", "important");
-    pageContent.style.setProperty("width", "100%", "important");
     window.__mechnarPageLauncherVisible = true;
     const launcherButton = document.getElementById("ct-page-launcher-button");
     if (launcherButton) launcherButton.hidden = true;
@@ -191,6 +190,11 @@
       const toolbar = main && main.querySelector(":scope > .ct-workspace-toolbar");
       if (sidebar) sidebar.style.removeProperty("display");
       if (toolbar) toolbar.style.removeProperty("display");
+      const pageContent = document.getElementById("page-content");
+      if (pageContent) {
+        pageContent.style.removeProperty("display");
+        pageContent.style.removeProperty("width");
+      }
     }
     window.__mechnarPageLauncherVisible = false;
     const launcherButton = document.getElementById("ct-page-launcher-button");
