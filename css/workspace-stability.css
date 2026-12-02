@@ -1308,3 +1308,8 @@ body > .ct-page-launcher-utilities .ct-page-launcher-utility {
     right: 12px !important;
   }
 }
+
+/* The top-corner utility dock exists only while the page launcher is active. */
+body > .ct-page-launcher-utilities[hidden] {
+  display: none !important;
+}
