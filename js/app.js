@@ -116,6 +116,8 @@
     const toolbar = main && main.querySelector(":scope > .ct-workspace-toolbar");
     if (!pageContent || !menuElement || !user || !shell || !sidebar || !main) return;
 
+    document.querySelectorAll("body > .ct-page-launcher-utilities").forEach(node => node.remove());
+
     const screen = document.createElement("section");
     screen.className = "ct-page-launcher";
     screen.setAttribute("aria-label", "Choose a workspace page");
@@ -137,6 +139,7 @@
     settingsUtility.addEventListener("click", function () {
       if (navigation.setActivePage("settings")) {
         window.__mechnarPageLauncherVisible = false;
+        utilities.remove();
         shell.classList.remove("ct-page-launcher-mode");
         sidebar.style.removeProperty("display");
         if (toolbar) toolbar.style.removeProperty("display");
@@ -158,6 +161,7 @@
       const rolePages = window.CleanTrackNavigation && window.CleanTrackNavigation.getMenu(currentUser.role);
       const currentPage = window.CleanTrackNavigation && window.CleanTrackNavigation.getActivePage();
       const currentIndex = Array.isArray(rolePages) ? rolePages.findIndex(item => item.id === currentPage) : 0;
+      utilities.remove();
       shell.classList.remove("ct-page-launcher-mode");
       sidebar.style.removeProperty("display");
       if (toolbar) toolbar.style.removeProperty("display");
@@ -204,7 +208,8 @@
       list.appendChild(button);
     });
 
-    screen.append(list, utilities);
+    screen.append(list);
+    document.body.appendChild(utilities);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
     pageContent.replaceChildren(screen);
     shell.classList.add("ct-page-launcher-mode");
@@ -227,6 +232,7 @@
     if (currentUser) showPageLauncher(currentUser);
   });
   window.addEventListener("cleantrack:navigate", function () {
+    document.querySelectorAll("body > .ct-page-launcher-utilities").forEach(node => node.remove());
     const shell = document.querySelector("#workspace-view .ct-workspace-shell");
     if (shell) {
       shell.classList.remove("ct-page-launcher-mode");
