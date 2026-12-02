@@ -196,6 +196,8 @@
       button.append(icon, label, arrow);
       button.addEventListener("click", function () {
         if (navigation.setActivePage(pageId)) {
+          // Remove the corner controls immediately when leaving the launcher.
+          utilities.remove();
           window.__mechnarPageLauncherVisible = false;
           shell.classList.remove("ct-page-launcher-mode");
           sidebar.style.removeProperty("display");
