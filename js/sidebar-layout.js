@@ -119,7 +119,18 @@ if (identity) {
     profileButton.title = "Profile and account";
     profileButton.innerHTML = '<span class="ct-profile-avatar" aria-hidden="true">U</span>';
 
-    toolbar.append(backButton, toolbarSpacer, searchWrap, actions);
+    const launcherButton = document.createElement("button");
+    launcherButton.type = "button";
+    launcherButton.id = "ct-page-launcher-button";
+    launcherButton.className = "ct-page-launcher-trigger";
+    launcherButton.setAttribute("aria-label", "Show all pages");
+    launcherButton.title = "All pages";
+    launcherButton.innerHTML = '<span aria-hidden="true">▦</span><span>Pages</span>';
+    launcherButton.addEventListener("click", function () {
+      window.dispatchEvent(new CustomEvent("mechnar:show-page-launcher"));
+    });
+
+    toolbar.append(backButton, launcherButton, toolbarSpacer, searchWrap, actions);
     actions.append(toggle, notificationsButton, feedbackButton, assistantButton, profileButton);
 
     function getUser() {
