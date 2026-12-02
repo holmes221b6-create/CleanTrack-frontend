@@ -1313,3 +1313,34 @@ body > .ct-page-launcher-utilities .ct-page-launcher-utility {
 body > .ct-page-launcher-utilities[hidden] {
   display: none !important;
 }
+
+
+/* Launcher utilities exist only as children of the page-selection content. */
+#page-content > .ct-page-launcher-utilities {
+  position: fixed !important;
+  top: 18px !important;
+  right: 18px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 40 !important;
+}
+#page-content > .ct-page-launcher-utilities .ct-page-launcher-utility {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+}
