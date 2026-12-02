@@ -988,6 +988,12 @@
   function mountPageSetupGuide(pageId){
     const content=getElement("page-content"),user=auth.getCurrentUser();
     if(!content||!user||!window.CleanTrackNavigation)return;
+    // My Workspace uses the persistent question-mark Guide utility beside Settings.
+    // Do not inject a second text-labelled Guide button above its page heading.
+    if(pageId==="workspace"){
+      content.querySelectorAll(".ct-page-setup-trigger").forEach(node=>node.remove());
+      return;
+    }
     const role=String(user.role||"").toLowerCase();
     if(role==="supervisor"&&["personnel","performance"].includes(pageId))return;
     if(content.querySelector(".mn-instant-page-frame"))return;
