@@ -996,3 +996,36 @@ html, body { min-width: 320px; }
   max-width: 100% !important;
   margin-inline: auto !important;
 }
+
+
+/* Final horizontal centering override.
+   Calculate the left edge from viewport width so both side gaps are identical.
+   This supersedes earlier 50%/100vw offsets in the launcher experiment. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  transform: none !important;
+  flex: 1 1 auto !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher {
+  position: fixed !important;
+  left: calc((100vw - min(700px, calc(100vw - 64px))) / 2) !important;
+  right: auto !important;
+  top: 50dvh !important;
+  bottom: auto !important;
+  width: min(700px, calc(100vw - 64px)) !important;
+  max-width: min(700px, calc(100vw - 64px)) !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+}
+@media (max-width: 760px) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher {
+    left: 16px !important;
+    width: calc(100vw - 32px) !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+}
