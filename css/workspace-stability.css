@@ -1344,3 +1344,38 @@ body > .ct-page-launcher-utilities[hidden] {
   min-width: 42px !important;
   min-height: 42px !important;
 }
+
+
+/* Individual page mode: one selected page, no persistent sidebar. */
+#workspace-view .ct-workspace-shell.ct-single-page-mode > .ct-sidebar,
+#workspace-view .ct-workspace-shell.ct-single-page-mode > #sidebar,
+#workspace-view .ct-workspace-shell.ct-single-page-mode > .sidebar {
+  display: none !important;
+}
+#workspace-view .ct-workspace-shell.ct-single-page-mode > .ct-workspace-main,
+#workspace-view .ct-workspace-shell.ct-single-page-mode > .workspace-main {
+  width: 100% !important;
+  max-width: none !important;
+}
+.ct-all-pages-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 12px 0 0 18px;
+  padding: 9px 14px;
+  border: 1px solid rgba(170, 145, 210, .35);
+  border-radius: 9px;
+  background: rgba(30, 24, 42, .88);
+  color: #e9ddff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  z-index: 5;
+}
+.ct-all-pages-button:hover {
+  border-color: rgba(190, 160, 235, .7);
+  background: rgba(54, 39, 72, .95);
+}
