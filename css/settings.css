@@ -140,8 +140,8 @@
   top:86px;
   display:flex;
   flex-direction:column;
-  gap:3px;
-  padding:9px;
+  gap:2px;
+  padding:6px;
   border:1px solid #203d5e;
   border-radius:12px;
   background:#0d1c32!important;
@@ -150,14 +150,15 @@
 #page-content .ct-settings-nav-item{
   display:flex;
   align-items:center;
-  gap:10px;
-  min-height:42px;
-  padding:7px 10px;
+  gap:8px;
+  min-height:35px;
+  padding:4px 8px;
   border:1px solid transparent;
   border-radius:8px;
   background:transparent!important;
   color:#aebed2!important;
-  font-size:12px;
+  font-size:11.5px;
+  line-height:1.15;
   font-weight:560;
   transition:background .15s ease,border-color .15s ease,color .15s ease;
 }
@@ -173,13 +174,13 @@
   box-shadow:inset 3px 0 #8e69d4;
 }
 #page-content .ct-settings-nav-item .ct-settings-icon{
-  flex:0 0 27px;
-  width:27px;
-  height:27px;
+  flex:0 0 23px;
+  width:23px;
+  height:23px;
   border-radius:7px;
   background:#142640!important;
   color:#a9c1dc!important;
-  font-size:13px;
+  font-size:12px;
 }
 #page-content .ct-settings-nav-item.is-active .ct-settings-icon{
   background:#203b5b!important;
