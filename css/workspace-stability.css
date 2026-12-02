@@ -1,0 +1,215 @@
+/*
+ * MECHNAR workspace stability layer.
+ * The authenticated DOM is wrapped by js/sidebar-layout.js into
+ * .ct-workspace-shell. Older viewport rules targeted the pre-wrapper DOM
+ * (#sidebar and .workspace-main), which caused competing grids and widths.
+ * This layer owns the final workspace geometry without changing page modules.
+ */
+html, body { min-width: 320px; }
+#workspace-view.workspace-layout:not([hidden]) {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  z-index: 100 !important;
+}
+#workspace-view > .ct-workspace-shell {
+  --ct-sidebar-width: 248px;
+  display: grid !important;
+  grid-template-columns: 248px minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: #090b12 !important;
+}
+#workspace-view > .ct-workspace-shell > .ct-sidebar {
+  position: relative !important;
+  inset: auto !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  width: 248px !important;
+  min-width: 248px !important;
+  max-width: 248px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  box-sizing: border-box !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 30 !important;
+}
+#workspace-view > .ct-workspace-shell > .ct-workspace-main {
+  position: relative !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  box-sizing: border-box !important;
+}
+#workspace-view .ct-workspace-toolbar {
+  position: sticky !important;
+  top: 0 !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  z-index: 40 !important;
+}
+#workspace-view #page-content {
+  display: block !important;
+  flex: 1 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#workspace-view #page-content > *,
+#workspace-view #page-content .content-grid,
+#workspace-view #page-content .section,
+#workspace-view #page-content .page-header {
+  min-width: 0;
+  max-width: 100%;
+}
+#workspace-view #page-content :where(h1,h2,h3,h4,p,small,label,span,a,button,td,th) {
+  overflow-wrap: anywhere;
+}
+#workspace-view #page-content :where(table) {
+  max-width: 100%;
+}
+#workspace-view #page-content :where(.table-wrap,.table-container,.table-responsive,.data-table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed {
+  --ct-sidebar-width: 72px !important;
+  grid-template-columns: 72px minmax(0, 1fr) !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed > .ct-sidebar {
+  display: flex !important;
+  width: 248px !important;
+  min-width: 248px !important;
+  max-width: 248px !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  overflow-x: hidden !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed .ct-sidebar-brand > span:last-child,
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed .ct-sidebar-label,
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed .workspace-identity,
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed .ct-nav-group-label,
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed .ct-nav-group-chevron,
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .nav-item-label,
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .nav-label {
+  display: none !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed .ct-sidebar-brand,
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .nav-item,
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .ct-nav-group-toggle {
+  justify-content: center !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .nav-item {
+  padding-inline: 8px !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-collapsed #workspace-navigation .ct-nav-group-items {
+  display: flex !important;
+  flex-direction: column !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-mobile {
+  grid-template-columns: minmax(0, 1fr) !important;
+  overflow: visible !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-mobile > .ct-sidebar {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  width: min(280px, 86vw) !important;
+  min-width: 0 !important;
+  max-width: min(280px, 86vw) !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  transform: translateX(-105%) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: 1000 !important;
+  box-shadow: none !important;
+}
+#workspace-view .ct-workspace-shell.ct-sidebar-mobile:not(.ct-sidebar-collapsed) > .ct-sidebar {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  box-shadow: 10px 0 35px rgba(0,0,0,.42) !important;
+}
+@media (max-width: 760px) {
+  #workspace-view.workspace-layout:not([hidden]) {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    overflow: visible !important;
+  }
+  #workspace-view > .ct-workspace-shell {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    overflow: visible !important;
+  }
+  #workspace-view > .ct-workspace-shell > .ct-workspace-main {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #workspace-view #page-content {
+    padding: 20px 14px 36px !important;
+  }
+}
