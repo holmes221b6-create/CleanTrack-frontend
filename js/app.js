@@ -116,7 +116,7 @@
     const toolbar = main && main.querySelector(":scope > .ct-workspace-toolbar");
     if (!pageContent || !menuElement || !user || !shell || !sidebar || !main) return;
 
-    document.querySelectorAll("body > .ct-page-launcher-utilities").forEach(node => node.remove());
+    document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
 
     const screen = document.createElement("section");
     screen.className = "ct-page-launcher";
@@ -211,9 +211,10 @@
     });
 
     screen.append(list);
-    document.body.appendChild(utilities);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
-    pageContent.replaceChildren(screen);
+    // Keep utility controls inside the workspace launcher. They must never
+    // be portalled to document.body, where they float over login and splash UI.
+    pageContent.replaceChildren(screen, utilities);
     shell.classList.add("ct-page-launcher-mode");
     shell.classList.remove("ct-sidebar-collapsed");
     // Enforce the requested launcher state at the element level as well as
@@ -234,7 +235,7 @@
     if (currentUser) showPageLauncher(currentUser);
   });
   window.addEventListener("cleantrack:navigate", function () {
-    document.querySelectorAll("body > .ct-page-launcher-utilities").forEach(node => node.remove());
+    document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
     const shell = document.querySelector("#workspace-view .ct-workspace-shell");
     if (shell) {
       shell.classList.remove("ct-page-launcher-mode");
@@ -256,7 +257,7 @@
 
   function showAuthenticatedLayout(user) {
     // Clear any previous launcher-only controls before rendering the authenticated shell.
-    document.querySelectorAll("body > .ct-page-launcher-utilities").forEach(node => node.remove());
+    document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
     const workspaceElement = getElement("workspace-view");
     setVisible(getElement("auth-view"), false);
     if (workspaceElement) {
@@ -1005,7 +1006,7 @@
   window.CleanTrackSetupGuide = Object.freeze({ open: function(){ const user = auth.getCurrentUser(); if (user) { const page=window.CleanTrackNavigation.getActivePage(); const menu=window.CleanTrackNavigation.getMenu(user.role); const index=menu.findIndex(item=>item.id===page); showSetupGuide(user,Math.max(0,index)); } } });
   function showUnauthenticatedLayout() {
     // Launcher utilities must never appear on login, registration, or recovery screens.
-    document.querySelectorAll("body > .ct-page-launcher-utilities").forEach(node => node.remove());
+    document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
     // Do not let a late startup callback return an authenticated user to auth.
     const signedInUser = auth.getCurrentUser && auth.getCurrentUser();
     if (signedInUser) {
