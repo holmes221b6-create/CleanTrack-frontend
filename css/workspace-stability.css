@@ -1029,3 +1029,26 @@ html, body { min-width: 320px; }
     max-width: calc(100vw - 32px) !important;
   }
 }
+
+
+/* Launcher utility actions: compact icon-only controls at the side. */
+#workspace-view .ct-page-launcher { position: relative !important; }
+#workspace-view .ct-page-launcher-utilities {
+  position: fixed !important; right: 28px !important; top: 50% !important;
+  transform: translateY(-50%) !important; display: flex !important;
+  flex-direction: column !important; gap: 12px !important; z-index: 30 !important;
+}
+#workspace-view .ct-page-launcher-utility {
+  display: grid !important; place-items: center !important;
+  width: 44px !important; height: 44px !important; padding: 0 !important;
+  border: 1px solid rgba(173,151,207,.35) !important;
+  border-radius: 12px !important; background: rgba(18,20,34,.92) !important;
+  color: #d9c8f2 !important; font-size: 21px !important; cursor: pointer !important;
+}
+#workspace-view .ct-page-launcher-utility:hover {
+  border-color: #b69bdf !important; background: rgba(42,34,57,.98) !important;
+}
+@media (max-width: 760px) {
+  #workspace-view .ct-page-launcher-utilities { right: 10px !important; gap: 8px !important; }
+  #workspace-view .ct-page-launcher-utility { width: 38px !important; height: 38px !important; }
+}
