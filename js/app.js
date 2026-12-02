@@ -159,6 +159,8 @@
     document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
     const allPagesButton = document.getElementById("ct-all-pages-button");
     if (allPagesButton) allPagesButton.remove();
+    const closeButton = document.getElementById("ct-page-launcher-close-button");
+    if (closeButton) closeButton.hidden = true;
     shell.classList.remove("ct-single-page-mode");
 
     const screen = document.createElement("section");
@@ -172,6 +174,25 @@
     const utilities = document.createElement("nav");
     utilities.className = "ct-page-launcher-utilities";
     utilities.setAttribute("aria-label", "Workspace utilities");
+
+    const guideUtility = document.createElement("button");
+    guideUtility.type = "button";
+    guideUtility.className = "ct-page-launcher-utility";
+    guideUtility.textContent = "?";
+    guideUtility.setAttribute("aria-label", "Guide");
+    guideUtility.title = "Guide";
+    guideUtility.addEventListener("click", function () {
+      if (navigation.setActivePage("guide")) {
+        window.__mechnarPageLauncherVisible = false;
+        utilities.remove();
+        shell.classList.remove("ct-page-launcher-mode");
+        sidebar.style.removeProperty("display");
+        if (toolbar) toolbar.style.removeProperty("display");
+        shell.classList.remove("ct-sidebar-collapsed");
+        const launcherButton = document.getElementById("ct-page-launcher-button");
+        if (launcherButton) launcherButton.hidden = false;
+      }
+    });
 
     const settingsUtility = document.createElement("button");
     settingsUtility.type = "button";
@@ -232,6 +253,7 @@
       list.appendChild(button);
     });
 
+    utilities.append(guideUtility, settingsUtility);
     screen.append(list);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
     // Keep utility controls inside the workspace launcher. They must never
