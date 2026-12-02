@@ -111,7 +111,10 @@
     const menuElement = getElement("workspace-navigation");
     const workspaceElement = getElement("workspace-view");
     const shell = workspaceElement && workspaceElement.querySelector(".ct-workspace-shell");
-    if (!pageContent || !menuElement || !user || !shell) return;
+    const sidebar = shell && shell.querySelector(":scope > .ct-sidebar");
+    const main = shell && shell.querySelector(":scope > .ct-workspace-main");
+    const toolbar = main && main.querySelector(":scope > .ct-workspace-toolbar");
+    if (!pageContent || !menuElement || !user || !shell || !sidebar || !main) return;
 
     const screen = document.createElement("section");
     screen.className = "ct-page-launcher";
@@ -125,65 +128,60 @@
     const title = document.createElement("h1");
     title.textContent = "Workspace";
     const subtitle = document.createElement("p");
-    subtitle.textContent = "Choose where you want to go.";
+    subtitle.textContent = "Select a page to open.";
     heading.append(eyebrow, title, subtitle);
 
-    // Reuse the actual role-filtered sidebar groups. This keeps the launcher
-    // in sync with permissions and avoids maintaining a second page catalogue.
+    // Flat list only: these are the role-authorized page buttons, not a
+    // visible sidebar, menu rail, or set of nested navigation panels.
     const list = document.createElement("div");
     list.className = "ct-page-launcher-list";
-    Array.from(menuElement.querySelectorAll(":scope > .ct-nav-group")).forEach(function (sourceGroup) {
-      const sourceHeading = sourceGroup.querySelector(".ct-nav-group-label");
-      const sourceItems = sourceGroup.querySelector(".ct-nav-group-items");
-      if (!sourceHeading || !sourceItems) return;
-      const group = document.createElement("section");
-      group.className = "ct-page-launcher-group";
-      const groupTitle = document.createElement("h2");
-      groupTitle.textContent = sourceHeading.textContent.trim();
-      group.appendChild(groupTitle);
-      const groupItems = document.createElement("div");
-      groupItems.className = "ct-page-launcher-group-items";
-      Array.from(sourceItems.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
-        const pageId = sourceItem.dataset.page;
-        const sourceLabel = sourceItem.querySelector(".nav-item-label");
-        const sourceIcon = sourceItem.querySelector(".nav-item-icon");
-        if (!pageId || !sourceLabel) return;
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "ct-page-launcher-item";
-        button.dataset.page = pageId;
-        const icon = document.createElement("span");
-        icon.className = "ct-page-launcher-icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.textContent = sourceIcon ? sourceIcon.textContent : "•";
-        const label = document.createElement("span");
-        label.className = "ct-page-launcher-label";
-        label.textContent = sourceLabel.textContent.trim();
-        const arrow = document.createElement("span");
-        arrow.className = "ct-page-launcher-arrow";
-        arrow.setAttribute("aria-hidden", "true");
-        arrow.textContent = "›";
-        button.append(icon, label, arrow);
-        button.addEventListener("click", function () {
-          if (navigation.setActivePage(pageId)) {
-            window.__mechnarPageLauncherVisible = false;
-            shell.classList.remove("ct-page-launcher-mode");
-            const launcherButton = document.getElementById("ct-page-launcher-button");
-            if (launcherButton) launcherButton.hidden = false;
-          }
-        });
-        groupItems.appendChild(button);
+    Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
+      const pageId = sourceItem.dataset.page;
+      const sourceLabel = sourceItem.querySelector(".nav-item-label");
+      const sourceIcon = sourceItem.querySelector(".nav-item-icon");
+      if (!pageId || !sourceLabel) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "ct-page-launcher-item";
+      button.dataset.page = pageId;
+      const icon = document.createElement("span");
+      icon.className = "ct-page-launcher-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = sourceIcon ? sourceIcon.textContent : "•";
+      const label = document.createElement("span");
+      label.className = "ct-page-launcher-label";
+      label.textContent = sourceLabel.textContent.trim();
+      const arrow = document.createElement("span");
+      arrow.className = "ct-page-launcher-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "›";
+      button.append(icon, label, arrow);
+      button.addEventListener("click", function () {
+        if (navigation.setActivePage(pageId)) {
+          window.__mechnarPageLauncherVisible = false;
+          shell.classList.remove("ct-page-launcher-mode");
+          sidebar.style.removeProperty("display");
+          if (toolbar) toolbar.style.removeProperty("display");
+          shell.classList.remove("ct-sidebar-collapsed");
+          const launcherButton = document.getElementById("ct-page-launcher-button");
+          if (launcherButton) launcherButton.hidden = false;
+        }
       });
-      if (groupItems.childElementCount) {
-        group.appendChild(groupItems);
-        list.appendChild(group);
-      }
+      list.appendChild(button);
     });
 
     screen.append(heading, list);
     pageContent.replaceChildren(screen);
     shell.classList.add("ct-page-launcher-mode");
     shell.classList.remove("ct-sidebar-collapsed");
+    // Enforce the requested launcher state at the element level as well as
+    // CSS, so legacy sidebar styles cannot leave an icon rail visible.
+    sidebar.style.setProperty("display", "none", "important");
+    if (toolbar) toolbar.style.setProperty("display", "none", "important");
+    main.style.setProperty("display", "block", "important");
+    main.style.setProperty("width", "100%", "important");
+    pageContent.style.setProperty("display", "block", "important");
+    pageContent.style.setProperty("width", "100%", "important");
     window.__mechnarPageLauncherVisible = true;
     const launcherButton = document.getElementById("ct-page-launcher-button");
     if (launcherButton) launcherButton.hidden = true;
@@ -197,12 +195,17 @@
   });
   window.addEventListener("cleantrack:navigate", function () {
     const shell = document.querySelector("#workspace-view .ct-workspace-shell");
-    if (shell && shell.classList.contains("ct-page-launcher-mode")) {
+    if (shell) {
       shell.classList.remove("ct-page-launcher-mode");
-      window.__mechnarPageLauncherVisible = false;
-      const launcherButton = document.getElementById("ct-page-launcher-button");
-      if (launcherButton) launcherButton.hidden = false;
+      const sidebar = shell.querySelector(":scope > .ct-sidebar");
+      const main = shell.querySelector(":scope > .ct-workspace-main");
+      const toolbar = main && main.querySelector(":scope > .ct-workspace-toolbar");
+      if (sidebar) sidebar.style.removeProperty("display");
+      if (toolbar) toolbar.style.removeProperty("display");
     }
+    window.__mechnarPageLauncherVisible = false;
+    const launcherButton = document.getElementById("ct-page-launcher-button");
+    if (launcherButton) launcherButton.hidden = false;
   });
 
   function showAuthenticatedLayout(user) {
