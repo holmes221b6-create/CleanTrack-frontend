@@ -1379,3 +1379,35 @@ body > .ct-page-launcher-utilities[hidden] {
   border-color: rgba(190, 160, 235, .7);
   background: rgba(54, 39, 72, .95);
 }
+
+
+/* Single-page view must consume the sidebar's former grid column. */
+#workspace-view .ct-workspace-shell.ct-single-page-mode {
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+}
+#workspace-view .ct-workspace-shell.ct-single-page-mode > .ct-workspace-main {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+#workspace-view .ct-workspace-shell.ct-single-page-mode #page-content {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: clamp(20px, 2.5vw, 36px) !important;
+  box-sizing: border-box !important;
+}
+#workspace-view .ct-workspace-shell.ct-single-page-mode .ct-page-render-recovery {
+  width: min(100%, 900px) !important;
+  margin: 24px auto !important;
+}
