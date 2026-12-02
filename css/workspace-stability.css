@@ -845,3 +845,60 @@ html, body { min-width: 320px; }
     padding-inline: 46px !important;
   }
 }
+
+
+/* Viewport-anchored centering: independent of workspace/sidebar column widths. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+  position: static !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher {
+  position: fixed !important;
+  left: 50vw !important;
+  top: 50dvh !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  width: min(700px, calc(100vw - 64px)) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 64px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: calc(100dvh - 64px) !important;
+  gap: clamp(4px, .65vh, 7px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 38px !important;
+  max-height: 54px !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-label {
+  text-align: center !important;
+}
+@media (max-width: 760px) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher {
+    width: calc(100vw - 32px) !important;
+    max-height: calc(100dvh - 32px) !important;
+  }
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+    max-height: calc(100dvh - 32px) !important;
+  }
+}
