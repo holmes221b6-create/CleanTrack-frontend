@@ -106,6 +106,84 @@
   }
   window.CleanTrackOrganizationContext = Object.freeze({ apply: applyOrganizationIdentity, refresh: loadOrganizationIdentity });
 
+  function showPageLauncher(user) {
+    const pageContent = getElement("page-content");
+    const menuElement = getElement("workspace-navigation");
+    if (!pageContent || !menuElement || !user) return;
+
+    const pages = Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).map(function (item) {
+      return {
+        id: item.dataset.page,
+        label: (item.querySelector(".nav-item-label") || item).textContent.trim(),
+        icon: (item.querySelector(".nav-item-icon") || {}).textContent || "•"
+      };
+    }).filter(function (item) { return item.id && item.label; });
+
+    const screen = document.createElement("section");
+    screen.className = "ct-page-launcher";
+    screen.setAttribute("aria-label", "Choose a workspace page");
+
+    const heading = document.createElement("div");
+    heading.className = "ct-page-launcher-heading";
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "ct-page-launcher-eyebrow";
+    eyebrow.textContent = "MECHNAR WORKSPACE";
+    const title = document.createElement("h1");
+    title.textContent = "Choose a page";
+    const subtitle = document.createElement("p");
+    subtitle.textContent = "Select a workspace to open it.";
+    heading.append(eyebrow, title, subtitle);
+
+    const list = document.createElement("div");
+    list.className = "ct-page-launcher-list";
+    list.setAttribute("role", "list");
+    pages.forEach(function (page, index) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "ct-page-launcher-item";
+      button.setAttribute("role", "listitem");
+      button.dataset.page = page.id;
+      const icon = document.createElement("span");
+      icon.className = "ct-page-launcher-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = page.icon;
+      const label = document.createElement("span");
+      label.className = "ct-page-launcher-label";
+      label.textContent = page.label;
+      const number = document.createElement("span");
+      number.className = "ct-page-launcher-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+      const arrow = document.createElement("span");
+      arrow.className = "ct-page-launcher-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      button.append(number, icon, label, arrow);
+      button.addEventListener("click", function () {
+        window.__mechnarPageLauncherVisible = false;
+        const launcherButton = document.getElementById("ct-page-launcher-button");
+        if (launcherButton) launcherButton.hidden = false;
+        if (!navigation.setActivePage(page.id)) {
+          window.__mechnarPageLauncherVisible = true;
+          if (launcherButton) launcherButton.hidden = true;
+        }
+      });
+      list.appendChild(button);
+    });
+
+    screen.append(heading, list);
+    pageContent.replaceChildren(screen);
+    const pageTitle = getElement("page-title");
+    if (pageTitle) pageTitle.textContent = "All Pages";
+    window.__mechnarPageLauncherVisible = true;
+    const launcherButton = document.getElementById("ct-page-launcher-button");
+    if (launcherButton) launcherButton.hidden = true;
+  }
+
+  window.addEventListener("mechnar:show-page-launcher", function () {
+    const currentUser = auth.getCurrentUser && auth.getCurrentUser();
+    if (currentUser) showPageLauncher(currentUser);
+  });
+
   function showAuthenticatedLayout(user) {
     const workspaceElement = getElement("workspace-view");
     setVisible(getElement("auth-view"), false);
@@ -160,13 +238,9 @@
     }
     refreshAnnouncementBadge();
 
-    const defaultPage = navigation.getDefaultPage(user.role);
-
-    if (defaultPage) {
-      // setActivePage dispatches synchronously. renderPage installs its loading
-      // frame before the workspace becomes visible, avoiding a blank first frame.
-      navigation.setActivePage(defaultPage);
-    }
+    // Start with the role-authorized page launcher. Individual workspaces
+    // are opened only after the user chooses a page from this screen.
+    showPageLauncher(user);
     if (workspaceElement) {
       setVisible(workspaceElement, true);
       workspaceElement.classList.add("mn-workspace-entering");
@@ -2949,7 +3023,7 @@ function bindNavigation() {
           const activeUser = (auth.getCurrentUser && auth.getCurrentUser()) || restoredUser;
           if (!activeUser) return;
           const defaultPage = navigation.getDefaultPage(activeUser.role);
-          if (defaultPage && navigation.getActivePage() !== defaultPage) {
+          if (defaultPage && !window.__mechnarPageLauncherVisible && navigation.getActivePage() !== defaultPage) {
             launchUser = activeUser;
             showAuthenticatedLayout(activeUser);
           }
