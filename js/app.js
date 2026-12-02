@@ -106,6 +106,34 @@
   }
   window.CleanTrackOrganizationContext = Object.freeze({ apply: applyOrganizationIdentity, refresh: loadOrganizationIdentity });
 
+  function ensureAllPagesButton(user) {
+    const workspace = getElement("workspace-view");
+    const main = workspace && workspace.querySelector(".ct-workspace-main, .workspace-main");
+    if (!main) return;
+    let button = document.getElementById("ct-all-pages-button");
+    if (!button) {
+      button = document.createElement("button");
+      button.id = "ct-all-pages-button";
+      button.type = "button";
+      button.className = "ct-all-pages-button";
+      button.textContent = "← All Pages";
+      button.setAttribute("aria-label", "Return to all pages");
+      button.addEventListener("click", function () {
+        const currentUser = auth.getCurrentUser && auth.getCurrentUser();
+        if (currentUser) showPageLauncher(currentUser);
+      });
+    }
+    const pageContent = getElement("page-content");
+    if (pageContent && button.parentElement !== main) main.insertBefore(button, pageContent);
+    const shell = workspace.querySelector(".ct-workspace-shell");
+    if (shell) {
+      shell.classList.add("ct-single-page-mode");
+      shell.classList.remove("ct-page-launcher-mode");
+      const sidebar = shell.querySelector(":scope > .ct-sidebar, :scope > #sidebar, :scope > .sidebar");
+      if (sidebar) sidebar.style.setProperty("display", "none", "important");
+    }
+  }
+
   function showPageLauncher(user) {
     const pageContent = getElement("page-content");
     const menuElement = getElement("workspace-navigation");
@@ -117,6 +145,9 @@
     if (!pageContent || !menuElement || !user || !shell || !sidebar || !main) return;
 
     document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
+    const allPagesButton = document.getElementById("ct-all-pages-button");
+    if (allPagesButton) allPagesButton.remove();
+    shell.classList.remove("ct-single-page-mode");
 
     const screen = document.createElement("section");
     screen.className = "ct-page-launcher";
@@ -200,8 +231,10 @@
           utilities.remove();
           window.__mechnarPageLauncherVisible = false;
           shell.classList.remove("ct-page-launcher-mode");
-          sidebar.style.removeProperty("display");
+          shell.classList.add("ct-single-page-mode");
+          sidebar.style.setProperty("display", "none", "important");
           if (toolbar) toolbar.style.removeProperty("display");
+          ensureAllPagesButton(user);
           shell.classList.remove("ct-sidebar-collapsed");
           const launcherButton = document.getElementById("ct-page-launcher-button");
           if (launcherButton) launcherButton.hidden = false;
@@ -239,10 +272,10 @@
     const shell = document.querySelector("#workspace-view .ct-workspace-shell");
     if (shell) {
       shell.classList.remove("ct-page-launcher-mode");
-      const sidebar = shell.querySelector(":scope > .ct-sidebar");
+      const sidebar = shell.querySelector(":scope > .ct-sidebar, :scope > #sidebar, :scope > .sidebar");
       const main = shell.querySelector(":scope > .ct-workspace-main");
       const toolbar = main && main.querySelector(":scope > .ct-workspace-toolbar");
-      if (sidebar) sidebar.style.removeProperty("display");
+      if (sidebar && !shell.classList.contains("ct-single-page-mode")) sidebar.style.removeProperty("display");
       if (toolbar) toolbar.style.removeProperty("display");
       const pageContent = document.getElementById("page-content");
       if (pageContent) {
@@ -1599,6 +1632,8 @@
   }
 
   async function renderPage(pageId) {
+    const currentUserForNavigation = auth.getCurrentUser();
+    if (currentUserForNavigation) ensureAllPagesButton(currentUserForNavigation);
     const previousPage = state.currentPage;
     if (pageId === "org-settings") {
       const currentUser = auth.getCurrentUser();
