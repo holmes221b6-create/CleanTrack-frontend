@@ -135,20 +135,17 @@
       });
     }
     const toolbar = main.querySelector(":scope > .ct-workspace-toolbar, :scope > .workspace-toolbar");
-    const backControl = toolbar && toolbar.querySelector(".ct-workspace-back");
-    if (toolbar && backControl) {
-      // Unwrap the earlier experimental container, keeping Back and × as
-      // two independent sibling buttons in the toolbar.
-      const oldGroup = toolbar.querySelector(":scope > .ct-page-back-close-group");
-      if (oldGroup) oldGroup.replaceWith(...Array.from(oldGroup.childNodes));
-      if (backControl.parentElement !== toolbar) toolbar.insertBefore(backControl, toolbar.firstChild);
-      if (closeButton.parentElement !== toolbar || backControl.nextElementSibling !== closeButton) {
+    const backCloseGroup = toolbar && toolbar.querySelector(":scope > .ct-back-close-group");
+    if (backCloseGroup) {
+      // Keep the × as its own button, immediately after the real Back button.
+      const backControl = backCloseGroup.querySelector(".ct-workspace-back");
+      if (backControl && closeButton.parentElement !== backCloseGroup) {
         backControl.insertAdjacentElement("afterend", closeButton);
+      } else if (!backControl && closeButton.parentElement !== backCloseGroup) {
+        backCloseGroup.appendChild(closeButton);
       }
     } else if (toolbar) {
-      if (closeButton.parentElement !== toolbar) toolbar.insertBefore(closeButton, toolbar.firstChild);
-    } else if (closeButton.parentElement !== workspace) {
-      workspace.appendChild(closeButton);
+      toolbar.insertBefore(closeButton, toolbar.firstChild);
     }
     closeButton.hidden = false;
 
