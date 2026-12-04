@@ -1444,9 +1444,9 @@
     personnelOpenToken++;
     if (personnelOverlay) personnelOverlay.remove();
     personnelOverlay = null;
-    const previous = personnelPreviousPage || "workspace";
     personnelPreviousPage = null;
-    if (window.CleanTrackNavigation) window.CleanTrackNavigation.setActivePage(previous);
+    const activeUser = auth.getCurrentUser && auth.getCurrentUser();
+    if (activeUser) showPageLauncher(activeUser);
   }
 
   async function openPersonnelOverlay() {
