@@ -1369,6 +1369,12 @@
 
   function closeTeamsOverlay() {
     teamsOpenToken++;
+    // The Supervisor Teams workspace is mounted directly under <body>,
+    // outside the teams overlay. Remove both layers when its × is clicked.
+    const supervisorWorkspace = document.querySelector(".ct-team-fullscreen-shell");
+    if (supervisorWorkspace) supervisorWorkspace.remove();
+    document.documentElement.classList.remove("ct-team-workspace-open");
+    document.body.classList.remove("ct-team-workspace-open");
     if (teamsOverlay) teamsOverlay.remove();
     teamsOverlay = null;
     const previous = teamsPreviousPage || "workspace";
