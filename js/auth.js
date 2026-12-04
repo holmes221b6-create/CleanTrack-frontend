@@ -329,7 +329,23 @@ function normalizeUser(user) {
     } catch (error) {
       // Never let a stale restore failure clear a successful newer login.
       if (restoreVersion !== authStateVersion) return currentUser;
-      if (error.status === 401 || error.status === 403) {
+      if (error.status === 401) {
+        // A same-day sign-in remains valid for the user's local calendar day.
+        // If the API cannot restore the access token on app startup, retain the
+        // cached identity and credentials instead of unexpectedly showing the
+        // login form. The next protected API request can still attempt refresh.
+        try {
+          const authenticatedDay = window.localStorage.getItem(SESSION_AUTH_DAY_KEY) || "";
+          const cached = JSON.parse(window.localStorage.getItem("mechnar.cached-user.v1") || "null");
+          if (authenticatedDay === localCalendarDay() && getAuthToken() && cached) {
+            currentUser = normalizeUser(cached);
+          } else {
+            currentUser = null;
+            persistToken("");
+            persistRefreshToken("");
+          }
+        } catch (_) { currentUser = null; }
+      } else if (error.status === 403) {
         currentUser = null;
         persistToken("");
         persistRefreshToken("");
