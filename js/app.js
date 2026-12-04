@@ -992,19 +992,11 @@
     },true);
   }
 
-  let pageGuideObserver = null;
-  let pageGuideMountFrame = 0;
-  // Route-level text Guide buttons are intentionally disabled.
-  // The persistent ? utility beside Settings is the sole navigation-level
-  // Guide entry point. Remove any stale triggers left by previously cached
-  // page DOM so they cannot reappear after navigating back or restoring a page.
-  function mountPageSetupGuide(){
+  // Route-level text Guide controls are disabled. The persistent ? utility
+  // beside Settings remains the only navigation-level Guide entry point.
+  // Remove stale controls from cached page DOM without installing observers.
+  function removeStaleRouteGuideButtons(){
     document.querySelectorAll(".ct-page-setup-trigger").forEach(node=>node.remove());
-  }
-  function watchPageGuideMounts(){
-    if(pageGuideObserver){pageGuideObserver.disconnect();pageGuideObserver=null;}
-    if(pageGuideMountFrame){cancelAnimationFrame(pageGuideMountFrame);pageGuideMountFrame=0;}
-    mountPageSetupGuide();
   }
   // The Workspace guide is mounted by renderPage after the real page DOM is ready.
   window.CleanTrackSetupGuide = Object.freeze({ open: function(){ const user = auth.getCurrentUser(); if (user) { const page=window.CleanTrackNavigation.getActivePage(); const menu=window.CleanTrackNavigation.getMenu(user.role); const index=menu.findIndex(item=>item.id===page); showSetupGuide(user,Math.max(0,index)); } } });
@@ -1697,7 +1689,7 @@
     }
 
     if (!pageContent) return;
-    watchPageGuideMounts(pageId);
+    removeStaleRouteGuideButtons();
 
     // Save the workspace being left before changing the visible page.
     if (previousPage && previousPage !== pageId) {
@@ -1712,7 +1704,7 @@
     if (cachedView) {
       pageViewCache.delete(pageId);
       pageContent.replaceChildren(cachedView);
-      if (pageId === "workspace") mountPageSetupGuide(pageId);
+      if (pageId === "workspace") removeStaleRouteGuideButtons();
       const savedScroll = pageScrollCache.get(pageId);
       requestAnimationFrame(() => {
         if (savedScroll) {
@@ -2094,7 +2086,7 @@
       });
 
       pageContent.appendChild(grid);
-      if (pageId === "workspace") mountPageSetupGuide(pageId);
+      if (pageId === "workspace") removeStaleRouteGuideButtons();
       return;
     }
     
