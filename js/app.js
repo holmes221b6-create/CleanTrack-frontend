@@ -992,6 +992,8 @@
     },true);
   }
 
+  let pageGuideObserver = null;
+  let pageGuideMountFrame = 0;
   // Route-level text Guide buttons are intentionally disabled.
   // The persistent ? utility beside Settings is the sole navigation-level
   // Guide entry point. Remove any stale triggers left by previously cached
