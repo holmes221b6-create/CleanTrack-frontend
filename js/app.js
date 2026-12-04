@@ -134,6 +134,17 @@
         if (activeUser) showPageLauncher(activeUser);
       });
     }
+    // Make the Personnel/page-level × explicitly return to the Page Navigation
+    // launcher, independent of any page-specific toolbar handlers.
+    if (!closeButton.dataset.pageNavigationHandler) {
+      closeButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const activeUser = auth.getCurrentUser && auth.getCurrentUser();
+        if (activeUser) showPageLauncher(activeUser);
+      }, true);
+      closeButton.dataset.pageNavigationHandler = "true";
+    }
     const toolbar = main.querySelector(":scope > .ct-workspace-toolbar, :scope > .workspace-toolbar");
     const backCloseGroup = toolbar && toolbar.querySelector(":scope > .ct-back-close-group");
     if (backCloseGroup) {
