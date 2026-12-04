@@ -138,8 +138,8 @@ function normalizeUser(user) {
     );
 
     if (currentUser) {
-      try { window.localStorage.setItem("mechnar.cached-user.v1", JSON.stringify(currentUser)); } catch (_) {}
       currentUser.first_login = Boolean(response.first_login ?? response.data?.first_login);
+      try { window.localStorage.setItem("mechnar.cached-user.v1", JSON.stringify(currentUser)); } catch (_) {}
       try {
         const firstKey = "mechnar.first-login." + String(currentUser.id || "").toLowerCase();
         if (currentUser.first_login) window.sessionStorage.setItem(firstKey, "1");
@@ -272,6 +272,28 @@ function normalizeUser(user) {
   function localCalendarDay(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
   function markLoginDay(){try{window.localStorage.setItem(SESSION_AUTH_DAY_KEY,localCalendarDay());}catch(_){}}
 
+  // Hydrate the signed-in identity synchronously before app.js decides which
+  // screen to show. This avoids a login-screen flash while auth/me or token
+  // refresh is still in flight after a normal same-day app restart.
+  function hydrateSameDayCachedSession(){
+    try {
+      let authenticatedDay = window.localStorage.getItem(SESSION_AUTH_DAY_KEY) || "";
+      const cached = JSON.parse(window.localStorage.getItem("mechnar.cached-user.v1") || "null");
+      if (!cached) return false;
+      if (!authenticatedDay) {
+        if (!getAuthToken() && !getRefreshToken()) return false;
+        markLoginDay();
+        authenticatedDay = localCalendarDay();
+      }
+      if (authenticatedDay !== localCalendarDay()) return false;
+      currentUser = normalizeUser(cached);
+      return Boolean(currentUser);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  hydrateSameDayCachedSession();
 
   function markActive() {
     if (!getAuthToken()) return;
@@ -329,33 +351,15 @@ function normalizeUser(user) {
     } catch (error) {
       // Never let a stale restore failure clear a successful newer login.
       if (restoreVersion !== authStateVersion) return currentUser;
-      if (error.status === 401) {
-        // A same-day sign-in remains valid for the user's local calendar day.
-        // If the API cannot restore the access token on app startup, retain the
-        // cached identity and credentials instead of unexpectedly showing the
-        // login form. The next protected API request can still attempt refresh.
-        try {
-          const authenticatedDay = window.localStorage.getItem(SESSION_AUTH_DAY_KEY) || "";
-          const cached = JSON.parse(window.localStorage.getItem("mechnar.cached-user.v1") || "null");
-          if (authenticatedDay === localCalendarDay() && getAuthToken() && cached) {
-            currentUser = normalizeUser(cached);
-          } else {
-            currentUser = null;
-            persistToken("");
-            persistRefreshToken("");
-          }
-        } catch (_) { currentUser = null; }
-      } else if (error.status === 403) {
+      // Only the local-day boundary or an explicit logout ends the
+      // application session. A transient auth/me 401/403 must not force the
+      // user through the login form again during the same calendar day.
+      if (!hydrateSameDayCachedSession()) {
         currentUser = null;
-        persistToken("");
-        persistRefreshToken("");
-      } else {
-        // A temporary network/API outage must not turn a valid same-day
-        // authenticated session into a login screen.
-        try {
-          const cached = JSON.parse(window.localStorage.getItem("mechnar.cached-user.v1") || "null");
-          currentUser = normalizeUser(cached);
-        } catch (_) { currentUser = null; }
+        if (error.status === 401 || error.status === 403) {
+          persistToken("");
+          persistRefreshToken("");
+        }
       }
 
       if (error.status !== 401 && error.status !== 403) {
