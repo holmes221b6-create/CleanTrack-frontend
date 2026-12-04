@@ -1541,3 +1541,31 @@ body > .ct-page-launcher-utilities[hidden] {
   margin: 0 12px 0 0 !important;
   vertical-align: middle !important;
 }
+
+
+/* Keep Back and × together at the leading edge; the spacer alone
+   separates them from search and account actions. */
+#workspace-view .ct-workspace-toolbar {
+  justify-content: flex-start !important;
+  column-gap: 0 !important;
+}
+#workspace-view .ct-workspace-toolbar > .ct-workspace-back,
+#workspace-view .ct-workspace-toolbar > #ct-page-launcher-close-button {
+  align-self: center !important;
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+#workspace-view .ct-workspace-toolbar > .ct-workspace-back {
+  margin-right: 8px !important;
+}
+#workspace-view .ct-workspace-toolbar > #ct-page-launcher-close-button {
+  margin-right: 0 !important;
+}
+#workspace-view .ct-workspace-toolbar > .ct-toolbar-leading-space {
+  flex: 1 1 auto !important;
+  min-width: 12px !important;
+}
