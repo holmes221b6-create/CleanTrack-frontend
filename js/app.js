@@ -134,7 +134,19 @@
         if (activeUser) showPageLauncher(activeUser);
       });
     }
-    if (closeButton.parentElement !== workspace) workspace.appendChild(closeButton);
+    const toolbar = main.querySelector(":scope > .ct-workspace-toolbar, :scope > .workspace-toolbar");
+    const backControl = toolbar && Array.from(toolbar.querySelectorAll("button, a")).find(function (node) {
+      return /^(back|go back|return)$/i.test((node.innerText || node.textContent || "").trim());
+    });
+    if (backControl) {
+      if (closeButton.parentElement !== toolbar || closeButton.previousElementSibling !== backControl) {
+        backControl.insertAdjacentElement("afterend", closeButton);
+      }
+    } else if (toolbar) {
+      if (closeButton.parentElement !== toolbar) toolbar.appendChild(closeButton);
+    } else if (closeButton.parentElement !== workspace) {
+      workspace.appendChild(closeButton);
+    }
     closeButton.hidden = false;
 
     const shell = workspace.querySelector(".ct-workspace-shell");
