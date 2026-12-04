@@ -1594,7 +1594,7 @@
     }
   }
 
-  async function renderPage(pageId) {
+  async function renderPageContent(pageId) {
     const currentUserForNavigation = auth.getCurrentUser();
     if (currentUserForNavigation) ensureAllPagesButton(currentUserForNavigation);
     const previousPage = state.currentPage;
@@ -2173,6 +2173,23 @@
     message.textContent =
       "This section will be connected as its feature is implemented.";
     pageContent.appendChild(message);
+  }
+
+  // Render each route off-screen and reveal its completed DOM in one paint.
+  // This prevents headings, cards, charts and data panels from appearing in
+  // separate waves while their async module renderers are still running.
+  async function renderPage(pageId) {
+    const content = getElement("page-content");
+    if (!content) return renderPageContent(pageId);
+    const previousVisibility = content.style.visibility;
+    content.style.visibility = "hidden";
+    try {
+      await renderPageContent(pageId);
+    } finally {
+      if (state.currentPage === pageId || state.currentPage == null) {
+        content.style.visibility = previousVisibility;
+      }
+    }
   }
 
   
