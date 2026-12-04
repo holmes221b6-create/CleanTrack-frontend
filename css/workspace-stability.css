@@ -1710,3 +1710,46 @@ body > .ct-page-launcher-utilities[hidden] {
   justify-content: center !important;
   line-height: 1 !important;
 }
+
+
+/* Page Navigation ambient atmosphere: slow, restrained violet light behind the shortcuts. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode {
+  isolation: isolate !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38rem 30rem at 18% 24%, rgba(105, 67, 151, .13), transparent 72%),
+    radial-gradient(ellipse 34rem 28rem at 82% 76%, rgba(75, 54, 125, .12), transparent 74%),
+    radial-gradient(ellipse 26rem 22rem at 76% 12%, rgba(125, 83, 164, .07), transparent 72%);
+  background-repeat: no-repeat;
+  animation: mechnar-launcher-ambient-drift 22s ease-in-out infinite alternate;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utilities {
+  position: relative;
+  z-index: 1;
+}
+@keyframes mechnar-launcher-ambient-drift {
+  0% {
+    background-position: 0% 0%, 100% 100%, 100% 0%;
+    opacity: .78;
+  }
+  50% {
+    background-position: 12% 18%, 88% 82%, 78% 14%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 24% 8%, 76% 92%, 64% 24%;
+    opacity: .84;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode::before {
+    animation: none !important;
+  }
+}
