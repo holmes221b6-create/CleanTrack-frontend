@@ -118,36 +118,9 @@
     if (launcherButton) launcherButton.remove();
     workspace.querySelectorAll('button[aria-label="Pages"], button[title="Pages"], button[aria-label="Back to Pages"], button[title="Back to Pages"]').forEach(node => node.remove());
 
-    // Keep a dedicated close control on every individual page. This is
-    // intentionally separate from the old "▦ Pages" button.
-    let closeButton = document.getElementById("ct-page-launcher-close-button");
-    if (!closeButton) {
-      closeButton = document.createElement("button");
-      closeButton.id = "ct-page-launcher-close-button";
-      closeButton.type = "button";
-      closeButton.className = "ct-page-launcher-close";
-      closeButton.textContent = "×";
-      closeButton.setAttribute("aria-label", "Back to navigation");
-      closeButton.title = "Back to navigation";
-      closeButton.addEventListener("click", function () {
-        const activeUser = auth.getCurrentUser && auth.getCurrentUser();
-        if (activeUser) showPageLauncher(activeUser);
-      });
-    }
-    const toolbar = main.querySelector(":scope > .ct-workspace-toolbar, :scope > .workspace-toolbar");
-    const backCloseGroup = toolbar && toolbar.querySelector(":scope > .ct-back-close-group");
-    if (backCloseGroup) {
-      // Keep the × as its own button, immediately after the real Back button.
-      const backControl = backCloseGroup.querySelector(".ct-workspace-back");
-      if (backControl && closeButton.parentElement !== backCloseGroup) {
-        backControl.insertAdjacentElement("afterend", closeButton);
-      } else if (!backControl && closeButton.parentElement !== backCloseGroup) {
-        backCloseGroup.appendChild(closeButton);
-      }
-    } else if (toolbar) {
-      toolbar.insertBefore(closeButton, toolbar.firstChild);
-    }
-    closeButton.hidden = false;
+    // Remove the obsolete extra × control. The Back button is the only
+    // navigation control on individual pages.
+    workspace.querySelectorAll("#ct-page-launcher-close-button, .ct-page-launcher-close").forEach(node => node.remove());
 
     const shell = workspace.querySelector(".ct-workspace-shell");
     if (shell) {
@@ -171,8 +144,6 @@
     document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
     const allPagesButton = document.getElementById("ct-all-pages-button");
     if (allPagesButton) allPagesButton.remove();
-    const closeButton = document.getElementById("ct-page-launcher-close-button");
-    if (closeButton) closeButton.hidden = true;
     shell.classList.remove("ct-single-page-mode");
 
     const screen = document.createElement("section");
