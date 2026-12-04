@@ -992,81 +992,17 @@
     },true);
   }
 
-  // Maintain exactly one in-page Guide control per rendered route.
-  // Do not attach to the instant-loading skeleton: wait until real page content
-  // exists, then reuse/move the existing trigger rather than creating another.
-  let pageGuideObserver = null;
-  let pageGuideMountFrame = 0;
-  function mountPageSetupGuide(pageId){
-    const content=getElement("page-content"),user=auth.getCurrentUser();
-    if(!content||!user||!window.CleanTrackNavigation)return;
-    // My Workspace uses the persistent question-mark Guide utility beside Settings.
-    // Do not inject a second text-labelled Guide button above its page heading.
-    if(pageId==="workspace"){
-      content.querySelectorAll(".ct-page-setup-trigger").forEach(node=>node.remove());
-      return;
-    }
-    const role=String(user.role||"").toLowerCase();
-    if(role==="supervisor"&&["personnel","performance"].includes(pageId))return;
-    if(content.querySelector(".mn-instant-page-frame"))return;
-    const page=content.querySelector("[data-page-root],.mt-page,.mt-page-content,.page-view,.page-content-inner")||content.firstElementChild||content;
-    if(!page||page.closest(".ct-page-guide-overlay"))return;
-    const key=String(pageId||"current");
-    // Deduplicate triggers across the whole page-content tree, including
-    // cached/restored DOM. Reuse the first one so a second navigation cannot
-    // stack another Guide button.
-    const triggers=Array.from(content.querySelectorAll(".ct-page-setup-trigger"));
-    let trigger=triggers.shift()||null;
-    triggers.forEach(node=>node.remove());
-    if(trigger && !trigger.isConnected) trigger=null;
-    if(!trigger){
-      trigger=document.createElement("div");
-      trigger.className="ct-page-setup-trigger";
-      const button=document.createElement("button");
-      button.type="button";
-      button.textContent="Guide";
-      window.MechnarPageGuide.attach(button,pageId);
-      trigger.append(button);
-    } else {
-      trigger.dataset.guidePage=key;
-      const buttons=trigger.querySelectorAll("button");
-      if(buttons.length>1)Array.from(buttons).slice(1).forEach(node=>node.remove());
-      const button=trigger.querySelector("button");
-      if(button){
-        // Reuse the existing DOM node. Replacing it on every observer pass
-        // created a MutationObserver loop and intermittently lost click handlers.
-        button.textContent="Guide";
-        window.MechnarPageGuide.attach(button,pageId);
-      }
-    }
-    trigger.dataset.guidePage=key;
-    trigger.style.cssText="display:flex!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;margin:0 0 14px!important;position:relative!important;z-index:2!important;";
-    const heading=page.querySelector(":scope > h1,:scope > .page-header,:scope > .mt-page-header,:scope > header");
-    if(heading&&heading.parentElement===page){
-      if(trigger.parentElement!==page||trigger.previousElementSibling!==heading)heading.insertAdjacentElement("afterend",trigger);
-    }else if(trigger.parentElement!==page||trigger!==page.firstElementChild){
-      page.prepend(trigger);
-    }
+  // Route-level text Guide buttons are intentionally disabled.
+  // The persistent ? utility beside Settings is the sole navigation-level
+  // Guide entry point. Remove any stale triggers left by previously cached
+  // page DOM so they cannot reappear after navigating back or restoring a page.
+  function mountPageSetupGuide(){
+    document.querySelectorAll(".ct-page-setup-trigger").forEach(node=>node.remove());
   }
-  function watchPageGuideMounts(pageId){
-    const content=getElement("page-content");
-    if(!content)return;
-    if(pageGuideObserver)pageGuideObserver.disconnect();
-    if(pageGuideMountFrame)cancelAnimationFrame(pageGuideMountFrame);
-    pageGuideObserver=new MutationObserver(()=>{
-      if(state.currentPage!==pageId)return;
-      if(pageGuideMountFrame)cancelAnimationFrame(pageGuideMountFrame);
-      pageGuideMountFrame=requestAnimationFrame(()=>{
-        pageGuideMountFrame=0;
-        if(state.currentPage===pageId)mountPageSetupGuide(pageId);
-      });
-    });
-    pageGuideObserver.observe(content,{childList:true,subtree:true});
-    // Existing cached content is already rendered; freshly-rendered routes
-    // will be mounted by the observer when their real DOM is appended.
-    if(!content.querySelector(".mn-instant-page-frame")&&content.children.length){
-      pageGuideMountFrame=requestAnimationFrame(()=>{pageGuideMountFrame=0;if(state.currentPage===pageId)mountPageSetupGuide(pageId);});
-    }
+  function watchPageGuideMounts(){
+    if(pageGuideObserver){pageGuideObserver.disconnect();pageGuideObserver=null;}
+    if(pageGuideMountFrame){cancelAnimationFrame(pageGuideMountFrame);pageGuideMountFrame=0;}
+    mountPageSetupGuide();
   }
   // The Workspace guide is mounted by renderPage after the real page DOM is ready.
   window.CleanTrackSetupGuide = Object.freeze({ open: function(){ const user = auth.getCurrentUser(); if (user) { const page=window.CleanTrackNavigation.getActivePage(); const menu=window.CleanTrackNavigation.getMenu(user.role); const index=menu.findIndex(item=>item.id===page); showSetupGuide(user,Math.max(0,index)); } } });
