@@ -288,7 +288,7 @@
     const launcherButton = document.getElementById("ct-page-launcher-button");
     if (launcherButton) launcherButton.hidden = true;
     const pageTitle = getElement("page-title");
-    if (pageTitle) pageTitle.textContent = "Workspace";
+    if (pageTitle) pageTitle.textContent = "Page Navigation";
   }
 
   window.addEventListener("mechnar:show-page-launcher", function () {
