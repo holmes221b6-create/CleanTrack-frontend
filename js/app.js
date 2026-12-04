@@ -1376,9 +1376,10 @@
     document.body.classList.remove("ct-team-workspace-open");
     if (teamsOverlay) teamsOverlay.remove();
     teamsOverlay = null;
-    const previous = teamsPreviousPage || "workspace";
+    // Closing the Supervisor Teams workspace returns to the main page
+    // navigation's landing page, not to an overlay or nested Teams route.
     teamsPreviousPage = null;
-    if (window.CleanTrackNavigation) window.CleanTrackNavigation.setActivePage(previous);
+    if (window.CleanTrackNavigation) window.CleanTrackNavigation.setActivePage("workspace");
   }
 
   window.addEventListener("mechnar:close-teams", closeTeamsOverlay);
