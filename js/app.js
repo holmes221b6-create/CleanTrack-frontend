@@ -1376,6 +1376,8 @@
     if (window.CleanTrackNavigation) window.CleanTrackNavigation.setActivePage(previous);
   }
 
+  window.addEventListener("mechnar:close-teams", closeTeamsOverlay);
+
   async function openTeamsOverlay(previousPage) {
     if (teamsOverlay) teamsOverlay.remove();
     const token = ++teamsOpenToken;
