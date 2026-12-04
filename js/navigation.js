@@ -76,7 +76,8 @@
 
   let staffTeamLeaderAccess = null;
   let activePage = null;
-  const backStack = [];
+  const pageHistory = [];
+  const viewHistory = [];
 
   function getMenu(role) {
     const rawRole = String(role || "").trim().toLowerCase();
@@ -104,13 +105,11 @@
     }
 
     if (activePage && activePage !== pageId && !(options && options.fromHistory)) {
-      const previousPage = activePage;
-      backStack.push(function () {
-        setActivePage(previousPage, { fromHistory: true });
-      });
-      if (backStack.length > 100) backStack.shift();
+      pageHistory.push(activePage);
+      if (pageHistory.length > 100) pageHistory.shift();
     }
     activePage = pageId;
+    if (!(options && options.fromHistory)) viewHistory.length = 0;
 
     window.dispatchEvent(
       new CustomEvent("cleantrack:navigate", {
@@ -129,13 +128,13 @@
   }
 
   function canGoBack() {
-    return backStack.length > 0;
+    return viewHistory.length > 0;
   }
 
   function pushViewBack(callback) {
     if (typeof callback !== "function") return;
-    backStack.push(callback);
-    if (backStack.length > 100) backStack.shift();
+    viewHistory.push(callback);
+    if (viewHistory.length > 100) viewHistory.shift();
     updateBackButton();
   }
 
@@ -171,11 +170,11 @@
   }
 
   function goBack() {
-    if (!backStack.length) {
+    if (!viewHistory.length) {
       updateBackButton();
       return false;
     }
-    const restore = backStack.pop();
+    const restore = viewHistory.pop();
     try { restore(); } finally { updateBackButton(); }
     return true;
   }
