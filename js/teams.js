@@ -245,7 +245,7 @@ async function renderSupervisorTeams(container){
 
  const topActions=el("div","ct-team-fullscreen-topactions");
  const who=el("span","ct-team-fullscreen-user",user?.name||user?.email||"Supervisor");
- const closeWorkspace=button("×","ct-team-fullscreen-close",event=>{event.preventDefault();event.stopPropagation();document.removeEventListener("cleantrack:personnel-profile-updated",syncPersonnelAvatar);shell.remove();document.documentElement.classList.remove("ct-team-workspace-open");document.body.classList.remove("ct-team-workspace-open");const nav=window.CleanTrackNavigation;const destination=nav?.getDefaultPage(user?.role)||"workspace";if(nav?.setActivePage(destination)!==true){window.dispatchEvent(new CustomEvent("cleantrack:navigate",{detail:{page:destination,role:user?.role}}));}});
+ const closeWorkspace=button("×","ct-team-fullscreen-close",event=>{event.preventDefault();event.stopPropagation();document.removeEventListener("cleantrack:personnel-profile-updated",syncPersonnelAvatar);window.dispatchEvent(new CustomEvent("mechnar:close-teams"));});
  closeWorkspace.type="button";closeWorkspace.setAttribute("aria-label","Close Teams workspace");closeWorkspace.title="Close Teams workspace";
  const guideButton=button("Guide","ct-team-fullscreen-guide");
  window.MechnarPageGuide?.attach(guideButton,"teams");
