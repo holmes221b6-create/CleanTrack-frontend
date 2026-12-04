@@ -237,10 +237,13 @@ async function renderSupervisorTeams(container){
  const shell=el("section","ct-team-fullscreen-shell");
  shell.setAttribute("role","region");shell.setAttribute("aria-label","Teams workspace");
  const topbar=el("header","ct-team-fullscreen-topbar");
- const brand=el("div","ct-team-fullscreen-brand"),brandmark=el("span","ct-team-fullscreen-brandmark",user?.personnel_avatar_url?"":"M");
- if(user?.personnel_avatar_url){brandmark.style.backgroundImage="url('"+String(user.personnel_avatar_url).replace(/['()\\]/g,"")+"')";brandmark.classList.add("has-personnel-photo");brandmark.setAttribute("aria-label","Your Personnel profile picture");}
+ const brand=el("div","ct-team-fullscreen-brand"),brandmark=el("span","ct-team-fullscreen-brandmark","");
+ const defaultAvatar="assets/default-personnel-avatar.svg";
+ const setBrandAvatar=src=>{brandmark.textContent="";brandmark.style.backgroundImage="url('"+String(src||defaultAvatar).replace(/['()\\]/g,"")+"')";brandmark.classList.toggle("has-personnel-photo",Boolean(src));brandmark.classList.toggle("is-default-avatar",!src);};
+ setBrandAvatar(user?.personnel_avatar_url||"");
+ brandmark.setAttribute("aria-label",user?.personnel_avatar_url?"Your Personnel profile picture":"Default profile picture");
  brand.append(brandmark,el("strong","","MECHNAR"),el("span","ct-team-fullscreen-divider","/"),el("span","","Teams"));
- const syncPersonnelAvatar=event=>{if(String(event.detail?.userId)!==String(user?.id))return;const src=event.detail?.avatarUrl||"";brandmark.textContent=src?"":"M";brandmark.style.backgroundImage=src?"url('"+String(src).replace(/['()\\]/g,"")+"')":"";brandmark.classList.toggle("has-personnel-photo",Boolean(src));};
+ const syncPersonnelAvatar=event=>{if(String(event.detail?.userId)!==String(user?.id))return;const src=event.detail?.avatarUrl||"";setBrandAvatar(src);brandmark.setAttribute("aria-label",src?"Your Personnel profile picture":"Default profile picture");};
  document.addEventListener("cleantrack:personnel-profile-updated",syncPersonnelAvatar);
 
  const topActions=el("div","ct-team-fullscreen-topactions");
