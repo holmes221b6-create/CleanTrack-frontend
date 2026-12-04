@@ -269,7 +269,10 @@
         button.appendChild(badge);
       }
 
-      button.addEventListener("click", function () {
+      button.addEventListener("click", function (event) {
+        // A page item performs only its own navigation action. Do not let the
+        // click bubble into workspace-level handlers that can alter the shell.
+        event.stopPropagation();
         setActivePage(item.id);
       });
       return button;
@@ -305,7 +308,9 @@
         items.appendChild(createNavItem(item));
       });
 
-      heading.addEventListener("click", function () {
+      heading.addEventListener("click", function (event) {
+        // Group headings only expand/collapse their own navigation group.
+        event.stopPropagation();
         const expanded = heading.getAttribute("aria-expanded") === "true";
         heading.setAttribute("aria-expanded", String(!expanded));
         items.hidden = expanded;
