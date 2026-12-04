@@ -238,8 +238,8 @@ async function renderSupervisorTeams(container){
  shell.setAttribute("role","region");shell.setAttribute("aria-label","Teams workspace");
  const topbar=el("header","ct-team-fullscreen-topbar");
  const brand=el("div","ct-team-fullscreen-brand"),brandmark=el("span","ct-team-fullscreen-brandmark","");
- const defaultAvatar="assets/default-personnel-avatar.svg";
- const setBrandAvatar=src=>{brandmark.textContent="";brandmark.style.backgroundImage="url('"+String(src||defaultAvatar).replace(/['()\\]/g,"")+"')";brandmark.classList.toggle("has-personnel-photo",Boolean(src));brandmark.classList.toggle("is-default-avatar",!src);};
+ const defaultAvatar="assets/mechnar-default-avatar.svg";
+ const setBrandAvatar=src=>{brandmark.textContent="";brandmark.style.backgroundImage="url('"+String(src||defaultAvatar).replace(/['()\\]/g,"")+"')";brandmark.style.backgroundSize="cover";brandmark.style.backgroundPosition="center";brandmark.style.backgroundRepeat="no-repeat";brandmark.style.borderRadius="50%";brandmark.classList.toggle("has-personnel-photo",Boolean(src));brandmark.classList.toggle("is-default-avatar",!src);};
  setBrandAvatar(user?.personnel_avatar_url||"");
  brandmark.setAttribute("aria-label",user?.personnel_avatar_url?"Your Personnel profile picture":"Default profile picture");
  brand.append(brandmark,el("strong","","MECHNAR"),el("span","ct-team-fullscreen-divider","/"),el("span","","Teams"));
