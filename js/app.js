@@ -135,20 +135,18 @@
       });
     }
     const toolbar = main.querySelector(":scope > .ct-workspace-toolbar, :scope > .workspace-toolbar");
-    const backControl = toolbar && Array.from(toolbar.querySelectorAll("button, a")).find(function (node) {
-      return /^(back|go back|return)$/i.test((node.innerText || node.textContent || "").trim());
-    });
-    if (backControl) {
-      let backCloseGroup = toolbar.querySelector(":scope > .ct-page-back-close-group");
-      if (!backCloseGroup) {
-        backCloseGroup = document.createElement("div");
-        backCloseGroup.className = "ct-page-back-close-group";
-        backControl.parentElement.insertBefore(backCloseGroup, backControl);
+    const backControl = toolbar && toolbar.querySelector(".ct-workspace-back");
+    if (toolbar && backControl) {
+      // Unwrap the earlier experimental container, keeping Back and × as
+      // two independent sibling buttons in the toolbar.
+      const oldGroup = toolbar.querySelector(":scope > .ct-page-back-close-group");
+      if (oldGroup) oldGroup.replaceWith(...Array.from(oldGroup.childNodes));
+      if (backControl.parentElement !== toolbar) toolbar.insertBefore(backControl, toolbar.firstChild);
+      if (closeButton.parentElement !== toolbar || backControl.nextElementSibling !== closeButton) {
+        backControl.insertAdjacentElement("afterend", closeButton);
       }
-      if (backControl.parentElement !== backCloseGroup) backCloseGroup.appendChild(backControl);
-      if (closeButton.parentElement !== backCloseGroup) backCloseGroup.appendChild(closeButton);
     } else if (toolbar) {
-      if (closeButton.parentElement !== toolbar) toolbar.appendChild(closeButton);
+      if (closeButton.parentElement !== toolbar) toolbar.insertBefore(closeButton, toolbar.firstChild);
     } else if (closeButton.parentElement !== workspace) {
       workspace.appendChild(closeButton);
     }
