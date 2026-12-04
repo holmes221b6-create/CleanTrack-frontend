@@ -1712,44 +1712,31 @@ body > .ct-page-launcher-utilities[hidden] {
 }
 
 
-/* Page Navigation ambient atmosphere: slow, restrained violet light behind the shortcuts. */
+/* Page Navigation ambient atmosphere: animated light is painted directly on the launcher surface. */
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode {
-  isolation: isolate !important;
-}
-#workspace-view .ct-workspace-shell.ct-page-launcher-mode::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 38rem 30rem at 18% 24%, rgba(105, 67, 151, .13), transparent 72%),
-    radial-gradient(ellipse 34rem 28rem at 82% 76%, rgba(75, 54, 125, .12), transparent 74%),
-    radial-gradient(ellipse 26rem 22rem at 76% 12%, rgba(125, 83, 164, .07), transparent 72%);
-  background-repeat: no-repeat;
-  animation: mechnar-launcher-ambient-drift 22s ease-in-out infinite alternate;
-}
-#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main,
-#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utilities {
-  position: relative;
-  z-index: 1;
+  background-color: #0b0c12 !important;
+  background-image:
+    radial-gradient(ellipse 42rem 34rem at 16% 24%, rgba(111, 73, 160, .22), transparent 72%),
+    radial-gradient(ellipse 38rem 32rem at 84% 78%, rgba(83, 58, 145, .19), transparent 74%),
+    radial-gradient(ellipse 30rem 26rem at 76% 12%, rgba(143, 91, 177, .12), transparent 72%),
+    linear-gradient(145deg, #0b0c12, #101019 58%, #0b0c12) !important;
+  background-size: 145% 145%, 150% 150%, 140% 140%, 100% 100% !important;
+  background-position: 0% 0%, 100% 100%, 100% 0%, center !important;
+  animation: mechnar-launcher-ambient-drift 24s ease-in-out infinite alternate;
 }
 @keyframes mechnar-launcher-ambient-drift {
   0% {
-    background-position: 0% 0%, 100% 100%, 100% 0%;
-    opacity: .78;
+    background-position: 0% 0%, 100% 100%, 100% 0%, center;
   }
   50% {
-    background-position: 12% 18%, 88% 82%, 78% 14%;
-    opacity: 1;
+    background-position: 18% 24%, 82% 76%, 76% 18%, center;
   }
   100% {
-    background-position: 24% 8%, 76% 92%, 64% 24%;
-    opacity: .84;
+    background-position: 30% 8%, 70% 92%, 60% 30%, center;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode::before {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode {
     animation: none !important;
   }
 }
