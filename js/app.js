@@ -1376,10 +1376,11 @@
     document.body.classList.remove("ct-team-workspace-open");
     if (teamsOverlay) teamsOverlay.remove();
     teamsOverlay = null;
-    // Closing the Supervisor Teams workspace returns to the main page
-    // navigation's landing page, not to an overlay or nested Teams route.
+    // Return to the role-specific All Pages launcher. "workspace" is an
+    // individual Supervisor route, not the page-selection screen.
     teamsPreviousPage = null;
-    if (window.CleanTrackNavigation) window.CleanTrackNavigation.setActivePage("workspace");
+    state.currentPage = null;
+    window.dispatchEvent(new CustomEvent("mechnar:show-page-launcher"));
   }
 
   window.addEventListener("mechnar:close-teams", closeTeamsOverlay);
