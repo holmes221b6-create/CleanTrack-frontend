@@ -56,6 +56,12 @@ if (identity) {
     backButton.title = "Back to previous page (Escape)";
     backButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Back</span>';
     backButton.disabled = true;
+
+    // A dedicated inline group guarantees Back and the page-close control
+    // share the same horizontal layout, independent of the rest of the toolbar.
+    const backCloseGroup = document.createElement("div");
+    backCloseGroup.className = "ct-back-close-group";
+    backCloseGroup.appendChild(backButton);
     backButton.addEventListener("click", function () {
       const navApi = window.CleanTrackNavigation;
       if (navApi && navApi.goBack) navApi.goBack();
@@ -130,7 +136,7 @@ if (identity) {
       window.dispatchEvent(new CustomEvent("mechnar:show-page-launcher"));
     });
 
-    toolbar.append(backButton, launcherButton, toolbarSpacer, searchWrap, actions);
+    toolbar.append(backCloseGroup, launcherButton, toolbarSpacer, searchWrap, actions);
     actions.append(toggle, notificationsButton, feedbackButton, assistantButton, profileButton);
 
     function getUser() {
