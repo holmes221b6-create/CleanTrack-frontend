@@ -1740,3 +1740,43 @@ body > .ct-page-launcher-utilities[hidden] {
     animation: none !important;
   }
 }
+
+
+/* Visible ambient layer for the Page Navigation launcher.
+   It sits above the shell background but below every interactive element. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode {
+  position: relative !important;
+  isolation: isolate !important;
+  background: #0b0c12 !important;
+  animation: none !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 34rem 27rem at 18% 25%, rgba(139, 91, 190, .34), transparent 72%),
+    radial-gradient(ellipse 32rem 28rem at 82% 76%, rgba(103, 76, 185, .30), transparent 74%),
+    radial-gradient(ellipse 26rem 22rem at 76% 12%, rgba(171, 112, 196, .20), transparent 72%);
+  background-size: 150% 150%, 150% 150%, 145% 145%;
+  background-position: 0% 0%, 100% 100%, 100% 0%;
+  animation: mechnar-launcher-light-drift 18s ease-in-out infinite alternate;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes mechnar-launcher-light-drift {
+  0% { background-position: 0% 0%, 100% 100%, 100% 0%; }
+  50% { background-position: 32% 24%, 68% 76%, 70% 24%; }
+  100% { background-position: 58% 10%, 42% 90%, 42% 42%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode::before {
+    animation: none !important;
+  }
+}
