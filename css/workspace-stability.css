@@ -1493,3 +1493,25 @@ body > .ct-page-launcher-utilities[hidden] {
   visibility: visible !important;
   opacity: 1 !important;
 }
+
+
+/* Keep the page Back action and close control on one horizontal line. */
+#workspace-view .ct-workspace-toolbar .ct-page-back-close-group,
+#workspace-view .workspace-toolbar .ct-page-back-close-group {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  vertical-align: middle !important;
+}
+#workspace-view .ct-page-back-close-group > #ct-page-launcher-close-button {
+  position: static !important;
+  inset: auto !important;
+  margin: 0 !important;
+  flex: 0 0 38px !important;
+  vertical-align: middle !important;
+}
