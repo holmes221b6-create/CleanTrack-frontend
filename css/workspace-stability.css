@@ -1515,3 +1515,29 @@ body > .ct-page-launcher-utilities[hidden] {
   flex: 0 0 38px !important;
   vertical-align: middle !important;
 }
+
+
+/* Back and close are independent adjacent buttons in the workspace toolbar. */
+#workspace-view .ct-workspace-toolbar {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+}
+#workspace-view .ct-workspace-toolbar > .ct-workspace-back {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: max-content !important;
+  margin: 0 8px 0 0 !important;
+}
+#workspace-view .ct-workspace-toolbar > #ct-page-launcher-close-button {
+  position: static !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  margin: 0 12px 0 0 !important;
+  vertical-align: middle !important;
+}
