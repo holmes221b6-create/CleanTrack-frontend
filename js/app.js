@@ -139,9 +139,14 @@
       return /^(back|go back|return)$/i.test((node.innerText || node.textContent || "").trim());
     });
     if (backControl) {
-      if (closeButton.parentElement !== toolbar || closeButton.previousElementSibling !== backControl) {
-        backControl.insertAdjacentElement("afterend", closeButton);
+      let backCloseGroup = toolbar.querySelector(":scope > .ct-page-back-close-group");
+      if (!backCloseGroup) {
+        backCloseGroup = document.createElement("div");
+        backCloseGroup.className = "ct-page-back-close-group";
+        backControl.parentElement.insertBefore(backCloseGroup, backControl);
       }
+      if (backControl.parentElement !== backCloseGroup) backCloseGroup.appendChild(backControl);
+      if (closeButton.parentElement !== backCloseGroup) backCloseGroup.appendChild(closeButton);
     } else if (toolbar) {
       if (closeButton.parentElement !== toolbar) toolbar.appendChild(closeButton);
     } else if (closeButton.parentElement !== workspace) {
