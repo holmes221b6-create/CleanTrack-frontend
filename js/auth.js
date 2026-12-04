@@ -316,20 +316,24 @@ function normalizeUser(user) {
     const restoreVersion = authStateVersion;
     try {
       const token = getAuthToken();
-      if (token) {
-        let authenticatedDay = "";
-        try { authenticatedDay = window.localStorage.getItem(SESSION_AUTH_DAY_KEY) || ""; } catch (_) {}
-        // Existing sessions without a day marker are grandfathered for today.
-        if (!authenticatedDay) markLoginDay();
-        else if (authenticatedDay !== localCalendarDay()) {
-          currentUser = null;
-          persistToken("");
-          persistRefreshToken("");
-          try { window.localStorage.removeItem(SESSION_LAST_ACTIVE_KEY); window.localStorage.removeItem(SESSION_AUTH_DAY_KEY); } catch (_) {}
-          emitAuthEvent("cleantrack:session-expired", null);
-          return null;
-        }
+      let authenticatedDay = "";
+      try { authenticatedDay = window.localStorage.getItem(SESSION_AUTH_DAY_KEY) || ""; } catch (_) {}
+      if (authenticatedDay && authenticatedDay !== localCalendarDay()) {
+        // Enforce the daily sign-in boundary even when the access token is
+        // missing but a refresh cookie or another credential still exists.
+        currentUser = null;
+        persistToken("");
+        persistRefreshToken("");
+        try {
+          window.localStorage.removeItem(SESSION_LAST_ACTIVE_KEY);
+          window.localStorage.removeItem(SESSION_AUTH_DAY_KEY);
+          window.localStorage.removeItem("mechnar.cached-user.v1");
+        } catch (_) {}
+        emitAuthEvent("cleantrack:session-expired", null);
+        return null;
       }
+      // Older installations may not have stored the day marker yet.
+      if (!authenticatedDay && (token || getRefreshToken())) markLoginDay();
       const response = await api.get("auth/me");
       // A login/register/logout started while this request was in flight.
       // Its result is newer and must win over this stale startup response.
