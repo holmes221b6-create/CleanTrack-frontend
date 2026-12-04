@@ -1496,9 +1496,9 @@
     performanceArenaOpenToken++;
     if (performanceArenaOverlay) performanceArenaOverlay.remove();
     performanceArenaOverlay = null;
-    const previous = performanceArenaPreviousPage || "workspace";
     performanceArenaPreviousPage = null;
-    if (window.CleanTrackNavigation) window.CleanTrackNavigation.setActivePage(previous);
+    const activeUser = auth.getCurrentUser && auth.getCurrentUser();
+    if (activeUser) showPageLauncher(activeUser);
   }
 
   async function openPerformanceArenaOverlay() {
