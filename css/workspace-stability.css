@@ -1836,3 +1836,20 @@ body > .ct-page-launcher-utilities[hidden] {
   content: none !important;
   display: none !important;
 }
+
+
+/* Page Navigation labels: soften the bright white text to a muted cool grey. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+  color: #b8b5c1 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-label {
+  color: #b8b5c1 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item:hover,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item:focus-visible {
+  color: #d0cbd8 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item:hover .ct-page-launcher-label,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item:focus-visible .ct-page-launcher-label {
+  color: #d0cbd8 !important;
+}
