@@ -1812,3 +1812,27 @@ body > .ct-page-launcher-utilities[hidden] {
   background: rgba(30, 27, 38, .92) !important;
   border-color: rgba(173, 151, 207, .34) !important;
 }
+
+
+/* Page Navigation surface must be the same dark animated surface as the
+   rest of the screen; remove the blue container layer behind the pill list. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main > #page-content,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content::before,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content::after,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher::before,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher::after,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list::before,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list::after {
+  content: none !important;
+  display: none !important;
+}
