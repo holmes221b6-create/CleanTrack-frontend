@@ -256,3 +256,40 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
     padding-bottom:max(36px,env(safe-area-inset-bottom));
   }
 }
+
+
+/* Scheduled Operations calendar: use the actual viewport, independent of
+   workspace page transforms, clipping, and partial-height ancestors. */
+.mw-scheduled-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+  padding: 16px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  z-index: 2147482000 !important;
+}
+.mw-scheduled-dialog {
+  width: min(900px, calc(100vw - 32px)) !important;
+  height: min(82dvh, 820px) !important;
+  max-height: calc(100dvh - 32px) !important;
+  min-height: 0 !important;
+  margin: auto !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 600px) {
+  .mw-scheduled-overlay { padding: 8px !important; }
+  .mw-scheduled-dialog {
+    width: calc(100vw - 16px) !important;
+    height: calc(100dvh - 16px) !important;
+    max-height: calc(100dvh - 16px) !important;
+  }
+}
