@@ -138,8 +138,17 @@
       event.stopPropagation();
       const activeUser = auth.getCurrentUser && auth.getCurrentUser();
       if (!activeUser) return;
-      window.__mechnarPageLauncherVisible = true;
-      showPageLauncher(activeUser);
+
+      // When this page was opened from the Supervisor Workspace, its × must
+      // return to that Workspace. Only pages opened from Page Navigation
+      // should return to the Page Navigation launcher.
+      if (window.__mechnarNavigationOrigin === "workspace") {
+        window.__mechnarPageLauncherVisible = false;
+        navigation.setActivePage("workspace", { fromHistory: true, origin: "workspace" });
+      } else {
+        window.__mechnarPageLauncherVisible = true;
+        showPageLauncher(activeUser);
+      }
     };
     closeButton.disabled = false;
     closeButton.removeAttribute("data-page-navigation-handler");
