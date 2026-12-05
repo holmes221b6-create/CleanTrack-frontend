@@ -1445,7 +1445,16 @@
     personnelOverlay = null;
     personnelPreviousPage = null;
     const activeUser = auth.getCurrentUser && auth.getCurrentUser();
-    if (activeUser) showPageLauncher(activeUser);
+    if (!activeUser) return;
+
+    // Personnel is a full-screen overlay, so its own close handler must
+    // respect the same entry-origin rule as the shared page close control.
+    if (window.__mechnarNavigationOrigin === "workspace") {
+      window.__mechnarPageLauncherVisible = false;
+      navigation.setActivePage("workspace", { fromHistory: true });
+    } else {
+      showPageLauncher(activeUser);
+    }
   }
 
   async function openPersonnelOverlay() {
