@@ -113,10 +113,10 @@ async function render(root){
   list.replaceChildren();
   if(!rows.length){list.append(el("p","mp-muted",members.length?"No contacts match your search.":"No active Staff members are assigned to your team yet."));return;}
   rows.forEach(m=>{const row=el("div","mp-contact"+(String(selected?.id)===String(m.id)?" selected":""));
-    const av=avatar(m);av.title="View profile";av.tabIndex=0;av.setAttribute("role","button");av.addEventListener("click",()=>openProfile(m));av.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openProfile(m)}});
+    const av=avatar(m);av.title="View profile";av.tabIndex=0;av.setAttribute("role","button");av.addEventListener("click",e=>{e.stopPropagation();openProfile(m)});av.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openProfile(m)}});
     const copy=el("div","mp-contact-copy"),name=el("button","mp-contact-name",(m.name||"Staff member")+(m.designation==="Team Leader"?" · Team Leader":""));name.type="button";name.addEventListener("click",()=>openChat(m));
     const preview=el("p","mp-contact-preview",m.last_message||m.email||"No messages yet");const meta=el("span","mp-contact-time",m.last_message_at?new Date(m.last_message_at).toLocaleDateString():"");
-    copy.append(name,preview);row.append(av,copy,meta);row.addEventListener("click",e=>{if(!e.target.closest("button"))openProfile(m)});list.append(row);
+    copy.append(name,preview);row.append(av,copy,meta);row.addEventListener("click",()=>openChat(m));list.append(row);
   });
  }
  function setActive(m,which){selected=m;mode=which;const shell=root.querySelector(".mp-shell");if(shell){shell.classList.toggle("mp-chat-home",which==="empty");shell.classList.toggle("mp-chat-active",which!=="empty");}paintList();}
