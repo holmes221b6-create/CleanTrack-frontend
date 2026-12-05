@@ -1989,8 +1989,11 @@ body > .ct-page-launcher-utilities[hidden] {
 }
 
 
-/* Slightly widen the Page Navigation pill buttons without changing the
-   viewport-fit grid or causing any entries to overflow. */
+/* Keep the Page Navigation directory comfortably inset on all four sides.
+   The grid still compresses evenly so every destination remains visible. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+  padding: 26px 30px !important;
+}
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
   grid-template-columns: minmax(0, 395px) !important;
   width: min(100%, 407px) !important;
@@ -1998,4 +2001,9 @@ body > .ct-page-launcher-utilities[hidden] {
 }
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
   padding-inline: 24px !important;
+}
+@media (max-height: 760px) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+    padding: 16px 22px !important;
+  }
 }
