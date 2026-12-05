@@ -1853,3 +1853,11 @@ body > .ct-page-launcher-utilities[hidden] {
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item:focus-visible .ct-page-launcher-label {
   color: #d0cbd8 !important;
 }
+
+
+/* Slightly enlarge Page Navigation pill buttons while preserving their shape
+   and centered icon-label-arrow grouping. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+  min-height: 46px !important;
+  padding: 8px 22px !important;
+}
