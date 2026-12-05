@@ -1712,68 +1712,41 @@ body > .ct-page-launcher-utilities[hidden] {
 }
 
 
-/* Page Navigation ambient atmosphere: animated light is painted directly on the launcher surface. */
+/* Page Navigation ambient atmosphere: slow, restrained violet light behind the shortcuts. */
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode {
-  background-color: #0b0c12 !important;
-  background-image:
-    radial-gradient(ellipse 42rem 34rem at 16% 24%, rgba(111, 73, 160, .22), transparent 72%),
-    radial-gradient(ellipse 38rem 32rem at 84% 78%, rgba(83, 58, 145, .19), transparent 74%),
-    radial-gradient(ellipse 30rem 26rem at 76% 12%, rgba(143, 91, 177, .12), transparent 72%),
-    linear-gradient(145deg, #0b0c12, #101019 58%, #0b0c12) !important;
-  background-size: 145% 145%, 150% 150%, 140% 140%, 100% 100% !important;
-  background-position: 0% 0%, 100% 100%, 100% 0%, center !important;
-  animation: mechnar-launcher-ambient-drift 24s ease-in-out infinite alternate;
-}
-@keyframes mechnar-launcher-ambient-drift {
-  0% {
-    background-position: 0% 0%, 100% 100%, 100% 0%, center;
-  }
-  50% {
-    background-position: 18% 24%, 82% 76%, 76% 18%, center;
-  }
-  100% {
-    background-position: 30% 8%, 70% 92%, 60% 30%, center;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode {
-    animation: none !important;
-  }
-}
-
-
-/* Visible ambient layer for the Page Navigation launcher.
-   It sits above the shell background but below every interactive element. */
-#workspace-view .ct-workspace-shell.ct-page-launcher-mode {
-  position: relative !important;
   isolation: isolate !important;
-  background: #0b0c12 !important;
-  animation: none !important;
 }
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 0;
-  display: block;
   pointer-events: none;
-  opacity: 1;
   background:
-    radial-gradient(ellipse 34rem 27rem at 18% 25%, rgba(139, 91, 190, .34), transparent 72%),
-    radial-gradient(ellipse 32rem 28rem at 82% 76%, rgba(103, 76, 185, .30), transparent 74%),
-    radial-gradient(ellipse 26rem 22rem at 76% 12%, rgba(171, 112, 196, .20), transparent 72%);
-  background-size: 150% 150%, 150% 150%, 145% 145%;
-  background-position: 0% 0%, 100% 100%, 100% 0%;
-  animation: mechnar-launcher-light-drift 18s ease-in-out infinite alternate;
+    radial-gradient(ellipse 38rem 30rem at 18% 24%, rgba(105, 67, 151, .13), transparent 72%),
+    radial-gradient(ellipse 34rem 28rem at 82% 76%, rgba(75, 54, 125, .12), transparent 74%),
+    radial-gradient(ellipse 26rem 22rem at 76% 12%, rgba(125, 83, 164, .07), transparent 72%);
+  background-repeat: no-repeat;
+  animation: mechnar-launcher-ambient-drift 22s ease-in-out infinite alternate;
 }
-#workspace-view .ct-workspace-shell.ct-page-launcher-mode > * {
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-utilities {
   position: relative;
   z-index: 1;
 }
-@keyframes mechnar-launcher-light-drift {
-  0% { background-position: 0% 0%, 100% 100%, 100% 0%; }
-  50% { background-position: 32% 24%, 68% 76%, 70% 24%; }
-  100% { background-position: 58% 10%, 42% 90%, 42% 42%; }
+@keyframes mechnar-launcher-ambient-drift {
+  0% {
+    background-position: 0% 0%, 100% 100%, 100% 0%;
+    opacity: .78;
+  }
+  50% {
+    background-position: 12% 18%, 88% 82%, 78% 14%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 24% 8%, 76% 92%, 64% 24%;
+    opacity: .84;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   #workspace-view .ct-workspace-shell.ct-page-launcher-mode::before {
@@ -1781,73 +1754,35 @@ body > .ct-page-launcher-utilities[hidden] {
   }
 }
 
-
-/* Paint the ambient motion on the visible workspace main surface.
-   The shell itself is covered by this child, so shell-level lighting is not visible. */
-#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main {
-  background-color: #0b0c12 !important;
-  background-image:
-    radial-gradient(ellipse 46rem 38rem at 12% 20%, rgba(150, 94, 205, .42), transparent 70%),
-    radial-gradient(ellipse 42rem 36rem at 88% 82%, rgba(104, 78, 196, .36), transparent 72%),
-    radial-gradient(ellipse 34rem 30rem at 72% 8%, rgba(184, 117, 205, .25), transparent 70%),
-    linear-gradient(145deg, #0b0c12, #101019 58%, #0b0c12) !important;
-  background-size: 155% 155%, 155% 155%, 150% 150%, 100% 100% !important;
-  background-position: 0% 0%, 100% 100%, 100% 0%, center !important;
-  animation: mechnar-visible-launcher-glow 16s ease-in-out infinite alternate !important;
-}
-#workspace-view .ct-workspace-shell.ct-page-launcher-mode::before {
-  content: none !important;
-}
-@keyframes mechnar-visible-launcher-glow {
-  0% { background-position: 0% 0%, 100% 100%, 100% 0%, center; }
-  50% { background-position: 34% 26%, 66% 74%, 72% 22%, center; }
-  100% { background-position: 62% 12%, 38% 88%, 42% 44%, center; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main {
-    animation: none !important;
-  }
-}
-
-
-/* Page Navigation: viewport-sized ambient light anchored to the actual launcher.
-   The launcher is fixed/translated by the layout, so this layer is sized to the
-   viewport and painted from the launcher itself rather than hidden shell layers. */
-#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher {
+/* Supervisor and role navigation: restrained moving violet light behind menu items. */
+#workspace-view #workspace-navigation {
+  position: relative !important;
   isolation: isolate !important;
-  background: transparent !important;
 }
-#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher::before {
+#workspace-view #workspace-navigation::before {
   content: "" !important;
-  display: block !important;
   position: absolute !important;
+  inset: -18px -12px !important;
   z-index: 0 !important;
   pointer-events: none !important;
-  width: 100vw !important;
-  height: 100dvh !important;
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%, -50%) !important;
+  border-radius: 14px !important;
   background:
-    radial-gradient(ellipse 42rem 34rem at 17% 24%, rgba(137, 82, 190, .42), transparent 72%),
-    radial-gradient(ellipse 38rem 34rem at 83% 78%, rgba(92, 68, 177, .38), transparent 74%),
-    radial-gradient(ellipse 30rem 26rem at 72% 12%, rgba(168, 105, 195, .25), transparent 72%),
-    linear-gradient(145deg, #0b0c12, #101019 58%, #0b0c12);
-  background-size: 150% 150%, 150% 150%, 145% 145%, 100% 100%;
-  background-position: 0% 0%, 100% 100%, 100% 0%, center;
-  animation: mechnar-launcher-viewport-ambient 18s ease-in-out infinite alternate !important;
+    radial-gradient(ellipse 19rem 25rem at 12% 18%, rgba(130, 82, 178, .20), transparent 72%),
+    radial-gradient(ellipse 17rem 23rem at 88% 82%, rgba(91, 66, 157, .17), transparent 74%),
+    radial-gradient(ellipse 13rem 18rem at 72% 28%, rgba(161, 105, 190, .11), transparent 72%);
+  background-size: 145% 145%, 145% 145%, 140% 140%;
+  background-position: 0% 0%, 100% 100%, 100% 0%;
+  animation: mechnar-sidebar-ambient-drift 20s ease-in-out infinite alternate;
 }
-#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher > * {
+#workspace-view #workspace-navigation > * {
   position: relative !important;
   z-index: 1 !important;
 }
-@keyframes mechnar-launcher-viewport-ambient {
-  0% { background-position: 0% 0%, 100% 100%, 100% 0%, center; }
-  50% { background-position: 28% 30%, 72% 70%, 78% 25%, center; }
-  100% { background-position: 55% 8%, 45% 92%, 45% 45%, center; }
+@keyframes mechnar-sidebar-ambient-drift {
+  0% { background-position: 0% 0%, 100% 100%, 100% 0%; }
+  50% { background-position: 24% 28%, 76% 72%, 78% 24%; }
+  100% { background-position: 48% 10%, 52% 90%, 52% 48%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher::before {
-    animation: none !important;
-  }
+  #workspace-view #workspace-navigation::before { animation: none !important; }
 }
