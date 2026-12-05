@@ -129,22 +129,21 @@
       closeButton.textContent = "×";
       closeButton.setAttribute("aria-label", "Back to navigation");
       closeButton.title = "Back to navigation";
-      closeButton.addEventListener("click", function () {
-        const activeUser = auth.getCurrentUser && auth.getCurrentUser();
-        if (activeUser) showPageLauncher(activeUser);
-      });
-    }
-    // Make the Personnel/page-level × explicitly return to the Page Navigation
-    // launcher, independent of any page-specific toolbar handlers.
-    if (!closeButton.dataset.pageNavigationHandler) {
       closeButton.addEventListener("click", function (event) {
         event.preventDefault();
-        event.stopImmediatePropagation();
+        event.stopPropagation();
         const activeUser = auth.getCurrentUser && auth.getCurrentUser();
-        if (activeUser) showPageLauncher(activeUser);
-      }, true);
-      closeButton.dataset.pageNavigationHandler = "true";
+        if (!activeUser) return;
+        if (window.__mechnarNavigationOrigin === "workspace") {
+          window.__mechnarPageLauncherVisible = false;
+          navigation.setActivePage("workspace", { fromHistory: true });
+        } else {
+          showPageLauncher(activeUser);
+        }
+      });
     }
+    // The close control follows the route's recorded entry point.
+    closeButton.removeAttribute("data-page-navigation-handler");
     const toolbar = main.querySelector(":scope > .ct-workspace-toolbar, :scope > .workspace-toolbar");
     const backCloseGroup = toolbar && toolbar.querySelector(":scope > .ct-back-close-group");
     if (backCloseGroup) {
