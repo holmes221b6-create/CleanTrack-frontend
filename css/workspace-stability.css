@@ -1711,7 +1711,7 @@ body > .ct-page-launcher-utilities[hidden] {
   line-height: 1 !important;
 }
 
-/* Page Navigation: animate the exact directory list container and nothing else. */
+/* Page Navigation: restrained animated technical grid, isolated to the page directory. */
 #workspace-view .ct-page-launcher-list {
   position: relative !important;
   isolation: isolate !important;
@@ -1720,27 +1720,45 @@ body > .ct-page-launcher-utilities[hidden] {
 #workspace-view .ct-page-launcher-list::before {
   content: "" !important;
   position: absolute !important;
-  inset: -42px -54px !important;
-  z-index: -1 !important;
+  inset: -34px -42px !important;
+  z-index: 0 !important;
   pointer-events: none !important;
-  border-radius: 28px !important;
+  border-radius: 24px !important;
   background:
-    radial-gradient(ellipse 46% 42% at 14% 20%, rgba(151, 91, 202, .48), transparent 76%),
-    radial-gradient(ellipse 44% 46% at 86% 78%, rgba(104, 75, 190, .42), transparent 76%),
-    radial-gradient(ellipse 35% 34% at 72% 12%, rgba(188, 117, 211, .30), transparent 74%);
-  background-size: 160% 160%, 160% 160%, 150% 150%;
-  background-position: 0% 0%, 100% 100%, 100% 0%;
-  animation: mechnar-page-navigation-list-glow 16s ease-in-out infinite alternate !important;
+    radial-gradient(ellipse at 50% 48%, rgba(111, 78, 139, .16), transparent 72%),
+    linear-gradient(rgba(171, 145, 191, .105) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(171, 145, 191, .105) 1px, transparent 1px);
+  background-size: auto, 34px 34px, 34px 34px;
+  background-position: center, 0 0, 0 0;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 34%, rgba(0,0,0,.78) 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 34%, rgba(0,0,0,.78) 68%, transparent 100%);
+  animation: mechnar-page-navigation-grid-drift 28s linear infinite !important;
+}
+#workspace-view .ct-page-launcher-list::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -34px -42px !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  border-radius: 24px !important;
+  background: linear-gradient(112deg, transparent 38%, rgba(175, 139, 203, .12) 49%, rgba(175, 139, 203, .025) 53%, transparent 64%);
+  transform: translateX(-38%);
+  animation: mechnar-page-navigation-grid-sweep 12s ease-in-out infinite !important;
 }
 #workspace-view .ct-page-launcher-list > .ct-page-launcher-item {
   position: relative !important;
   z-index: 1 !important;
 }
-@keyframes mechnar-page-navigation-list-glow {
-  0% { background-position: 0% 0%, 100% 100%, 100% 0%; filter: brightness(.82); }
-  50% { background-position: 28% 26%, 72% 74%, 78% 24%; filter: brightness(1.18); }
-  100% { background-position: 56% 8%, 44% 92%, 48% 46%; filter: brightness(.94); }
+@keyframes mechnar-page-navigation-grid-drift {
+  from { background-position: center, 0 0, 0 0; }
+  to { background-position: center, 34px 34px, 34px 34px; }
+}
+@keyframes mechnar-page-navigation-grid-sweep {
+  0%, 22% { transform: translateX(-42%); opacity: 0; }
+  38% { opacity: .72; }
+  72%, 100% { transform: translateX(42%); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #workspace-view .ct-page-launcher-list::before { animation: none !important; }
+  #workspace-view .ct-page-launcher-list::before,
+  #workspace-view .ct-page-launcher-list::after { animation: none !important; }
 }
