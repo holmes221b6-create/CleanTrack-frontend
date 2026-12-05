@@ -2002,6 +2002,24 @@ body > .ct-page-launcher-utilities[hidden] {
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
   padding-inline: 24px !important;
 }
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+  grid-auto-flow: column !important;
+  grid-template-columns: repeat(2, minmax(0, 395px)) !important;
+  grid-template-rows: repeat(var(--ct-launcher-rows, 8), minmax(0, 1fr)) !important;
+  column-gap: 14px !important;
+  row-gap: clamp(3px, .55vh, 7px) !important;
+  width: min(100%, 814px) !important;
+  max-width: 814px !important;
+}
+@media (max-width: 900px) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+    grid-auto-flow: row !important;
+    grid-template-columns: minmax(0, 395px) !important;
+    grid-template-rows: repeat(var(--ct-launcher-count, 1), minmax(0, 1fr)) !important;
+    width: min(100%, 407px) !important;
+    max-width: 407px !important;
+  }
+}
 @media (max-height: 760px) {
   #workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
     padding: 32px 22px !important;
