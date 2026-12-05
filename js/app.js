@@ -279,6 +279,7 @@
     utilities.append(guideUtility, settingsUtility);
     screen.append(list);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
+    screen.style.setProperty("--ct-launcher-rows", String(Math.ceil(list.children.length / 2)));
     // Keep utility controls inside the workspace launcher. They must never
     // be portalled to document.body, where they float over login and splash UI.
     pageContent.replaceChildren(screen);
