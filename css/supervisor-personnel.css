@@ -195,3 +195,17 @@ html[data-theme="light"] .mp-page-back{background:#fff;color:#252332;border-colo
 
 /* Keep the contextual Guide control inside the Personnel workspace header, beside chat controls. */
 #mechnar-personnel-overlay .mn-personnel-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-width:0!important}#mechnar-personnel-overlay .mn-personnel-top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;margin-left:auto!important;flex:0 0 auto!important}#mechnar-personnel-overlay .mn-personnel-guide{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;margin:0!important;white-space:nowrap!important;flex:0 0 auto!important}
+
+
+/* Personnel chat-first layout: center the conversation list until a chat is opened. */
+.mp-shell.mp-chat-home{grid-template-columns:minmax(0,1fr)}
+.mp-shell.mp-chat-home .mp-rail{width:min(100%,900px);margin:0 auto;border-right:0;}
+.mp-shell.mp-chat-home .mp-contact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:0 18px;padding:10px clamp(18px,5vw,54px) 24px;}
+.mp-shell.mp-chat-home .mp-contact{border:1px solid color-mix(in srgb,var(--border,#343440) 65%,transparent);border-radius:12px;margin:6px 0;background:var(--surface-raised,#191922);}
+.mp-shell.mp-chat-home .mp-main{display:none;}
+.mp-shell.mp-chat-active{grid-template-columns:minmax(270px,350px) minmax(0,1fr);}
+.mp-shell.mp-chat-active .mp-rail{width:auto;margin:0;border-right:1px solid var(--border,#343440);}
+.mp-shell.mp-chat-active .mp-contact-list{display:block;padding:0;}
+.mp-shell.mp-chat-active .mp-contact{border:0;border-radius:0;margin:0;background:transparent;}
+.mp-shell.mp-chat-active .mp-main{display:flex;}
+@media(max-width:760px){.mp-shell.mp-chat-home{grid-template-columns:1fr}.mp-shell.mp-chat-home .mp-contact-list{grid-template-columns:1fr;padding:8px 12px 20px}.mp-shell.mp-chat-active{grid-template-columns:1fr}.mp-shell.mp-chat-active .mp-rail{display:none}.mp-shell.mp-chat-active .mp-main{display:flex}}
