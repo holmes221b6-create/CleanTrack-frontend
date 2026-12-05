@@ -1989,10 +1989,10 @@ body > .ct-page-launcher-utilities[hidden] {
 }
 
 
-/* Keep the Page Navigation directory comfortably inset on all four sides.
-   The grid still compresses evenly so every destination remains visible. */
+/* Add visible breathing room above My Workspace and below Meetings.
+   The navigation grid uses only the space between these vertical insets. */
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
-  padding: 26px 30px !important;
+  padding: 56px 30px !important;
 }
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
   grid-template-columns: minmax(0, 395px) !important;
@@ -2004,6 +2004,6 @@ body > .ct-page-launcher-utilities[hidden] {
 }
 @media (max-height: 760px) {
   #workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
-    padding: 16px 22px !important;
+    padding: 32px 22px !important;
   }
 }
