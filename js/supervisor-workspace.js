@@ -211,9 +211,12 @@
   function setupScheduledOperations(root, operations) {
     const trigger=root.querySelector("[data-mw-calendar-trigger]");if(!trigger)return;
     let scheduled=operations.filter(o=>dateValue(o.due_at)).sort((a,b)=>dateValue(a.due_at)-dateValue(b.due_at));
+    // Mount the calendar at document level so transformed/overflowing
+    // workspace containers cannot clip its fixed viewport-sized backdrop.
+    document.querySelectorAll("body > .mw-scheduled-overlay").forEach(node=>node.remove());
     const overlay=document.createElement("div");overlay.className="mw-scheduled-overlay";overlay.hidden=true;
     overlay.innerHTML='<section class="mw-scheduled-dialog" role="dialog" aria-modal="true"><header class="mw-scheduled-head"><div><span class="mw-eyebrow">TEAM SCHEDULE</span><h2>Scheduled Operations</h2><p data-summary></p></div><button type="button" data-close aria-label="Close">×</button></header><div class="mw-scheduled-toolbar"><label class="mw-scheduled-search">Search operations<input type="search" data-search placeholder="Search title, location, staff…"></label><button type="button" class="mw-scheduled-create" data-create>+ Create operation</button></div><div class="mw-scheduled-list" data-list></div></section>';
-    root.appendChild(overlay);
+    document.body.appendChild(overlay);
     const list=overlay.querySelector("[data-list]"),search=overlay.querySelector("[data-search]");
     function render(){
       const q=search.value.toLowerCase().trim(),rows=scheduled.filter(o=>!q||[o.title,o.location_name,o.zone_name,o.assigned_to_name,o.status,o.priority].join(" ").toLowerCase().includes(q));
