@@ -1808,3 +1808,46 @@ body > .ct-page-launcher-utilities[hidden] {
     animation: none !important;
   }
 }
+
+
+/* Page Navigation: viewport-sized ambient light anchored to the actual launcher.
+   The launcher is fixed/translated by the layout, so this layer is sized to the
+   viewport and painted from the launcher itself rather than hidden shell layers. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher {
+  isolation: isolate !important;
+  background: transparent !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  background:
+    radial-gradient(ellipse 42rem 34rem at 17% 24%, rgba(137, 82, 190, .42), transparent 72%),
+    radial-gradient(ellipse 38rem 34rem at 83% 78%, rgba(92, 68, 177, .38), transparent 74%),
+    radial-gradient(ellipse 30rem 26rem at 72% 12%, rgba(168, 105, 195, .25), transparent 72%),
+    linear-gradient(145deg, #0b0c12, #101019 58%, #0b0c12);
+  background-size: 150% 150%, 150% 150%, 145% 145%, 100% 100%;
+  background-position: 0% 0%, 100% 100%, 100% 0%, center;
+  animation: mechnar-launcher-viewport-ambient 18s ease-in-out infinite alternate !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+@keyframes mechnar-launcher-viewport-ambient {
+  0% { background-position: 0% 0%, 100% 100%, 100% 0%, center; }
+  50% { background-position: 28% 30%, 72% 70%, 78% 25%, center; }
+  100% { background-position: 55% 8%, 45% 92%, 45% 45%, center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher::before {
+    animation: none !important;
+  }
+}
