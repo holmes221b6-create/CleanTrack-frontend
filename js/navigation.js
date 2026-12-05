@@ -104,6 +104,14 @@
       return false;
     }
 
+    if (options && options.origin) {
+      window.__mechnarNavigationOrigin = options.origin;
+    } else if (window.__mechnarPageLauncherVisible) {
+      window.__mechnarNavigationOrigin = "launcher";
+    } else if (activePage === "workspace") {
+      window.__mechnarNavigationOrigin = "workspace";
+    }
+
     if (activePage && activePage !== pageId && !(options && options.fromHistory)) {
       pageHistory.push(activePage);
       if (pageHistory.length > 100) pageHistory.shift();
