@@ -1743,3 +1743,32 @@ body > .ct-page-launcher-utilities[hidden] {
 @media (prefers-reduced-motion: reduce) {
   #workspace-view .ct-page-launcher-mode { animation: none !important; }
 }
+
+/* Page Navigation: keep each icon, label and arrow together as one
+   vertically aligned, horizontally centered group instead of pinning the
+   icon and arrow to opposite card edges. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 6px 16px !important;
+  text-align: center !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-icon,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-arrow {
+  position: static !important;
+  inset: auto !important;
+  flex: 0 0 auto !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-label {
+  display: inline-block !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  text-align: center !important;
+}
