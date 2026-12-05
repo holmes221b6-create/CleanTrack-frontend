@@ -106,12 +106,14 @@
 
     if (options && options.origin) {
       window.__mechnarNavigationOrigin = options.origin;
-    } else if (activePage === "workspace") {
-      // The active Workspace route is authoritative. A stale launcher-visible
-      // flag must never redirect Workspace child pages back to Page Navigation.
-      window.__mechnarNavigationOrigin = "workspace";
     } else if (window.__mechnarPageLauncherVisible) {
+      // The visible Page Navigation screen is the actual entry point, even
+      // when activePage still contains the last route (commonly Workspace).
+      // Check it before activePage so stale route state cannot misclassify
+      // a page opened directly from the launcher as a Workspace child page.
       window.__mechnarNavigationOrigin = "launcher";
+    } else if (activePage === "workspace") {
+      window.__mechnarNavigationOrigin = "workspace";
     }
 
     if (activePage && activePage !== pageId && !(options && options.fromHistory)) {
