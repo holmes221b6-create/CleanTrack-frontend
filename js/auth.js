@@ -355,10 +355,11 @@ function normalizeUser(user) {
     } catch (error) {
       // Never let a stale restore failure clear a successful newer login.
       if (restoreVersion !== authStateVersion) return currentUser;
-      // Only the local-day boundary or an explicit logout ends the
-      // application session. A transient auth/me 401/403 must not force the
-      // user through the login form again during the same calendar day.
-      if (!hydrateSameDayCachedSession()) {
+      // The local calendar-day boundary or an explicit logout ends the
+      // application session. If auth/me or token refresh fails transiently,
+      // retain the same-day cached identity and keep the workspace available.
+      const cachedSessionRestored = hydrateSameDayCachedSession();
+      if (!cachedSessionRestored) {
         currentUser = null;
         if (error.status === 401 || error.status === 403) {
           persistToken("");
@@ -373,7 +374,7 @@ function normalizeUser(user) {
         );
       }
 
-      return null;
+      return currentUser;
     }
   }
 
