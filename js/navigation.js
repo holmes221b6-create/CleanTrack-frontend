@@ -180,6 +180,15 @@
   }
 
   function goBack() {
+    // Team Channel opened from the Supervisor Workspace must close back to
+    // that Workspace, rather than replaying the older Page Navigation route.
+    if (activePage === "team-channel" && window.__mechnarNavigationOrigin === "workspace") {
+      viewHistory.length = 0;
+      window.__mechnarPageLauncherVisible = false;
+      setActivePage("workspace", { fromHistory: true, origin: "workspace" });
+      updateBackButton();
+      return true;
+    }
     if (!viewHistory.length) {
       updateBackButton();
       return false;
