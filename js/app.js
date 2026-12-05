@@ -383,9 +383,21 @@
     }
     refreshAnnouncementBadge();
 
-    // Start with the role-authorized page launcher. Individual workspaces
-    // are opened only after the user chooses a page from this screen.
-    showPageLauncher(user);
+    // Enter the user's actual role workspace immediately after authentication.
+    // The sidebar is the page navigation; do not send the user to a second
+    // launcher screen after login or same-day session restoration.
+    const shell = workspaceElement && workspaceElement.querySelector(".ct-workspace-shell");
+    if (shell) {
+      shell.classList.remove("ct-page-launcher-mode", "ct-single-page-mode");
+      const sidebar = shell.querySelector(":scope > .ct-sidebar, :scope > #sidebar, :scope > .sidebar");
+      const main = shell.querySelector(":scope > .ct-workspace-main");
+      const toolbar = main && main.querySelector(":scope > .ct-workspace-toolbar");
+      if (sidebar) sidebar.style.removeProperty("display");
+      if (toolbar) toolbar.style.removeProperty("display");
+    }
+    window.__mechnarPageLauncherVisible = false;
+    const defaultPage = navigation.getDefaultPage(user.role);
+    if (defaultPage) navigation.setActivePage(defaultPage);
     if (workspaceElement) {
       setVisible(workspaceElement, true);
       workspaceElement.classList.add("mn-workspace-entering");
