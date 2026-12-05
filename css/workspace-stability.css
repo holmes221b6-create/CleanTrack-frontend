@@ -2025,3 +2025,10 @@ body > .ct-page-launcher-utilities[hidden] {
     padding: 32px 22px !important;
   }
 }
+
+
+/* Keep the two Page Navigation columns close together without changing
+   button dimensions, row spacing, or the existing pill styling. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+  column-gap: 4px !important;
+}
