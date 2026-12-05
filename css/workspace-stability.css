@@ -1785,3 +1785,8 @@ body > .ct-page-launcher-utilities[hidden] {
   width: 100% !important;
   max-width: 375px !important;
 }
+
+/* Pill-shaped Page Navigation buttons with fully rounded ends. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+  border-radius: 999px !important;
+}
