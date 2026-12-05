@@ -134,12 +134,10 @@
         event.stopPropagation();
         const activeUser = auth.getCurrentUser && auth.getCurrentUser();
         if (!activeUser) return;
-        if (window.__mechnarNavigationOrigin === "workspace") {
-          window.__mechnarPageLauncherVisible = false;
-          navigation.setActivePage("workspace", { fromHistory: true });
-        } else {
-          showPageLauncher(activeUser);
-        }
+        // This × belongs to the Workspace shell itself: it always exits
+        // Workspace back to the Page Navigation directory.
+        window.__mechnarPageLauncherVisible = true;
+        showPageLauncher(activeUser);
       });
     }
     // The close control follows the route's recorded entry point.
