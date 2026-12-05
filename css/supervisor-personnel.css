@@ -225,3 +225,22 @@ html[data-theme="light"] .mp-page-back{background:#fff;color:#252332;border-colo
 .mp-shell.mp-chat-active .mp-contact{margin:0!important;padding:12px 15px!important;border:0!important;border-top:1px solid color-mix(in srgb,var(--border,#343440) 55%,transparent)!important;border-radius:0!important;background:transparent!important;}
 .mp-shell.mp-chat-active .mp-main{display:flex!important;}
 @media(max-width:760px){.mp-shell.mp-chat-home{grid-template-columns:1fr!important}.mp-shell.mp-chat-home .mp-rail{width:100%!important}.mp-shell.mp-chat-active{grid-template-columns:1fr!important}.mp-shell.mp-chat-active .mp-rail{display:none!important}.mp-shell.mp-chat-active .mp-main{display:flex!important}}
+
+
+/* Final WhatsApp layout: center the entire Personnel header/search/filter/chat-list stack. */
+.mp-shell.mp-chat-home{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:center!important;justify-items:center!important;}
+.mp-shell.mp-chat-home .mp-rail{box-sizing:border-box!important;width:min(100%,560px)!important;height:auto!important;max-height:calc(100% - 48px)!important;min-height:0!important;margin:auto!important;border:1px solid var(--border,#343440)!important;border-radius:16px!important;overflow:hidden!important;}
+.mp-shell.mp-chat-home .mp-rail-head{padding:20px 20px 14px!important;}
+.mp-shell.mp-chat-home .mp-search{margin:0 13px 12px!important;}
+.mp-shell.mp-chat-home .mp-filter{padding:0 13px 10px!important;}
+.mp-shell.mp-chat-home .mp-contact-list{display:block!important;flex:0 1 auto!important;min-height:0!important;max-height:min(42vh,390px)!important;overflow-y:auto!important;padding:0 14px 12px!important;}
+.mp-shell.mp-chat-home .mp-contact{display:flex!important;margin:0!important;padding:14px 10px!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--border,#343440) 65%,transparent)!important;border-radius:0!important;background:transparent!important;cursor:pointer!important;}
+.mp-shell.mp-chat-home .mp-contact:hover,.mp-shell.mp-chat-home .mp-contact.selected{background:rgba(145,104,202,.11)!important;}
+.mp-shell.mp-chat-home .mp-main{display:none!important;}
+/* Opening a contact moves the complete header/search/filter/list rail to the left. */
+.mp-shell.mp-chat-active{display:grid!important;grid-template-columns:minmax(270px,350px) minmax(0,1fr)!important;align-items:stretch!important;justify-items:stretch!important;}
+.mp-shell.mp-chat-active .mp-rail{box-sizing:border-box!important;width:auto!important;height:100%!important;max-height:none!important;margin:0!important;border:0!important;border-right:1px solid var(--border,#343440)!important;border-radius:0!important;}
+.mp-shell.mp-chat-active .mp-contact-list{display:block!important;flex:1 1 auto!important;max-height:none!important;overflow-y:auto!important;padding:0!important;}
+.mp-shell.mp-chat-active .mp-contact{margin:0!important;padding:12px 15px!important;border:0!important;border-top:1px solid color-mix(in srgb,var(--border,#343440) 55%,transparent)!important;border-radius:0!important;background:transparent!important;}
+.mp-shell.mp-chat-active .mp-main{display:flex!important;}
+@media(max-width:760px){.mp-shell.mp-chat-home{grid-template-columns:1fr!important}.mp-shell.mp-chat-home .mp-rail{width:min(100%,560px)!important;max-height:calc(100% - 24px)!important}.mp-shell.mp-chat-active{grid-template-columns:1fr!important}.mp-shell.mp-chat-active .mp-rail{display:none!important}.mp-shell.mp-chat-active .mp-main{display:flex!important}}
