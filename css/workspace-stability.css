@@ -1861,3 +1861,62 @@ body > .ct-page-launcher-utilities[hidden] {
   min-height: 46px !important;
   padding: 8px 22px !important;
 }
+
+
+/* Page Navigation: keep every destination reachable on shorter screens.
+   Preserve the current pill styling, but let the list scroll instead of
+   clipping its first/last entries when the full set exceeds viewport height. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main {
+  overflow: hidden !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-block: 24px !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher {
+  width: min(100%, 700px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 48px) !important;
+  overflow: visible !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  width: min(100%, 375px) !important;
+  max-width: 375px !important;
+  height: auto !important;
+  max-height: calc(100dvh - 48px) !important;
+  gap: 6px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 3px 6px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(150, 132, 174, .35) transparent;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+  flex: 0 0 46px !important;
+  width: 100% !important;
+  min-height: 46px !important;
+  height: 46px !important;
+  max-height: 46px !important;
+}
+@media (max-height: 760px) {
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content {
+    padding-block: 12px !important;
+  }
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher,
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+    max-height: calc(100dvh - 24px) !important;
+  }
+  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+    flex-basis: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+  }
+}
