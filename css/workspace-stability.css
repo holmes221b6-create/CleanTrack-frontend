@@ -1987,3 +1987,15 @@ body > .ct-page-launcher-utilities[hidden] {
     font-size: clamp(11px, 1.7vh, 14px) !important;
   }
 }
+
+
+/* Slightly widen the Page Navigation pill buttons without changing the
+   viewport-fit grid or causing any entries to overflow. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+  grid-template-columns: minmax(0, 395px) !important;
+  width: min(100%, 407px) !important;
+  max-width: 407px !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+  padding-inline: 24px !important;
+}
