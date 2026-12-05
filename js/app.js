@@ -139,10 +139,14 @@
       const activeUser = auth.getCurrentUser && auth.getCurrentUser();
       if (!activeUser) return;
 
-      // When this page was opened from the Supervisor Workspace, its × must
-      // return to that Workspace. Only pages opened from Page Navigation
-      // should return to the Page Navigation launcher.
-      if (window.__mechnarNavigationOrigin === "workspace") {
+      // My Workspace itself is the destination selected from Page Navigation,
+      // so its × returns to the launcher. Child pages opened from within
+      // Workspace return one level to Workspace instead.
+      const activePage = navigation.getActivePage && navigation.getActivePage();
+      if (activePage === "workspace") {
+        window.__mechnarPageLauncherVisible = true;
+        showPageLauncher(activeUser);
+      } else if (window.__mechnarNavigationOrigin === "workspace") {
         window.__mechnarPageLauncherVisible = false;
         navigation.setActivePage("workspace", { fromHistory: true, origin: "workspace" });
       } else {
