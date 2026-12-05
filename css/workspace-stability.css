@@ -2032,3 +2032,21 @@ body > .ct-page-launcher-utilities[hidden] {
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
   column-gap: 4px !important;
 }
+
+
+/* Two-column arrangement only: restore the original single-column pill
+   dimensions and typography instead of stretching each row to fill the grid. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+  grid-template-rows: repeat(var(--ct-launcher-rows, 8), 46px) !important;
+  grid-auto-rows: 46px !important;
+  align-content: center !important;
+  row-gap: 4px !important;
+  column-gap: 4px !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  padding: 8px 24px !important;
+  font-size: 13px !important;
+}
