@@ -1790,3 +1790,25 @@ body > .ct-page-launcher-utilities[hidden] {
 #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
   border-radius: 999px !important;
 }
+
+
+/* Page Navigation: remove the contrasting blue panel behind the pill buttons.
+   Let the navigation's dark page surface continue uninterrupted around them. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list::before,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+  background: rgba(16, 16, 23, .72) !important;
+  border-color: rgba(164, 145, 184, .16) !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item:hover,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item:focus-visible {
+  background: rgba(30, 27, 38, .92) !important;
+  border-color: rgba(173, 151, 207, .34) !important;
+}
