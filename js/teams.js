@@ -252,7 +252,7 @@ async function renderSupervisorTeams(container){
  closeWorkspace.type="button";closeWorkspace.setAttribute("aria-label","Close Teams workspace");closeWorkspace.title="Close Teams workspace";
  const guideButton=button("Guide","ct-team-fullscreen-guide");
  window.MechnarPageGuide?.attach(guideButton,"teams");
- topActions.append(who,guideButton,closeWorkspace);topbar.append(brand,topActions);
+ brand.append(closeWorkspace);topActions.append(who,guideButton);topbar.append(brand,topActions);
  const sidebar=el("aside","ct-team-fullscreen-sidebar");sidebar.append(el("p","ct-team-fullscreen-side-label","TEAM SPACE"));
  const pageHost=el("main","ct-team-fullscreen-main");
  const pageHeading=el("header","ct-team-fullscreen-pagehead");
