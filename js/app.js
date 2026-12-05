@@ -383,8 +383,8 @@
     }
     refreshAnnouncementBadge();
 
-    // After the launch animation, show the role-authorized Page Navigation
-    // first. The user chooses which workspace page to enter from that list.
+    // Start with the role-authorized page launcher. Individual workspaces
+    // are opened only after the user chooses a page from this screen.
     showPageLauncher(user);
     if (workspaceElement) {
       setVisible(workspaceElement, true);
