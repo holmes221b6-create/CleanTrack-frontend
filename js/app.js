@@ -129,18 +129,19 @@
       closeButton.textContent = "×";
       closeButton.setAttribute("aria-label", "Back to navigation");
       closeButton.title = "Back to navigation";
-      closeButton.addEventListener("click", function (event) {
-        event.preventDefault();
-        event.stopPropagation();
-        const activeUser = auth.getCurrentUser && auth.getCurrentUser();
-        if (!activeUser) return;
-        // This × belongs to the Workspace shell itself: it always exits
-        // Workspace back to the Page Navigation directory.
-        window.__mechnarPageLauncherVisible = true;
-        showPageLauncher(activeUser);
-      });
     }
-    // The close control follows the route's recorded entry point.
+    // Rebind on every workspace render. Personnel is an overlay, and returning
+    // from it can reuse the existing Workspace DOM; binding only when the
+    // button is first created leaves stale/missing click behaviour in that flow.
+    closeButton.onclick = function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      const activeUser = auth.getCurrentUser && auth.getCurrentUser();
+      if (!activeUser) return;
+      window.__mechnarPageLauncherVisible = true;
+      showPageLauncher(activeUser);
+    };
+    closeButton.disabled = false;
     closeButton.removeAttribute("data-page-navigation-handler");
     const toolbar = main.querySelector(":scope > .ct-workspace-toolbar, :scope > .workspace-toolbar");
     const backCloseGroup = toolbar && toolbar.querySelector(":scope > .ct-back-close-group");
