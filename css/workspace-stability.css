@@ -1772,3 +1772,16 @@ body > .ct-page-launcher-utilities[hidden] {
   min-width: 0 !important;
   text-align: center !important;
 }
+
+/* Keep Page Navigation buttons compact instead of stretching across the
+   full launcher column; the centered icon-label-arrow group stays intact. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list {
+  width: min(100%, 620px) !important;
+  max-width: 620px !important;
+  align-items: center !important;
+  margin-inline: auto !important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item {
+  width: 100% !important;
+  max-width: 620px !important;
+}
