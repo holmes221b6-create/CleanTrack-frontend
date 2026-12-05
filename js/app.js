@@ -178,6 +178,11 @@
     const toolbar = main && main.querySelector(":scope > .ct-workspace-toolbar");
     if (!pageContent || !menuElement || !user || !shell || !sidebar || !main) return;
 
+    // The launcher is a temporary navigation screen, never a page view.
+    // Discard any stale cached Workspace DOM that may have captured it.
+    if (typeof pageViewCache !== "undefined") pageViewCache.delete("workspace");
+    if (typeof pageScrollCache !== "undefined") pageScrollCache.delete("workspace");
+
     document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
     const allPagesButton = document.getElementById("ct-all-pages-button");
     if (allPagesButton) allPagesButton.remove();
@@ -1608,6 +1613,10 @@
 
   function cacheCurrentPage(pageId, pageContent) {
     if (!pageId || !pageContent || !pageContent.childNodes.length) return;
+    // Never cache the Page Navigation launcher as the Workspace page. The
+    // launcher temporarily occupies #page-content while the active route
+    // remains unchanged, which otherwise causes it to reappear on next visit.
+    if (pageContent.querySelector(".ct-page-launcher") || window.__mechnarPageLauncherVisible) return;
     const fragment = document.createDocumentFragment();
     while (pageContent.firstChild) fragment.appendChild(pageContent.firstChild);
     pageViewCache.delete(pageId);
