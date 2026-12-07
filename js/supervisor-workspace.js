@@ -75,8 +75,8 @@
     const due = op => dateValue(op.due_at);
     const isOverdue = op => Boolean(op.overdue) && !closed.has(norm(op.status));
     const isToday = op => { const d=due(op); return d && d>=todayStart && d<tomorrow; };
-    const reviewItems = operations.filter(o => ["submitted","pending_review","awaiting_review"].includes(norm(o.status)));
-    const attention = operations.filter(o => isOverdue(o) || ["blocked","rejected"].includes(norm(o.status)));
+    const reviewItems = operations.filter(o => ["submitted","pending_review","awaiting_review"].includes(norm(o.status))).sort(newestFirst);
+    const attention = operations.filter(o => isOverdue(o) || ["blocked","rejected"].includes(norm(o.status))).sort(newestFirst);
     const isBlocked = op => ["blocked","rejected"].includes(norm(op.status));
     const priorityRank = op => {
       if (isOverdue(op)) return 0;
@@ -132,14 +132,14 @@
     const announcementContent = data.announcementsUnavailable
       ? empty("Announcements could not be loaded.")
       : announcements.length
-        ? announcements.slice(0, 4).map(a =>
+        ? announcements.slice(0, 3).map(a =>
           '<article class="mw-announcement"><div class="mw-announcement-top"><span class="mw-announcement-severity '+esc(a.severity||"info")+'">'+esc(a.severity||"info")+'</span><small>'+
           esc(a.audience_scope==="organization"?"Organization":a.audience_scope==="supervisors"?"Supervisors":"Team")+
           '</small></div><strong>'+esc(a.title)+'</strong><p>'+esc(a.message)+'</p><small>'+
           esc(dateLabel(a.created_at,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}))+'</small></article>').join("")
         : empty("No published announcements.");
 
-    const memberRows = members.length ? members.map(m => {
+    const memberRows = members.length ? [...members].sort((a,b)=>Number(b.workload||0)-Number(a.workload||0)).slice(0,3).map(m => {
       const load = Number(m.workload||0);
       const maxLoad = Math.max(1,...members.map(x=>Number(x.workload||0)));
       const width = Math.round((load/maxLoad)*100);
@@ -173,15 +173,15 @@
             '<small class="mw-workload-text-note">'+Number(metrics.completed||0)+' of '+Number(metrics.total_operations||0)+' operations completed</small></div>',"mw-workload")+
         '</div>'+
         '<div class="mw-main-grid mw-focus-grid">'+
-          card("Today's Priorities",priorities.length?'<div class="mw-focus-list">'+priorities.slice(0,5).map(o=>shortRow(o,isOverdue(o)?"Overdue":priorityLabel(o.priority))).join("")+'</div>'+
+          card("Today's Priorities",priorities.length?'<div class="mw-focus-list">'+priorities.slice(0,3).map(o=>shortRow(o,isOverdue(o)?"Overdue":priorityLabel(o.priority))).join("")+'</div>'+
             '<button class="mw-link-button" data-mw-page="operations">Open Operations →</button>':empty("No overdue, blocked or high-priority operations are due within the next seven days."),"mw-priorities")+
-          card("Upcoming Operations",upcoming.length?'<div class="mw-focus-list">'+upcoming.slice(0,5).map(o=>shortRow(o,priorityLabel(o.priority))).join("")+'</div>'+
+          card("Upcoming Operations",upcoming.length?'<div class="mw-focus-list">'+upcoming.slice(0,3).map(o=>shortRow(o,priorityLabel(o.priority))).join("")+'</div>'+
             '<button class="mw-link-button" data-mw-page="operations">View all scheduled work →</button>':empty("No operations are scheduled for the next seven days."),"mw-upcoming")+
         '</div>'+
         '<div class="mw-main-grid">'+
-          card("Review Queue",reviewItems.length?'<div class="mw-record-list">'+reviewItems.slice(0,4).map(o=>recordRow(o,"Awaiting review")).join("")+'</div>'+
+          card("Review Queue",reviewItems.length?'<div class="mw-record-list">'+reviewItems.slice(0,3).map(o=>recordRow(o,"Awaiting review")).join("")+'</div>'+
             '<button class="mw-link-button" data-mw-page="reviews">Open Review Queue →</button>':empty("No submissions are awaiting review."),"mw-review")+
-          card("Attention Required",attention.length?'<div class="mw-record-list">'+attention.slice(0,4).map(o=>recordRow(o,isOverdue(o)?"Overdue":o.status)).join("")+'</div>'+
+          card("Attention Required",attention.length?'<div class="mw-record-list">'+attention.slice(0,3).map(o=>recordRow(o,isOverdue(o)?"Overdue":o.status)).join("")+'</div>'+
             '<button class="mw-link-button" data-mw-page="operations">View Operations →</button>':empty("No overdue, blocked or rejected operations."),"mw-attention")+
         '</div>'+
         '<div class="mw-main-grid mw-secondary-grid">'+
