@@ -1698,3 +1698,8 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
  min-width:100%!important;min-height:100%!important;object-fit:cover!important;
  border-radius:50%!important;
 }
+
+/* Keep the Teams identity avatar circular and render the Personnel photo as an image. */
+.ct-team-fullscreen-brand .ct-team-fullscreen-brandmark{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;flex:0 0 30px!important;padding:0!important;border-radius:50%!important;overflow:hidden!important;display:grid!important;place-items:center!important;}
+.ct-team-fullscreen-brand .ct-team-fullscreen-brandmark.has-personnel-photo{background-image:none!important;background-color:transparent!important;}
+.ct-team-fullscreen-brand .ct-team-fullscreen-brandmark>img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;}
