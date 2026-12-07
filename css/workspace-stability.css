@@ -2336,3 +2336,31 @@ body > .ct-page-launcher-utilities[hidden] {
   max-width:100%!important;
   margin-inline:auto!important;
 }
+
+
+/* Expand the animated enterprise network across the entire Page Navigation
+   content canvas; keep the button directory centered at its existing width. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content > .ct-page-launcher-network{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  pointer-events:none!important;
+  opacity:.92!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content > .ct-page-launcher{
+  position:relative!important;
+  z-index:1!important;
+  flex:0 1 814px!important;
+  width:min(100%,814px)!important;
+  max-width:814px!important;
+  margin:0 auto!important;
+  background:transparent!important;
+}
