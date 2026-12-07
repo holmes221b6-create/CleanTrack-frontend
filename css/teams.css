@@ -1392,3 +1392,11 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
 @media(max-width:520px){
  .ct-team-fullscreen-shell.ct-team-sidebar-collapsed .ct-team-fullscreen-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 }
+
+
+/* Selected location details are shown only in their dedicated panel. */
+.ct-team-location-detail-overlay{z-index:10040}
+.ct-team-location-detail-panel{width:min(920px,calc(100vw - 36px));max-height:min(86vh,900px)}
+.ct-team-location-detail-body{overflow:auto;min-height:0}
+.ct-team-location-detail-body>.ct-team-sites-detail{display:block;width:100%;max-width:none}
+.ct-team-location-detail-launcher{margin-top:16px}
