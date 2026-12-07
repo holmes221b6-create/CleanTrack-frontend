@@ -621,3 +621,94 @@ html[data-theme] body #workspace-view .ct-page-launcher-item:hover,
 html[data-theme] body #workspace-view .ct-page-launcher-item:focus-visible {
   background:#151922!important;border-color:#465064!important;
 }
+
+
+/* Final unified Default-mode finish: near-black navy across the authenticated
+   application. Entry screens and Page Navigation are intentionally excluded. */
+html[data-theme="default"] body #workspace-view {
+  --mn-page:#040914!important;
+  --mn-shell:#050b16!important;
+  --mn-surface:#070e1a!important;
+  --mn-surface-raised:#0a1422!important;
+  --mn-surface-hover:#0c1929!important;
+  --mn-text:#e8edf5!important;
+  --mn-muted:#9aa8ba!important;
+  --mn-border:#172638!important;
+  --mn-accent:#294765!important;
+  --mn-accent-soft:#0b1929!important;
+  --mn-field:#060d18!important;
+  --bg:#040914!important;
+  --bg-elevated:#050b16!important;
+  --surface:#070e1a!important;
+  --surface-hover:#0c1929!important;
+  --surface-raised:#0a1422!important;
+  --border:#172638!important;
+  --border-strong:#20364d!important;
+  --text:#e8edf5!important;
+  --text-secondary:#b0bdcd!important;
+  --text-muted:#9aa8ba!important;
+  --ct-bg:#040914!important;
+  --ct-page:#040914!important;
+  --ct-surface:#070e1a!important;
+  --ct-panel:#070e1a!important;
+  --ct-panel-raised:#0a1422!important;
+  --ct-border:#172638!important;
+  --ct-text:#e8edf5!important;
+  --ct-muted:#9aa8ba!important;
+  background:#040914!important;
+  color:#e8edf5!important;
+  color-scheme:dark!important;
+}
+html[data-theme="default"] body #workspace-view :is(
+  .workspace-main,#page-content,.page-content,.page-container,.page-shell,
+  .content-area,.main-content,.ct-workspace-shell,.ct-workspace-main,
+  aside.sidebar,.sidebar,.ct-sidebar,.sidebar-nav,.sidebar-menu,
+  .sidebar-brand,.ct-sidebar-brand,.sidebar-footer,.sidebar-bottom,
+  .app-header,.workspace-header,.workspace-toolbar,.ct-workspace-toolbar,
+  .mobile-workspace-bar,.topbar,.top-bar,.navbar,.navigation-rail,
+  .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,
+  .section-card,.table-wrap,.table-container,.table-wrapper,.data-table-container,
+  .ct-card,.ct-panel,.ct-widget,.ct-home-card,.ct-home-panel,.ct-dash-panel,
+  .ct-dash-kpi,.ct-org-card,.ct-org-panel,.ct-location-card,.ct-zone-card,
+  .ct-operation-card,.ct-report-card,.ct-analytics-card,.ct-create-form,
+  .ct-details-panel,.workspace-panel,.overview-panel,.summary-panel,
+  .settings-panel,.settings-section,.table-panel,.records-panel,
+  .operations-panel,.inventory-panel,.inspection-panel,.incident-panel,
+  .review-panel,.report-panel,.analytics-panel,
+  .modal,.modal-content,.modal-dialog,.modal-panel,.modal-body,
+  .app-modal,#app-modal,.filter-modal,.filter-dialog,.filter-panel,
+  .detail-modal,.detail-panel,.history-modal,.history-panel,
+  .drawer,.drawer-panel,.side-panel,.popover,.dropdown-menu,
+  [role="dialog"],dialog,.ct-modal,.ct-modal-panel,.ct-dialog,.ct-drawer
+):not(.modal-overlay):not(.dialog-overlay):not(.drawer-overlay) {
+  background-color:#070e1a!important;
+  background-image:none!important;
+  color:#e8edf5!important;
+  border-color:#172638!important;
+  box-shadow:none!important;
+}
+html[data-theme="default"] body #workspace-view :is(input,select,textarea) {
+  background:#060d18!important;color:#e8edf5!important;border-color:#172638!important;
+}
+html[data-theme="default"] body #workspace-view :is(input,textarea)::placeholder {
+  color:#9aa8ba!important;
+}
+html[data-theme="default"] body #workspace-view :is(
+  .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
+  .ct-org-button-primary,.ct-team-primary
+) {
+  background:#1a3048!important;border-color:#294765!important;color:#edf3fa!important;
+}
+html[data-theme="default"] body #workspace-view :is(
+  .sidebar .active,.sidebar .is-active,.ct-sidebar .active,
+  .ct-sidebar .is-active,[aria-current="page"]
+) {
+  color:#dbe7f4!important;background:#0b1929!important;
+}
+html[data-theme="default"] body #workspace-view :is(
+  canvas,svg,img,video,.leaflet-container,.map-container,
+  .status-badge,.badge-success,.badge-warning,.badge-danger,.badge-info,
+  .status-success,.status-warning,.status-danger,.status-info
+) {
+  background-image:initial!important;
+}
