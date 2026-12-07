@@ -253,15 +253,20 @@ async function renderSupervisorTeams(container){
   brandmark.replaceChildren();
   brandmark.classList.toggle("has-personnel-photo",Boolean(value));
   brandmark.classList.toggle("is-default-avatar",!value);
-  // Personnel's own profile editor renders this exact stored data URI as a
-  // CSS background image. Use the same rendering path here so the Teams
-  // header displays the identical saved photo rather than a failed <img>.
-  brandmark.style.backgroundImage=value
-   ?"url('"+value.replace(/['()\\\\]/g,"\\\\$&")+"')"
-   :"";
-  brandmark.style.backgroundSize=value?"cover":"";
-  brandmark.style.backgroundPosition=value?"center":"";
-  brandmark.style.backgroundRepeat=value?"no-repeat":"";
+  brandmark.style.removeProperty("background-image");
+  if(value){
+   const photo=document.createElement("img");
+   photo.alt="";
+   photo.draggable=false;
+   photo.decoding="async";
+   photo.src=value;
+   photo.addEventListener("error",()=>{
+    photo.remove();
+    brandmark.classList.remove("has-personnel-photo");
+    brandmark.classList.add("is-default-avatar");
+   },{once:true});
+   brandmark.append(photo);
+  }
   brandmark.setAttribute("aria-label",value?"Your Personnel profile picture":"Default profile picture");
  }
  const readPersonnelPhoto=payload=>{
