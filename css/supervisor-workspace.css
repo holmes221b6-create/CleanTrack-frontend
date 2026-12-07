@@ -566,9 +566,12 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 .mw-summary-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:24px 26px 18px;border-bottom:1px solid var(--border,#393946)}
 .mw-summary-head h2{margin:6px 0;font-size:21px;letter-spacing:-.025em}.mw-summary-head p{margin:0;color:var(--text-secondary,#999);font-size:12px}
 .mw-summary-head>button{width:34px;height:34px;flex:none;border:1px solid var(--border,#393946);border-radius:9px;background:transparent;color:var(--text-primary,#eee);font-size:22px;cursor:pointer}
-.mw-summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:22px 26px 26px}
-.mw-summary-card{display:flex;min-height:112px;flex-direction:column;justify-content:space-between;gap:14px;padding:15px 13px;border:1px solid var(--border,#393946);border-radius:11px;background:transparent}
-.mw-summary-card span{color:var(--text-secondary,#aaa);font-size:10px;line-height:1.4}.mw-summary-card strong{font-size:30px;line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--text-primary,#eee)}
+.mw-summary-grid{display:flex;flex-direction:column;gap:0;padding:8px 26px 24px}
+.mw-summary-card{display:flex;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:16px 2px;border:0;border-bottom:1px solid var(--border,#393946);border-radius:0;background:transparent}
+.mw-summary-card:last-child{border-bottom:0}
+.mw-summary-card span{color:var(--text-secondary,#aaa);font-size:12px;line-height:1.4}
+.mw-summary-card strong{font-size:22px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--text-primary,#eee);text-align:right;min-width:32px}
+.mw-summary-card.is-alert strong{color:var(--text-primary,#eee)!important}
 .mw-summary-trigger{min-height:35px;padding:8px 13px;border:1px solid var(--border,#393946);border-radius:8px;background:transparent;color:var(--text-primary,#eee);font:inherit;font-size:11px;cursor:pointer}
 .mw-summary-trigger:hover{border-color:color-mix(in srgb,var(--border,#393946) 55%,#a58acb);background:rgba(255,255,255,.025)}
 @media(max-width:760px){.mw-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}.mw-summary-head{padding:18px 16px}.mw-summary-card{min-height:90px}}
