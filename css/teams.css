@@ -1355,3 +1355,24 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
  .ct-team-fullscreen-shell .ct-team-overview-modal-panel{width:100%;max-height:94vh}
  .ct-team-fullscreen-shell .ct-team-overview-modal-body{padding:12px}
 }
+
+
+/* Launch zone creation from Locations & Zones; show its full form in a separate panel. */
+.ct-team-fullscreen-shell .ct-team-sites-create-launcher{
+ display:flex;align-items:center;justify-content:space-between;gap:18px;
+ padding:18px 20px;border:1px solid #292c36;border-radius:14px;
+ background:radial-gradient(ellipse at 100% 0%,rgb(118 101 164 / 8%),transparent 48%),#10141c;
+}
+.ct-team-fullscreen-shell .ct-team-sites-create-launcher-copy h3{margin:0 0 5px;color:#eeebf7}
+.ct-team-fullscreen-shell .ct-team-sites-create-launcher-copy p{margin:0;color:#858194}
+.ct-team-fullscreen-shell .ct-team-open-zone-config{white-space:nowrap}
+.ct-team-fullscreen-shell .ct-team-zone-config-overlay{z-index:2147482500}
+.ct-team-fullscreen-shell .ct-team-zone-config-panel{width:min(760px,94vw);max-height:90vh}
+.ct-team-fullscreen-shell .ct-team-zone-config-body{padding:18px;overflow:auto}
+.ct-team-fullscreen-shell .ct-team-zone-config-body .ct-team-sites-create-panel{width:100%;margin:0}
+@media(max-width:620px){
+ .ct-team-fullscreen-shell .ct-team-sites-create-launcher{align-items:stretch;flex-direction:column;padding:15px}
+ .ct-team-fullscreen-shell .ct-team-open-zone-config{width:100%}
+ .ct-team-fullscreen-shell .ct-team-zone-config-panel{width:100%;max-height:94vh}
+ .ct-team-fullscreen-shell .ct-team-zone-config-body{padding:12px}
+}
