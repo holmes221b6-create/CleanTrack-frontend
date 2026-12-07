@@ -414,7 +414,7 @@ async function renderSupervisorTeams(container){
    body.append(summary,controlsEntry);
    panel.append(panelHead,body);overlay.append(panel);
    overlay.addEventListener("click",event=>{if(event.target===overlay)closeOverview()});
-   function closeOverview(){overlay.remove();document.removeEventListener("keydown",onKey);own.append(summary,controlsEntry);}
+   function closeOverview(){overlay.remove();document.removeEventListener("keydown",onKey);}
    const onKey=event=>{if(event.key==="Escape")closeOverview()};
    document.addEventListener("keydown",onKey);shell.append(overlay);close.focus();
   }
