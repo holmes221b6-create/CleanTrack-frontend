@@ -552,3 +552,9 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 #workspace-view .mw-stat:after{display:none!important;content:none!important}
 #workspace-view .mw-stat-alert,
 #workspace-view .mw-stat-alert strong{color:var(--text-primary,#eee)!important}
+
+
+/* Supervisor workspace brand label: use white rather than the purple eyebrow accent. */
+#workspace-view .mw-welcome-copy > .mw-eyebrow {
+  color:#ffffff!important;
+}
