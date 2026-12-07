@@ -656,7 +656,7 @@ async function renderSupervisorTeams(container){
    head.append(title,close);const body=el("div","ct-team-history-panel-body ct-team-zone-config-body");
    body.append(createPanel);panel.append(head,body);overlay.append(panel);
    overlay.addEventListener("click",event=>{if(event.target===overlay)dismiss()});
-   function dismiss(){overlay.remove();document.removeEventListener("keydown",onKey);createLauncher.after(createPanel);}
+   function dismiss(){overlay.remove();document.removeEventListener("keydown",onKey);createPanel.remove();}
    const onKey=event=>{if(event.key==="Escape")dismiss()};
    document.addEventListener("keydown",onKey);shell.append(overlay);close.focus();
   }
