@@ -844,7 +844,7 @@ async function renderSupervisorTeams(container){
   dateFields.append(field("From",startInput),field("To",endInput));
   const refreshRow=el("div","ct-team-performance-refresh-row");refreshRow.append(refreshPerformance);
   dateControls.append(dateFields,refreshRow);
-  perfHeader.append(perfIntro);perf.append(perfHeader,dateControls);
+  perfHeader.append(perfIntro,dateControls);perf.append(perfHeader);
   const perfStatus=el("p","ct-team-muted ct-team-performance-status","Loading real team performance…");
   const perfContent=el("div","ct-team-performance-content");
   perf.append(perfStatus,perfContent);performancePage.append(perf);
