@@ -840,13 +840,27 @@ async function renderSupervisorTeams(container){
   const endInput=input(iso(new Date()),"end_date","date"),startDefault=new Date();startDefault.setDate(startDefault.getDate()-55);
   const startInput=input(iso(startDefault),"start_date","date");
   const refreshPerformance=button("↻ Refresh performance","ct-team-btn ct-team-btn--primary");
+  const contributionButton=button("Individual contribution","ct-team-btn ct-team-btn--quiet");
   const dateFields=el("div","ct-team-performance-date-fields");
   dateFields.append(field("From",startInput),field("To",endInput));
-  const refreshRow=el("div","ct-team-performance-refresh-row");refreshRow.append(refreshPerformance);
+  const refreshRow=el("div","ct-team-performance-refresh-row");refreshRow.append(contributionButton,refreshPerformance);
   dateControls.append(dateFields,refreshRow);
   perfHeader.append(perfIntro,dateControls);perf.append(perfHeader);
   const perfStatus=el("p","ct-team-muted ct-team-performance-status","Loading real team performance…");
   const perfContent=el("div","ct-team-performance-content");
+  const contributionOverlay=el("div","ct-team-contribution-overlay");
+  contributionOverlay.hidden=true;
+  const contributionPanel=el("section","ct-team-contribution-panel");
+  const contributionHead=el("div","ct-team-contribution-head");
+  contributionHead.append(el("div","","Individual team contribution"));
+  const closeContribution=button("×","ct-team-contribution-close",()=>{contributionOverlay.hidden=true;contributionButton.focus()});
+  contributionHead.append(closeContribution);
+  const contributionBody=el("div","ct-team-contribution-body");
+  contributionPanel.append(contributionHead,contributionBody);contributionOverlay.append(contributionPanel);
+  contributionButton.addEventListener("click",()=>{contributionOverlay.hidden=false;closeContribution.focus()});
+  contributionOverlay.addEventListener("click",event=>{if(event.target===contributionOverlay){contributionOverlay.hidden=true;contributionButton.focus()}});
+  contributionOverlay.addEventListener("keydown",event=>{if(event.key==="Escape"){contributionOverlay.hidden=true;contributionButton.focus()}});
+  perf.append(contributionOverlay);
   perf.append(perfStatus,perfContent);performancePage.append(perf);
   const pct=v=>v===null||v===undefined||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1)+"%";
   const number=v=>Number(v||0).toLocaleString();
@@ -913,8 +927,8 @@ async function renderSupervisorTeams(container){
     const tr=el("tr");[rank,m.name,number(m.assigned),number(m.completed),pct(m.completion_rate),pct(m.on_time_rate),pct(m.overdue_rate),m.score==null?"Insufficient data":Number(m.score).toFixed(1)].forEach(v=>tr.append(el("td","",v)));tbody.append(tr);
    });
    if(!members.length){const tr=el("tr"),td=el("td","ct-team-muted","No staff performance records for this reporting period.");td.colSpan=8;tr.append(td);tbody.append(tr)}
-   tbl.append(tbody);tableWrap.append(tbl);people.append(tableWrap);perfContent.append(people);
-   perfContent.append(el("p","ct-team-performance-methodology",result.methodology||"Metrics are calculated from recorded team operations. No attendance or unrecorded activity is inferred."));
+   tbl.append(tbody);tableWrap.append(tbl);people.append(tableWrap);
+   contributionBody.replaceChildren(people,el("p","ct-team-performance-methodology",result.methodology||"Metrics are calculated from recorded team operations. No attendance or unrecorded activity is inferred."));
    perfStatus.textContent="Live team data · "+(result.period?.start_date||startInput.value)+" to "+(result.period?.end_date||endInput.value)+" · "+members.length+" staff records";
   }
   let performanceLoading=false;
@@ -929,6 +943,8 @@ async function renderSupervisorTeams(container){
    finally{performanceLoading=false;refreshPerformance.disabled=false}
   }
   refreshPerformance.addEventListener("click",loadTeamPerformance);
+  startInput.addEventListener("change",loadTeamPerformance);
+  endInput.addEventListener("change",loadTeamPerformance);
   loadTeamPerformance();
   const activity=el("section","ct-team-supervisor-page-section"),activityHead=el("div","ct-team-supervisor-sectionhead"),activityTitle=el("div","");
   activityTitle.append(el("p","ct-team-eyebrow","TEAM HISTORY"),el("h2","","Recent team activity"));
