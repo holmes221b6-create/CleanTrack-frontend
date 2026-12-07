@@ -21,16 +21,16 @@ html[data-theme="black"] body .ct-team-fullscreen-shell{
  --surface:#11151d;--bg-elevated:#171c26;--border:#2c3543;--border-strong:#3b4657;
  color:#f1f4f8!important;background:#090b10!important;color-scheme:dark!important;
 }
-/* Default is the established charcoal/violet MECHNAR appearance. */
+/* Default appearance uses the deep, nearly-black navy palette app-wide. */
 html:not([data-theme="light"]):not([data-theme="black"]) .ct-team-fullscreen-shell,
 html[data-theme="default"] .ct-team-fullscreen-shell{
- --ct-home-bg:#0f1016;--ct-home-card:#10141c;--ct-home-card-2:#14131e;
- --ct-home-border:#292c36;--ct-home-border-accent:#514566;
- --ct-home-text:#eeebf7;--ct-home-muted:#858194;--ct-home-accent:#a69acb;
- --primary:#a69acb;--primary-hover:#c0b1e8;--primary-contrast:#100d17;
- --success:#a69acb;--text:#eeebf7;--text-secondary:#858194;
- --surface:#10141c;--bg-elevated:#10141c;--border:#292c36;--border-strong:#383246;
- color:#eeebf7;background:#0f1016;color-scheme:dark;
+ --ct-home-bg:#050b16;--ct-home-card:#0a162a;--ct-home-card-2:#12243e;
+ --ct-home-border:#1b3150;--ct-home-border-accent:#29476c;
+ --ct-home-text:#e7effb;--ct-home-muted:#a0b2cc;--ct-home-accent:#527ca8;
+ --primary:#31577c;--primary-hover:#3d6b91;--primary-contrast:#f5f9ff;
+ --success:#238e89;--text:#e7effb;--text-secondary:#a0b2cc;
+ --surface:#0a162a;--bg-elevated:#071225;--border:#1b3150;--border-strong:#29476c;
+ color:#e7effb;background:#050b16;color-scheme:dark;
 }
 /* Team page structural surfaces */
 html[data-theme="light"] .ct-team-fullscreen-shell :is(
@@ -118,19 +118,19 @@ html[data-theme="light"] body .ct-team-member-photo-overlay .ct-team-member-phot
    ------------------------------------------------------------------------- */
 html[data-theme="default"] {
   color-scheme: dark !important;
-  --mn-page: #0f1016;
-  --mn-shell: #11131b;
-  --mn-surface: #151821;
-  --mn-surface-raised: #1b1d28;
-  --mn-surface-hover: #222432;
-  --mn-text: #eeebf7;
-  --mn-muted: #aaa4b8;
-  --mn-border: #30303d;
-  --mn-accent: #a69acb;
-  --mn-accent-soft: #292338;
-  --mn-field: #10121a;
-  --mn-shadow: 0 14px 38px rgba(0,0,0,.24);
-  --mn-overlay: rgba(3,3,8,.76);
+  --mn-page: #050b16;
+  --mn-shell: #071225;
+  --mn-surface: #0a162a;
+  --mn-surface-raised: #12243e;
+  --mn-surface-hover: #10213b;
+  --mn-text: #e7effb;
+  --mn-muted: #a0b2cc;
+  --mn-border: #1b3150;
+  --mn-accent: #527ca8;
+  --mn-accent-soft: #102d4d;
+  --mn-field: #071326;
+  --mn-shadow: 0 14px 38px rgba(0,0,0,.30);
+  --mn-overlay: rgba(0,4,12,.78);
 }
 html[data-theme="black"] {
   color-scheme: dark !important;
@@ -387,15 +387,15 @@ html[data-theme] body .ct-bi-workspace :is(.ct-bi-axis) {
    and to overlays mounted directly under body, not just #page-content.
    ------------------------------------------------------------------------- */
 html[data-theme="default"] {
-  --bg:#0f1016!important; --bg-elevated:#151821!important;
-  --surface:#151821!important; --surface-hover:#222432!important;
-  --surface-raised:#1b1d28!important; --border:#30303d!important;
-  --border-strong:#454253!important; --text:#eeebf7!important;
-  --text-secondary:#c0bacd!important; --text-muted:#aaa4b8!important;
-  --ct-bg:#0f1016!important; --ct-page:#0f1016!important;
-  --ct-surface:#151821!important; --ct-panel:#151821!important;
-  --ct-panel-raised:#1b1d28!important; --ct-border:#30303d!important;
-  --ct-text:#eeebf7!important; --ct-muted:#aaa4b8!important;
+  --bg:#050b16!important; --bg-elevated:#071225!important;
+  --surface:#0a162a!important; --surface-hover:#10213b!important;
+  --surface-raised:#12243e!important; --border:#1b3150!important;
+  --border-strong:#29476c!important; --text:#e7effb!important;
+  --text-secondary:#b2c3da!important; --text-muted:#8ba0bf!important;
+  --ct-bg:#050b16!important; --ct-page:#050b16!important;
+  --ct-surface:#0a162a!important; --ct-panel:#0a162a!important;
+  --ct-panel-raised:#12243e!important; --ct-border:#1b3150!important;
+  --ct-text:#e7effb!important; --ct-muted:#a0b2cc!important;
 }
 html[data-theme="black"] {
   --bg:#050608!important; --bg-elevated:#0d1118!important;
