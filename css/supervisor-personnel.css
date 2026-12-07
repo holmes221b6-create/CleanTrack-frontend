@@ -262,3 +262,14 @@ html[data-theme="light"] .mp-page-back{background:#fff;color:#252332;border-colo
 #mechnar-personnel-overlay .mp-messages{background-repeat:no-repeat!important;background-color:#111016}
 #mechnar-personnel-overlay .mp-bubble{backdrop-filter:blur(5px)}
 @media(max-width:600px){#mechnar-personnel-overlay .mp-wallpaper-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}#mechnar-personnel-overlay .mp-wallpaper-choice{min-height:118px}#mechnar-personnel-overlay .mp-wallpaper-picker{padding:10px}}
+
+
+/* Always-visible back control to leave an open Personnel conversation. */
+#mechnar-personnel-overlay .mp-chat-head .mp-mobile-back{
+ display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 34px!important;
+ width:34px!important;height:34px!important;margin:0 2px 0 0!important;
+ border:1px solid var(--border,#41414d)!important;border-radius:50%!important;
+ background:var(--surface-raised,#24242d)!important;color:#c6a7ed!important;
+ font-size:25px!important;line-height:1!important;cursor:pointer!important;
+}
+#mechnar-personnel-overlay .mp-chat-head .mp-mobile-back:hover{background:rgba(143,100,198,.18)!important;border-color:#805ca8!important}
