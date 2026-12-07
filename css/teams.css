@@ -1376,3 +1376,19 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
  .ct-team-fullscreen-shell .ct-team-zone-config-panel{width:100%;max-height:94vh}
  .ct-team-fullscreen-shell .ct-team-zone-config-body{padding:12px}
 }
+
+
+/* Teams page navigation collapse control, matching the workspace hamburger. */
+.ct-team-sidebar-presentation-toggle{
+ display:grid;place-items:center;width:38px;height:38px;min-width:38px;padding:0;
+ border:1px solid #383246;border-radius:9px;background:#191722;color:#d5cde8;cursor:pointer;
+}
+.ct-team-sidebar-presentation-toggle:hover{border-color:#665a86;background:#1a1725}
+.ct-team-sidebar-presentation-toggle:focus-visible{outline:2px solid #a69acb;outline-offset:2px}
+.ct-team-hamburger{display:flex;flex-direction:column;justify-content:center;gap:4px;width:17px}
+.ct-team-hamburger i{display:block;width:17px;height:2px;border-radius:2px;background:currentColor}
+.ct-team-fullscreen-shell.ct-team-sidebar-collapsed .ct-team-fullscreen-workspace{grid-template-columns:minmax(0,1fr)!important}
+.ct-team-fullscreen-shell.ct-team-sidebar-collapsed .ct-team-fullscreen-sidebar{display:none!important}
+@media(max-width:520px){
+ .ct-team-fullscreen-shell.ct-team-sidebar-collapsed .ct-team-fullscreen-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+}
