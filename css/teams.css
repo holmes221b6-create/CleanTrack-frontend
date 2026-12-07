@@ -1218,3 +1218,16 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
 #page-content .ct-team-manager .ct-team-overview-close{width:40px;min-width:40px;padding:0;font-size:1.5rem}
 #page-content .ct-team-manager .ct-team-overview-dialog-content .ct-team-section-heading:first-child{display:none}
 @media(max-width:640px){#page-content .ct-team-manager .ct-team-overview-overlay{padding:10px}#page-content .ct-team-manager .ct-team-overview-dialog{width:100%;max-height:94vh;padding:15px}}
+
+
+/* Team Operations: compact recent-three preview with a separate full-list panel. */
+.ct-team-fullscreen-shell .ct-team-supervisor-operations-summary{padding:20px;border:1px solid #292c36;border-radius:16px;background:radial-gradient(ellipse at 100% 0%,rgb(118 101 164 / 8%),transparent 48%),#10141c}
+.ct-team-fullscreen-shell .ct-team-supervisor-operations-head h2{margin:4px 0 6px}
+.ct-team-fullscreen-shell .ct-team-supervisor-recent-operations{margin-top:18px;padding:18px;border:1px solid #292c36;border-radius:13px;background:#0d1017}
+.ct-team-fullscreen-shell .ct-team-supervisor-recent-operations>h3{margin:0 0 5px;font-size:1rem;color:#e9e7ef}
+.ct-team-fullscreen-shell .ct-team-supervisor-recent-operations>.ct-team-muted{margin:0 0 12px}
+.ct-team-fullscreen-shell .ct-team-supervisor-recent-operations .ct-team-operations-result-list{margin-top:8px}
+.ct-team-fullscreen-shell .ct-team-view-more-operations{display:flex;align-items:center;justify-content:center;gap:7px;margin:15px auto 0;min-width:210px}
+.ct-team-fullscreen-shell .ct-team-history-panel .ct-team-supervisor-operation{padding:14px 0;border-top:1px solid #292c36}
+.ct-team-fullscreen-shell .ct-team-history-panel .ct-team-supervisor-operation:first-child{border-top:0}
+@media(max-width:600px){.ct-team-fullscreen-shell .ct-team-supervisor-operations-summary{padding:15px}.ct-team-fullscreen-shell .ct-team-supervisor-recent-operations{padding:13px}}
