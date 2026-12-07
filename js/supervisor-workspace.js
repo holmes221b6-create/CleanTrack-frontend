@@ -170,7 +170,7 @@
             '<div><span>Completed</span><strong>'+Number(metrics.completed||0)+'</strong></div>'+
             '<div><span>Overdue</span><strong>'+overdueCount+'</strong></div>'+
             '<div class="mw-workload-text-completion"><span>Completion rate</span><strong>'+completion+'</strong></div>'+
-            '<small class="mw-workload-text-note">'+Number(metrics.completed||0)+' of '+Number(metrics.total_operations||0)+' operations completed</small></div>',"mw-workload")
+            '<small class="mw-workload-text-note">'+Number(metrics.completed||0)+' of '+Number(metrics.total_operations||0)+' operations completed</small></div>',"mw-workload")+
         '</div>'+
         '<div class="mw-main-grid mw-focus-grid">'+
           card("Today's Priorities",priorities.length?'<div class="mw-focus-list">'+priorities.slice(0,5).map(o=>shortRow(o,isOverdue(o)?"Overdue":priorityLabel(o.priority))).join("")+'</div>'+
