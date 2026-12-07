@@ -209,6 +209,73 @@
 
     // Flat list only: these are the role-authorized page buttons, not a
     // visible sidebar, menu rail, or set of nested navigation panels.
+    // Live enterprise-network canvas: nodes represent organisations and the
+    // moving pulses represent connections carrying activity between them.
+    const networkCanvas = document.createElement("canvas");
+    networkCanvas.className = "ct-page-launcher-network";
+    networkCanvas.setAttribute("aria-hidden", "true");
+    const networkContext = networkCanvas.getContext("2d");
+    let networkFrame = 0;
+    let networkWidth = 0;
+    let networkHeight = 0;
+    let networkNodes = [];
+    let networkLastTime = 0;
+    const networkReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function resizeEnterpriseNetwork() {
+      const bounds = screen.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      networkWidth = Math.max(1, bounds.width);
+      networkHeight = Math.max(1, bounds.height);
+      networkCanvas.width = Math.round(networkWidth * dpr);
+      networkCanvas.height = Math.round(networkHeight * dpr);
+      networkCanvas.style.width = "100%";
+      networkCanvas.style.height = "100%";
+      networkContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const points = [[.07,.23],[.17,.47],[.28,.18],[.34,.68],[.46,.36],[.52,.78],[.63,.19],[.69,.54],[.79,.29],[.88,.68],[.96,.39],[.12,.82],[.39,.88],[.76,.88],[.57,.58],[.25,.35],[.84,.12],[.04,.57]];
+      networkNodes = points.map((point,index) => ({x:point[0]*networkWidth,y:point[1]*networkHeight,phase:index*.83,r:index%5===0?3.2:2.1}));
+      drawEnterpriseNetwork(0);
+    }
+    function drawEnterpriseNetwork(time) {
+      if (!networkContext) return;
+      const ctx = networkContext;
+      ctx.clearRect(0,0,networkWidth,networkHeight);
+      const drift = networkReducedMotion ? 0 : time*.00012;
+      const pts = networkNodes.map((node,index) => ({...node,x:node.x+Math.sin(drift+node.phase)*5,y:node.y+Math.cos(drift*.8+node.phase)*4}));
+      const edges=[];
+      pts.forEach((a,i)=>pts.forEach((b,j)=>{if(j>i){const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<networkWidth*.235)edges.push({a,b,d,i,j});}}));
+      edges.forEach((edge,index)=>{
+        ctx.beginPath();ctx.moveTo(edge.a.x,edge.a.y);ctx.lineTo(edge.b.x,edge.b.y);
+        ctx.strokeStyle="rgba(169,139,202,.20)";ctx.lineWidth=1;ctx.stroke();
+        if(!networkReducedMotion){
+          const phase=((time*.000055+index*.137)%1);
+          const x=edge.a.x+(edge.b.x-edge.a.x)*phase;
+          const y=edge.a.y+(edge.b.y-edge.a.y)*phase;
+          const glow=ctx.createRadialGradient(x,y,0,x,y,7);
+          glow.addColorStop(0,"rgba(222,194,248,.85)");glow.addColorStop(1,"rgba(177,139,215,0)");
+          ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle="rgba(222,194,248,.85)";ctx.beginPath();ctx.arc(x,y,1.45,0,Math.PI*2);ctx.fill();
+        }
+      });
+      pts.forEach((node,index)=>{
+        const pulse=networkReducedMotion?1:(.72+(.28*Math.sin(time*.0012+node.phase)));
+        ctx.beginPath();ctx.arc(node.x,node.y,node.r+2.8,0,Math.PI*2);ctx.fillStyle="rgba(160,122,196,"+(.08*pulse)+")";ctx.fill();
+        ctx.beginPath();ctx.arc(node.x,node.y,node.r*pulse,0,Math.PI*2);ctx.fillStyle=index%5===0?"rgba(216,190,242,.88)":"rgba(177,151,205,.72)";ctx.fill();
+      });
+    }
+    function animateEnterpriseNetwork(time) {
+      if (!screen.isConnected || !window.__mechnarPageLauncherVisible) { networkFrame=0; return; }
+      if (!networkLastTime || time-networkLastTime>32) { drawEnterpriseNetwork(time); networkLastTime=time; }
+      if (!networkReducedMotion) networkFrame=requestAnimationFrame(animateEnterpriseNetwork);
+    }
+    const networkObserver = new ResizeObserver(resizeEnterpriseNetwork);
+    networkObserver.observe(screen);
+    screen._cleanupEnterpriseNetwork = function(){
+      if(networkFrame)cancelAnimationFrame(networkFrame);
+      networkObserver.disconnect();
+      document.removeEventListener("visibilitychange",onNetworkVisibility);
+    };
+    function onNetworkVisibility(){if(document.hidden){if(networkFrame)cancelAnimationFrame(networkFrame);networkFrame=0;}else if(!networkReducedMotion&&!networkFrame)networkFrame=requestAnimationFrame(animateEnterpriseNetwork);}
+    document.addEventListener("visibilitychange",onNetworkVisibility);
     const list = document.createElement("div");
     list.className = "ct-page-launcher-list";
     const utilities = document.createElement("nav");
@@ -295,7 +362,9 @@
     });
 
     utilities.append(guideUtility, settingsUtility);
-    screen.append(list);
+    screen.append(networkCanvas, list);
+    requestAnimationFrame(resizeEnterpriseNetwork);
+    if (!networkReducedMotion) networkFrame = requestAnimationFrame(animateEnterpriseNetwork);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
     screen.style.setProperty("--ct-launcher-rows", String(Math.ceil(list.children.length / 2)));
     // Keep utility controls inside the workspace launcher. They must never
