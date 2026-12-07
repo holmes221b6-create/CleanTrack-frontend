@@ -839,11 +839,11 @@ async function renderSupervisorTeams(container){
   const dateControls=el("div","ct-team-performance-controls");
   const endInput=input(iso(new Date()),"end_date","date"),startDefault=new Date();startDefault.setDate(startDefault.getDate()-55);
   const startInput=input(iso(startDefault),"start_date","date");
-  const refreshPerformance=button("↻ Refresh performance","ct-team-btn ct-team-btn--primary");
+  const refreshPerformance=button("↻ Refresh","ct-team-btn ct-team-btn--primary");
   const contributionButton=button("Individual contribution","ct-team-btn ct-team-btn--quiet");
   const dateFields=el("div","ct-team-performance-date-fields");
   dateFields.append(field("From",startInput),field("To",endInput));
-  const refreshRow=el("div","ct-team-performance-refresh-row");refreshRow.append(contributionButton,refreshPerformance);
+  const refreshRow=el("div","ct-team-performance-refresh-row");refreshRow.append(refreshPerformance);
   dateControls.append(dateFields,refreshRow);
   perfHeader.append(perfIntro,dateControls);perf.append(perfHeader);
   const perfStatus=el("p","ct-team-muted ct-team-performance-status","Loading real team performance…");
@@ -861,7 +861,9 @@ async function renderSupervisorTeams(container){
   contributionOverlay.addEventListener("click",event=>{if(event.target===contributionOverlay){contributionOverlay.hidden=true;contributionButton.focus()}});
   contributionOverlay.addEventListener("keydown",event=>{if(event.key==="Escape"){contributionOverlay.hidden=true;contributionButton.focus()}});
   perf.append(contributionOverlay);
-  perf.append(perfStatus,perfContent);performancePage.append(perf);
+  const contributionActionRow=el("div","ct-team-contribution-action-row");
+  contributionActionRow.append(contributionButton);
+  perf.append(perfStatus,perfContent,contributionActionRow);performancePage.append(perf);
   const pct=v=>v===null||v===undefined||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1)+"%";
   const number=v=>Number(v||0).toLocaleString();
   function performanceMetric(label,value,note,warning){
