@@ -116,7 +116,7 @@ html[data-theme="light"] body .ct-team-member-photo-overlay .ct-team-member-phot
    appearance is the single source of truth for every page and body-mounted
    dialog/panel, including content created after navigation.
    ------------------------------------------------------------------------- */
-html[data-theme="default"] {
+html[data-theme="default"] #workspace-view, html[data-theme="default"] .ct-team-fullscreen-shell {
   color-scheme: dark !important;
   --mn-page: #050b16;
   --mn-shell: #071225;
@@ -132,7 +132,7 @@ html[data-theme="default"] {
   --mn-shadow: 0 14px 38px rgba(0,0,0,.30);
   --mn-overlay: rgba(0,4,12,.78);
 }
-html[data-theme="black"] {
+html[data-theme="black"] #workspace-view, html[data-theme="black"] .ct-team-fullscreen-shell {
   color-scheme: dark !important;
   --mn-page: #050608;
   --mn-shell: #080a0e;
@@ -148,7 +148,7 @@ html[data-theme="black"] {
   --mn-shadow: 0 16px 42px rgba(0,0,0,.48);
   --mn-overlay: rgba(0,0,0,.84);
 }
-html[data-theme="light"] {
+html[data-theme="light"] #workspace-view, html[data-theme="light"] .ct-team-fullscreen-shell {
   color-scheme: light !important;
   --mn-page: #ffffff;
   --mn-shell: #ffffff;
@@ -166,33 +166,33 @@ html[data-theme="light"] {
 }
 
 /* App canvas, authenticated workspace, navigation rail and every page root. */
-html[data-theme] body,
-html[data-theme] body #app,
-html[data-theme] body #main-content,
 html[data-theme] body #workspace-view,
-html[data-theme] body #workspace-view .workspace-layout,
-html[data-theme] body #workspace-view .workspace-main,
-html[data-theme] body #workspace-view .ct-workspace-shell,
-html[data-theme] body #workspace-view .ct-workspace-main,
+html[data-theme] body #workspace-view #app,
+html[data-theme] body #workspace-view #main-content,
+html[data-theme] body #workspace-view #workspace-view,
+html[data-theme] body #workspace-view #workspace-view .workspace-layout,
+html[data-theme] body #workspace-view #workspace-view .workspace-main,
+html[data-theme] body #workspace-view #workspace-view .ct-workspace-shell,
+html[data-theme] body #workspace-view #workspace-view .ct-workspace-main,
+html[data-theme] body #workspace-view #workspace-view #page-content,
 html[data-theme] body #workspace-view #page-content,
-html[data-theme] body #page-content,
-html[data-theme] body .page-content,
-html[data-theme] body .ct-team-fullscreen-shell {
+html[data-theme] body #workspace-view .page-content,
+html[data-theme] body #workspace-view .ct-team-fullscreen-shell {
   color: var(--mn-text) !important;
   background-color: var(--mn-page) !important;
   background-image: none !important;
   color-scheme: inherit;
 }
-html[data-theme] body #workspace-view .sidebar,
-html[data-theme] body #workspace-view .ct-sidebar,
-html[data-theme] body #workspace-view .ct-workspace-toolbar,
-html[data-theme] body .app-header,
-html[data-theme] body #app-footer,
-html[data-theme] body .sidebar-brand,
-html[data-theme] body .ct-sidebar-brand,
-html[data-theme] body .workspace-identity,
-html[data-theme] body .sidebar-bottom,
-html[data-theme] body .mobile-workspace-bar {
+html[data-theme] body #workspace-view #workspace-view .sidebar,
+html[data-theme] body #workspace-view #workspace-view .ct-sidebar,
+html[data-theme] body #workspace-view #workspace-view .ct-workspace-toolbar,
+html[data-theme] body #workspace-view .app-header,
+html[data-theme] body #workspace-view #app-footer,
+html[data-theme] body #workspace-view .sidebar-brand,
+html[data-theme] body #workspace-view .ct-sidebar-brand,
+html[data-theme] body #workspace-view .workspace-identity,
+html[data-theme] body #workspace-view .sidebar-bottom,
+html[data-theme] body #workspace-view .mobile-workspace-bar {
   color: var(--mn-text) !important;
   background: var(--mn-shell) !important;
   background-image: none !important;
@@ -201,7 +201,7 @@ html[data-theme] body .mobile-workspace-bar {
 }
 
 /* Shared surfaces across Admin, Supervisor, Staff and feature-specific pages. */
-html[data-theme] body #page-content :is(
+html[data-theme] body #workspace-view #page-content :is(
   .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,
   .section-card,.table-wrap,.table-container,.table-wrapper,.data-table-container,
   .ct-card,.ct-panel,.ct-widget,.ct-settings-card,.ct-settings-nav,.ct-settings-panel,
@@ -210,7 +210,7 @@ html[data-theme] body #page-content :is(
   .ct-report-card,.ct-analytics-card,.ct-create-form,.ct-details-panel,
   [class*="-card"],[class*="-panel"],[class*="-widget"],[class*="-section"]
 ),
-html[data-theme] body .ct-team-fullscreen-shell :is(
+html[data-theme] body #workspace-view .ct-team-fullscreen-shell :is(
   .ct-team-fullscreen-main,.ct-team-fullscreen-pagebody,.ct-team-fullscreen-content,
   .ct-team-overview-display,.ct-team-operations-display,.ct-team-panel,
   .ct-team-section,.ct-team-card,.ct-team-table-wrap,.ct-team-directory,
@@ -225,18 +225,18 @@ html[data-theme] body .ct-team-fullscreen-shell :is(
 }
 
 /* Keep page headings, copy, table content and labels legible in every theme. */
-html[data-theme] body #page-content :is(
+html[data-theme] body #workspace-view #page-content :is(
   h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary,
   .page-title,.section-title,.card-title,.panel-title,.description,
   .muted,.text-muted,.ct-muted,.ct-settings-muted,.ct-page-description
 ),
-html[data-theme] body .ct-team-fullscreen-shell :is(
+html[data-theme] body #workspace-view .ct-team-fullscreen-shell :is(
   h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary
 ) {
   color: var(--mn-text) !important;
   text-shadow: none !important;
 }
-html[data-theme] body #page-content :is(
+html[data-theme] body #workspace-view #page-content :is(
   .muted,.text-muted,.ct-muted,.ct-settings-muted,.ct-page-description,
   .ct-section-description,.description,.hint,.field-hint,.help-text
 ) {
@@ -244,32 +244,32 @@ html[data-theme] body #page-content :is(
 }
 
 /* Inputs and neutral controls, including controls inside dynamically mounted panels. */
-html[data-theme] body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea),
-html[data-theme] body .ct-team-fullscreen-shell :is(input,select,textarea) {
+html[data-theme] body #workspace-view :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea),
+html[data-theme] body #workspace-view .ct-team-fullscreen-shell :is(input,select,textarea) {
   color: var(--mn-text) !important;
   background: var(--mn-field) !important;
   border-color: var(--mn-border) !important;
   color-scheme: inherit;
 }
-html[data-theme] body :is(input,textarea)::placeholder {
+html[data-theme] body #workspace-view :is(input,textarea)::placeholder {
   color: var(--mn-muted) !important;
   opacity: .85;
 }
-html[data-theme] body select option {
+html[data-theme] body #workspace-view select option {
   color: var(--mn-text) !important;
   background: var(--mn-surface) !important;
 }
-html[data-theme] body #page-content button:not(.button-primary):not(.btn-primary):not(.ct-button--primary):not(.ct-settings-button-primary):not(.ct-org-button-primary),
-html[data-theme] body #page-content .button-secondary,
-html[data-theme] body #page-content .btn-secondary,
-html[data-theme] body .ct-team-fullscreen-shell button:not(.ct-team-primary) {
+html[data-theme] body #workspace-view #page-content button:not(.button-primary):not(.btn-primary):not(.ct-button--primary):not(.ct-settings-button-primary):not(.ct-org-button-primary),
+html[data-theme] body #workspace-view #page-content .button-secondary,
+html[data-theme] body #workspace-view #page-content .btn-secondary,
+html[data-theme] body #workspace-view .ct-team-fullscreen-shell button:not(.ct-team-primary) {
   color: var(--mn-text);
   background-color: var(--mn-surface-raised);
   border-color: var(--mn-border);
 }
 
 /* All body-mounted modals, detail panels, drawers, popovers and filter dialogs. */
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   dialog,[role="dialog"],.app-modal,#app-modal,.modal-content,.modal-dialog,
   .filter-modal,.filter-panel,.filter-dialog,.popover,.dropdown-menu,
   .ct-modal,.ct-modal-panel,.ct-dialog,.ct-drawer,.ct-side-panel,
@@ -281,7 +281,7 @@ html[data-theme] body :is(
   background-image: none !important;
   border-color: var(--mn-border) !important;
 }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   dialog,[role="dialog"],.app-modal,#app-modal,.modal-content,.modal-dialog,
   .filter-modal,.filter-panel,.filter-dialog,.popover,.dropdown-menu,
   .ct-modal,.ct-modal-panel,.ct-dialog,.ct-drawer,.ct-side-panel,
@@ -290,13 +290,13 @@ html[data-theme] body :is(
 ) :is(h1,h2,h3,h4,h5,p,label,span,strong,small,dt,dd,th,td) {
   color: inherit;
 }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .modal-overlay,.dialog-overlay,.drawer-overlay,.ct-modal-overlay,
   .ct-team-member-detail-overlay,.ct-team-controls-overlay,.ct-team-member-photo-overlay
 ) {
   background: var(--mn-overlay) !important;
 }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .modal-header,.modal-footer,.panel-header,.panel-footer,
   .ct-modal-header,.ct-modal-footer
 ) {
@@ -306,26 +306,26 @@ html[data-theme] body :is(
 }
 
 /* Tables, separators and navigation states use the same selected palette. */
-html[data-theme] body :is(table,thead,tbody,tfoot,tr,th,td) {
+html[data-theme] body #workspace-view :is(table,thead,tbody,tfoot,tr,th,td) {
   border-color: var(--mn-border);
 }
-html[data-theme] body :is(th) {
+html[data-theme] body #workspace-view :is(th) {
   color: var(--mn-muted) !important;
   background: var(--mn-surface-raised) !important;
 }
-html[data-theme] body :is(td) {
+html[data-theme] body #workspace-view :is(td) {
   color: var(--mn-text);
 }
-html[data-theme] body #workspace-view #workspace-navigation :is(a,button),
-html[data-theme] body #workspace-view .navigation-link {
+html[data-theme] body #workspace-view #workspace-view #workspace-navigation :is(a,button),
+html[data-theme] body #workspace-view #workspace-view .navigation-link {
   color: var(--mn-text);
 }
-html[data-theme] body #workspace-view #workspace-navigation :is(a,button):hover,
-html[data-theme] body #workspace-view .navigation-link:hover {
+html[data-theme] body #workspace-view #workspace-view #workspace-navigation :is(a,button):hover,
+html[data-theme] body #workspace-view #workspace-view .navigation-link:hover {
   color: var(--mn-text) !important;
   background: var(--mn-surface-hover) !important;
 }
-html[data-theme] body #workspace-view #workspace-navigation :is(.active,[aria-current="page"],.ct-nav-active) {
+html[data-theme] body #workspace-view #workspace-view #workspace-navigation :is(.active,[aria-current="page"],.ct-nav-active) {
   color: var(--mn-accent) !important;
   background: var(--mn-accent-soft) !important;
   border-color: var(--mn-border) !important;
@@ -333,27 +333,27 @@ html[data-theme] body #workspace-view #workspace-navigation :is(.active,[aria-cu
 
 /* Accent actions remain branded; semantic success/warning/error indicators retain
    their meaning and are deliberately not flattened into neutral theme colours. */
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
   .ct-org-button-primary,.ct-team-primary,.btn-primary
 ) {
   color: #fff !important;
 }
-html[data-theme="light"] body :is(
+html[data-theme="light"] body #workspace-view :is(
   .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
   .ct-org-button-primary,.ct-team-primary
 ) {
   background-color: #7650a6 !important;
   border-color: #7650a6 !important;
 }
-html[data-theme="default"] body :is(
+html[data-theme="default"] body #workspace-view :is(
   .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
   .ct-org-button-primary,.ct-team-primary
 ) {
   background-color: #765b9d !important;
   border-color: #765b9d !important;
 }
-html[data-theme="black"] body :is(
+html[data-theme="black"] body #workspace-view :is(
   .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
   .ct-org-button-primary,.ct-team-primary
 ) {
@@ -362,12 +362,12 @@ html[data-theme="black"] body :is(
 }
 
 /* Theme-aware chart/workspace surfaces without changing data-series colours. */
-html[data-theme] body .ct-bi-workspace {
+html[data-theme] body #workspace-view .ct-bi-workspace {
   color: var(--mn-text) !important;
   background: var(--mn-page) !important;
   color-scheme: inherit;
 }
-html[data-theme] body .ct-bi-workspace :is(
+html[data-theme] body #workspace-view .ct-bi-workspace :is(
   .ct-bi-layout,.ct-bi-canvas-area,.ct-bi-canvas,.ct-bi-pane,.ct-bi-dock,
   .ct-bi-topbar,.ct-bi-ribbon,.ct-bi-pagebar,.ct-bi-transform-panel,
   .ct-bi-filter-rail,.ct-bi-visual-card,.ct-bi-kpi,.ct-bi-gallery-item
@@ -376,7 +376,7 @@ html[data-theme] body .ct-bi-workspace :is(
   background: var(--mn-surface) !important;
   border-color: var(--mn-border) !important;
 }
-html[data-theme] body .ct-bi-workspace :is(.ct-bi-axis) {
+html[data-theme] body #workspace-view .ct-bi-workspace :is(.ct-bi-axis) {
   fill: var(--mn-muted);
 }
 
@@ -386,7 +386,7 @@ html[data-theme] body .ct-bi-workspace :is(.ct-bi-axis) {
    The account preference is html[data-theme]. Apply it to the real workspace
    and to overlays mounted directly under body, not just #page-content.
    ------------------------------------------------------------------------- */
-html[data-theme="default"] {
+html[data-theme="default"] #workspace-view, html[data-theme="default"] .ct-team-fullscreen-shell {
   --bg:#050b16!important; --bg-elevated:#071225!important;
   --surface:#0a162a!important; --surface-hover:#10213b!important;
   --surface-raised:#12243e!important; --border:#1b3150!important;
@@ -397,7 +397,7 @@ html[data-theme="default"] {
   --ct-panel-raised:#12243e!important; --ct-border:#1b3150!important;
   --ct-text:#e7effb!important; --ct-muted:#a0b2cc!important;
 }
-html[data-theme="black"] {
+html[data-theme="black"] #workspace-view, html[data-theme="black"] .ct-team-fullscreen-shell {
   --bg:#050608!important; --bg-elevated:#0d1118!important;
   --surface:#0d1118!important; --surface-hover:#1a2230!important;
   --surface-raised:#121823!important; --border:#283342!important;
@@ -408,7 +408,7 @@ html[data-theme="black"] {
   --ct-panel-raised:#121823!important; --ct-border:#283342!important;
   --ct-text:#f1f4f8!important; --ct-muted:#a4adbb!important;
 }
-html[data-theme="light"] {
+html[data-theme="light"] #workspace-view, html[data-theme="light"] .ct-team-fullscreen-shell {
   --bg:#ffffff!important; --bg-elevated:#f6f8fb!important;
   --surface:#ffffff!important; --surface-hover:#eef2f7!important;
   --surface-raised:#f6f8fb!important; --border:#dce3eb!important;
@@ -421,27 +421,27 @@ html[data-theme="light"] {
 }
 
 /* Every role workspace, page frame, rail and page-level container. */
-html[data-theme] body,
-html[data-theme] body #app,
 html[data-theme] body #workspace-view,
-html[data-theme] body .workspace-layout,
-html[data-theme] body .workspace-main,
-html[data-theme] body .workspace-content,
-html[data-theme] body .workspace-body,
-html[data-theme] body #main-content,
-html[data-theme] body #page-content,
-html[data-theme] body .page-content,
-html[data-theme] body .page-container,
-html[data-theme] body .page-shell,
-html[data-theme] body .content-area,
-html[data-theme] body .main-content,
-html[data-theme] body .ct-workspace-shell,
-html[data-theme] body .ct-workspace-main {
+html[data-theme] body #workspace-view #app,
+html[data-theme] body #workspace-view #workspace-view,
+html[data-theme] body #workspace-view .workspace-layout,
+html[data-theme] body #workspace-view .workspace-main,
+html[data-theme] body #workspace-view .workspace-content,
+html[data-theme] body #workspace-view .workspace-body,
+html[data-theme] body #workspace-view #main-content,
+html[data-theme] body #workspace-view #page-content,
+html[data-theme] body #workspace-view .page-content,
+html[data-theme] body #workspace-view .page-container,
+html[data-theme] body #workspace-view .page-shell,
+html[data-theme] body #workspace-view .content-area,
+html[data-theme] body #workspace-view .main-content,
+html[data-theme] body #workspace-view .ct-workspace-shell,
+html[data-theme] body #workspace-view .ct-workspace-main {
   color:var(--mn-text)!important;
   background-color:var(--mn-page)!important;
   background-image:none!important;
 }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   aside.sidebar,.sidebar,.ct-sidebar,.sidebar-nav,.sidebar-menu,
   .sidebar-brand,.ct-sidebar-brand,.sidebar-footer,.sidebar-bottom,
   .app-header,.workspace-header,.workspace-toolbar,.ct-workspace-toolbar,
@@ -454,7 +454,7 @@ html[data-theme] body :is(
 }
 
 /* Feature modules use different class names; normalize their neutral surfaces. */
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,
   .section-card,.table-wrap,.table-container,.table-wrapper,.data-table-container,
   .ct-card,.ct-panel,.ct-widget,.ct-home-card,.ct-home-panel,.ct-dash-panel,
@@ -470,7 +470,7 @@ html[data-theme] body :is(
   background-image:none!important;
   border-color:var(--mn-border)!important;
 }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .card, .panel, .stat-card, .metric-card, .dashboard-card, .content-card,
   .ct-card,.ct-panel,.ct-home-card,.ct-home-panel,.ct-dash-panel
 ) :is(h1,h2,h3,h4,h5,h6,p,label,small,span,strong,li,dt,dd,th,td) {
@@ -478,15 +478,15 @@ html[data-theme] body :is(
 }
 
 /* Consistent text and field contrast in every page and body-mounted dialog. */
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary,
   .page-title,.section-title,.card-title,.panel-title,.field-label
 ) { color:var(--mn-text); }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .muted,.text-muted,.ct-muted,.description,.hint,.field-hint,.help-text,
   .page-description,.section-description,.subtitle
 ) { color:var(--mn-muted)!important; }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,textarea
 ) {
@@ -494,14 +494,14 @@ html[data-theme] body :is(
   background-color:var(--mn-field)!important;
   border-color:var(--mn-border)!important;
 }
-html[data-theme] body :is(input,textarea)::placeholder { color:var(--mn-muted)!important; }
-html[data-theme] body select option {
+html[data-theme] body #workspace-view :is(input,textarea)::placeholder { color:var(--mn-muted)!important; }
+html[data-theme] body #workspace-view select option {
   color:var(--mn-text)!important;background:var(--mn-surface)!important;
 }
 
 /* Modal roots, nested panels, drawers and popovers, including dynamically
    inserted nodes under body. Overlay backdrops remain translucent. */
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .modal,.modal-content,.modal-dialog,.modal-panel,.modal-body,
   .app-modal,#app-modal,.filter-modal,.filter-dialog,.filter-panel,
   .detail-modal,.detail-panel,.history-modal,.history-panel,
@@ -513,11 +513,11 @@ html[data-theme] body :is(
   background-image:none!important;
   border-color:var(--mn-border)!important;
 }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .modal-overlay,.dialog-overlay,.drawer-overlay,.overlay-backdrop,
   .ct-modal-overlay,.filter-backdrop
 ) { background:var(--mn-overlay)!important; }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .modal-header,.modal-footer,.panel-header,.panel-footer,
   .drawer-header,.drawer-footer
 ) {
@@ -527,16 +527,16 @@ html[data-theme] body :is(
 }
 
 /* Keep navigation legible and active states tied to the same accent. */
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .sidebar a,.sidebar button,.ct-sidebar a,.ct-sidebar button,
   .sidebar-nav a,.sidebar-menu a,.navigation-link
 ) { color:var(--mn-text); }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .sidebar a:hover,.sidebar button:hover,.ct-sidebar a:hover,
   .ct-sidebar button:hover,.sidebar-nav a:hover,.sidebar-menu a:hover,
   .navigation-link:hover
 ) { background:var(--mn-surface-hover)!important;color:var(--mn-text)!important; }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .sidebar .active,.sidebar .is-active,.ct-sidebar .active,
   .ct-sidebar .is-active,[aria-current="page"]
 ) {
@@ -544,60 +544,40 @@ html[data-theme] body :is(
 }
 
 /* Avoid flattening status badges, charts, photos, maps and primary actions. */
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .status-badge,.badge-success,.badge-warning,.badge-danger,.badge-info,
   .status-success,.status-warning,.status-danger,.status-info,
   .leaflet-container,.map-container,canvas,svg,img,video
 ) { background-image:initial; }
-html[data-theme] body :is(
+html[data-theme] body #workspace-view :is(
   .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
   .ct-org-button-primary,.ct-team-primary
 ) { color:#fff!important; }
-html[data-theme="light"] body :is(
+html[data-theme="light"] body #workspace-view :is(
   .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
   .ct-org-button-primary,.ct-team-primary
 ) { background:#7650a6!important;border-color:#7650a6!important; }
-html[data-theme="default"] body :is(
+html[data-theme="default"] body #workspace-view :is(
   .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
   .ct-org-button-primary,.ct-team-primary
 ) { background:#765b9d!important;border-color:#765b9d!important; }
-html[data-theme="black"] body :is(
+html[data-theme="black"] body #workspace-view :is(
   .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
   .ct-org-button-primary,.ct-team-primary
 ) { background:#8b72bd!important;border-color:#8b72bd!important; }
 
 
-/* The account-wide Default palette must not restyle the launch experience or authentication screens. */
-html[data-theme="default"] body #cleantrack-launch-splash,
-html[data-theme="default"] body #cleantrack-launch-splash * {
-  color: revert !important;
-}
-html[data-theme="default"] body #cleantrack-launch-splash {
-  background: var(--app-bg,var(--background,#09090b)) !important;
-  color: var(--text,#f4f5f6) !important;
-}
-html[data-theme="default"] body .auth-layout {
-  background: var(--ct-surface,#fff) !important;
-}
-html[data-theme="default"] body .auth-intro {
-  color:#fff !important;
-  background:
-    radial-gradient(ellipse at 15% 85%, rgba(216,240,168,.15), transparent 45%),
-    linear-gradient(145deg,#24594b 0%,#173f35 58%,#102e27 100%) !important;
-}
-html[data-theme="default"] body .auth-intro :is(h1,h2,h3,p,li,.eyebrow,.auth-footer-note) {
-  color:inherit !important;
-}
-html[data-theme="default"] body .auth-panel,
-html[data-theme="default"] body .auth-card {
-  color:#202923 !important;
-  background:#fff !important;
-}
-html[data-theme="default"] body .auth-panel :is(h1,h2,h3,h4,p,label,legend,small,.auth-switch,.field-hint) {
-  color: revert !important;
-}
-html[data-theme="default"] body .auth-panel input,
-html[data-theme="default"] body .auth-panel textarea,
-html[data-theme="default"] body .auth-panel select {
-  color:#202923 !important;background:#fff !important;border-color:#d8e0d9 !important;
+
+
+/* Hard boundary: theme enforcement is confined to authenticated workspace pages.
+   The launch animation, app-icon/intro screen, login and page-navigation retain
+   their original module styles and original root colour variables. */
+html[data-theme] body #cleantrack-launch-splash,
+html[data-theme] body .auth-layout,
+html[data-theme] body #page-navigation,
+html[data-theme] body .page-navigation,
+html[data-theme] body .page-navigation-screen {
+  color: revert;
+  background: revert;
+  color-scheme: normal;
 }
