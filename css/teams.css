@@ -1433,3 +1433,54 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
  .ct-team-location-detail-panel{width:100%;height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
  .ct-team-location-detail-body{padding:12px}
 }
+
+
+/* Performance reporting controls — one aligned toolbar below the page heading. */
+#page-content .ct-team-fullscreen-shell .ct-team-performance-header{
+ display:block; padding-bottom:18px;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-header>div:first-child{
+ max-width:760px;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-controls{
+ width:100%;min-width:0;box-sizing:border-box;
+ display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;
+ gap:18px;flex-wrap:wrap;
+ padding:16px 18px;
+ border:1px solid #292c36;border-radius:12px;
+ background:linear-gradient(115deg,rgba(112,68,184,.075),rgba(16,20,28,.98) 42%);
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-date-fields{
+ display:flex;align-items:flex-end;gap:14px;flex:1 1 360px;min-width:0;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-date-fields .ct-team-field{
+ flex:0 1 210px;min-width:150px;max-width:220px;margin:0;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-date-fields .ct-team-field label,
+#page-content .ct-team-fullscreen-shell .ct-team-performance-date-fields .ct-team-field>label{
+ display:block;margin:0 0 7px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#a29caf;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-date-fields .ct-team-field input{
+ width:100%;min-height:42px;box-sizing:border-box;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row{
+ display:flex;justify-content:flex-end;align-items:flex-end;flex:0 0 auto;width:auto;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row .ct-team-btn{
+ min-width:190px;min-height:42px;margin:0;
+}
+@media(max-width:620px){
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-controls{
+  align-items:stretch;flex-direction:column;gap:13px;padding:14px;
+ }
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-date-fields{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;flex:none;
+ }
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-date-fields .ct-team-field{
+  min-width:0;max-width:none;
+ }
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row,
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row .ct-team-btn{
+  width:100%;
+ }
+}
