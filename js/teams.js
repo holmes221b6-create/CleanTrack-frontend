@@ -398,7 +398,27 @@ async function renderSupervisorTeams(container){
    const option=button(item.label,"ct-team-overview-filter-option",()=>renderSelected(item.key));
    option.dataset.overviewMetric=item.key;option.setAttribute("aria-pressed","false");filterPane.append(option);
   });
-  overviewLayout.append(filterPane,display);summary.append(overviewLayout);renderSelected("members");own.append(summary);
+  overviewLayout.append(filterPane,display);summary.append(overviewLayout);renderSelected("members");
+  const overviewEntry=el("section","ct-team-supervisor-overview-entry");
+  overviewEntry.append(el("div","ct-team-supervisor-overview-entry-copy"),button("Open team overview","ct-team-btn ct-team-btn--primary ct-team-open-overview",openTeamOverview));
+  overviewEntry.querySelector(".ct-team-supervisor-overview-entry-copy").append(el("h2","","Team overview"),el("p","ct-team-muted","View your team's measures, current figures and permitted controls in a separate panel."));
+  function openTeamOverview(){
+   const overlay=el("div","ct-team-history-overlay ct-team-overview-modal-overlay");
+   const panel=el("section","ct-team-history-panel ct-team-overview-modal-panel");
+   panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-label","Team overview");
+   const panelHead=el("header","ct-team-history-panel-head"),panelTitle=el("div","");
+   panelTitle.append(el("p","ct-team-eyebrow","TEAM WORKSPACE"),el("h2","","Team overview"),el("p","ct-team-muted","Select any of the original overview measures. The central view updates with that measure and its current team data."));
+   const close=button("×","ct-team-fullscreen-close",closeOverview);close.setAttribute("aria-label","Close team overview");close.title="Close";
+   panelHead.append(panelTitle,close);
+   const body=el("div","ct-team-history-panel-body ct-team-overview-modal-body");
+   body.append(summary,controlsEntry);
+   panel.append(panelHead,body);overlay.append(panel);
+   overlay.addEventListener("click",event=>{if(event.target===overlay)closeOverview()});
+   function closeOverview(){overlay.remove();document.removeEventListener("keydown",onKey);own.append(summary,controlsEntry);}
+   const onKey=event=>{if(event.key==="Escape")closeOverview()};
+   document.addEventListener("keydown",onKey);shell.append(overlay);close.focus();
+  }
+  own.append(overviewEntry);
   const controlsEntry=el("section","ct-team-supervisor-controls-entry");
   controlsEntry.append(el("p","ct-team-eyebrow","TEAM CONTROLS"),el("p","ct-team-muted","Team details and assignment coordination are available in a separate panel."));
   const openControls=button("Open permitted team controls","ct-team-btn ct-team-btn--primary",async()=>{
@@ -414,7 +434,7 @@ async function renderSupervisorTeams(container){
    const onControlsKey=event=>{if(event.key==="Escape")closeControls()};
    document.addEventListener("keydown",onControlsKey);shell.append(overlay);closePanel.focus();
   });
-  controlsEntry.append(openControls);own.append(controlsEntry);
+  controlsEntry.append(openControls);
   const management=el("section","ct-team-supervisor-page-section ct-team-supervisor-management");
   management.append(el("p","ct-team-eyebrow","PERMITTED TEAM CONTROLS"),el("h2","","Team management & assignment coordination"),el("p","ct-team-muted","Edit permitted team details and coordinate assignments. Admin retains team creation, deletion and final membership authority."));
   const descInput=el("textarea","ct-team-input");descInput.rows=3;descInput.maxLength=2000;descInput.value=t.description||"";
