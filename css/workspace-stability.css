@@ -2242,3 +2242,44 @@ body > .ct-page-launcher-utilities[hidden] {
   #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher::before,
   #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher::after{animation:none!important}
 }
+
+
+/* Definitive Page Navigation layout + live canvas layer.
+   Center the two-column directory as a single group; never alter button styles. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;
+  max-width:none!important;margin:0 auto!important;position:relative!important;
+  isolation:isolate!important;overflow:hidden!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-network{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  display:block!important;z-index:0!important;pointer-events:none!important;
+  opacity:.92!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list{
+  position:relative!important;z-index:2!important;display:grid!important;
+  grid-auto-flow:column!important;
+  grid-template-columns:repeat(2,minmax(280px,395px))!important;
+  grid-template-rows:repeat(var(--ct-launcher-rows,8),46px)!important;
+  align-content:center!important;justify-content:center!important;align-items:center!important;
+  width:min(100%,814px)!important;max-width:814px!important;height:auto!important;
+  max-height:100%!important;margin:0 auto!important;gap:5px 14px!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-item{
+  position:relative!important;z-index:2!important;width:100%!important;
+}
+@media(max-width:760px){
+ #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list{
+  grid-auto-flow:row!important;grid-template-columns:minmax(0,395px)!important;
+  grid-template-rows:repeat(var(--ct-launcher-count,1),46px)!important;
+  width:min(100%,407px)!important;max-width:407px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-network{opacity:.75!important}
+}
