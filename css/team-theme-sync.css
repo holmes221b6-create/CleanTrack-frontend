@@ -581,3 +581,43 @@ html[data-theme] body .page-navigation-screen {
   background: revert;
   color-scheme: normal;
 }
+
+
+/* Fixed black presentation for the pre-workspace entry experience.
+   These screens intentionally ignore the user's selected workspace appearance. */
+html[data-theme] body #cleantrack-launch-splash {
+  background:#000!important;color:#f1f4f8!important;
+}
+html[data-theme] body #auth-view,
+html[data-theme] body #auth-view .auth-layout,
+html[data-theme] body #auth-view .auth-intro,
+html[data-theme] body #auth-view .auth-panel,
+html[data-theme] body #auth-view .auth-card,
+html[data-theme] body #auth-view .status-panel,
+html[data-theme] body #auth-view .form-field input,
+html[data-theme] body #auth-view .form-field textarea,
+html[data-theme] body #auth-view select,
+html[data-theme] body #auth-view .role-option {
+  background-color:#000!important;background-image:none!important;
+  color:#f1f4f8!important;color-scheme:dark!important;
+}
+html[data-theme] body #auth-view .auth-panel,
+html[data-theme] body #auth-view .auth-card,
+html[data-theme] body #auth-view .status-panel {border-color:#252a33!important}
+html[data-theme] body #auth-view :is(input,textarea,select) {
+  background:#090b10!important;color:#f1f4f8!important;border-color:#303744!important;
+}
+html[data-theme] body #workspace-view .ct-workspace-shell.ct-page-launcher-mode,
+html[data-theme] body #workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main,
+html[data-theme] body #workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content,
+html[data-theme] body #workspace-view .ct-page-launcher {
+  background:#000!important;background-color:#000!important;background-image:none!important;
+  color:#f1f4f8!important;color-scheme:dark!important;
+}
+html[data-theme] body #workspace-view .ct-page-launcher-item {
+  background:#090b10!important;color:#f1f4f8!important;border-color:#252a33!important;
+}
+html[data-theme] body #workspace-view .ct-page-launcher-item:hover,
+html[data-theme] body #workspace-view .ct-page-launcher-item:focus-visible {
+  background:#151922!important;border-color:#465064!important;
+}
