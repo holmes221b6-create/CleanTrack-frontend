@@ -282,7 +282,7 @@ async function renderSupervisorTeams(container){
  document.addEventListener("cleantrack:personnel-profile-updated",syncPersonnelAvatar);
  // Use the same authenticated profile endpoint as Personnel, and apply only
  // the Personnel-specific picture field (not the separate account avatar).
- API.get("auth/me").then(applyPersonnelProfile).catch(()=>API.request("auth/me",{method:"GET"}).then(applyPersonnelProfile).catch(()=>{}));
+ API.request("auth/me",{method:"GET",cache:"no-store"}).then(applyPersonnelProfile).catch(()=>{});
 
  const topActions=el("div","ct-team-fullscreen-topactions");
  const who=el("span","ct-team-fullscreen-user",user?.name||user?.email||"Supervisor");
