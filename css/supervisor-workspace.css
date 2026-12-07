@@ -514,3 +514,14 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
   .mw-workload-completion>strong{font-size:23px}
   .mw-workload-overdue{width:100%;box-sizing:border-box}
 }
+
+
+/* Supervisor Workspace top summary metrics: neutral, understated cards. */
+.mw-stat{
+  border:1px solid var(--border,#30303d)!important;
+  background:var(--surface,#15151d)!important;
+  box-shadow:none!important;
+}
+.mw-stat:after{display:none!important;content:none!important}
+.mw-stat-alert{border-color:var(--border,#30303d)!important}
+.mw-stat-alert strong{color:var(--text-primary,#eee)!important}
