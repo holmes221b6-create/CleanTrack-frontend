@@ -1326,3 +1326,32 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
 .ct-team-fullscreen-shell :is(th){background:#15141d!important;color:#c4b7e3!important}
 .ct-team-fullscreen-shell :is(td){background:#10141c!important;color:#eeebf7!important}
 .ct-team-fullscreen-shell :is(.ct-team-fullscreen-user,.ct-team-fullscreen-divider){color:#858194!important}
+
+
+/* Team overview is launched from the page and displayed in its own centred panel. */
+.ct-team-fullscreen-shell .ct-team-supervisor-overview-entry{
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+ padding:20px 22px;border:1px solid #292c36;border-radius:14px;
+ background:radial-gradient(ellipse at 100% 0%,rgb(118 101 164 / 8%),transparent 48%),#10141c;
+}
+.ct-team-fullscreen-shell .ct-team-supervisor-overview-entry-copy h2{margin:0 0 6px;font-size:1.15rem}
+.ct-team-fullscreen-shell .ct-team-supervisor-overview-entry-copy p{margin:0;line-height:1.55}
+.ct-team-fullscreen-shell .ct-team-open-overview{margin:0;white-space:nowrap}
+.ct-team-fullscreen-shell .ct-team-overview-modal-overlay{z-index:2147482500}
+.ct-team-fullscreen-shell .ct-team-overview-modal-panel{width:min(1100px,96vw);max-height:90vh}
+.ct-team-fullscreen-shell .ct-team-overview-modal-panel .ct-team-history-panel-head{align-items:flex-start}
+.ct-team-fullscreen-shell .ct-team-overview-modal-panel .ct-team-history-panel-head h2{margin:3px 0 5px}
+.ct-team-fullscreen-shell .ct-team-overview-modal-body{display:grid;gap:18px}
+.ct-team-fullscreen-shell .ct-team-overview-modal-body .ct-team-supervisor-overview-summary{margin:0}
+.ct-team-fullscreen-shell .ct-team-overview-modal-body .ct-team-supervisor-controls-entry{
+ padding:18px 20px;border:1px solid #292c36;border-radius:13px;background:#10141c;
+}
+.ct-team-fullscreen-shell .ct-team-overview-modal-body .ct-team-supervisor-controls-entry .ct-team-eyebrow{margin:0 0 7px}
+.ct-team-fullscreen-shell .ct-team-overview-modal-body .ct-team-supervisor-controls-entry .ct-team-muted{margin:0 0 14px}
+.ct-team-fullscreen-shell .ct-team-overview-modal-body .ct-team-supervisor-controls-entry .ct-team-btn{margin:0}
+@media(max-width:620px){
+ .ct-team-fullscreen-shell .ct-team-supervisor-overview-entry{align-items:stretch;flex-direction:column;padding:16px}
+ .ct-team-fullscreen-shell .ct-team-open-overview{width:100%}
+ .ct-team-fullscreen-shell .ct-team-overview-modal-panel{width:100%;max-height:94vh}
+ .ct-team-fullscreen-shell .ct-team-overview-modal-body{padding:12px}
+}
