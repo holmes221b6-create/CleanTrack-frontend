@@ -1576,3 +1576,49 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
   grid-template-columns:minmax(0,1fr);
  }
 }
+
+
+/* Team Performance scroll recovery: keep the full-screen shell fixed, but make
+   the page body the vertical scroll container instead of clipping its content. */
+.ct-team-fullscreen-main:has(.ct-team-fullscreen-pagebody.is-performance-view){
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.ct-team-fullscreen-pagebody.is-performance-view{
+  height:auto!important;
+  min-height:100%!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+}
+.ct-team-fullscreen-pagebody.is-performance-view .ct-team-fullscreen-view:not([hidden]){
+  height:auto!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+}
+.ct-team-fullscreen-pagebody.is-performance-view .ct-bi-workspace{
+  height:auto!important;
+  min-height:calc(100dvh - 150px)!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+}
+.ct-team-fullscreen-pagebody.is-performance-view .ct-bi-layout{
+  flex:0 0 auto!important;
+  min-height:520px;
+  overflow:visible!important;
+}
+.ct-team-fullscreen-pagebody.is-performance-view .ct-bi-canvas-area,
+.ct-team-fullscreen-pagebody.is-performance-view .ct-bi-dock{
+  overflow:visible!important;
+}
+@media(max-width:720px){
+  .ct-team-fullscreen-main:has(.ct-team-fullscreen-pagebody.is-performance-view){
+    overflow-y:auto!important;
+  }
+  .ct-team-fullscreen-pagebody.is-performance-view{
+    min-height:0!important;
+  }
+}
