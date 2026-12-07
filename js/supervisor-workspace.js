@@ -30,7 +30,18 @@
   async function render(root) {
     root.innerHTML = '<div class="mw-loading" role="status">Loading your workspace from MECHNAR…</div>';
     try {
-      const results = await Promise.all([api.get("supervisor/workspace"), api.get("announcements").catch(() => ({ announcements: [], unavailable: true }))]);
+      // Prevent a stalled primary endpoint from leaving the workspace loading forever.
+      let timeoutId;
+      const workspaceRequest = Promise.race([
+        api.get("supervisor/workspace"),
+        new Promise((_, reject) => {
+          timeoutId = window.setTimeout(() => reject(new Error("The workspace server is taking too long to respond. Check your connection and retry.")), 20000);
+        })
+      ]);
+      const results = await Promise.all([
+        workspaceRequest,
+        api.get("announcements").catch(() => ({ announcements: [], unavailable: true }))
+      ]).finally(() => window.clearTimeout(timeoutId));
       const data = results[0];
       const announcementResponse = results[1];
       if (!data || !data.team || !data.metrics) throw new Error("The workspace response was incomplete.");
