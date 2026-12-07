@@ -184,11 +184,12 @@ async function render(root){
   main.querySelector(".mp-info-topbar").append(menu);
  }
  async function openChat(m){
-  setActive(m,"chat");main.innerHTML='<section class="mp-chat"><header class="mp-chat-head"><button class="mp-mobile-back" type="button">‹ Contacts</button><button class="mp-chat-person" type="button"><span class="mp-chat-avatar">'+esc(initials(m.name))+'</span><span><strong>'+esc(m.name)+'</strong><small>Staff · '+esc(m.email||"")+'</small></span></button><button class="mp-chat-menu" type="button">⋮</button><div class="mp-chat-menu-pop" hidden><button data-media-visibility type="button">Media visibility</button><button data-clear type="button">Clear chat</button><button data-delete type="button">Delete chat</button><button data-profile type="button">View profile</button></div></header><div class="mp-messages"><p class="mp-loading">Loading conversation…</p></div><form class="mp-composer"><div class="mp-attach-tools"><button type="button" data-attach="file" title="Files & documents">▤ <span>Files & Documents</span></button><button type="button" data-attach="media" title="Photos & videos">▧ <span>Photos & Videos</span></button><button type="button" class="mp-voice-button" data-voice title="Record voice message">🎙 <span>Voice Message</span></button><input class="mp-file-input" type="file" hidden><span class="mp-attach-hint">Up to 20 MB</span></div><textarea name="body" rows="1" maxlength="5000" placeholder="Message…"></textarea><button type="submit" aria-label="Send message">➤</button></form></section>';
+  setActive(m,"chat");main.innerHTML='<section class="mp-chat"><header class="mp-chat-head"><button class="mp-mobile-back" type="button">‹ Contacts</button><button class="mp-chat-person" type="button"><span class="mp-chat-avatar">'+esc(initials(m.name))+'</span><span><strong>'+esc(m.name)+'</strong><small>Staff · '+esc(m.email||"")+'</small></span></button><button class="mp-chat-menu" type="button">⋮</button><div class="mp-chat-menu-pop" hidden><button data-media-visibility type="button">Media visibility</button><button data-chat-theme type="button">Theme</button><button data-clear type="button">Clear chat</button><button data-delete type="button">Delete chat</button><button data-profile type="button">View profile</button></div></header><div class="mp-messages"><p class="mp-loading">Loading conversation…</p></div><form class="mp-composer"><div class="mp-attach-tools"><button type="button" data-attach="file" title="Files & documents">▤ <span>Files & Documents</span></button><button type="button" data-attach="media" title="Photos & videos">▧ <span>Photos & Videos</span></button><button type="button" class="mp-voice-button" data-voice title="Record voice message">🎙 <span>Voice Message</span></button><input class="mp-file-input" type="file" hidden><span class="mp-attach-hint">Up to 20 MB</span></div><textarea name="body" rows="1" maxlength="5000" placeholder="Message…"></textarea><button type="submit" aria-label="Send message">➤</button></form></section>';
   main.querySelector(".mp-mobile-back").onclick=()=>openProfile(m);main.querySelector(".mp-chat-person").onclick=()=>openProfile(m);
   const pop=main.querySelector(".mp-chat-menu-pop");main.querySelector(".mp-chat-menu").onclick=()=>pop.hidden=!pop.hidden;
   main.querySelector("[data-profile]").onclick=()=>openProfile(m);
   main.querySelector("[data-media-visibility]").onclick=()=>{pop.hidden=true;openMediaVisibility(m);};
+  main.querySelector("[data-chat-theme]").onclick=()=>{pop.hidden=true;openChatTheme(m);};
   main.querySelector("[data-clear]").onclick=async()=>{if(!confirm("Clear this chat from your view? The messages remain retained in the system record."))return;try{await API.post("supervisor/personnel/"+m.id+"/clear",{});notice("Chat cleared.");await loadMessages(m)}catch(e){notice(e.message,true)}pop.hidden=true};
   main.querySelector("[data-delete]").onclick=async()=>{if(!confirm("Remove this conversation from your chat list? The other participant's history is not affected."))return;try{await API.delete("supervisor/personnel/"+m.id+"/chat");notice("Chat removed from your list.");await load();openProfile(m)}catch(e){notice(e.message,true)}};
   const form=main.querySelector(".mp-composer");form.addEventListener("submit",async e=>{e.preventDefault();const input=form.elements.body;const body=input.value.trim();if(!body)return;const btn=form.querySelector('button[type="submit"]');btn.disabled=true;try{await API.post("supervisor/personnel/"+m.id+"/messages",{body});input.value="";await loadMessages(m);await load()}catch(err){notice(err.message,true)}finally{btn.disabled=false;input.focus()}});
@@ -198,9 +199,43 @@ async function render(root){
   fileInput.addEventListener("change",async()=>{const file=fileInput.files&&fileInput.files[0];if(!file)return;await sendAttachment(file,fileInput.dataset.kind||"file");});
   const voiceButton=form.querySelector("[data-voice]");let recorder=null,voiceStream=null,voiceChunks=[];
   voiceButton.addEventListener("click",async()=>{if(recorder&&recorder.state==="recording"){recorder.stop();voiceButton.disabled=true;voiceButton.innerHTML="◌ <span>Sending voice…</span>";return;}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){notice("Voice recording is not supported by this browser.",true);return;}try{voiceStream=await navigator.mediaDevices.getUserMedia({audio:true});const mimeType=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4"].find(type=>MediaRecorder.isTypeSupported(type));recorder=mimeType?new MediaRecorder(voiceStream,{mimeType}):new MediaRecorder(voiceStream);voiceChunks=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)voiceChunks.push(e.data)};recorder.onerror=()=>{voiceStream?.getTracks().forEach(track=>track.stop());voiceButton.disabled=false;voiceButton.innerHTML='🎙 <span>Voice Message</span>';notice("Voice recording failed.",true)};recorder.onstop=async()=>{const blob=new Blob(voiceChunks,{type:recorder.mimeType||"audio/webm"});const extension=blob.type.includes("ogg")?".ogg":blob.type.includes("mp4")?".m4a":".webm";const file=new File([blob],"voice-message"+extension,{type:blob.type});voiceStream?.getTracks().forEach(track=>track.stop());voiceStream=null;voiceButton.disabled=false;voiceButton.classList.remove("recording");voiceButton.innerHTML='🎙 <span>Voice Message</span>';if(blob.size)await sendAttachment(file,"voice");};recorder.start();voiceButton.classList.add("recording");voiceButton.innerHTML='■ <span>Stop & Send</span>';notice("Recording. Select Stop & Send when finished.");}catch(err){voiceStream?.getTracks().forEach(track=>track.stop());voiceStream=null;notice(err.name==="NotAllowedError"?"Microphone permission was denied.":"Could not start voice recording.",true);}});
-  loadMessages(m,{silent:true});
+  applyChatWallpaper(m);\n  loadMessages(m,{silent:true});
  }
 
+ const CHAT_WALLPAPERS=[
+  {id:"anime-gojo",name:"Anime · Crimson Eyes",category:"Anime characters",url:"https://image.baidu.com/search/down?url=https%3A%2F%2Ftvax1.sinaimg.cn%2Flarge%2Fea98bce0gy1hsoei2gt33j22yo1o0no2.jpg"},
+  {id:"anime-kaneki",name:"Anime · Shadow Mask",category:"Anime characters",url:"https://images.wallpapersden.com/image/download/ken-tokyo-ghoul-creepy-aesthetic_bmdnbmqUmZqaraWkpJRmaGtlrWxrbQ.jpg"},
+  {id:"fantasy-raven",name:"Dark Fantasy · Raven Castle",category:"Dark fantasy",url:"https://kruczawieza.com.pl/assets/auth-login-backdrop-C6pzv_uP.webp"},
+  {id:"fantasy-castle",name:"Dark Fantasy · Storm Keep",category:"Dark fantasy",url:"https://images.ctfassets.net/j95d1p8hsuun/6EqlZy3e7oHf4WH0c30WO/c31b699e6ecc024d63d1ac5be91faf62/NWA_S10-Announce-Screen-Castle_Final_1920x1080_Web_CT-000021565.jpg"},
+  {id:"nature-pines",name:"Nature · Misty Pines",category:"Nature",url:"https://trendwalls.com.ua/image/cache/webp/catalog/products/tuman_lis/5432-1920x1280.webp"},
+  {id:"nature-forest",name:"Nature · Woodland Fog",category:"Nature",url:"https://haowallpaper.com/link/common/file/previewFileImg/18312397386796416"}
+ ];
+ function applyChatWallpaper(m){
+  const host=main.querySelector(".mp-messages");if(!host)return;
+  let choice="none";try{choice=localStorage.getItem("mechnar-personnel-wallpaper:"+String(m.id))||"none";}catch(_){}
+  const wallpaper=CHAT_WALLPAPERS.find(item=>item.id===choice);
+  if(wallpaper){host.style.backgroundImage='linear-gradient(rgba(10,9,14,.60),rgba(10,9,14,.60)),url("'+wallpaper.url+'")';host.style.backgroundSize="cover";host.style.backgroundPosition="center";host.style.backgroundAttachment="local";}
+  else{host.style.backgroundImage="";host.style.backgroundSize="";host.style.backgroundPosition="";host.style.backgroundAttachment="";}
+ }
+ function openChatTheme(m){
+  const old=main.querySelector(".mp-wallpaper-picker");if(old)old.remove();
+  const overlay=el("section","mp-wallpaper-picker");
+  const panel=el("div","mp-wallpaper-panel");
+  const head=el("header","mp-wallpaper-head");head.append(el("div","",""));head.firstChild.append(el("strong","","Chat wallpaper"),el("small","","Only changes this conversation"));
+  const close=el("button","mp-wallpaper-close","×");close.type="button";close.setAttribute("aria-label","Close wallpaper picker");head.append(close);
+  const grid=el("div","mp-wallpaper-grid");
+  const none=el("button","mp-wallpaper-choice","");none.type="button";none.classList.add("no-wallpaper");none.append(el("span","","No wallpaper"),el("small","","Default"));
+  none.onclick=()=>{try{localStorage.removeItem("mechnar-personnel-wallpaper:"+String(m.id));}catch(_){}applyChatWallpaper(m);overlay.remove();};
+  grid.append(none);
+  CHAT_WALLPAPERS.forEach(item=>{
+   const card=el("button","mp-wallpaper-choice");card.type="button";card.style.backgroundImage='linear-gradient(180deg,rgba(0,0,0,.02) 35%,rgba(0,0,0,.78)),url("'+item.url+'")';
+   card.append(el("span","",item.name),el("small","",item.category));
+   card.onclick=()=>{try{localStorage.setItem("mechnar-personnel-wallpaper:"+String(m.id),item.id);}catch(_){}applyChatWallpaper(m);overlay.remove();};
+   grid.append(card);
+  });
+  panel.append(head,grid);overlay.append(panel);main.append(overlay);
+  close.onclick=()=>overlay.remove();overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove();});
+ }
  async function openMediaVisibility(m){
   const existing=main.querySelector(".mp-media-visibility");if(existing)existing.remove();
   const panel=el("section","mp-media-visibility");
