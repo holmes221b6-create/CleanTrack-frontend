@@ -452,3 +452,65 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
   }
   .mw-card{padding:14px!important}
 }
+
+
+/* Workload Analytics — scoped to this card only; other Workspace panels are unchanged. */
+.mw-workload-analytics{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(145px,.42fr);
+  gap:18px;
+  align-items:stretch;
+}
+.mw-workload-chart-area{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.mw-workload-stacked{
+  display:flex;
+  width:100%;
+  height:13px;
+  overflow:hidden;
+  border-radius:20px;
+  background:var(--surface-raised,#292936);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--border,#393241) 72%,transparent);
+}
+.mw-workload-segment{display:block;min-width:0;height:100%;transition:width .35s ease}
+.mw-workload-segment.is-pending{background:#a58acb}
+.mw-workload-segment.is-progress{background:#8d78b6}
+.mw-workload-segment.is-submitted{background:#7f91b8}
+.mw-workload-segment.is-completed{background:#668f83}
+.mw-workload-no-data{width:100%;height:100%;background:linear-gradient(90deg,rgba(165,138,203,.12),rgba(165,138,203,.04))}
+.mw-workload-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:17px}
+.mw-workload-item{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0}
+.mw-workload-label{display:flex;align-items:center;gap:7px;min-width:0;color:var(--text-secondary,#aaa5b8);font-size:10px}
+.mw-workload-dot{width:7px;height:7px;border-radius:50%;flex:none;background:#a58acb}
+.mw-workload-dot.is-progress{background:#8d78b6}
+.mw-workload-dot.is-submitted{background:#7f91b8}
+.mw-workload-dot.is-completed{background:#668f83}
+.mw-workload-item strong{font-size:13px;font-weight:750}
+.mw-workload-overdue{
+  display:flex;align-items:center;gap:7px;align-self:flex-start;
+  margin-top:17px;padding:6px 9px;border:1px solid rgba(202,117,132,.2);
+  border-radius:8px;background:rgba(202,117,132,.055);
+  color:var(--text-secondary,#b2a8ad);font-size:10px;
+}
+.mw-workload-warning-dot{width:6px;height:6px;border-radius:50%;background:#c77b89;flex:none}
+.mw-workload-overdue strong{color:#d99aa4;font-size:12px}
+.mw-workload-overdue small{margin-left:auto;color:var(--text-secondary,#958b91);font-size:9px}
+.mw-workload-completion{
+  display:flex;flex-direction:column;justify-content:center;min-width:0;
+  padding:13px 14px;border:1px solid color-mix(in srgb,#a58acb 22%,var(--border,#393241));
+  border-radius:10px;background:linear-gradient(145deg,rgba(165,138,203,.09),rgba(165,138,203,.025));
+}
+.mw-workload-completion-label{color:var(--text-secondary,#aaa5b8);font-size:10px}
+.mw-workload-completion>strong{margin-top:5px;font-size:27px;line-height:1.1;letter-spacing:-.045em}
+.mw-workload-completion-track{height:5px;margin-top:13px;overflow:hidden;border-radius:20px;background:rgba(165,138,203,.14)}
+.mw-workload-completion-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#80639f,#b49ad2);transition:width .35s ease}
+.mw-workload-completion>small{margin-top:8px;color:var(--text-secondary,#918c9e);font-size:9px;line-height:1.4}
+@media(max-width:760px){
+  .mw-workload-analytics{grid-template-columns:minmax(0,1fr) minmax(120px,.42fr);gap:12px}
+  .mw-workload-legend{gap:9px 10px}
+}
+@media(max-width:480px){
+  .mw-workload-analytics{grid-template-columns:1fr}
+  .mw-workload-completion{padding:11px 12px}
+  .mw-workload-completion>strong{font-size:23px}
+  .mw-workload-overdue{width:100%;box-sizing:border-box}
+}
