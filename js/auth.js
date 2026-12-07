@@ -113,6 +113,8 @@ function normalizeUser(user) {
 
     teamId: user.team_id ?? user.teamId ?? null,
     avatarUrl: user.avatar_url || user.avatarUrl || null,
+    // Keep the Personnel identity photo in the shared auth snapshot; it is separate from avatar_url.
+    personnel_avatar_url: user.personnel_avatar_url || null,
     emailVerified: Boolean(
       user.email_verified ?? user.emailVerified
     )
