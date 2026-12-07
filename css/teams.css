@@ -1231,3 +1231,98 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
 .ct-team-fullscreen-shell .ct-team-history-panel .ct-team-supervisor-operation{padding:14px 0;border-top:1px solid #292c36}
 .ct-team-fullscreen-shell .ct-team-history-panel .ct-team-supervisor-operation:first-child{border-top:0}
 @media(max-width:600px){.ct-team-fullscreen-shell .ct-team-supervisor-operations-summary{padding:15px}.ct-team-fullscreen-shell .ct-team-supervisor-recent-operations{padding:13px}}
+
+
+/* Unified Supervisor Teams appearance: use the Locations & Zones charcoal/violet palette
+   across every Teams view, navigation surface, form, card and modal. */
+.ct-team-fullscreen-shell{
+ --ct-home-bg:#0f1016;--ct-home-card:#10141c;--ct-home-card-2:#15141d;
+ --ct-home-border:#292c36;--ct-home-border-accent:#514566;
+ --ct-home-text:#eeebf7;--ct-home-muted:#858194;--ct-home-accent:#a69acb;
+ --ct-team-bg:#0f1016;--ct-team-surface:#10141c;--ct-team-surface-2:#15141d;
+ --ct-team-text:#eeebf7;--ct-team-muted:#858194;--ct-team-border:#292c36;
+ --ct-team-border-strong:#514566;--ct-team-input:#0d0f15;
+ background:#0f1016!important;color:#eeebf7!important;color-scheme:dark;
+}
+.ct-team-fullscreen-shell :is(.ct-team-fullscreen-topbar,.ct-team-fullscreen-sidebar,
+ .ct-team-fullscreen-workspace,.ct-team-fullscreen-main,.ct-team-fullscreen-pagehead,
+ .ct-team-fullscreen-pagebody,.ct-team-fullscreen-view){
+ background-color:#0f1016!important;color:#eeebf7!important;border-color:#292c36!important;
+}
+.ct-team-fullscreen-shell .ct-team-fullscreen-topbar,
+.ct-team-fullscreen-shell .ct-team-fullscreen-sidebar{
+ background:#10141c!important;border-color:#292c36!important;
+}
+.ct-team-fullscreen-shell .ct-team-fullscreen-nav{
+ background:transparent!important;color:#a9a3b6!important;border-color:transparent!important;
+}
+.ct-team-fullscreen-shell .ct-team-fullscreen-nav:hover,
+.ct-team-fullscreen-shell .ct-team-fullscreen-nav.is-active{
+ background:rgba(112,68,184,.14)!important;color:#c4b7e3!important;border-color:#514566!important;
+}
+.ct-team-fullscreen-shell .ct-team-fullscreen-pagehead{
+ border-bottom:1px solid #292c36!important;
+}
+.ct-team-fullscreen-shell :is(h1,h2,h3,h4,h5,strong,b){color:#eeebf7}
+.ct-team-fullscreen-shell :is(p,small,label,span,.ct-team-muted){color:inherit}
+.ct-team-fullscreen-shell .ct-team-muted,
+.ct-team-fullscreen-shell .ct-team-eyebrow{color:#858194!important}
+.ct-team-fullscreen-shell :is(
+ .ct-team-supervisor-own,.ct-team-supervisor-search,.ct-team-supervisor-other,
+ .ct-team-supervisor-page-section,.ct-team-supervisor-overview-summary,
+ .ct-team-supervisor-metric,.ct-team-supervisor-activity,.ct-team-supervisor-section,
+ .ct-team-supervisor-recent-operations,.ct-team-supervisor-operations-summary,
+ .ct-team-supervisor-member,.ct-team-supervisor-activityrow,
+ .ct-team-overview-filter,.ct-team-overview-display,.ct-team-history-panel,
+ .ct-team-supervisor-operation,.ct-team-supervisor-week,.ct-team-supervisor-chart,
+ .ct-team-performance-card,.ct-team-performance-panel,.ct-team-performance-controls,
+ .ct-team-supervisor-teamhead,.ct-team-supervisor-own>section,
+ .ct-team-supervisor-page-section>section
+){
+ background-color:#10141c!important;border-color:#292c36!important;color:#eeebf7!important;
+}
+.ct-team-fullscreen-shell :is(.ct-team-supervisor-metric,.ct-team-supervisor-operation,
+ .ct-team-supervisor-member,.ct-team-supervisor-activityrow,.ct-team-supervisor-week){
+ border-color:#292c36!important;
+}
+.ct-team-fullscreen-shell :is(.ct-team-btn,.ct-team-fullscreen-guide,.ct-team-fullscreen-close,
+ button.ct-team-overview-filter-option){
+ background:#15141d!important;color:#eeebf7!important;border-color:#393344!important;
+}
+.ct-team-fullscreen-shell :is(.ct-team-btn,.ct-team-fullscreen-guide):hover{
+ background:#1b1925!important;border-color:#665a86!important;
+}
+.ct-team-fullscreen-shell :is(.ct-team-btn--primary,.ct-team-fullscreen-nav.is-active){
+ background:rgba(112,68,184,.18)!important;color:#d0c2ed!important;border-color:#665a86!important;
+}
+.ct-team-fullscreen-shell :is(input,select,textarea,.ct-team-input,
+ .ct-team-field input,.ct-team-field select,.ct-team-field textarea){
+ background:#0d0f15!important;color:#eeebf7!important;border-color:#383246!important;color-scheme:dark;
+}
+.ct-team-fullscreen-shell :is(input,select,textarea,.ct-team-input):focus{
+ border-color:#9272c1!important;box-shadow:0 0 0 2px rgba(146,114,193,.13)!important;
+}
+.ct-team-fullscreen-shell :is(.ct-team-fullscreen-close,.ct-team-fullscreen-guide){
+ color:#dcd3f2!important;
+}
+.ct-team-fullscreen-shell .ct-team-history-panel{
+ background:#11131b!important;border-color:#514566!important;color:#eeebf7!important;
+}
+.ct-team-fullscreen-shell .ct-team-history-panel-head{
+ background:#11131b!important;border-color:#292c36!important;
+}
+.ct-team-fullscreen-shell .ct-team-history-panel-body{background:#11131b!important;color:#eeebf7!important}
+.ct-team-fullscreen-shell .ct-team-supervisor-progress{background:#292c36!important}
+.ct-team-fullscreen-shell .ct-team-supervisor-progress-fill{background:linear-gradient(90deg,#8060c8,#b39ae8)!important}
+.ct-team-fullscreen-shell :is(.ct-team-status,.ct-team-supervisor-chip){
+ background:rgba(112,68,184,.10)!important;border-color:#514566!important;color:#c4b7e3!important;
+}
+.ct-team-fullscreen-shell :is(.ct-team-empty,.ct-team-supervisor-empty){
+ background:#10141c!important;border-color:#393344!important;color:#858194!important;
+}
+.ct-team-fullscreen-shell :is(table,thead,tbody,tr,th,td){
+ border-color:#292c36!important;
+}
+.ct-team-fullscreen-shell :is(th){background:#15141d!important;color:#c4b7e3!important}
+.ct-team-fullscreen-shell :is(td){background:#10141c!important;color:#eeebf7!important}
+.ct-team-fullscreen-shell :is(.ct-team-fullscreen-user,.ct-team-fullscreen-divider){color:#858194!important}
