@@ -565,3 +565,39 @@ html[data-theme="black"] body :is(
   .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
   .ct-org-button-primary,.ct-team-primary
 ) { background:#8b72bd!important;border-color:#8b72bd!important; }
+
+
+/* The account-wide Default palette must not restyle the launch experience or authentication screens. */
+html[data-theme="default"] body #cleantrack-launch-splash,
+html[data-theme="default"] body #cleantrack-launch-splash * {
+  color: revert !important;
+}
+html[data-theme="default"] body #cleantrack-launch-splash {
+  background: var(--app-bg,var(--background,#09090b)) !important;
+  color: var(--text,#f4f5f6) !important;
+}
+html[data-theme="default"] body .auth-layout {
+  background: var(--ct-surface,#fff) !important;
+}
+html[data-theme="default"] body .auth-intro {
+  color:#fff !important;
+  background:
+    radial-gradient(ellipse at 15% 85%, rgba(216,240,168,.15), transparent 45%),
+    linear-gradient(145deg,#24594b 0%,#173f35 58%,#102e27 100%) !important;
+}
+html[data-theme="default"] body .auth-intro :is(h1,h2,h3,p,li,.eyebrow,.auth-footer-note) {
+  color:inherit !important;
+}
+html[data-theme="default"] body .auth-panel,
+html[data-theme="default"] body .auth-card {
+  color:#202923 !important;
+  background:#fff !important;
+}
+html[data-theme="default"] body .auth-panel :is(h1,h2,h3,h4,p,label,legend,small,.auth-switch,.field-hint) {
+  color: revert !important;
+}
+html[data-theme="default"] body .auth-panel input,
+html[data-theme="default"] body .auth-panel textarea,
+html[data-theme="default"] body .auth-panel select {
+  color:#202923 !important;background:#fff !important;border-color:#d8e0d9 !important;
+}
