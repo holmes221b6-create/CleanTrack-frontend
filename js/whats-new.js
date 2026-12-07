@@ -162,6 +162,8 @@
   function renderPageDiscovery(page){
     const updates=unseen(page).filter(update=>update.page!=="all"&&update.target);
     updates.forEach(update=>{
+      // Keep the Teams Performance toolbar free of injected discovery badges.
+      if(page==="teams"&&/performance/i.test(String(update.feature||"")))return;
       let target=null;
       try{target=document.querySelector(update.target)}catch(_){}
       if(!target||!target.getClientRects().length)return;
