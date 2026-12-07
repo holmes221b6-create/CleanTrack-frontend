@@ -222,7 +222,7 @@
     let networkLastTime = 0;
     const networkReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function resizeEnterpriseNetwork() {
-      const bounds = screen.getBoundingClientRect();
+      const bounds = pageContent.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       networkWidth = Math.max(1, bounds.width);
       networkHeight = Math.max(1, bounds.height);
@@ -268,7 +268,7 @@
       if (!networkReducedMotion) networkFrame=requestAnimationFrame(animateEnterpriseNetwork);
     }
     const networkObserver = new ResizeObserver(resizeEnterpriseNetwork);
-    networkObserver.observe(screen);
+    networkObserver.observe(pageContent);
     screen._cleanupEnterpriseNetwork = function(){
       if(networkFrame)cancelAnimationFrame(networkFrame);
       networkObserver.disconnect();
@@ -362,14 +362,14 @@
     });
 
     utilities.append(guideUtility, settingsUtility);
-    screen.append(networkCanvas, list);
+    screen.append(list);
     requestAnimationFrame(resizeEnterpriseNetwork);
     if (!networkReducedMotion) networkFrame = requestAnimationFrame(animateEnterpriseNetwork);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
     screen.style.setProperty("--ct-launcher-rows", String(Math.ceil(list.children.length / 2)));
     // Keep utility controls inside the workspace launcher. They must never
     // be portalled to document.body, where they float over login and splash UI.
-    pageContent.replaceChildren(screen);
+    pageContent.replaceChildren(screen, networkCanvas);
     // Mount the utility dock directly on the workspace root so it cannot be
     // clipped or covered by page-content stacking/overflow rules.
     workspaceElement.appendChild(utilities);
