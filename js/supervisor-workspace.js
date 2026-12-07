@@ -100,6 +100,24 @@
     }).sort((a,b)=>due(a)-due(b));
     const assignedWork = operations.filter(o => o.assigned_to_id || o.assigned_to_name);
     const completion = metrics.completion_rate == null ? "—" : metrics.completion_rate + "%";
+    const workloadItems = [
+      { label: "Pending", value: Number(metrics.pending || 0), key: "pending" },
+      { label: "In progress", value: Number(metrics.in_progress || 0), key: "progress" },
+      { label: "Submitted", value: Number(metrics.submitted || 0), key: "submitted" },
+      { label: "Completed", value: Number(metrics.completed || 0), key: "completed" }
+    ];
+    const workloadTotal = workloadItems.reduce((sum, item) => sum + Math.max(0, item.value), 0);
+    const workloadSegments = workloadItems.map(item => {
+      const share = workloadTotal > 0 ? Math.max(0, item.value) / workloadTotal * 100 : 0;
+      return '<span class="mw-workload-segment is-' + item.key + '" style="width:' + share.toFixed(2) + '%" title="' +
+        esc(item.label + ': ' + item.value) + '"></span>';
+    }).join("");
+    const workloadLegend = workloadItems.map(item =>
+      '<div class="mw-workload-item"><span class="mw-workload-label"><i class="mw-workload-dot is-' + item.key + '"></i>' +
+      esc(item.label) + '</span><strong>' + item.value + '</strong></div>'
+    ).join("");
+    const overdueCount = Number(metrics.overdue || 0);
+    const completionWidth = metrics.completion_rate == null ? 0 : Math.max(0, Math.min(100, Number(metrics.completion_rate) || 0));
     const priorityLabel = value => {
       const p=String(value||"Normal").toLowerCase();
       return p.charAt(0).toUpperCase()+p.slice(1);
@@ -145,11 +163,14 @@
         '<div class="mw-main-grid mw-primary-grid">'+
           card("Team Pulse",'<div class="mw-pulse-summary"><strong>'+members.length+'</strong><span>active staff in your assigned team</span></div>'+
             '<div class="mw-member-list">'+memberRows+'</div><p class="mw-footnote">Workload is calculated from open operations assigned to each staff member. Attendance and shift availability are not recorded yet.</p>',"mw-pulse")+
-          card("Workload",'<div class="mw-workload-rows"><div><span>Pending</span><strong>'+metrics.pending+'</strong></div>'+
-            '<div><span>In progress</span><strong>'+metrics.in_progress+'</strong></div><div><span>Submitted</span><strong>'+metrics.submitted+'</strong></div>'+
-            '<div><span>Completed</span><strong>'+metrics.completed+'</strong></div><div><span>Overdue</span><strong class="mw-danger-text">'+metrics.overdue+'</strong></div></div>'+
-            '<div class="mw-completion-summary"><div><span>Completion rate</span><strong>'+completion+'</strong></div>'+
-            '<div class="mw-progress-track"><span style="width:'+(metrics.completion_rate==null?0:Math.max(0,Math.min(100,metrics.completion_rate)))+'%"></span></div></div>',"mw-workload")+
+          card("Workload Analytics",'<div class="mw-workload-analytics">'+
+            '<div class="mw-workload-chart-area"><div class="mw-workload-stacked" role="img" aria-label="Workload distribution: '+workloadItems.map(item=>esc(item.label)+' '+item.value).join(', ')+'">'+
+              (workloadTotal ? workloadSegments : '<span class="mw-workload-no-data"></span>')+'</div>'+
+              '<div class="mw-workload-legend">'+workloadLegend+'</div>'+
+              '<div class="mw-workload-overdue"><span class="mw-workload-warning-dot"></span><span>Overdue</span><strong>'+overdueCount+'</strong><small>Needs attention</small></div></div>'+
+            '<aside class="mw-workload-completion"><span class="mw-workload-completion-label">Completion rate</span><strong>'+completion+'</strong>'+
+              '<div class="mw-workload-completion-track"><span style="width:'+completionWidth+'%"></span></div>'+
+              '<small>'+Number(metrics.completed||0)+' of '+Number(metrics.total_operations||0)+' operations completed</small></aside></div>',"mw-workload")+
         '</div>'+
         '<div class="mw-main-grid mw-focus-grid">'+
           card("Today's Priorities",priorities.length?'<div class="mw-focus-list">'+priorities.slice(0,5).map(o=>shortRow(o,isOverdue(o)?"Overdue":priorityLabel(o.priority))).join("")+'</div>'+
