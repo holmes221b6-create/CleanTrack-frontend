@@ -525,3 +525,30 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 .mw-stat:after{display:none!important;content:none!important}
 .mw-stat-alert{border-color:var(--border,#30303d)!important}
 .mw-stat-alert strong{color:var(--text-primary,#eee)!important}
+
+
+/* Workload Analytics: plain vertical text rows; no chart, badges, gauges or coloured fills. */
+#workspace-view .mw-workload-analytics,
+#workspace-view .mw-workload-chart-area,
+#workspace-view .mw-workload-completion{display:block!important}
+#workspace-view .mw-workload-text-list{display:flex;flex-direction:column;gap:0}
+#workspace-view .mw-workload-text-list>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--border,#30303d);font-size:11px}
+#workspace-view .mw-workload-text-list>div span{color:var(--text-secondary,#aaa)}
+#workspace-view .mw-workload-text-list>div strong{font-size:13px;font-weight:650;color:var(--text-primary,#eee)}
+#workspace-view .mw-workload-text-list .mw-workload-text-completion{margin-top:3px;border-bottom:0}
+#workspace-view .mw-workload-text-list .mw-workload-text-completion strong{font-size:15px}
+#workspace-view .mw-workload-text-note{display:block;padding-top:2px;color:var(--text-secondary,#888);font-size:9px}
+
+/* Top summary cards use the page surface itself: no tinted inset, gradient or glow. */
+#workspace-view .mw-stat,
+#workspace-view .mw-stat-alert{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:1px solid var(--border,#30303d)!important;
+  box-shadow:none!important;
+}
+#workspace-view .mw-stat:before,
+#workspace-view .mw-stat:after{display:none!important;content:none!important}
+#workspace-view .mw-stat-alert,
+#workspace-view .mw-stat-alert strong{color:var(--text-primary,#eee)!important}
