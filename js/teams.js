@@ -263,26 +263,39 @@ async function renderSupervisorTeams(container){
   }
   brandmark.setAttribute("aria-label",value?"Your Personnel profile picture":"Default profile picture");
  };
- const applyPersonnelProfile=profile=>{
-  const latest=profile?.user||profile||{};
-  if(Object.prototype.hasOwnProperty.call(latest,"personnel_avatar_url")){
-   user.personnel_avatar_url=latest.personnel_avatar_url||"";
-   setBrandAvatar(user.personnel_avatar_url);
-  }
+ const readPersonnelPhoto=payload=>{
+  const candidates=[
+   payload?.user?.personnel_avatar_url,
+   payload?.data?.user?.personnel_avatar_url,
+   payload?.data?.personnel_avatar_url,
+   payload?.personnel_avatar_url,
+   payload?.user?.personnelAvatarUrl,
+   payload?.personnelAvatarUrl
+  ];
+  return candidates.find(value=>typeof value==="string"&&value.trim())||"";
  };
+ const applyPersonnelProfile=payload=>{
+  const src=readPersonnelPhoto(payload);
+  if(src){user.personnel_avatar_url=src;setBrandAvatar(src);return true;}
+  return false;
+ };
+ // Start with the current signed-in profile, then replace it with the persisted
+ // Personnel-specific photo returned by the authenticated profile endpoint.
+ applyPersonnelProfile({user});
  setBrandAvatar(user?.personnel_avatar_url||"");
  brand.append(brandmark,el("strong","","MECHNAR"),el("span","ct-team-fullscreen-divider","/"),el("span","","Teams"));
  const syncPersonnelAvatar=event=>{
   if(event.detail?.userId!=null&&user?.id!=null&&String(event.detail.userId)!==String(user.id))return;
-  const src=event.detail?.avatarUrl||"";
+  const src=event.detail?.avatarUrl??event.detail?.personnel_avatar_url??event.detail?.personnelAvatarUrl??"";
   user.personnel_avatar_url=src;
   setBrandAvatar(src);
   if(event.detail?.name){user.name=event.detail.name;who.textContent=event.detail.name;}
  };
  document.addEventListener("cleantrack:personnel-profile-updated",syncPersonnelAvatar);
- // Use the same authenticated profile endpoint as Personnel, and apply only
- // the Personnel-specific picture field (not the separate account avatar).
+ // Bypass API.get's short-lived cache. Also handle the response wrappers used
+ // by both the auth endpoint and the Personnel profile editor.
  API.request("auth/me",{method:"GET",cache:"no-store"}).then(applyPersonnelProfile).catch(()=>{});
+
 
  const topActions=el("div","ct-team-fullscreen-topactions");
  const who=el("span","ct-team-fullscreen-user",user?.name||user?.email||"Supervisor");
