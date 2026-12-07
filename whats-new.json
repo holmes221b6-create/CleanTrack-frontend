@@ -55,9 +55,10 @@
       "roles": [
         "Supervisor"
       ],
-      "feature": "Team Performance date controls",
+      "feature": "Team Performance date range",
       "target": ".ct-team-performance-refresh-row",
-      "description": "The Team Performance refresh action now sits beneath the From and To date controls, keeping the reporting period together and giving the refresh action its own aligned row."
+      "description": "Choose a From and To date to define the reporting period, then select Refresh Performance to reload the team metrics and weekly delivery trends for that range.",
+      "guideTarget": ".ct-team-performance-controls"
     }
   ]
 }
