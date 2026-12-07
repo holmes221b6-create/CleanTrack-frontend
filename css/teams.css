@@ -1622,3 +1622,49 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
     min-height:0!important;
   }
 }
+
+
+/* Individual contribution opens as a dedicated, independently scrollable panel. */
+.ct-team-contribution-overlay[hidden]{display:none!important}
+.ct-team-contribution-overlay{
+ position:fixed;inset:0;z-index:2147483647;
+ display:flex;align-items:center;justify-content:center;
+ padding:24px;box-sizing:border-box;background:rgba(3,5,12,.76);
+ backdrop-filter:blur(5px);
+}
+.ct-team-contribution-panel{
+ display:flex;flex-direction:column;width:min(1120px,100%);
+ max-height:min(88dvh,900px);min-height:0;overflow:hidden;
+ border:1px solid #393346;border-radius:14px;
+ background:#101019;color:#eeeaf7;
+ box-shadow:0 24px 80px rgba(0,0,0,.5);
+}
+.ct-team-contribution-head{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:16px 20px;border-bottom:1px solid #302b3a;
+ font-size:16px;font-weight:700;flex:0 0 auto;
+}
+.ct-team-contribution-close{
+ width:36px;height:36px;border:1px solid #393346;border-radius:8px;
+ background:#1b1924;color:#eeeaf7;font-size:24px;cursor:pointer;
+}
+.ct-team-contribution-body{
+ min-height:0;overflow:auto;padding:18px 20px 22px;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+.ct-team-contribution-body .ct-team-performance-people{margin:0}
+.ct-team-contribution-body .ct-team-performance-methodology{margin:14px 0 0}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row{
+ display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row .ct-team-btn{
+ min-width:0;
+}
+@media(max-width:680px){
+ .ct-team-contribution-overlay{padding:8px}
+ .ct-team-contribution-panel{max-height:94dvh}
+ .ct-team-contribution-head{padding:12px 14px}
+ .ct-team-contribution-body{padding:12px}
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row{justify-content:stretch}
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row .ct-team-btn{flex:1 1 100%}
+}
