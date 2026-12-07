@@ -2283,3 +2283,56 @@ body > .ct-page-launcher-utilities[hidden] {
 @media(prefers-reduced-motion:reduce){
  #workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-network{opacity:.75!important}
 }
+
+
+/* Page Navigation occupies the full viewport width.
+   The sidebar is hidden in launcher mode, but its 252px grid track was still
+   reserved by the workspace shell, shifting the launcher to the right. */
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main{
+  grid-column:1 / -1!important;
+  grid-row:1!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  transform:none!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode > .ct-workspace-main > #page-content,
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode #page-content{
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher{
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  flex:0 1 814px!important;
+  width:min(100%,814px)!important;
+  max-width:814px!important;
+  margin:0 auto!important;
+}
+#workspace-view .ct-workspace-shell.ct-page-launcher-mode .ct-page-launcher-list{
+  width:100%!important;
+  max-width:100%!important;
+  margin-inline:auto!important;
+}
