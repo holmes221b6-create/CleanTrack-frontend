@@ -253,35 +253,36 @@ async function renderSupervisorTeams(container){
   const value=typeof src==="string"?src.trim():"";
   brandmark.classList.toggle("has-personnel-photo",Boolean(value));
   brandmark.classList.toggle("is-default-avatar",!value);
-  brandmark.style.backgroundImage="";
   if(value){
    const photo=document.createElement("img");
    photo.alt="";
    photo.decoding="async";
-   photo.loading="eager";
    photo.src=value;
-   photo.onerror=()=>{photo.remove();brandmark.classList.remove("has-personnel-photo");brandmark.classList.add("is-default-avatar");};
+   photo.addEventListener("error",()=>{photo.remove();brandmark.classList.remove("has-personnel-photo");brandmark.classList.add("is-default-avatar");},{once:true});
    brandmark.append(photo);
   }
   brandmark.setAttribute("aria-label",value?"Your Personnel profile picture":"Default profile picture");
  };
+ const applyPersonnelProfile=profile=>{
+  const latest=profile?.user||profile||{};
+  if(Object.prototype.hasOwnProperty.call(latest,"personnel_avatar_url")){
+   user.personnel_avatar_url=latest.personnel_avatar_url||"";
+   setBrandAvatar(user.personnel_avatar_url);
+  }
+ };
  setBrandAvatar(user?.personnel_avatar_url||"");
  brand.append(brandmark,el("strong","","MECHNAR"),el("span","ct-team-fullscreen-divider","/"),el("span","","Teams"));
  const syncPersonnelAvatar=event=>{
-  const src=event.detail?.avatarUrl||"";
   if(event.detail?.userId!=null&&user?.id!=null&&String(event.detail.userId)!==String(user.id))return;
+  const src=event.detail?.avatarUrl||"";
+  user.personnel_avatar_url=src;
   setBrandAvatar(src);
   if(event.detail?.name){user.name=event.detail.name;who.textContent=event.detail.name;}
  };
  document.addEventListener("cleantrack:personnel-profile-updated",syncPersonnelAvatar);
- // Bypass the short-lived GET cache: always use the latest saved Personnel photo.
- API.request("auth/me",{method:"GET"}).then(profile=>{
-  if(profile?.user){
-   Object.assign(user,profile.user);
-   Object.assign(AUTH?.getCurrentUser?.()||{},profile.user);
-   setBrandAvatar(profile.user.personnel_avatar_url||"");
-  }
- }).catch(()=>{});
+ // Use the same authenticated profile endpoint as Personnel, and apply only
+ // the Personnel-specific picture field (not the separate account avatar).
+ API.get("auth/me").then(applyPersonnelProfile).catch(()=>API.request("auth/me",{method:"GET"}).then(applyPersonnelProfile).catch(()=>{}));
 
  const topActions=el("div","ct-team-fullscreen-topactions");
  const who=el("span","ct-team-fullscreen-user",user?.name||user?.email||"Supervisor");
