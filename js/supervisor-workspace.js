@@ -156,13 +156,8 @@
       '<div class="mw-shell">'+
         '<header class="mw-welcome"><div class="mw-welcome-copy"><div class="mw-eyebrow">MECHNAR · SUPERVISOR WORKSPACE</div>'+
           (showWorkspaceGreeting?'<h1>'+esc(greeting)+', '+esc(name)+'.</h1>':'')+'<p>'+esc(data.team.name)+' <span class="mw-header-separator">/</span> Team overview</p></div>'+
-          '<div class="mw-header-actions"><button type="button" class="mw-calendar-trigger" data-mw-calendar-trigger aria-expanded="false">▦ Scheduled Operations</button><div class="mw-updated">Live records <span>Updated '+esc(dateLabel(metrics.data_as_of,{hour:"2-digit",minute:"2-digit"}))+'</span></div></div></header>'+
-        '<section class="mw-stat-grid" aria-label="Team operations summary">'+
-          '<article class="mw-stat"><span>Total operations</span><strong>'+metrics.total_operations+'</strong></article>'+
-          '<article class="mw-stat"><span>In progress</span><strong>'+metrics.in_progress+'</strong></article>'+
-          '<article class="mw-stat"><span>Awaiting review</span><strong>'+metrics.submitted+'</strong></article>'+
-          '<article class="mw-stat"><span>Due in 24 hours</span><strong>'+Number(metrics.due_soon||0)+'</strong></article>'+
-          '<article class="mw-stat mw-stat-alert"><span>Overdue</span><strong>'+metrics.overdue+'</strong></article></section>'+
+          '<div class="mw-header-actions"><button type="button" class="mw-calendar-trigger" data-mw-calendar-trigger aria-expanded="false">▦ Scheduled Operations</button><button type="button" class="mw-summary-trigger" data-mw-summary-trigger aria-haspopup="dialog" aria-expanded="false">Operations Summary</button><div class="mw-updated">Live records <span>Updated '+esc(dateLabel(metrics.data_as_of,{hour:"2-digit",minute:"2-digit"}))+'</span></div></div></header>'+
+
         '<div class="mw-main-grid mw-primary-grid">'+
           card("Team Pulse",'<div class="mw-pulse-summary"><strong>'+members.length+'</strong><span>active staff in your assigned team</span></div>'+
             '<div class="mw-member-list">'+memberRows+'</div><p class="mw-footnote">Workload is calculated from open operations assigned to each staff member. Attendance and shift availability are not recorded yet.</p>',"mw-pulse")+
@@ -197,6 +192,7 @@
           '<button class="button button-secondary" data-mw-page="reviews">Review Queue</button><button class="button button-secondary" data-mw-page="personnel">Personnel</button>'+
           '<button class="button button-secondary" data-mw-page="team-channel">Team Channel</button></nav></div>';
     root.querySelectorAll("[data-mw-page]").forEach(btn=>btn.addEventListener("click",()=>nav?.setActivePage(btn.dataset.mwPage)));
+    setupOperationsSummary(root, metrics);
     setupScheduledOperations(root, operations);
     setupActivityHistory(root, activity);
 
@@ -204,6 +200,20 @@
   function renderActivityItem(a) {
     return '<div class="mw-activity"><span class="mw-activity-dot"></span><div><strong>'+esc(a.actor_name||"Member")+'</strong> <span>'+esc(activityVerb(a.action))+'</span><b>'+esc(a.operation_title||"Operation")+'</b><small>'+
       esc(a.actor_role||"Member")+' · '+esc(dateLabel(a.created_at,{month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"}))+'</small>'+(a.message?'<p class="mw-activity-message">'+esc(a.message)+'</p>':'')+'</div></div>';
+  }
+  function setupOperationsSummary(root, metrics) {
+    const trigger = root.querySelector("[data-mw-summary-trigger]");
+    if (!trigger) return;
+    document.querySelectorAll("body > .mw-summary-overlay").forEach(node => node.remove());
+    const items = [["Total operations", Number(metrics.total_operations || 0), ""], ["In progress", Number(metrics.in_progress || 0), ""], ["Awaiting review", Number(metrics.submitted || 0), ""], ["Due in 24 hours", Number(metrics.due_soon || 0), ""], ["Overdue", Number(metrics.overdue || 0), "is-alert"]];
+    const overlay = document.createElement("div"); overlay.className = "mw-summary-overlay"; overlay.hidden = true;
+    overlay.innerHTML = '<section class="mw-summary-dialog" role="dialog" aria-modal="true" aria-labelledby="mw-summary-title"><header class="mw-summary-head"><div><span class="mw-eyebrow">LIVE TEAM METRICS</span><h2 id="mw-summary-title">Operations Summary</h2><p>Current status across your assigned team.</p></div><button type="button" data-summary-close aria-label="Close operations summary">×</button></header><div class="mw-summary-grid">' + items.map(item => '<article class="mw-summary-card ' + item[2] + '"><span>' + esc(item[0]) + '</span><strong>' + item[1] + '</strong></article>').join("") + '</div></section>';
+    document.body.appendChild(overlay);
+    const close = () => { overlay.hidden = true; trigger.setAttribute("aria-expanded", "false"); trigger.focus(); };
+    trigger.addEventListener("click", () => { overlay.hidden = false; trigger.setAttribute("aria-expanded", "true"); overlay.querySelector("[data-summary-close]")?.focus(); });
+    overlay.querySelector("[data-summary-close]").addEventListener("click", close);
+    overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
+    overlay.querySelector(".mw-summary-dialog").addEventListener("keydown", event => { if (event.key === "Escape") { event.stopPropagation(); close(); } });
   }
   function setupActivityHistory(root, activity) {
     const trigger=root.querySelector("[data-mw-activity-history]");
