@@ -231,18 +231,9 @@ async function download(id,format){
 }
 
 async function renderSupervisorTeams(container){
- // The authenticated user is already available when the route is opened.
- // Do not block the Teams workspace on a second auth/me request.
+ // Render immediately from the current auth snapshot; refresh the persisted
+ // Personnel photo asynchronously so a slow profile request cannot delay Teams.
  const user={...(AUTH?.getCurrentUser?.()||{})};
- // Refresh the persisted Personnel profile before painting the Teams brand avatar.
- // The auth bootstrap object can be older than the latest profile edit.
- try{
-  const profile=await API.get("auth/me");
-  if(profile?.user){
-   Object.assign(user,profile.user);
-   Object.assign(AUTH?.getCurrentUser?.()||{},profile.user);
-  }
- }catch(_){}
  const shell=el("section","ct-team-fullscreen-shell");
  shell.setAttribute("role","region");shell.setAttribute("aria-label","Teams workspace");
  const topbar=el("header","ct-team-fullscreen-topbar");
@@ -257,13 +248,40 @@ async function renderSupervisorTeams(container){
  sidebarToggle.setAttribute("aria-label","Hide Teams navigation");
  sidebarToggle.setAttribute("aria-expanded","true");
  sidebarToggle.title="Hide navigation";
- const defaultAvatar="assets/mechnar-default-avatar.svg";
- const setBrandAvatar=src=>{brandmark.textContent="";brandmark.style.backgroundImage="url('"+String(src||defaultAvatar).replace(/['()\\]/g,"")+"')";brandmark.style.backgroundSize="cover";brandmark.style.backgroundPosition="center";brandmark.style.backgroundRepeat="no-repeat";brandmark.style.borderRadius="50%";brandmark.classList.toggle("has-personnel-photo",Boolean(src));brandmark.classList.toggle("is-default-avatar",!src);};
+ const setBrandAvatar=src=>{
+  brandmark.replaceChildren();
+  const value=typeof src==="string"?src.trim():"";
+  brandmark.classList.toggle("has-personnel-photo",Boolean(value));
+  brandmark.classList.toggle("is-default-avatar",!value);
+  brandmark.style.backgroundImage="";
+  if(value){
+   const photo=document.createElement("img");
+   photo.alt="";
+   photo.decoding="async";
+   photo.loading="eager";
+   photo.src=value;
+   photo.onerror=()=>{photo.remove();brandmark.classList.remove("has-personnel-photo");brandmark.classList.add("is-default-avatar");};
+   brandmark.append(photo);
+  }
+  brandmark.setAttribute("aria-label",value?"Your Personnel profile picture":"Default profile picture");
+ };
  setBrandAvatar(user?.personnel_avatar_url||"");
- brandmark.setAttribute("aria-label",user?.personnel_avatar_url?"Your Personnel profile picture":"Default profile picture");
  brand.append(brandmark,el("strong","","MECHNAR"),el("span","ct-team-fullscreen-divider","/"),el("span","","Teams"));
- const syncPersonnelAvatar=event=>{if(String(event.detail?.userId)!==String(user?.id))return;const src=event.detail?.avatarUrl||"";setBrandAvatar(src);brandmark.setAttribute("aria-label",src?"Your Personnel profile picture":"Default profile picture");};
+ const syncPersonnelAvatar=event=>{
+  const src=event.detail?.avatarUrl||"";
+  if(event.detail?.userId!=null&&user?.id!=null&&String(event.detail.userId)!==String(user.id))return;
+  setBrandAvatar(src);
+  if(event.detail?.name){user.name=event.detail.name;who.textContent=event.detail.name;}
+ };
  document.addEventListener("cleantrack:personnel-profile-updated",syncPersonnelAvatar);
+ // Bypass the short-lived GET cache: always use the latest saved Personnel photo.
+ API.request("auth/me",{method:"GET"}).then(profile=>{
+  if(profile?.user){
+   Object.assign(user,profile.user);
+   Object.assign(AUTH?.getCurrentUser?.()||{},profile.user);
+   setBrandAvatar(profile.user.personnel_avatar_url||"");
+  }
+ }).catch(()=>{});
 
  const topActions=el("div","ct-team-fullscreen-topactions");
  const who=el("span","ct-team-fullscreen-user",user?.name||user?.email||"Supervisor");
