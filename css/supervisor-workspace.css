@@ -558,3 +558,18 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 #workspace-view .mw-welcome-copy > .mw-eyebrow {
   color:#ffffff!important;
 }
+
+/* Operations Summary modal: isolated from the workspace layout so closing it restores page interaction. */
+.mw-summary-overlay[hidden]{display:none!important}
+.mw-summary-overlay{position:fixed;inset:0;z-index:16000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:rgba(5,5,10,.72);backdrop-filter:blur(5px)}
+.mw-summary-dialog{width:min(760px,calc(100vw - 40px));max-height:calc(100vh - 48px);overflow:auto;border:1px solid var(--border,#393946);border-radius:16px;background:var(--surface,#15151d);color:var(--text-primary,#eee);box-shadow:0 24px 80px rgba(0,0,0,.38)}
+.mw-summary-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:24px 26px 18px;border-bottom:1px solid var(--border,#393946)}
+.mw-summary-head h2{margin:6px 0;font-size:21px;letter-spacing:-.025em}.mw-summary-head p{margin:0;color:var(--text-secondary,#999);font-size:12px}
+.mw-summary-head>button{width:34px;height:34px;flex:none;border:1px solid var(--border,#393946);border-radius:9px;background:transparent;color:var(--text-primary,#eee);font-size:22px;cursor:pointer}
+.mw-summary-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:22px 26px 26px}
+.mw-summary-card{display:flex;min-height:112px;flex-direction:column;justify-content:space-between;gap:14px;padding:15px 13px;border:1px solid var(--border,#393946);border-radius:11px;background:transparent}
+.mw-summary-card span{color:var(--text-secondary,#aaa);font-size:10px;line-height:1.4}.mw-summary-card strong{font-size:30px;line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--text-primary,#eee)}
+.mw-summary-trigger{min-height:35px;padding:8px 13px;border:1px solid var(--border,#393946);border-radius:8px;background:transparent;color:var(--text-primary,#eee);font:inherit;font-size:11px;cursor:pointer}
+.mw-summary-trigger:hover{border-color:color-mix(in srgb,var(--border,#393946) 55%,#a58acb);background:rgba(255,255,255,.025)}
+@media(max-width:760px){.mw-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}.mw-summary-head{padding:18px 16px}.mw-summary-card{min-height:90px}}
+@media(max-width:420px){.mw-summary-grid{grid-template-columns:1fr 1fr;gap:8px}.mw-summary-card strong{font-size:26px}}
