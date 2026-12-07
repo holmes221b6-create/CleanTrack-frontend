@@ -1400,3 +1400,36 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
 .ct-team-location-detail-body{overflow:auto;min-height:0}
 .ct-team-location-detail-body>.ct-team-sites-detail{display:block;width:100%;max-width:none}
 .ct-team-location-detail-launcher{margin-top:16px}
+
+
+/* Keep the selected-location dialog fully visible and independently scrollable. */
+.ct-team-location-detail-overlay{
+ position:fixed;inset:0;z-index:2147482500;
+ display:flex;align-items:center;justify-content:center;
+ padding:clamp(10px,2.5vh,24px) clamp(10px,2vw,24px);
+ overflow:hidden;box-sizing:border-box;
+}
+.ct-team-location-detail-panel{
+ display:flex;flex-direction:column;
+ width:min(920px,calc(100vw - 36px));
+ height:min(86vh,900px);max-height:calc(100dvh - 32px);
+ min-height:0;overflow:hidden;box-sizing:border-box;
+}
+.ct-team-location-detail-panel>.ct-team-history-panel-head{
+ flex:0 0 auto;position:sticky;top:0;z-index:2;
+}
+.ct-team-location-detail-body{
+ flex:1 1 auto;min-height:0;max-height:none;
+ overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;
+ scrollbar-gutter:stable;
+}
+.ct-team-location-detail-body>.ct-team-sites-detail{
+ display:block;width:100%;max-width:none;min-width:0;
+ box-sizing:border-box;
+}
+@media(max-width:620px){
+ .ct-team-location-detail-overlay{padding:8px}
+ .ct-team-location-detail-panel{width:100%;height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
+ .ct-team-location-detail-body{padding:12px}
+}
