@@ -1800,3 +1800,56 @@ html[data-theme="light"] .ct-op-maintenance-head{background:#fff!important}
   outline:2px solid #9ba1a8!important;
   outline-offset:2px!important;
 }
+
+
+/* Supervisor Operations — charcoal styling continues through the opened queue panel,
+   not only the queue selector above it. Keep typography softly muted rather than pure white. */
+body .ct-op-queue-modal .ct-op-queue-modal-panel{
+  background:#242629!important;
+  color:#c5c7ca!important;
+  border-color:#3b3e42!important;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-head,
+body .ct-op-queue-modal .ct-op-queue-modal-body{
+  background:#242629!important;
+  color:#c5c7ca!important;
+  border-color:#3b3e42!important;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-head h1,
+body .ct-op-queue-modal .ct-op-queue-modal-head h2,
+body .ct-op-queue-modal .ct-op-queue-modal-head h3{
+  color:#d0d2d4!important;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-eyebrow{
+  color:#a6a8ab!important;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-card,
+body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-directory>.ct-op-card,
+body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-form-panel{
+  background:#2b2e32!important;
+  color:#c5c7ca!important;
+  border-color:#414449!important;
+  box-shadow:none!important;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-panel :is(p,span,label,strong,b,small,div,td){
+  color:#c5c7ca;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-panel :is(.ct-op-card-head p,.ct-op-field>span,.ct-op-list-toolbar p,.ct-op-empty,.ct-op-muted){
+  color:#a6a8ab!important;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-panel :is(.ct-op-table-head,th){
+  color:#a6a8ab!important;
+  border-color:#414449!important;
+  background:#292c30!important;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-row{
+  color:#c5c7ca!important;
+  border-color:#414449!important;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-button:not(.ct-op-button-primary){
+  color:#c5c7ca!important;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-close{
+  color:#b8bbbf!important;
+  border-color:#414449!important;
+}
