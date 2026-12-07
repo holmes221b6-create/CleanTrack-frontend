@@ -163,14 +163,14 @@
         '<div class="mw-main-grid mw-primary-grid">'+
           card("Team Pulse",'<div class="mw-pulse-summary"><strong>'+members.length+'</strong><span>active staff in your assigned team</span></div>'+
             '<div class="mw-member-list">'+memberRows+'</div><p class="mw-footnote">Workload is calculated from open operations assigned to each staff member. Attendance and shift availability are not recorded yet.</p>',"mw-pulse")+
-          card("Workload Analytics",'<div class="mw-workload-analytics">'+
-            '<div class="mw-workload-chart-area"><div class="mw-workload-stacked" role="img" aria-label="Workload distribution: '+workloadItems.map(item=>esc(item.label)+' '+item.value).join(', ')+'">'+
-              (workloadTotal ? workloadSegments : '<span class="mw-workload-no-data"></span>')+'</div>'+
-              '<div class="mw-workload-legend">'+workloadLegend+'</div>'+
-              '<div class="mw-workload-overdue"><span class="mw-workload-warning-dot"></span><span>Overdue</span><strong>'+overdueCount+'</strong><small>Needs attention</small></div></div>'+
-            '<aside class="mw-workload-completion"><span class="mw-workload-completion-label">Completion rate</span><strong>'+completion+'</strong>'+
-              '<div class="mw-workload-completion-track"><span style="width:'+completionWidth+'%"></span></div>'+
-              '<small>'+Number(metrics.completed||0)+' of '+Number(metrics.total_operations||0)+' operations completed</small></aside></div>',"mw-workload")+
+          card("Workload Analytics",'<div class="mw-workload-text-list">'+
+            '<div><span>Pending</span><strong>'+Number(metrics.pending||0)+'</strong></div>'+
+            '<div><span>In progress</span><strong>'+Number(metrics.in_progress||0)+'</strong></div>'+
+            '<div><span>Submitted</span><strong>'+Number(metrics.submitted||0)+'</strong></div>'+
+            '<div><span>Completed</span><strong>'+Number(metrics.completed||0)+'</strong></div>'+
+            '<div><span>Overdue</span><strong>'+overdueCount+'</strong></div>'+
+            '<div class="mw-workload-text-completion"><span>Completion rate</span><strong>'+completion+'</strong></div>'+
+            '<small class="mw-workload-text-note">'+Number(metrics.completed||0)+' of '+Number(metrics.total_operations||0)+' operations completed</small></div>',"mw-workload")
         '</div>'+
         '<div class="mw-main-grid mw-focus-grid">'+
           card("Today's Priorities",priorities.length?'<div class="mw-focus-list">'+priorities.slice(0,5).map(o=>shortRow(o,isOverdue(o)?"Overdue":priorityLabel(o.priority))).join("")+'</div>'+
