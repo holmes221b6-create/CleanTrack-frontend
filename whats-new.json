@@ -9,13 +9,6 @@
       "description": "The Profile Visibility Preference is now a themed ON/OFF switch. Turn it on to prefer visibility limited to authorized members of your organization, or turn it off to disable that preference. This is an account preference only; server-enforced role and organization permissions always take priority."
     },
     {
-      "id": "teams-native-team-performance-2026-11-v1",
-      "page": "teams",
-      "feature": "Team Performance Overview",
-      "description": "The Teams workspace now has a native performance overview with operational totals, completion and punctuality rates, workload-aware team scoring, weekly trends and individual team rankings.",
-      "target": ".ct-team-performance-content"
-    },
-    {
       "id": "inventory-separated-workspace-panels-2026-11-v1",
       "page": "inventory",
       "feature": "Dedicated Inventory panels",
@@ -48,17 +41,6 @@
       "feature": "Locations & Zones workspace",
       "target": ".ct-team-sites-create-panel",
       "description": "The Supervisor Teams page now places the zone creation workspace across the full width, followed by a full-width assigned-location directory. Create zones, inspect details, review assigned personnel and follow linked operations."
-    },
-    {
-      "id": "teams-performance-refresh-layout-discovery-v2-20261127",
-      "page": "teams",
-      "roles": [
-        "Supervisor"
-      ],
-      "feature": "Team Performance date range",
-      "target": ".ct-team-performance-refresh-row",
-      "description": "Choose a From and To date to define the reporting period, then select Refresh Performance to reload the team metrics and weekly delivery trends for that range.",
-      "guideTarget": ".ct-team-performance-controls"
     }
   ]
 }
