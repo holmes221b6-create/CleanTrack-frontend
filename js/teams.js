@@ -670,7 +670,26 @@ async function renderSupervisorTeams(container){
    const onKey=event=>{if(event.key==="Escape")dismiss()};
    document.addEventListener("keydown",onKey);shell.append(overlay);close.focus();
   }
-  siteLayout.append(createLauncher,siteDirectory,siteDetail);areas.append(siteLayout);locationsPage.append(areas);
+  const locationDetailLauncher=el("section","ct-team-sites-create-launcher ct-team-location-detail-launcher");
+  locationDetailLauncher.append(el("div","ct-team-sites-create-launcher-copy"),button("⌖  View selected location","ct-team-btn ct-team-btn--primary ct-team-open-location-detail",openLocationDetail));
+  locationDetailLauncher.querySelector(".ct-team-sites-create-launcher-copy").append(el("h3","","Selected location"),el("p","ct-team-muted","Inspect the selected location, its zones and linked operations in a separate panel."));
+  function openLocationDetail(){
+    const site=assignedLocations.find(x=>String(x.id)===String(activeLocationId));
+    if(!site)return;
+    const overlay=el("div","ct-team-history-overlay ct-team-location-detail-overlay");
+    const panel=el("section","ct-team-history-panel ct-team-location-detail-panel");
+    panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-label","Selected location details");
+    const head=el("header","ct-team-history-panel-head"),title=el("div","");
+    title.append(el("p","ct-team-eyebrow","LOCATIONS & ZONES"),el("h2","","Selected location"),el("p","ct-team-muted","Location details, configured zones and linked operations."));
+    const close=button("×","ct-team-fullscreen-close",dismiss);close.setAttribute("aria-label","Close location details");
+    head.append(title,close);const body=el("div","ct-team-history-panel-body ct-team-location-detail-body");
+    body.append(siteDetail);panel.append(head,body);overlay.append(panel);
+    overlay.addEventListener("click",event=>{if(event.target===overlay)dismiss()});
+    function dismiss(){overlay.remove();document.removeEventListener("keydown",onKey);siteDetail.remove();}
+    const onKey=event=>{if(event.key==="Escape")dismiss()};
+    document.addEventListener("keydown",onKey);shell.append(overlay);close.focus();
+  }
+  siteLayout.append(createLauncher,siteDirectory,locationDetailLauncher);areas.append(siteLayout);locationsPage.append(areas);
   const assignedLocations=(data.locations||[]).slice().sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
   const assignedZones=(data.zones||[]).slice().sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
   let activeLocationId=assignedLocations[0]?.id??null;
@@ -734,7 +753,7 @@ async function renderSupervisorTeams(container){
     [["Zones",zonesHere.length],["Operations",opsHere.length],["Open",opsHere.filter(x=>!["completed","complete","approved","done","closed","cancelled","canceled"].includes(String(x.status||"").toLowerCase())).length]].forEach(([label,value])=>{const item=el("div","ct-team-sites-detail-stat");item.append(el("strong","",String(value)),el("span","",label));stats.append(item)});
     siteDetail.append(stats);
     const actions=el("div","ct-team-sites-actions");
-    const useThisSite=button("Use this location for zone creation","ct-team-btn ct-team-btn--quiet",()=>{createLocation.value=String(site.id);createName.focus();createPanel.scrollIntoView({behavior:"smooth",block:"center"});});actions.append(useThisSite);
+    const useThisSite=button("Use this location for zone creation","ct-team-btn ct-team-btn--quiet",()=>{createLocation.value=String(site.id);openZoneConfiguration();createName.focus();});actions.append(useThisSite);
     if(site.latitude!=null&&site.longitude!=null){const mapLink=el("a","ct-team-btn","Open map ↗");mapLink.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(site.latitude+","+site.longitude);mapLink.target="_blank";mapLink.rel="noopener noreferrer";actions.append(mapLink)}
     siteDetail.append(actions);
     const zoneHead=el("div","ct-team-sites-section-head");zoneHead.append(el("h4","","Zones at this location"),el("span","ct-team-muted",zonesHere.length+" areas"));siteDetail.append(zoneHead);
