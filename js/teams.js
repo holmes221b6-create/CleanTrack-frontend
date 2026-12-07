@@ -643,7 +643,24 @@ async function renderSupervisorTeams(container){
   const siteSearch=el("input","ct-team-sites-search");siteSearch.type="search";siteSearch.placeholder="Search your locations…";siteSearch.setAttribute("aria-label","Search assigned locations");siteDirectory.append(siteSearch);
   const siteList=el("div","ct-team-sites-list");siteDirectory.append(siteList);
   const siteDetail=el("section","ct-team-sites-detail");
-  siteLayout.append(createPanel,siteDirectory,siteDetail);areas.append(siteLayout);locationsPage.append(areas);
+  const createLauncher=el("section","ct-team-sites-create-launcher");
+  createLauncher.append(el("div","ct-team-sites-create-launcher-copy"),button("＋  Create operational zone","ct-team-btn ct-team-btn--primary ct-team-open-zone-config",openZoneConfiguration));
+  createLauncher.querySelector(".ct-team-sites-create-launcher-copy").append(el("h3","","Zone configuration"),el("p","ct-team-muted","Create a floor, block, department or controlled area within an assigned location."));
+  function openZoneConfiguration(){
+   const overlay=el("div","ct-team-history-overlay ct-team-zone-config-overlay");
+   const panel=el("section","ct-team-history-panel ct-team-zone-config-panel");
+   panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-label","Zone configuration");
+   const head=el("header","ct-team-history-panel-head"),title=el("div","");
+   title.append(el("p","ct-team-eyebrow","LOCATIONS & ZONES"),el("h2","","Zone configuration"),el("p","ct-team-muted","Create an operational zone inside one of your team's assigned locations."));
+   const close=button("×","ct-team-fullscreen-close",dismiss);close.setAttribute("aria-label","Close zone configuration");
+   head.append(title,close);const body=el("div","ct-team-history-panel-body ct-team-zone-config-body");
+   body.append(createPanel);panel.append(head,body);overlay.append(panel);
+   overlay.addEventListener("click",event=>{if(event.target===overlay)dismiss()});
+   function dismiss(){overlay.remove();document.removeEventListener("keydown",onKey);createLauncher.after(createPanel);}
+   const onKey=event=>{if(event.key==="Escape")dismiss()};
+   document.addEventListener("keydown",onKey);shell.append(overlay);close.focus();
+  }
+  siteLayout.append(createLauncher,siteDirectory,siteDetail);areas.append(siteLayout);locationsPage.append(areas);
   const assignedLocations=(data.locations||[]).slice().sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
   const assignedZones=(data.zones||[]).slice().sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
   let activeLocationId=assignedLocations[0]?.id??null;
