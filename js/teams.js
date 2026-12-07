@@ -238,6 +238,16 @@ async function renderSupervisorTeams(container){
  shell.setAttribute("role","region");shell.setAttribute("aria-label","Teams workspace");
  const topbar=el("header","ct-team-fullscreen-topbar");
  const brand=el("div","ct-team-fullscreen-brand"),brandmark=el("span","ct-team-fullscreen-brandmark","");
+ const sidebarToggle=button("","ct-team-sidebar-presentation-toggle",()=>{
+  const collapsed=shell.classList.toggle("ct-team-sidebar-collapsed");
+  sidebarToggle.setAttribute("aria-expanded",String(!collapsed));
+  sidebarToggle.setAttribute("aria-label",collapsed?"Show Teams navigation":"Hide Teams navigation");
+  sidebarToggle.title=collapsed?"Show navigation":"Hide navigation";
+ });
+ sidebarToggle.innerHTML='<span class="ct-team-hamburger" aria-hidden="true"><i></i><i></i><i></i></span>';
+ sidebarToggle.setAttribute("aria-label","Hide Teams navigation");
+ sidebarToggle.setAttribute("aria-expanded","true");
+ sidebarToggle.title="Hide navigation";
  const defaultAvatar="assets/mechnar-default-avatar.svg";
  const setBrandAvatar=src=>{brandmark.textContent="";brandmark.style.backgroundImage="url('"+String(src||defaultAvatar).replace(/['()\\]/g,"")+"')";brandmark.style.backgroundSize="cover";brandmark.style.backgroundPosition="center";brandmark.style.backgroundRepeat="no-repeat";brandmark.style.borderRadius="50%";brandmark.classList.toggle("has-personnel-photo",Boolean(src));brandmark.classList.toggle("is-default-avatar",!src);};
  setBrandAvatar(user?.personnel_avatar_url||"");
@@ -252,7 +262,7 @@ async function renderSupervisorTeams(container){
  closeWorkspace.type="button";closeWorkspace.setAttribute("aria-label","Close Teams workspace");closeWorkspace.title="Close Teams workspace";
  const guideButton=button("Guide","ct-team-fullscreen-guide");
  window.MechnarPageGuide?.attach(guideButton,"teams");
- brand.append(closeWorkspace);topActions.append(who,guideButton);topbar.append(brand,topActions);
+ brand.prepend(sidebarToggle);brand.append(closeWorkspace);topActions.append(who,guideButton);topbar.append(brand,topActions);
  const sidebar=el("aside","ct-team-fullscreen-sidebar");sidebar.append(el("p","ct-team-fullscreen-side-label","TEAM SPACE"));
  const pageHost=el("main","ct-team-fullscreen-main");
  const pageHeading=el("header","ct-team-fullscreen-pagehead");
