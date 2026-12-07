@@ -573,3 +573,11 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 .mw-summary-trigger:hover{border-color:color-mix(in srgb,var(--border,#393946) 55%,#a58acb);background:rgba(255,255,255,.025)}
 @media(max-width:760px){.mw-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}.mw-summary-head{padding:18px 16px}.mw-summary-card{min-height:90px}}
 @media(max-width:420px){.mw-summary-grid{grid-template-columns:1fr 1fr;gap:8px}.mw-summary-card strong{font-size:26px}}
+
+/* KPI cards are available only inside the Operations Summary modal. Never render them in the default workspace. */
+#workspace-view .mw-stat,
+#workspace-view .mw-stat-alert,
+#workspace-view .mw-stat-card,
+#workspace-view .mw-stats-grid,
+#workspace-view .mw-stats-row,
+#workspace-view .mw-summary-stats:not(.mw-summary-grid){display:none!important}
