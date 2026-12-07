@@ -1679,3 +1679,7 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
 #page-content .ct-team-fullscreen-shell .ct-team-contribution-action-row .ct-team-btn{
  min-width:190px;
 }
+
+.ct-team-fullscreen-brandmark{overflow:hidden;flex:0 0 30px}
+.ct-team-fullscreen-brandmark>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.ct-team-fullscreen-brandmark.has-personnel-photo{border-radius:50%;background:none!important}
