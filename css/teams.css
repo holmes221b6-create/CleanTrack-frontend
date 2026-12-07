@@ -1668,3 +1668,14 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
  #page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row{justify-content:stretch}
  #page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row .ct-team-btn{flex:1 1 100%}
 }
+
+
+/* Place the Individual contribution action below the report, not in the date toolbar. */
+#page-content .ct-team-fullscreen-shell .ct-team-contribution-action-row{
+ display:flex;justify-content:flex-start;align-items:center;
+ margin:22px 0 8px;padding-top:16px;
+ border-top:1px solid rgba(150,140,170,.16);
+}
+#page-content .ct-team-fullscreen-shell .ct-team-contribution-action-row .ct-team-btn{
+ min-width:190px;
+}
