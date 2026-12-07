@@ -106,6 +106,7 @@
           headers,
           body,
           credentials: "include",
+          cache: options.cache || "default",
           signal: controller.signal
         }
       );
