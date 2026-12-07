@@ -67,6 +67,9 @@
     const activity = Array.isArray(data.activity) ? data.activity : [];
     const announcements = (Array.isArray(data.announcements) ? data.announcements : []).filter(a => a.status === "published");
     const norm = value => String(value || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+    const newestFirst = (a,b) => (dateValue(b.updated_at || b.created_at || b.published_at || b.due_at)?.getTime() || 0) - (dateValue(a.updated_at || a.created_at || a.published_at || a.due_at)?.getTime() || 0);
+    announcements.sort(newestFirst);
+    const recentActivity = activity.slice().sort(newestFirst).slice(0,3);
     const closed = new Set(["completed","approved","verified","cancelled","canceled"]);
     const now = new Date();
     const todayStart = startOfDay(now);
@@ -185,7 +188,7 @@
             '<button class="mw-link-button" data-mw-page="operations">View Operations →</button>':empty("No overdue, blocked or rejected operations."),"mw-attention")+
         '</div>'+
         '<div class="mw-main-grid mw-secondary-grid">'+
-          card("Recent Activity",(activity.length?'<div class="mw-activity-list">'+activity.slice(0,3).map(renderActivityItem).join("")+'</div>':
+          card("Recent Activity",(activity.length?'<div class="mw-activity-list">'+recentActivity.map(renderActivityItem).join("")+'</div>':
             empty("No operation activity has been recorded."))+
             '<button type="button" class="mw-link-button mw-activity-history-trigger" data-mw-activity-history>View activity history →</button>',"mw-activity-card")+
           card("Announcements & Alerts",announcementContent+(announcements.length?'<button class="mw-link-button" data-mw-page="team-channel">Open Team Channel →</button>':""),"mw-announcements")+
@@ -241,9 +244,9 @@
     const list=overlay.querySelector("[data-list]"),search=overlay.querySelector("[data-search]");
     function render(){
       const q=search.value.toLowerCase().trim(),rows=scheduled.filter(o=>!q||[o.title,o.location_name,o.zone_name,o.assigned_to_name,o.status,o.priority].join(" ").toLowerCase().includes(q));
-      overlay.querySelector("[data-summary]").textContent=rows.length+" scheduled operation"+(rows.length===1?"":"s")+" · Team scope";list.replaceChildren();
+      overlay.querySelector("[data-summary]").textContent=Math.min(rows.length,3)+" of "+rows.length+" matching scheduled operation"+(rows.length===1?"":"s")+" shown · Team scope";list.replaceChildren();
       if(!rows.length){const empty=document.createElement("p");empty.className="mw-calendar-empty";empty.textContent=scheduled.length?"No matching scheduled operations.":"No operations have a scheduled date yet.";list.appendChild(empty);return;}
-      rows.forEach(o=>{const item=document.createElement("article");item.className="mw-calendar-event";const title=document.createElement("strong");title.textContent=o.title||"Untitled operation";const meta=document.createElement("small"),dt=dateValue(o.due_at);const assigned=o.assigned_to_name?"Assigned to "+o.assigned_to_name:o.assigned_supervisor_name?"Supervisor: "+o.assigned_supervisor_name:"Unassigned";meta.textContent=[dt?dateLabel(dt,{dateStyle:"medium",timeStyle:"short"}):"Schedule not recorded",String(o.status||"Pending").replace(/_/g," "),o.priority||"Normal",assigned,o.location_name||"Location not assigned",o.zone_name||"Zone not assigned"].join(" · ");item.append(title,meta);list.appendChild(item);});
+      rows.slice(0,3).forEach(o=>{const item=document.createElement("article");item.className="mw-calendar-event";const title=document.createElement("strong");title.textContent=o.title||"Untitled operation";const meta=document.createElement("small"),dt=dateValue(o.due_at);const assigned=o.assigned_to_name?"Assigned to "+o.assigned_to_name:o.assigned_supervisor_name?"Supervisor: "+o.assigned_supervisor_name:"Unassigned";meta.textContent=[dt?dateLabel(dt,{dateStyle:"medium",timeStyle:"short"}):"Schedule not recorded",String(o.status||"Pending").replace(/_/g," "),o.priority||"Normal",assigned,o.location_name||"Location not assigned",o.zone_name||"Zone not assigned"].join(" · ");item.append(title,meta);list.appendChild(item);});
     }
     async function openCreate(){
       let options;const formOverlay=document.createElement("div");formOverlay.className="mw-scheduled-create-overlay";formOverlay.hidden=true;
