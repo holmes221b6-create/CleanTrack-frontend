@@ -113,7 +113,7 @@
     }
     const findTarget=()=>{
       try{
-        if(update.target){const exact=document.querySelector(update.target);if(exact&&exact.getClientRects().length)return exact;}
+        const guideSelector=update.guideTarget||update.target;if(guideSelector){const exact=document.querySelector(guideSelector);if(exact&&exact.getClientRects().length)return exact;}
         const wanted=String(update.feature||"").trim().toLowerCase();
         const candidates=Array.from(document.querySelectorAll("h1,h2,h3,h4,[role='tab'],button,.sr-panel-heading,.sr-directory-card,.sr-metric"));
         const exact=candidates.find(node=>node.getClientRects().length&&node.textContent.trim().toLowerCase()===wanted);
@@ -171,7 +171,7 @@
       trigger.dataset.updateId=update.id;
       trigger.textContent="New · Explore feature";
       trigger.setAttribute("aria-label","Explore "+update.feature);
-      trigger.addEventListener("click",()=>showUpdates(page,[update]));
+      trigger.addEventListener("click",async()=>{trigger.disabled=true;trigger.textContent="Opening…";const opened=await navigateToFeature(update);if(!opened){trigger.disabled=false;trigger.textContent="New · Explore feature";trigger.title="The feature guide could not find its target. Try again after the page finishes loading.";}});
       target.append(trigger);
     });
   }
