@@ -233,7 +233,16 @@ async function download(id,format){
 async function renderSupervisorTeams(container){
  // The authenticated user is already available when the route is opened.
  // Do not block the Teams workspace on a second auth/me request.
- const user=AUTH?.getCurrentUser?.()||{};
+ const user={...(AUTH?.getCurrentUser?.()||{})};
+ // Refresh the persisted Personnel profile before painting the Teams brand avatar.
+ // The auth bootstrap object can be older than the latest profile edit.
+ try{
+  const profile=await API.get("auth/me");
+  if(profile?.user){
+   Object.assign(user,profile.user);
+   Object.assign(AUTH?.getCurrentUser?.()||{},profile.user);
+  }
+ }catch(_){}
  const shell=el("section","ct-team-fullscreen-shell");
  shell.setAttribute("role","region");shell.setAttribute("aria-label","Teams workspace");
  const topbar=el("header","ct-team-fullscreen-topbar");
