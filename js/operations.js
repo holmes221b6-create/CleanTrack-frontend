@@ -768,8 +768,12 @@ function renderSupervisorCommandDeck(root){
   const g=opSvg("g",{class:"ct-op-orbit-channel"+(activeNode?" is-active":""),"data-orbit-channel":item[0],tabindex:"0",role:"button","aria-label":item[1]+(count===null?"":", "+count+" operations")});
   g.append(opSvg("circle",{cx:x,cy:y,r:activeNode?48:40,fill:activeNode?"#243a59":item.kind==="destination"?"#18243a":"#121d32",stroke:activeNode?"#a9c5ec":item.kind==="destination"?"#687b9d":"#4c6287","stroke-width":activeNode?"2.8":"1.6"}));
   g.append(opSvg("circle",{cx:x,cy:y,r:activeNode?55:46,fill:"none",stroke:activeNode?"#9fbde8":"#405575","stroke-width":"1",opacity:activeNode?".72":".38",class:"ct-op-orbit-node-halo"}));
-  g.append(opSvg("text",{x,y:y-3,"text-anchor":"middle",fill:"#edf3ff","font-size":item.kind==="queue"?"10":"9","font-weight":"700","letter-spacing":".7"},item[1].split(" ").map((word,i)=>word).join(" ")));
-  if(count!==null)g.append(opSvg("text",{x,y:y+15,"text-anchor":"middle",fill:activeNode?"#b9d2f4":"#93a4c2","font-size":"14","font-weight":"700"},String(count)));
+  const label=opSvg("text",{x,y:item.kind==="queue"?y-7:y-3,"text-anchor":"middle",fill:"#edf3ff","font-size":"9","font-weight":"700","letter-spacing":".35"});
+  const words=item[1].split(" ");
+  const lines=words.length>2?[words.slice(0,2).join(" "),words.slice(2).join(" ")]:[item[1]];
+  lines.forEach((line,lineIndex)=>label.appendChild(opSvg("tspan",{x,dy:lineIndex===0?0:11},line)));
+  g.appendChild(label);
+  if(count!==null)g.append(opSvg("text",{x,y:y+23,"text-anchor":"middle",fill:activeNode?"#b9d2f4":"#93a4c2","font-size":"14","font-weight":"700"},String(count)));
   const activate=()=>{
    if(item.kind==="queue"){setSupervisorQueue(root,item[0]);return;}
    if(item[0]==="calendar"){setView(root,"calendar");return;}
