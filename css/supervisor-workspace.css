@@ -769,3 +769,22 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
   .mw-node-review{left:13%}
   .mw-node-personnel{right:11%}
 }
+
+
+/* Place the four destinations at the four visual corners of the isometric hub. */
+.mw-node-operations{left:50%;top:2%;right:auto;bottom:auto;transform:translateX(-50%)}
+.mw-node-review{left:1%;right:auto;top:43%;bottom:auto;transform:none}
+.mw-node-personnel{right:1%;left:auto;top:43%;bottom:auto;transform:none}
+.mw-node-channel{left:50%;right:auto;top:auto;bottom:1%;transform:translateX(-50%)}
+@media(max-width:1050px){
+  .mw-node-operations{left:50%;top:2%;transform:translateX(-50%)}
+  .mw-node-review{left:0;top:43%}
+  .mw-node-personnel{right:0;top:43%}
+  .mw-node-channel{left:50%;bottom:1%;transform:translateX(-50%)}
+}
+@media(max-width:760px){
+  .mw-node-operations{left:50%;top:2%;transform:translateX(-50%)}
+  .mw-node-review{left:1%;top:43%}
+  .mw-node-personnel{right:1%;top:43%}
+  .mw-node-channel{left:50%;bottom:1%;transform:translateX(-50%)}
+}
