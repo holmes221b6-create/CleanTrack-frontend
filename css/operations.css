@@ -2368,3 +2368,67 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
 .ct-op-team-summary-metric.is-good strong{color:#75c9b2}
 .ct-op-team-summary-metric.is-warning strong{color:#e9b36e}
 @media(max-width:650px){.ct-op-team-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-op-team-summary-metric:last-child{grid-column:1/-1}}
+
+
+/* Supervisor operation detail: compact centred dialog with a balanced information layout. */
+.ct-op-supervisor-page .ct-op-detail-panel,
+body>.ct-op-detail-panel{
+ position:fixed!important;
+ left:50vw!important;top:50dvh!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ width:min(790px,calc(100vw - 56px))!important;
+ max-height:80dvh!important;height:auto!important;
+ overflow-y:auto!important;overflow-x:hidden!important;
+ box-sizing:border-box!important;
+ padding:14px!important;margin:0!important;
+ border-radius:13px!important;
+}
+body>.ct-op-detail-panel{z-index:2147483004!important}
+.ct-op-detail-panel .ct-op-detail-header{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+ align-items:center!important;gap:10px!important;padding:0 0 10px!important;margin-bottom:12px!important;
+}
+.ct-op-detail-panel .ct-op-detail-header h2{font-size:1.15rem!important;line-height:1.25!important;margin:3px 0 5px!important}
+.ct-op-detail-panel .ct-op-detail-header .ct-op-eyebrow{font-size:.58rem!important;letter-spacing:.12em!important;margin:0!important}
+.ct-op-detail-panel .ct-op-detail-header .ct-op-actions{display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;gap:5px!important}
+.ct-op-detail-panel .ct-op-detail-header .ct-op-button{min-height:29px!important;padding:5px 9px!important;font-size:.68rem!important}
+.ct-op-detail-panel .ct-op-detail-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;align-items:start!important;
+}
+.ct-op-detail-panel .ct-op-card{
+ min-width:0!important;padding:11px!important;border-radius:9px!important;
+}
+.ct-op-detail-panel .ct-op-card h2,
+.ct-op-detail-panel .ct-op-card h3{font-size:.88rem!important;margin:0 0 8px!important}
+.ct-op-detail-panel .ct-op-detail-data{display:grid!important;grid-template-columns:minmax(100px,.72fr) minmax(0,1.28fr)!important;gap:5px 9px!important;font-size:.72rem!important}
+.ct-op-detail-panel .ct-op-detail-data dt{font-size:.66rem!important;color:#9aa9c2!important}
+.ct-op-detail-panel .ct-op-detail-data dd{font-size:.72rem!important;overflow-wrap:anywhere!important;margin:0!important}
+.ct-op-detail-panel .ct-op-checklist{margin:5px 0!important;padding-left:18px!important;font-size:.72rem!important}
+.ct-op-detail-panel .ct-op-evidence-list{gap:6px!important}
+.ct-op-detail-panel .ct-op-evidence-upload{gap:7px!important}
+@media(max-width:760px){
+ .ct-op-detail-panel,body>.ct-op-detail-panel{width:calc(100vw - 20px)!important;max-height:88dvh!important;padding:11px!important}
+ .ct-op-detail-panel .ct-op-detail-grid{grid-template-columns:minmax(0,1fr)!important}
+ .ct-op-detail-panel .ct-op-detail-header{grid-template-columns:minmax(0,1fr)!important}
+ .ct-op-detail-panel .ct-op-detail-header .ct-op-actions{justify-content:flex-start!important}
+}
+/* Use nearly all available laptop height for the orbit without clipping it off-screen. */
+#page-content .ct-op-supervisor-page .ct-op-command-orbit-section{margin:4px 0 2px!important}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit{
+ height:clamp(390px,calc(100dvh - 255px),650px)!important;
+ min-height:390px!important;max-height:650px!important;
+ overflow:hidden!important;box-sizing:border-box!important;
+}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg{
+ display:block!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:none!important;object-fit:contain!important;
+}
+#page-content .ct-op-supervisor-page .ct-op-command-panel-actions{margin-top:3px!important}
+@media(max-height:760px) and (min-width:901px){
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit{height:calc(100dvh - 225px)!important;min-height:350px!important;max-height:535px!important}
+}
+@media(max-width:900px){
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit{height:auto!important;min-height:0!important;max-height:none!important}
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit svg{height:auto!important;max-height:none!important;aspect-ratio:16/9!important}
+}
