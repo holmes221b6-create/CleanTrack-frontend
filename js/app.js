@@ -1097,7 +1097,7 @@
     document.querySelectorAll(".ct-page-setup-trigger").forEach(node=>node.remove());
   }
   // The Workspace guide is mounted by renderPage after the real page DOM is ready.
-  window.CleanTrackSetupGuide = Object.freeze({ open: function(){ const user = auth.getCurrentUser(); if (user) { const page=window.CleanTrackNavigation.getActivePage(); const menu=window.CleanTrackNavigation.getMenu(user.role); const index=menu.findIndex(item=>item.id===page); showSetupGuide(user,Math.max(0,index)); } } });
+  window.CleanTrackSetupGuide = Object.freeze({ open: function(container){ const user=auth.getCurrentUser(); if(!user)return; const target=container&&container.isConnected?container:document.querySelector("#mechnar-settings-overlay .ct-settings-panel[data-settings-panel=\"setup\"]"); if(target){showContextualPageGuide(user,"settings",target,target);return;} const page=window.CleanTrackNavigation.getActivePage(); const menu=window.CleanTrackNavigation.getMenu(user.role); const index=menu.findIndex(item=>item.id===page); showSetupGuide(user,Math.max(0,index)); } });
   function showUnauthenticatedLayout() {
     // Launcher utilities must never appear on login, registration, or recovery screens.
     document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
