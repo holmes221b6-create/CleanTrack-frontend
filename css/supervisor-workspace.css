@@ -705,13 +705,29 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 }
 
 
-/* Restore the shared workspace utility footer in the command-hub layout. */
-.mw-workspace-utility-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 2px 3px;border-top:1px solid #263150;color:#8995b5;font-size:9px}
-.mw-workspace-help-links,.mw-workspace-legal-links{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.mw-workspace-utility-footer a{color:#aeb8d2;text-decoration:none;transition:color .18s ease}
-.mw-workspace-utility-footer a:hover,.mw-workspace-utility-footer a:focus-visible{color:#fff;text-decoration:underline}
-.mw-workspace-utility-footer span{color:#56617e}
-@media(max-width:560px){.mw-workspace-utility-footer{justify-content:center;flex-direction:column;gap:7px}.mw-workspace-help-links,.mw-workspace-legal-links{justify-content:center}}
+/* Professional utility footer: clearer separation, balanced spacing and restrained link styling. */
+.mw-workspace-utility-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+  margin-top:8px;padding:16px 10px 12px;border-top:1px solid #263150;
+  color:#8995b5;font-size:10px;line-height:1.5;
+}
+.mw-workspace-help-links,.mw-workspace-legal-links{
+  display:flex;align-items:center;gap:13px;flex-wrap:wrap;
+}
+.mw-workspace-utility-footer a{
+  display:inline-flex;align-items:center;min-height:28px;padding:0 3px;
+  color:#b7c1d9;text-decoration:none;font-size:10px;font-weight:500;letter-spacing:.015em;
+  transition:color .18s ease,opacity .18s ease;
+}
+.mw-workspace-utility-footer a:hover,.mw-workspace-utility-footer a:focus-visible{
+  color:#fff;text-decoration:none;outline:none;
+}
+.mw-workspace-utility-footer a:focus-visible{box-shadow:0 0 0 2px #a78bfa66;border-radius:4px}
+.mw-workspace-utility-footer span{color:#465273;font-size:10px}
+@media(max-width:560px){
+  .mw-workspace-utility-footer{justify-content:center;flex-direction:column;gap:10px;padding:14px 8px 10px}
+  .mw-workspace-help-links,.mw-workspace-legal-links{justify-content:center;gap:11px}
+}
 
 
 /* Small hub clearance adjustment: keep the isometric destinations off the left priority rail. */
