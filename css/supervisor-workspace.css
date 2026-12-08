@@ -746,3 +746,26 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 @media(max-width:760px){
   .mw-hub-stage{transform:none}
 }
+
+
+/* Keep all four workspace destinations visibly on the central platform. */
+.mw-node-operations{top:21%}
+.mw-node-review{left:27%;top:43%}
+.mw-node-personnel{right:24%;top:43%}
+.mw-node-channel{bottom:17%}
+@media(max-width:1050px){
+  .mw-node-operations{top:21%}
+  .mw-node-review{left:24%;top:43%}
+  .mw-node-personnel{right:21%;top:43%}
+  .mw-node-channel{bottom:16%}
+}
+@media(max-width:760px){
+  .mw-node-operations{top:8%}
+  .mw-node-review{left:18%;top:45%}
+  .mw-node-personnel{right:16%;top:42%}
+  .mw-node-channel{bottom:2%}
+}
+@media(max-width:480px){
+  .mw-node-review{left:13%}
+  .mw-node-personnel{right:11%}
+}
