@@ -679,7 +679,7 @@ function openStatsPanel(root){
   const body=el("div","ct-op-stats-body");head.append(copy,close);panel.append(head,body);modal.append(backdrop,panel);root.appendChild(modal);modal._body=body;modal._closeButton=close;root._opStatsModal=modal;
   modal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeStatsPanel(root);}});
  }
- modal._body.appendChild(stats);renderStats(root);modal.hidden=false;modal._closeButton?.focus();
+ modal._body.appendChild(stats);stats.hidden=false;renderStats(root);modal.hidden=false;modal._closeButton?.focus();
 }
 
 const OP_SVG_NS="http://www.w3.org/2000/svg";
