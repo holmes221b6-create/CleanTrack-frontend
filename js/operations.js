@@ -681,91 +681,107 @@ function openStatsPanel(root){
  }
  modal._body.appendChild(stats);renderStats(root);modal.hidden=false;modal._closeButton?.focus();
 }
-function shell(container,mode){container.replaceChildren();const root=el("section","ct-operations-page"+(role()==="supervisor"?" ct-op-supervisor-page":"")),user=AUTH.getCurrentUser(),isEmployee=role()==="staff",header=el("header","ct-op-header"),intro=el("div");intro.append(el("p","ct-op-eyebrow",isEmployee?"ASSIGNED WORK":role()==="supervisor"?"SUPERVISOR OPERATIONS":"OPERATIONS MANAGEMENT"),el("h1","",mode==="history"?"Work History":isEmployee?"My Work":role()==="supervisor"?"Operations":"Operations Management"),el("p","ct-op-muted",isEmployee?"Review assigned work, follow instructions, and submit completion for verification.":role()==="supervisor"?"Coordinate your team’s operations, distribute work, monitor execution, manage schedules and review submitted evidence within your authorized scope.":"Manage real operation records, assignments, deadlines and verification. Execution history is separate from the operation definition."));const actions=el("div","ct-op-header-actions");actions.appendChild(button("↻ Refresh","ct-op-button ct-op-button-secondary",async()=>{try{await loadData();renderStats(root);makeFilters(root);renderRows(root);actionNotice("Operations refreshed.");}catch(e){actionNotice(e.message,true);}}));if(role()==="supervisor")actions.appendChild(button("Operation analytics","ct-op-button ct-op-button-secondary",()=>openStatsPanel(root)));if(["admin","supervisor"].includes(role()))actions.appendChild(button("+ Create operation","ct-op-button ct-op-button-primary",()=>showForm(root)));header.append(intro,actions);root.appendChild(header);const msg=el("p","ct-op-notice");msg.hidden=true;msg.dataset.opNotice="true";root.appendChild(msg);const stats=el("aside","ct-op-stats ct-op-status-sidebar");stats.dataset.opStats="true";if(role()!=="supervisor")root.appendChild(stats);else{stats.hidden=false;stats.dataset.analyticsPanel="true";root.appendChild(stats);}if(role()==="supervisor"){const quick=el("nav","ct-op-supervisor-queues");quick.setAttribute("aria-label","Supervisor operation queues");const queueGroups=[["WORKLOAD",[["all","All operations"],["admin","Admin assignments"],["issued","Assigned by me"],["mine","Assigned to me"]]],[ "TEAM",[["team","My team"]] ],["ATTENTION",[["attention","Needs attention"],["review","Awaiting review"]] ],["PLANNING",[["scheduled","Scheduled"],["recurring","Recurring"]] ]];queueGroups.forEach(([groupName,items])=>{const group=el("div","ct-op-queue-group"),links=el("div","ct-op-queue-group-items");items.forEach(([key,labelText])=>{const b=button(labelText,"ct-op-queue-button",()=>{});b.dataset.queue=key;b.setAttribute("aria-pressed",key===supervisorQueue?"true":"false");if(key===supervisorQueue)b.classList.add("is-active");links.appendChild(b);});group.append(links);quick.appendChild(group);});
-quick.querySelectorAll("button[data-queue]").forEach(target=>{
- target.addEventListener("click",event=>{
-  event.preventDefault();
-  supervisorQueue=target.dataset.queue||"all";
-  filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};
-  quick.querySelectorAll("button[data-queue]").forEach(item=>{
-   const active=item===target;
-   item.classList.toggle("is-active",active);
-   item.setAttribute("aria-pressed",active?"true":"false");
+function shell(container,mode){
+ container.replaceChildren();
+ const isSupervisor=role()==="supervisor";
+ const root=el("section","ct-operations-page"+(isSupervisor?" ct-op-supervisor-page":""));
+ const isEmployee=role()==="staff";
+ const header=el("header","ct-op-header"),intro=el("div","");
+ intro.append(
+  el("p","ct-op-eyebrow",isEmployee?"ASSIGNED WORK":isSupervisor?"SUPERVISOR OPERATIONS":"OPERATIONS MANAGEMENT"),
+  el("h1","",mode==="history"?"Work History":isEmployee?"My Work":isSupervisor?"Operations":"Operations Management"),
+  el("p","ct-op-muted",isEmployee?"Review assigned work, follow instructions, and submit completion for verification.":isSupervisor?"Manage the complete operation lifecycle for your teams — assignments, execution, schedules, evidence and review.":"Manage real operation records, assignments, deadlines and verification. Execution history is separate from the operation definition.")
+ );
+ const actions=el("div","ct-op-header-actions");
+ actions.appendChild(button("↻ Refresh","ct-op-button ct-op-button-secondary",async()=>{
+  try{await loadData();renderStats(root);makeFilters(root);renderRows(root);actionNotice("Operations refreshed.");}
+  catch(e){actionNotice(e.message,true);}
+ }));
+ if(isSupervisor)actions.appendChild(button("Operation analytics","ct-op-button ct-op-button-secondary",()=>openStatsPanel(root)));
+ if(["admin","supervisor"].includes(role()))actions.appendChild(button("+ Create operation","ct-op-button ct-op-button-primary",()=>showForm(root)));
+ header.append(intro,actions);root.appendChild(header);
+ const msg=el("p","ct-op-notice");msg.hidden=true;msg.dataset.opNotice="true";root.appendChild(msg);
+ const stats=el("aside","ct-op-stats ct-op-status-sidebar");stats.dataset.opStats="true";
+ if(isSupervisor){stats.hidden=false;stats.dataset.analyticsPanel="true";}
+ root.appendChild(stats);
+ if(isSupervisor){
+  const quick=el("nav","ct-op-supervisor-queues");quick.setAttribute("aria-label","Filter operations by queue");
+  const queueGroups=[
+   ["WORKLOAD",[["all","All operations"],["admin","Admin assignments"],["issued","Assigned by me"],["mine","Assigned to me"]]],
+   ["TEAM",[["team","My team"]]],
+   ["ATTENTION",[["attention","Needs attention"],["review","Awaiting review"]]],
+   ["PLANNING",[["scheduled","Scheduled"],["recurring","Recurring"]]]
+  ];
+  queueGroups.forEach(([groupName,items])=>{
+   const group=el("div","ct-op-queue-group"),label=el("span","ct-op-queue-group-label",groupName),links=el("div","ct-op-queue-group-items");
+   items.forEach(([key,labelText])=>{
+    const b=button(labelText,"ct-op-queue-button",()=>{});
+    b.dataset.queue=key;b.setAttribute("aria-pressed",key===supervisorQueue?"true":"false");
+    if(key===supervisorQueue)b.classList.add("is-active");
+    links.appendChild(b);
+   });
+   group.append(label,links);quick.appendChild(group);
   });
-  activeView="directory";
-  const label=target.textContent.trim();
-  let modal=root._opQueueModal;
-  const directory=modal?._queueDirectory||root.querySelector("[data-op-directory]");
-  if(directory){
-   if(!modal){
-    modal=el("div","ct-op-queue-modal");
-    modal.dataset.opQueueModal="true";
-    modal.setAttribute("role","dialog");
-    modal.setAttribute("aria-modal","true");
-    modal.setAttribute("aria-label","Supervisor work queue");
-    modal.hidden=true;
-    const backdrop=button("","ct-op-queue-modal-backdrop",()=>closeQueueModal(root));
-    backdrop.setAttribute("aria-label","Close work queue");
-    const panel=el("section","ct-op-queue-modal-panel");
-    const head=el("header","ct-op-queue-modal-head");
-    const heading=el("div","");
-    heading.append(el("span","ct-op-queue-modal-eyebrow","SUPERVISOR OPERATIONS"),el("h2","",label));
-    const close=button("×","ct-op-queue-modal-close",()=>closeQueueModal(root));
-    close.setAttribute("aria-label","Close work queue");
-    head.append(heading,close);
-    const body=el("div","ct-op-queue-modal-body");
-    panel.append(head,body);
-    modal.append(backdrop,panel);
-    // Move the live directory into the dialog instead of cloning it.
-    // This preserves its real controls and ensures it is not left mounted behind the overlay.
-    modal._queueParent=directory.parentNode;
-    modal._queueNextSibling=directory.nextSibling;
-    modal._queueDirectory=directory;
-    directory.hidden=false;
-    body.appendChild(directory);
-    document.body.appendChild(modal);
-    root._opQueueModal=modal;
-    modal._closeButton=close;
-    modal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeQueueModal(root);}});
-   }else{
-    modal.querySelector(".ct-op-queue-modal-head h2").textContent=label;
-   }
-   directory.hidden=false;
-   makeFilters(modal);
-   renderRows(modal);
-   modal.hidden=false;
-   modal._closeButton?.focus();
-  }
-  const count=(root._opQueueModal?.querySelector("[data-op-count]")||root.querySelector("[data-op-count]"))?.textContent||"0 operations";
-  notice(root.querySelector("[data-op-notice]"),label+" · "+count,false);
- });
-});
-root.appendChild(quick);root.appendChild(stats);const note=el("p","ct-op-supervisor-scope-note","Showing only operations within your organization and the teams, sites, and assignments you are authorized to manage. Queue counts and records are loaded from the operations database.");note.dataset.supervisorScopeNote="true";root.appendChild(note);}const viewbar=el("div","ct-op-viewbar");viewbar.append(button(role()==="supervisor"?"All operations":"Operations directory","ct-op-button ct-op-button-secondary",()=>{filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};supervisorQueue="all";activeView="directory";setView(root,"directory");root.querySelectorAll("[data-queue]").forEach(x=>{const active=x.dataset.queue==="all";x.classList.toggle("is-active",active);x.setAttribute("aria-pressed",active?"true":"false");});makeFilters(root);renderRows(root);notice(root.querySelector("[data-op-notice]"),"All operations · "+(root.querySelector("[data-op-count]")?.textContent||"0 operations"),false);}),button("Maintenance & repairs","ct-op-button ct-op-button-secondary",()=>openMaintenancePanel(root)),);Array.from(viewbar.children).forEach((x,i)=>{x.dataset.opView=i===0?"directory":i===1?"directory":"calendar";if(i===1)x.dataset.opCalendarTrigger="true";});if(role()==="supervisor"){const blockersButton=button("Blockers & escalations","ct-op-button ct-op-button-secondary",()=>setView(root,"blockers"));blockersButton.dataset.opView="blockers";viewbar.appendChild(blockersButton);}const queryContext=new URLSearchParams(window.location.search);if(queryContext.has("supervisor_id")||queryContext.has("location_id")||queryContext.has("zone_id")||queryContext.has("location")||queryContext.has("zone")){viewbar.appendChild(button("Clear QR / supervisor view","ct-op-button ct-op-button-secondary",()=>{["supervisor_id","location_id","zone_id","location","zone"].forEach(k=>queryContext.delete(k));const q=queryContext.toString();history.replaceState(null,"",window.location.pathname+(q?"?"+q:"")+window.location.hash);filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};activeView="directory";render(host,mode);}));}root.appendChild(viewbar);const directory=el("div","ct-op-directory");directory.dataset.opDirectory="true";const filtersCard=card("Operations directory","Search and narrow real operations by status, type, assignment and due date."),filters=el("div","ct-op-filters");filters.dataset.opFilters="true";filtersCard.appendChild(filters);const listCard=card("Work queue","Open an operation for its assignment details, checklist and full history."),toolbar=el("div","ct-op-list-toolbar"),count=el("p","ct-op-muted","");count.dataset.opCount="true";toolbar.appendChild(count);listCard.append(toolbar);const tableHead=el("div","ct-op-table-head");["Operation","Site / team","Assigned to","Due date","Status / priority",""].forEach(label=>tableHead.appendChild(el("span","",label)));listCard.appendChild(tableHead);const rowsBox=el("div","ct-op-rows");rowsBox.dataset.opRows="true";listCard.appendChild(rowsBox);directory.append(filtersCard,listCard);if(role()==="supervisor"){
- const workspace=el("div","ct-op-supervisor-workspace");
- const queueLauncher=el("section","ct-op-card ct-op-queue-launcher");
- const launcherCopy=el("div","ct-op-queue-launcher-copy");
- launcherCopy.append(el("span","ct-op-queue-modal-eyebrow","SUPERVISOR OPERATIONS"),el("h2","","Work queue"),el("p","ct-op-muted","Open the operations list in a separate panel."));
- const openQueue=button("Open work queue","ct-op-button ct-op-button-primary",()=>{
-  supervisorQueue="all";
+  quick.querySelectorAll("button[data-queue]").forEach(target=>{
+   target.addEventListener("click",event=>{
+    event.preventDefault();supervisorQueue=target.dataset.queue||"all";
+    filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};
+    quick.querySelectorAll("button[data-queue]").forEach(item=>{
+     const active=item===target;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",active?"true":"false");
+    });
+    makeFilters(root);renderRows(root);
+    const count=root.querySelector("[data-op-count]")?.textContent||"0 operations";
+    notice(root.querySelector("[data-op-notice]"),target.textContent.trim()+" · "+count,false);
+   });
+  });
+  root.appendChild(quick);
+  const note=el("p","ct-op-supervisor-scope-note","Showing operations within your organization and the teams, sites and assignments you are authorized to manage.");
+  note.dataset.supervisorScopeNote="true";root.appendChild(note);
+ }
+ const viewbar=el("div","ct-op-viewbar");
+ viewbar.append(button(isSupervisor?"All operations":"Operations directory","ct-op-button ct-op-button-secondary",()=>{
   filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};
+  supervisorQueue="all";activeView="directory";setView(root,"directory");
+  root.querySelectorAll("[data-queue]").forEach(x=>{const active=x.dataset.queue==="all";x.classList.toggle("is-active",active);x.setAttribute("aria-pressed",active?"true":"false");});
   makeFilters(root);renderRows(root);
-  const modal=root._opQueueModal;
-  if(modal){modal.querySelector(".ct-op-queue-modal-head h2").textContent="Work queue";modal.hidden=false;modal._closeButton?.focus();}
- });
- queueLauncher.append(launcherCopy,openQueue);
- workspace.append(queueLauncher);
- root.appendChild(workspace);
- const modal=el("div","ct-op-queue-modal");
- modal.dataset.opQueueModal="true";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","Supervisor work queue");modal.hidden=true;
- const backdrop=button("","ct-op-queue-modal-backdrop",()=>closeQueueModal(root));backdrop.setAttribute("aria-label","Close work queue");
- const panel=el("section","ct-op-queue-modal-panel"),head=el("header","ct-op-queue-modal-head"),heading=el("div","");
- heading.append(el("span","ct-op-queue-modal-eyebrow","SUPERVISOR OPERATIONS"),el("h2","","Work queue"));
- const close=button("×","ct-op-queue-modal-close",()=>closeQueueModal(root));close.setAttribute("aria-label","Close work queue");head.append(heading,close);
- const body=el("div","ct-op-queue-modal-body");
- modal._queueParent=workspace;modal._queueNextSibling=null;modal._queueDirectory=directory;modal._closeButton=close;
- body.appendChild(directory);panel.append(head,body);modal.append(backdrop,panel);document.body.appendChild(modal);root._opQueueModal=modal;
- modal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeQueueModal(root);}});
- }else root.appendChild(directory);const blockersPanel=el("section","ct-op-blockers-view");blockersPanel.dataset.opBlockers="true";blockersPanel.hidden=true;root.appendChild(blockersPanel);const formPanel=el("section","ct-op-card ct-op-form-panel");formPanel.dataset.opFormPanel="true";formPanel.hidden=true;root.appendChild(formPanel);const backdrop=el("button","ct-op-detail-backdrop");backdrop.type="button";backdrop.dataset.opDetailBackdrop="true";backdrop.setAttribute("aria-label","Close operation details");backdrop.hidden=true;backdrop.addEventListener("click",()=>closeDetail(root));root.appendChild(backdrop);const detail=el("section","ct-op-detail ct-op-detail-panel");detail.dataset.opDetail="true";detail.hidden=true;root.appendChild(detail);if(role()==="supervisor"){const formModal=el("div","ct-op-form-modal");formModal.dataset.opFormModal="true";formModal.setAttribute("role","dialog");formModal.setAttribute("aria-modal","true");formModal.setAttribute("aria-label","Create or edit operation");formModal.hidden=true;const formBackdrop=button("","ct-op-form-modal-backdrop",()=>closeForm(root));formBackdrop.setAttribute("aria-label","Close operation form");const formDialog=el("section","ct-op-form-modal-dialog");formDialog.appendChild(formPanel);formModal.append(formBackdrop,formDialog);root.appendChild(formModal);root._opFormModal=formModal;formModal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeForm(root);}});}container.appendChild(root);root._opDetailPanel=detail;root._opDetailBackdrop=backdrop;return root;}
+  notice(root.querySelector("[data-op-notice]"),"All operations · "+(root.querySelector("[data-op-count]")?.textContent||"0 operations"),false);
+ }),button("Maintenance & repairs","ct-op-button ct-op-button-secondary",()=>openMaintenancePanel(root)));
+ Array.from(viewbar.children).forEach((x,i)=>{x.dataset.opView=i===0?"directory":"directory";});
+ if(isSupervisor){
+  const blockersButton=button("Blockers & escalations","ct-op-button ct-op-button-secondary",()=>setView(root,"blockers"));
+  blockersButton.dataset.opView="blockers";viewbar.appendChild(blockersButton);
+ }
+ const queryContext=new URLSearchParams(window.location.search);
+ if(queryContext.has("supervisor_id")||queryContext.has("location_id")||queryContext.has("zone_id")||queryContext.has("location")||queryContext.has("zone")){
+  viewbar.appendChild(button("Clear QR / supervisor view","ct-op-button ct-op-button-secondary",()=>{
+   ["supervisor_id","location_id","zone_id","location","zone"].forEach(k=>queryContext.delete(k));
+   const q=queryContext.toString();history.replaceState(null,"",window.location.pathname+(q?"?"+q:"")+window.location.hash);
+   filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};activeView="directory";render(host,mode);
+  }));
+ }
+ root.appendChild(viewbar);
+ const directory=el("div","ct-op-directory");directory.dataset.opDirectory="true";
+ const filtersCard=card("Find operations","Search and filter by status, type, assignment, location and due date.");
+ const filters=el("div","ct-op-filters");filters.dataset.opFilters="true";filtersCard.appendChild(filters);
+ const listCard=card("Operations register","Select an operation to inspect its assignment, execution, evidence and complete history.");
+ const toolbar=el("div","ct-op-list-toolbar"),count=el("p","ct-op-muted","");count.dataset.opCount="true";toolbar.appendChild(count);listCard.append(toolbar);
+ const tableHead=el("div","ct-op-table-head");
+ ["Operation","Site / team","Assigned to","Due date","Status / priority",""].forEach(label=>tableHead.appendChild(el("span","",label)));
+ listCard.appendChild(tableHead);
+ const rowsBox=el("div","ct-op-rows");rowsBox.dataset.opRows="true";listCard.appendChild(rowsBox);
+ directory.append(filtersCard,listCard);root.appendChild(directory);
+ const blockersPanel=el("section","ct-op-blockers-view");blockersPanel.dataset.opBlockers="true";blockersPanel.hidden=true;root.appendChild(blockersPanel);
+ const formPanel=el("section","ct-op-card ct-op-form-panel");formPanel.dataset.opFormPanel="true";formPanel.hidden=true;root.appendChild(formPanel);
+ const backdrop=el("button","ct-op-detail-backdrop");backdrop.type="button";backdrop.dataset.opDetailBackdrop="true";backdrop.setAttribute("aria-label","Close operation details");backdrop.hidden=true;backdrop.addEventListener("click",()=>closeDetail(root));root.appendChild(backdrop);
+ const detail=el("section","ct-op-detail ct-op-detail-panel");detail.dataset.opDetail="true";detail.hidden=true;root.appendChild(detail);
+ if(isSupervisor){
+  const formModal=el("div","ct-op-form-modal");formModal.dataset.opFormModal="true";formModal.setAttribute("role","dialog");formModal.setAttribute("aria-modal","true");formModal.setAttribute("aria-label","Create or edit operation");formModal.hidden=true;
+  const formBackdrop=button("","ct-op-form-modal-backdrop",()=>closeForm(root));formBackdrop.setAttribute("aria-label","Close operation form");
+  const formDialog=el("section","ct-op-form-modal-dialog");formDialog.appendChild(formPanel);formModal.append(formBackdrop,formDialog);root.appendChild(formModal);root._opFormModal=formModal;
+  formModal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeForm(root);}});
+ }
+ container.appendChild(root);root._opDetailPanel=detail;root._opDetailBackdrop=backdrop;return root;
+}
 function closeQueueModal(root){const modal=root?._opQueueModal;if(modal)modal.hidden=true;}
 async function render(container,mode="operations"){host=container;const root=shell(container,mode);if(role()==="supervisor")startSupervisorAutoRefresh(root);else stopSupervisorAutoRefresh();if(!API||!AUTH?.getCurrentUser?.()){root.replaceChildren(el("p","ct-op-error","Sign in to view operations."));return;}if(mode==="operations"&&!["admin","supervisor"].includes(role())){root.replaceChildren(el("p","ct-op-error","Operations management is available to Admins and Supervisors. Open My Work to execute assigned operations."));return;}try{await loadData();buildForm(root);
 const params=new URLSearchParams(window.location.search);
