@@ -163,45 +163,50 @@
         '<span class="mw-status muted">'+(m.availability==="not_recorded"?"Availability not recorded":esc(m.availability))+'</span></div>';
     }).join("") : empty("No active staff members are assigned to this team.");
 
+    const priorityContent = priorities.length
+      ? '<div class="mw-focus-list">'+priorities.slice(0,4).map(o=>shortRow(o,isOverdue(o)?"Overdue":priorityLabel(o.priority))).join("")+'</div><button class="mw-link-button" data-mw-page="operations">Open Operations →</button>'
+      : empty("No overdue, blocked or high-priority work due within seven days.");
+    const attentionContent = attention.length
+      ? '<div class="mw-attention-list">'+attention.slice(0,4).map(o=>'<div class="mw-attention-item"><i></i><span>'+esc(o.title||"Untitled operation")+'</span><small>'+esc(isOverdue(o)?"Overdue":o.status||"Needs attention")+'</small></div>').join("")+'</div>'
+      : empty("No items need attention.");
+    const reviewContent = reviewItems.length
+      ? '<div class="mw-hub-sub">'+reviewItems.length+' awaiting review</div>'
+      : '<div class="mw-hub-sub">Queue clear</div>';
+    const openCount = Number(metrics.total_operations||operations.length) - Number(metrics.completed||0);
+    const member = members[0];
+    const memberLabel = member ? esc(member.name) : "No active staff";
+    const memberLoad = member ? Number(member.workload||0)+" open operations" : "Team roster is empty";
+    const workloadContent = workloadLegend;
+    const completionRing = completionWidth;
     root.innerHTML =
-      '<div class="mw-shell">'+
-        '<header class="mw-welcome"><div class="mw-welcome-copy"><div class="mw-eyebrow">MECHNAR · SUPERVISOR WORKSPACE</div>'+
-          (showWorkspaceGreeting?'<h1>'+esc(greeting)+', '+esc(name)+'.</h1>':'')+'<p>'+esc(data.team.name)+' <span class="mw-header-separator">/</span> Team overview</p></div>'+
-          '<div class="mw-header-actions"><button type="button" class="mw-calendar-trigger" data-mw-calendar-trigger aria-expanded="false">▦ Scheduled Operations</button><button type="button" class="mw-summary-trigger" data-mw-summary-trigger aria-haspopup="dialog" aria-expanded="false">Operations Summary</button><div class="mw-updated">Live records <span>Updated '+esc(dateLabel(metrics.data_as_of,{hour:"2-digit",minute:"2-digit"}))+'</span></div></div></header>'+
-
-        '<div class="mw-main-grid mw-primary-grid">'+
-          card("Team Pulse",'<div class="mw-pulse-summary"><strong>'+members.length+'</strong><span>active staff in your assigned team</span></div>'+
-            '<div class="mw-member-list">'+memberRows+'</div><p class="mw-footnote">Workload is calculated from open operations assigned to each staff member. Attendance and shift availability are not recorded yet.</p>',"mw-pulse")+
-          card("Workload Analytics",'<div class="mw-workload-text-list">'+
-            '<div><span>Pending</span><strong>'+Number(metrics.pending||0)+'</strong></div>'+
-            '<div><span>In progress</span><strong>'+Number(metrics.in_progress||0)+'</strong></div>'+
-            '<div><span>Submitted</span><strong>'+Number(metrics.submitted||0)+'</strong></div>'+
-            '<div><span>Completed</span><strong>'+Number(metrics.completed||0)+'</strong></div>'+
-            '<div><span>Overdue</span><strong>'+overdueCount+'</strong></div>'+
-            '<div class="mw-workload-text-completion"><span>Completion rate</span><strong>'+completion+'</strong></div>'+
-            '<small class="mw-workload-text-note">'+Number(metrics.completed||0)+' of '+Number(metrics.total_operations||0)+' operations completed</small></div>',"mw-workload")+
-        '</div>'+
-        '<div class="mw-main-grid mw-focus-grid">'+
-          card("Today's Priorities",priorities.length?'<div class="mw-focus-list">'+priorities.slice(0,3).map(o=>shortRow(o,isOverdue(o)?"Overdue":priorityLabel(o.priority))).join("")+'</div>'+
-            '<button class="mw-link-button" data-mw-page="operations">Open Operations →</button>':empty("No overdue, blocked or high-priority operations are due within the next seven days."),"mw-priorities")+
-          card("Upcoming Operations",upcoming.length?'<div class="mw-focus-list">'+upcoming.slice(0,3).map(o=>shortRow(o,priorityLabel(o.priority))).join("")+'</div>'+
-            '<button class="mw-link-button" data-mw-page="operations">View all scheduled work →</button>':empty("No operations are scheduled for the next seven days."),"mw-upcoming")+
-        '</div>'+
-        '<div class="mw-main-grid">'+
-          card("Review Queue",reviewItems.length?'<div class="mw-record-list">'+reviewItems.slice(0,3).map(o=>recordRow(o,"Awaiting review")).join("")+'</div>'+
-            '<button class="mw-link-button" data-mw-page="reviews">Open Review Queue →</button>':empty("No submissions are awaiting review."),"mw-review")+
-          card("Attention Required",attention.length?'<div class="mw-record-list">'+attention.slice(0,3).map(o=>recordRow(o,isOverdue(o)?"Overdue":o.status)).join("")+'</div>'+
-            '<button class="mw-link-button" data-mw-page="operations">View Operations →</button>':empty("No overdue, blocked or rejected operations."),"mw-attention")+
-        '</div>'+
-        '<div class="mw-main-grid mw-secondary-grid">'+
-          card("Recent Activity",(activity.length?'<div class="mw-activity-list">'+recentActivity.map(renderActivityItem).join("")+'</div>':
-            empty("No operation activity has been recorded."))+
-            '<button type="button" class="mw-link-button mw-activity-history-trigger" data-mw-activity-history>View activity history →</button>',"mw-activity-card")+
-          card("Announcements & Alerts",announcementContent+(announcements.length?'<button class="mw-link-button" data-mw-page="team-channel">Open Team Channel →</button>':""),"mw-announcements")+
-        '</div>'+
-        '<nav class="mw-quick-actions" aria-label="Supervisor shortcuts"><button class="button button-primary" data-mw-page="operations">Operations</button>'+
-          '<button class="button button-secondary" data-mw-page="reviews">Review Queue</button><button class="button button-secondary" data-mw-page="personnel">Personnel</button>'+
-          '<button class="button button-secondary" data-mw-page="team-channel">Team Channel</button></nav></div>';
+      '<div class="mw-shell mw-command-shell">'+
+        '<header class="mw-welcome mw-command-header"><div class="mw-welcome-copy"><div class="mw-eyebrow">MECHNAR · SUPERVISOR WORKSPACE</div>'+
+          '<h1>'+esc(greeting)+', '+esc(name)+'.</h1><p>'+esc(data.team.name)+' <span class="mw-header-separator">/</span> Team overview</p></div>'+
+          '<div class="mw-header-actions"><button type="button" class="mw-calendar-trigger" data-mw-calendar-trigger aria-expanded="false">▦ Scheduled Operations</button><button type="button" class="mw-summary-trigger" data-mw-summary-trigger aria-haspopup="dialog" aria-expanded="false">Operations Summary</button><div class="mw-updated">LIVE RECORDS <span>Updated '+esc(dateLabel(metrics.data_as_of,{hour:"2-digit",minute:"2-digit"}))+'</span></div></div></header>'+
+        '<section class="mw-command-layout" aria-label="Supervisor command workspace">'+
+          '<aside class="mw-command-rail mw-command-left">'+
+            '<section class="mw-rail-section"><h2>TODAY’S PRIORITIES</h2>'+priorityContent+'</section>'+
+            '<section class="mw-rail-section"><h2>ATTENTION REQUIRED</h2>'+attentionContent+'</section>'+
+          '</aside>'+
+          '<section class="mw-hub-stage" aria-label="Workspace destinations">'+
+            '<div class="mw-hub-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
+            '<svg class="mw-hub-connectors" viewBox="0 0 700 500" preserveAspectRatio="none" aria-hidden="true"><path d="M350 210 L175 295 L350 390 L525 295 Z"/><path d="M350 210 L350 390"/><path d="M175 295 L525 295"/></svg>'+
+            '<div class="mw-platform-shadow"></div><div class="mw-platform"><span></span></div>'+
+            '<button type="button" class="mw-hub-node mw-node-operations" data-mw-page="operations"><span class="mw-node-mark">'+Number(metrics.total_operations||operations.length)+'</span><strong>Operations</strong><small>'+Number(metrics.pending||0)+' pending · '+overdueCount+' overdue</small></button>'+
+            '<button type="button" class="mw-hub-node mw-node-review" data-mw-page="reviews"><span class="mw-node-building"><b>✓</b></span><strong>Review Queue</strong><small>'+reviewItems.length+' waiting, '+(reviewItems.length?"needs review":"all clear")+'</small></button>'+
+            '<button type="button" class="mw-hub-node mw-node-personnel" data-mw-page="personnel"><span class="mw-node-building"><b>'+(member?esc((member.name||"?").trim().charAt(0).toUpperCase()):"P")+'</b></span><strong>Personnel</strong><small>'+members.length+' team member'+(members.length===1?"":"s")+' · '+memberLoad+'</small></button>'+
+            '<button type="button" class="mw-hub-node mw-node-channel" data-mw-page="team-channel"><span class="mw-node-building mw-node-channel-icon"><b>•••</b></span><strong>Team Channel</strong><small>'+esc(data.team.name)+'</small></button>'+
+          '</section>'+
+          '<aside class="mw-command-rail mw-command-right">'+
+            '<section class="mw-completion-widget"><div class="mw-completion-copy"><h2>Completion rate</h2><p>'+Number(metrics.completed||0)+' of '+Number(metrics.total_operations||0)+' completed</p></div><div class="mw-completion-ring" style="--mw-progress:'+completionRing+'"><strong>'+completion+'</strong></div></section>'+
+            '<section class="mw-rail-section mw-pipeline"><h2>WORKLOAD PIPELINE</h2>'+workloadContent+'<div class="mw-pipeline-overdue"><span>Overdue</span><strong>'+overdueCount+'</strong></div></section>'+
+          '</aside>'+
+        '</section>'+
+        '<footer class="mw-command-footer">'+
+          '<section class="mw-footer-section"><div class="mw-footer-heading"><h2>RECENT ACTIVITY</h2><button type="button" class="mw-link-button mw-activity-history-trigger" data-mw-activity-history>View history →</button></div>'+(activity.length?'<div class="mw-activity-list">'+recentActivity.map(renderActivityItem).join("")+'</div>':empty("No operation activity has been recorded."))+'</section>'+
+          '<section class="mw-footer-section"><h2>NOTICE BOARD</h2>'+announcementContent+(announcements.length?'<button class="mw-link-button" data-mw-page="team-channel">Open Team Channel →</button>':"")+'<p class="mw-notice-schedule">'+upcoming.length+' operation'+(upcoming.length===1?"":"s")+' scheduled in the next 7 days</p></section>'+
+        '</footer>'+
+      '</div>';
     root.querySelectorAll("[data-mw-page]").forEach(btn=>btn.addEventListener("click",()=>nav?.setActivePage(btn.dataset.mwPage)));
     setupOperationsSummary(root, metrics);
     setupScheduledOperations(root, operations);
