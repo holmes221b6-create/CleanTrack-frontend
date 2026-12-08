@@ -2144,3 +2144,18 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
 .ct-op-form-modal{z-index:2147483006!important}
 .ct-op-stats-modal,.ct-op-maintenance-modal{z-index:2147483005!important}
 .ct-op-calendar-panel{z-index:2147483007!important}
+
+
+/* Make orbit hit-testing deterministic: decorative SVG layers never intercept node clicks. */
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg>rect,
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg>defs,
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg>.ct-op-orbit-track,
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg>.ct-op-orbit-sweep,
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg>.ct-op-orbit-core{pointer-events:none!important}
+#page-content .ct-op-supervisor-page .ct-op-orbit-rotor,
+#page-content .ct-op-supervisor-page .ct-op-orbit-inner{pointer-events:none!important}
+#page-content .ct-op-supervisor-page .ct-op-orbit-channel,
+#page-content .ct-op-supervisor-page .ct-op-orbit-operation{pointer-events:all!important;cursor:pointer!important}
+#page-content .ct-op-supervisor-page .ct-op-orbit-channel>*,
+#page-content .ct-op-supervisor-page .ct-op-orbit-operation>*{pointer-events:all}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg{overflow:visible}
