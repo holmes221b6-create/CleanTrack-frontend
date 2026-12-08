@@ -2159,3 +2159,64 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
 #page-content .ct-op-supervisor-page .ct-op-orbit-channel>*,
 #page-content .ct-op-supervisor-page .ct-op-orbit-operation>*{pointer-events:all}
 #page-content .ct-op-supervisor-page .ct-op-command-orbit svg{overflow:visible}
+
+
+/* Center Operations dialogs against the laptop viewport, not their page container. */
+.ct-op-detail-backdrop,
+.ct-op-form-modal,
+.ct-op-stats-modal,
+.ct-op-maintenance-modal,
+.ct-op-queue-modal{
+ position:fixed!important;
+ inset:0!important;
+ width:100vw!important;
+ height:100dvh!important;
+ min-height:100dvh!important;
+ display:grid!important;
+ place-items:center!important;
+ padding:20px!important;
+ box-sizing:border-box!important;
+}
+.ct-op-detail-backdrop{display:block!important}
+.ct-op-detail-panel{
+ position:fixed!important;
+ left:50vw!important;
+ top:50dvh!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ width:min(900px,calc(100vw - 40px))!important;
+ max-height:calc(100dvh - 40px)!important;
+ height:auto!important;
+ margin:0!important;
+}
+.ct-op-form-modal-dialog,
+.ct-op-stats-dialog,
+.ct-op-maintenance-dialog,
+.ct-op-queue-modal-panel{
+ position:relative!important;
+ left:auto!important;
+ top:auto!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:none!important;
+ margin:0!important;
+ max-height:calc(100dvh - 40px)!important;
+}
+.ct-op-calendar-panel{
+ position:fixed!important;
+ left:50vw!important;
+ top:50dvh!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ max-height:calc(100dvh - 40px)!important;
+ margin:0!important;
+}
+.ct-op-supervisor-page [data-op-stats][hidden],
+.ct-op-supervisor-page .ct-op-stats[hidden]{display:none!important;visibility:hidden!important}
+@media(max-width:700px){
+ .ct-op-detail-backdrop,.ct-op-form-modal,.ct-op-stats-modal,.ct-op-maintenance-modal,.ct-op-queue-modal{padding:8px!important}
+ .ct-op-detail-panel{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important}
+ .ct-op-form-modal-dialog,.ct-op-stats-dialog,.ct-op-maintenance-dialog,.ct-op-queue-modal-panel{max-height:calc(100dvh - 16px)!important}
+}
