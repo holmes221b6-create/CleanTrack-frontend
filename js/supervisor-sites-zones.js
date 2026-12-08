@@ -97,12 +97,11 @@ function drawDirectory(){
   if(authorized(site))actions.append(button("+ Create zone","msz-btn msz-primary",()=>zoneForm(null,site)));
   card.append(actions);
   const zoneSection=$("section","msz-site-zones"),zoneHead=$("div","msz-site-zones-head");
-  zoneHead.append($("h4","","Favourite zones"));
-  if(authorized(site))zoneHead.append($("span","msz-site-zone-count",favs.length+" / 3 favourites"));
+  zoneHead.append($("h4","","Zones"));
   zoneSection.append(zoneHead);
   if(!authorized(site)){zoneSection.append($("p","msz-empty","Zone management is outside your authorised team scope."));}
   else{
-   if(!favZones.length)zoneSection.append($("p","msz-empty","No favourite zones yet. Add up to three from the other-zones panel."));
+   if(!favZones.length)zoneSection.append($("p","msz-empty",own.length?"No zones selected for this location yet.":"No zones have been created for this location yet. Use Create zone to add one."));
    favZones.forEach(zone=>{
     const item=$("article","msz-zone-row"),title=$("div","msz-zone-title");
     title.append($("strong","","★ "+zone.name),$("span","msz-status",val(zone.status)));
