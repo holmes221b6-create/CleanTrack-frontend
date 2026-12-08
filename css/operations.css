@@ -2059,3 +2059,33 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
 @media(prefers-reduced-motion:reduce){
  #page-content .ct-op-supervisor-page .ct-op-map-sweep,#page-content .ct-op-supervisor-page .ct-op-map-ping,#page-content .ct-op-supervisor-page .ct-op-command-crew-member,#page-content .ct-op-supervisor-page .ct-op-command-nav-button{animation:none;transition:none}
 }
+
+
+/* Supervisor operations: integrated rotating command orbit */
+#page-content .ct-op-supervisor-page .ct-op-command-nav,
+#page-content .ct-op-supervisor-page .ct-op-command-crew,
+#page-content .ct-op-supervisor-page .ct-op-command-map-section:not(.ct-op-command-orbit-section){display:none!important}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit-section{margin:18px 0 22px}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit{border:1px solid #263653;background:#090f1d;min-height:420px}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg{width:100%;height:auto;display:block;min-height:360px;max-height:760px}
+#page-content .ct-op-supervisor-page .ct-op-orbit-track{animation:ct-op-orbit-track-spin 80s linear infinite;transform-origin:640px 350px}
+#page-content .ct-op-supervisor-page .ct-op-orbit-sweep{transform-origin:640px 350px;animation:ct-op-orbit-track-spin 18s linear infinite;pointer-events:none}
+#page-content .ct-op-supervisor-page .ct-op-orbit-rotor{transform-origin:640px 350px;animation:ct-op-orbit-track-spin 110s linear infinite}
+#page-content .ct-op-supervisor-page .ct-op-orbit-channel{cursor:pointer;outline:none;transition:filter .2s ease}
+#page-content .ct-op-supervisor-page .ct-op-orbit-channel:hover,#page-content .ct-op-supervisor-page .ct-op-orbit-channel:focus-visible{filter:drop-shadow(0 0 11px #8ba9d9aa)}
+#page-content .ct-op-supervisor-page .ct-op-orbit-channel.is-active{filter:drop-shadow(0 0 15px #a9c5ec88)}
+#page-content .ct-op-supervisor-page .ct-op-orbit-node-halo{animation:ct-op-orbit-halo 3.2s ease-in-out infinite}
+#page-content .ct-op-supervisor-page .ct-op-orbit-inner{transform-origin:640px 350px;animation:ct-op-orbit-inner-spin 72s linear infinite}
+#page-content .ct-op-supervisor-page .ct-op-orbit-operation{cursor:pointer;outline:none;transition:filter .2s ease}
+#page-content .ct-op-supervisor-page .ct-op-orbit-operation:hover,#page-content .ct-op-supervisor-page .ct-op-orbit-operation:focus-visible{filter:drop-shadow(0 0 12px #8eb4e9)}
+#page-content .ct-op-supervisor-page .ct-op-orbit-operation.is-overdue{filter:drop-shadow(0 0 7px #d99b5066)}
+#page-content .ct-op-supervisor-page .ct-op-orbit-core-ring{transform-origin:640px 350px;animation:ct-op-orbit-track-spin 24s linear infinite}
+#page-content .ct-op-supervisor-page .ct-op-orbit-legend{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:12px 8px;color:#899bb9;font-size:.62rem;letter-spacing:.12em}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit-section{margin-top:18px}
+@keyframes ct-op-orbit-track-spin{to{transform:rotate(360deg)}}
+@keyframes ct-op-orbit-inner-spin{to{transform:rotate(-360deg)}}
+@keyframes ct-op-orbit-halo{0%,100%{opacity:.3}50%{opacity:.85}}
+@media(max-width:760px){
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit svg{min-height:250px}
+ #page-content .ct-op-supervisor-page .ct-op-orbit-legend{gap:8px;font-size:.55rem}
+}
