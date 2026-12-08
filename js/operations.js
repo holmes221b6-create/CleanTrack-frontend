@@ -44,9 +44,9 @@ function filtered(){
     (opZone?.team_id!=null&&teamIds.has(String(opZone.team_id)))||
     (opZone?.location_id!=null&&opts.locations.some(x=>String(x.id)===String(opZone.location_id)&&teamIds.has(String(x.team_id))));
    const assignedToMe=String(op.assigned_to_id??"")===me||String(op.assigned_supervisor_id??"")===me;
-   const adminCreated=norm(op.created_by_role)==="admin";
-   const assignedByMe=String(op.created_by_id??"")===me;
-   const adminAssignedToMyTeam=adminCreated&&inMyTeam;
+   const adminAssigned=op.admin_assigned===true;
+   const assignedByMe=op.assigned_by_me===true;
+   const adminAssignedToMyTeam=adminAssigned&&inMyTeam;
    const needsAttention=overdue(op)||s==="rejected"||(s==="submitted"&&op.requires_verification!==false);
    const dueTime=op.due_at?new Date(op.due_at).getTime():NaN;
    const nextRunTime=op.schedule_next_run_at?new Date(op.schedule_next_run_at).getTime():NaN;
@@ -54,7 +54,7 @@ function filtered(){
     (Number.isFinite(dueTime)&&dueTime>Date.now()&&!completed(op)&&!cancelled(op));
    const isScheduled=norm(op.schedule_type)==="recurring"||hasFutureSchedule;
    switch(supervisorQueue){
-    case "admin": if(!(adminCreated&&(assignedToMe||inMyTeam||String(op.assigned_supervisor_id??"")===me)))return false;break;
+    case "admin": if(!(adminAssigned&&(assignedToMe||inMyTeam||String(op.assigned_supervisor_id??"")===me)))return false;break;
     case "issued": if(!assignedByMe)return false;break;
     case "mine": if(!assignedToMe)return false;break;
     case "team": if(!inMyTeam)return false;break;
@@ -87,21 +87,13 @@ function renderStats(root){
   const st=status(op);
   if(["created","pending","assigned","resubmission required"].includes(st))c.pending++;
   if(st==="in progress")c.progress++;
-  if(st==="completed")c.completed++;
-  if(["approved","verified"].includes(st))c.approved++;
+  if(st==="completed"&&op.reviewed_at)c.approved++;
+  else if(completed(op))c.completed++;
   if(overdue(op))c.overdue++;
   if(st==="rejected")c.rejected++;
   if(cancelled(op))c.cancelled++;
-  const executions=Array.isArray(op.executions)?op.executions:[];
-  executions.forEach(ex=>{
-   const start=ex.started_at?new Date(ex.started_at).getTime():NaN;
-   const end=ex.submitted_at?new Date(ex.submitted_at).getTime():(ex.verified_at?new Date(ex.verified_at).getTime():NaN);
-   if(Number.isFinite(start)&&Number.isFinite(end)&&end>=start)c.minutes.push((end-start)/60000);
-  });
-  if(!executions.length&&op.created_at&&(op.reviewed_at||op.completed_at)){
-   const start=new Date(op.created_at).getTime(),end=new Date(op.reviewed_at||op.completed_at).getTime();
-   if(Number.isFinite(start)&&Number.isFinite(end)&&end>=start)c.minutes.push((end-start)/60000);
-  }
+  const duration=Number(op.time_taken_minutes);
+  if(Number.isFinite(duration)&&duration>=0)c.minutes.push(duration);
  });
  const avg=c.minutes.length?(c.minutes.reduce((a,b)=>a+b,0)/c.minutes.length):null;
  const fmt=n=>n>=1440?(n/1440).toFixed(1)+" days":n>=60?(n/60).toFixed(1)+" hrs":Math.round(n)+" min";
