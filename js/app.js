@@ -1427,6 +1427,21 @@
         #mechnar-settings-overlay .ct-settings-nav{top:18px}
         #mechnar-settings-overlay .mn-settings-loading{padding:30px;text-align:center;color:var(--text-secondary)}
         @media(max-width:760px){#mechnar-settings-overlay{padding:12px}#mechnar-settings-overlay .ct-settings-layout{grid-template-columns:minmax(0,1fr);gap:14px}#mechnar-settings-overlay .ct-settings-nav{position:static;display:flex;overflow-x:auto;gap:6px}#mechnar-settings-overlay .ct-settings-nav-item{flex:0 0 auto;white-space:nowrap}#mechnar-settings-overlay .ct-settings-grid{grid-template-columns:minmax(0,1fr)}}
+
+        /* Slightly increase the compact layout for comfortable reading. */
+        #mechnar-settings-overlay .ct-settings-layout{grid-template-columns:180px minmax(0,1fr)!important;gap:8px!important}
+        #mechnar-settings-overlay .ct-settings-nav{gap:3px!important;padding:4px!important}
+        #mechnar-settings-overlay .ct-settings-nav-item{min-height:25px!important;height:25px!important;padding:3px 6px!important;font-size:11px!important}
+        #mechnar-settings-overlay .ct-settings-nav-item .ct-settings-icon{flex-basis:18px!important;width:18px!important;height:18px!important;font-size:12px!important}
+        #mechnar-settings-overlay .ct-settings-panel:not([hidden]){gap:7px!important}
+        #mechnar-settings-overlay .ct-settings-card{padding:9px 11px!important}
+        #mechnar-settings-overlay .ct-settings-card-header h2{font-size:15px!important}
+        #mechnar-settings-overlay .ct-settings-card-header p{font-size:11.5px!important}
+        #mechnar-settings-overlay .ct-settings-field{font-size:11.5px!important}
+        #mechnar-settings-overlay .ct-settings-input{min-height:30px!important;padding:5px 8px!important;font-size:11.5px!important}
+        #mechnar-settings-overlay .ct-settings-button{min-height:28px!important;padding:5px 9px!important;font-size:11.5px!important}
+        #mechnar-settings-overlay .ct-settings-account-data{font-size:11.5px!important}
+        @media(max-width:760px){#mechnar-settings-overlay .ct-settings-layout{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}}
         /* Shared compact Settings layout for Admin, Supervisor and Staff. */
         #mechnar-settings-overlay{padding:4px 7px!important}
         #mechnar-settings-overlay .mn-settings-top{height:25px!important;min-height:25px!important;flex-basis:25px!important;margin:0 0 4px!important;padding:0 0 3px!important;gap:7px!important}
