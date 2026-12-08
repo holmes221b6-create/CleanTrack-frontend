@@ -703,7 +703,6 @@ function setSupervisorQueue(root,key){
  filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};
  activeView="directory";
  makeFilters(root);renderRows(root);renderSupervisorCommandDeck(root);
- root.querySelector("[data-op-directory]")?.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function renderSupervisorCommandDeck(root){
  const deck=root?.querySelector("[data-supervisor-command-deck]");
