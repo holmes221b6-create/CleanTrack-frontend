@@ -1962,10 +1962,23 @@
     }
 
     if (String(user?.role || "").toLowerCase() === "supervisor" && pageId === "sites") {
-      if (window.MechnarSupervisorSitesZones && typeof window.MechnarSupervisorSitesZones.render === "function") {
+      try {
+        if (!window.MechnarSupervisorSitesZones?.render) {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "js/supervisor-sites-zones.js?v=20261208-lazy-recovery-v7";
+            script.onload = resolve;
+            script.onerror = () => reject(new Error("The Sites & Zones module script could not be loaded."));
+            document.head.appendChild(script);
+          });
+        }
+        if (!window.MechnarSupervisorSitesZones?.render) {
+          throw new Error("The Sites & Zones module did not initialise after loading.");
+        }
         await window.MechnarSupervisorSitesZones.render(pageContent);
-      } else {
-        pageContent.textContent = "Sites & Zones could not load. Refresh the page and try again.";
+      } catch (error) {
+        console.error("MECHNAR Supervisor Sites & Zones failed:", error);
+        pageContent.textContent = "Sites & Zones could not load: " + (error?.message || "Unknown module error");
       }
       return;
     }
