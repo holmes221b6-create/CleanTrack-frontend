@@ -733,3 +733,16 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 @media(max-width:760px){
  .mw-hub-stage{margin-left:0;margin-right:0}
 }
+
+
+/* Keep the complete four-destination platform clear of the Today's Priorities rail. */
+.mw-hub-stage{
+  transform:translateX(26px) scale(.94);
+  transform-origin:center center;
+}
+@media(max-width:1050px){
+  .mw-hub-stage{transform:translateX(18px) scale(.92)}
+}
+@media(max-width:760px){
+  .mw-hub-stage{transform:none}
+}
