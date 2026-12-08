@@ -730,6 +730,38 @@ function setSupervisorQueue(root,key){
  activeView="directory";
  makeFilters(root);renderRows(root);renderSupervisorCommandDeck(root);
 }
+function closeTeamSummaryPanel(root){
+ const modal=root?._opTeamSummaryModal;
+ if(!modal)return;
+ modal.hidden=true;
+ restoreOperationsView(root,"team-summary");
+}
+function openTeamSummaryPanel(root){
+ rememberOperationsView(root,"team-summary");
+ let modal=root._opTeamSummaryModal;
+ if(!modal){
+  modal=el("div","ct-op-team-summary-modal");modal.hidden=true;
+  modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","My Team operational summary");
+  const backdrop=button("","ct-op-team-summary-backdrop",()=>closeTeamSummaryPanel(root));
+  const panel=el("section","ct-op-team-summary-dialog");
+  const head=el("header","ct-op-team-summary-head"),copy=el("div","");
+  copy.append(el("span","ct-op-queue-modal-eyebrow","SUPERVISOR OPERATIONS"),el("h2","","My Team"),el("p","ct-op-muted","Your team’s operational workload."));
+  const close=button("×","ct-op-queue-modal-close",()=>closeTeamSummaryPanel(root));close.setAttribute("aria-label","Close My Team summary");
+  const body=el("div","ct-op-team-summary-body");
+  head.append(copy,close);panel.append(head,body);modal.append(backdrop,panel);root.appendChild(modal);
+  modal._body=body;modal._closeButton=close;root._opTeamSummaryModal=modal;
+  modal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeTeamSummaryPanel(root);}});
+ }
+ const all=rows.slice(),late=all.filter(overdue);
+ const active=all.filter(op=>["assigned","pending","in progress","submitted"].includes(status(op))&&!completed(op)&&!cancelled(op));
+ const review=all.filter(op=>status(op)==="submitted"&&op.requires_verification!==false);
+ const stats=[["NOT OVERDUE",all.length-late.length,"is-good"],["TOTAL",all.length,""],["ACTIVE",active.length,""],["OVERDUE",late.length,"is-warning"],["AWAITING REVIEW",review.length,""]];
+ const grid=el("div","ct-op-team-summary-grid");
+ stats.forEach(([label,value,kind])=>{const item=el("div","ct-op-team-summary-metric "+kind);item.append(el("span","",label),el("strong","",String(value)));grid.appendChild(item);});
+ modal._body.replaceChildren(grid);
+ modal.hidden=false;modal._closeButton?.focus();
+}
+
 function renderSupervisorCommandDeck(root){
  const deck=root?.querySelector("[data-supervisor-command-deck]");
  if(!deck)return;
@@ -755,25 +787,7 @@ function renderSupervisorCommandDeck(root){
   }finally{filter=baseFilter;supervisorQueue=baseQueue;}
  };
  const selectedLabel=queueItems.find(x=>x[0]===supervisorQueue)?.[1]||"OPERATIONS";
- const top=el("div","ct-op-command-topline"),identity=el("div","ct-op-command-identity");
- identity.append(el("h2","","My Team"));
- const objective=el("div","ct-op-command-objective");
- objective.append(el("strong","",all.length+" operations"),el("small","","Your team’s operational workload"));
- top.append(identity,objective);
- const health=el("div","ct-op-command-health");
- const healthSummary=el("div","ct-op-command-health-summary");
- const healthPercent=el("strong","",String(all.length-late.length));
- healthSummary.append(el("span","","NOT OVERDUE"),healthPercent);
- const healthMetrics=el("div","ct-op-command-health-metrics");
- [["TOTAL",all.length],["ACTIVE",active.length],["OVERDUE",late.length],["AWAITING REVIEW",review.length]].forEach(([label,value])=>{
-  const metric=el("span","ct-op-command-health-metric");
-  metric.append(el("b","",String(value)),el("small","",label));
-  healthMetrics.appendChild(metric);
- });
- health.append(healthSummary,healthMetrics);
  const section=el("section","ct-op-command-map-section ct-op-command-orbit-section");
- const head=el("div","ct-op-command-section-head");
- head.append(el("span","","OPERATIONS ORBIT"),el("small","","SELECT A ROTATING CHANNEL · SELECT AN OPERATION TO OPEN ITS RECORD"));
  const map=el("div","ct-op-command-map ct-op-command-orbit");
  const svg=opSvg("svg",{viewBox:"0 0 1280 720",role:"group","aria-label":"Interactive rotating operations orbit. Select an orbital channel to change the operations shown, or select an operation to open it."});
  const defs=opSvg("defs");
@@ -853,12 +867,13 @@ function renderSupervisorCommandDeck(root){
  if(!visible.length)svg.appendChild(opSvg("text",{x:cx,y:cy+128,"text-anchor":"middle",fill:"#9eafcc","font-size":"13"},"No operations in this channel"));
  if(visible.length>operationLimit)svg.appendChild(opSvg("text",{x:cx,y:cy+112,"text-anchor":"middle",fill:"#9eafcc","font-size":"11"},"+"+(visible.length-operationLimit)+" more in the register below"));
  map.appendChild(svg);
- const legend=el("div","ct-op-orbit-legend");
- legend.append(el("span","","OUTER ORBIT · OPERATION QUEUES"),el("span","","INNER ORBIT · LIVE OPERATION RECORDS"),el("span","","SELECT A NODE TO INTERACT"));
- section.append(head,map,legend);
- const queueAction=el("div","ct-op-command-queue-action");
- queueAction.appendChild(button("Open work queue","ct-op-button ct-op-button-secondary",()=>openQueueModal(root)));
- deck.append(top,health,section,queueAction);
+ section.appendChild(map);
+ const queueAction=el("div","ct-op-command-queue-action ct-op-command-panel-actions");
+ queueAction.append(
+  button("Open work queue","ct-op-button ct-op-button-secondary",()=>openQueueModal(root)),
+  button("My Team","ct-op-button ct-op-button-secondary",()=>openTeamSummaryPanel(root))
+ );
+ deck.append(section,queueAction);
 }
 function buildSupervisorCommandDeck(root){
  const deck=el("section","ct-op-command-deck");deck.dataset.supervisorCommandDeck="true";
