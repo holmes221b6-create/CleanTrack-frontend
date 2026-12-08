@@ -796,10 +796,10 @@ function renderSupervisorCommandDeck(root){
   const shortTitle=title.length>17?title.slice(0,16)+"…":title;
   node.append(opSvg("text",{x,y:y-3,"text-anchor":"middle",fill:"#f0f4fc","font-size":"10","font-weight":"700"},shortTitle));
   node.append(opSvg("text",{x,y:y+13,"text-anchor":"middle",fill:isLate?"#ffc06c":"#9eb0ce","font-size":"9"},sLabel(op).toUpperCase().slice(0,14)));
-  node.append(opSvg("text",{x,y:y+25,"text-anchor":"middle",fill:"#8295b5","font-size":"7.5"},String(context).length>20?String(context).slice(0,19)+"…":context));
   const location=idName(opts.locations,op.location_id)||"No location";
   const zone=idName(opts.zones,op.zone_id);
   const context=zone?location+" / "+zone:location;
+  node.append(opSvg("text",{x,y:y+25,"text-anchor":"middle",fill:"#8295b5","font-size":"7.5"},String(context).length>20?String(context).slice(0,19)+"…":context));
   node.append(opSvg("title",{},title+" · "+context+" · "+sLabel(op)));
   const open=()=>openDetail(op.id);
   node.addEventListener("click",open);
