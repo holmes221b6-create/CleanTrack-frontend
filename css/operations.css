@@ -2220,3 +2220,10 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
  .ct-op-detail-panel{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important}
  .ct-op-form-modal-dialog,.ct-op-stats-dialog,.ct-op-maintenance-dialog,.ct-op-queue-modal-panel{max-height:calc(100dvh - 16px)!important}
 }
+
+
+/* Supervisor: keep the directory as a hidden data source for the Work queue modal only. */
+#page-content .ct-op-supervisor-page [data-op-directory][hidden],
+#page-content .ct-op-supervisor-page [data-op-stats][hidden]{
+ display:none!important;
+}
