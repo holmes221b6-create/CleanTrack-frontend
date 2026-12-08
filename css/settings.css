@@ -610,3 +610,75 @@
  #page-content .ct-settings-scope-grid{grid-template-columns:1fr!important}
  #page-content .ct-settings-account-data{grid-template-columns:1fr!important;gap:2px!important}
 }
+
+
+/* Use the available workspace viewport instead of leaving oversized outer gutters. */
+#workspace-view #page-content:has(.ct-settings-page),
+#workspace-view .page-content:has(.ct-settings-page){
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  padding:7px 12px 10px!important;
+  margin:0!important;
+}
+#page-content .ct-settings-page{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+#page-content .ct-settings-header{
+  width:100%!important;
+  margin:0 0 5px!important;
+  padding:0 0 5px!important;
+  min-height:0!important;
+}
+#page-content .ct-settings-layout{
+  width:100%!important;
+  grid-template-columns:184px minmax(0,1fr)!important;
+  gap:9px!important;
+  margin:0!important;
+}
+#page-content .ct-settings-nav{
+  top:8px!important;
+  max-height:calc(100vh - 16px)!important;
+  padding:3px!important;
+}
+#page-content .ct-settings-nav-item{
+  min-height:27px!important;
+  padding:2px 5px!important;
+  font-size:10px!important;
+}
+#page-content .ct-settings-panels{
+  width:100%!important;
+  min-width:0!important;
+}
+#page-content .ct-settings-panel:not([hidden]){
+  gap:7px!important;
+}
+#page-content .ct-settings-card{
+  padding:9px 11px!important;
+}
+#page-content .ct-settings-card-header{
+  margin-bottom:6px!important;
+  padding-bottom:5px!important;
+}
+#page-content .ct-settings-grid{
+  gap:6px 9px!important;
+}
+#page-content .ct-settings-input{
+  min-height:30px!important;
+  padding:4px 7px!important;
+}
+#page-content .ct-settings-account-data{
+  grid-template-columns:125px minmax(0,1fr)!important;
+  gap:4px 10px!important;
+}
+@media(max-width:900px){
+  #workspace-view #page-content:has(.ct-settings-page),
+  #workspace-view .page-content:has(.ct-settings-page){padding:7px 9px 10px!important}
+  #page-content .ct-settings-layout{grid-template-columns:1fr!important}
+  #page-content .ct-settings-nav{max-height:none!important}
+}
