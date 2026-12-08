@@ -327,6 +327,24 @@ function makeCalendarPanel(root){
  makeCalendarPanelMovable(root,panel);
  return panel;
 }
+function rememberOperationsView(root,key){
+ if(!root)return;
+ const nodes=[window,document.scrollingElement,document.querySelector("#page-content"),document.querySelector("main"),root];
+ const positions=[];
+ nodes.forEach(node=>{if(!node||positions.some(x=>x.node===node))return;positions.push({node,x:node===window?window.scrollX:node.scrollLeft,y:node===window?window.scrollY:node.scrollTop});});
+ root._operationsViewSnapshots=root._operationsViewSnapshots||{};
+ root._operationsViewSnapshots[key]=positions;
+}
+function restoreOperationsView(root,key){
+ const positions=root?._operationsViewSnapshots?.[key];if(!positions)return;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  positions.forEach(({node,x,y})=>{
+   if(node===window)window.scrollTo({left:x,top:y,behavior:"instant"});
+   else if(node?.isConnected){node.scrollLeft=x;node.scrollTop=y;}
+  });
+  delete root._operationsViewSnapshots[key];
+ }));
+}
 function closeDetail(root){
  if(!root)return;
  root=root.querySelector?.(".ct-operations-page")||root;
@@ -354,6 +372,7 @@ function closeDetail(root){
  if(calendar)calendar.hidden=true;
  activeView="directory";
  if(root)root.querySelectorAll("[data-op-view]").forEach(b=>b.classList.toggle("is-active",b.dataset.opView==="directory"));
+ restoreOperationsView(root,"detail");
 }
 
 async function loadBlockers(root){
@@ -534,7 +553,7 @@ async function openDetail(id){
  if(!root)return;
  chosen=id;
  const detail=root._opDetailPanel||root.querySelector("[data-op-detail]");
- const directory=root._opQueueModal?.querySelector("[data-op-directory]")||root.querySelector("[data-op-directory]");if(!detail||!directory)return;detail.dataset.returnView=activeView;detail.hidden=false;detail.classList.add("ct-op-detail-panel");const backdrop=root._opDetailBackdrop||root.querySelector("[data-op-detail-backdrop]");if(backdrop){backdrop.hidden=false;document.body.appendChild(backdrop);}document.body.appendChild(detail);directory.hidden=!(root._opQueueModal&&!root._opQueueModal.hidden);const calendarPanel=root.querySelector("[data-op-calendar]");if(calendarPanel&&!calendarPanel.hidden)calendarPanel.hidden=true;detail.replaceChildren(el("p","ct-op-muted","Loading operation details…"));try{const res=await API.get("operations/"+id),op=res.operation||res,user=AUTH.getCurrentUser(),manage=canManage(op),s=status(op);detail.replaceChildren();const header=el("header","ct-op-detail-header"),back=button("← Back to operations","ct-op-button ct-op-button-secondary",()=>{closeDetail(root);});const intro=el("div");const pill=el("div","ct-op-detail-pills");pill.appendChild(el("span","ct-op-pill ct-op-status-"+norm(sLabel(op)).replace(/\s+/g,"-"),sLabel(op)));intro.append(el("p","ct-op-eyebrow","OPERATION "+op.id),el("h2","",op.title||"Untitled operation"),pill);const actions=el("div","ct-op-actions");const staffCanExecute=role()==="staff"&&(String(op.assigned_to_id)===String(user.id)||(op.assigned_to_id==null&&opts.teams.some(t=>String(t.id)===String(op.team_id))));if(staffCanExecute&&["assigned","pending","rejected"].includes(s))actions.appendChild(button("Start work","ct-op-button ct-op-button-primary",()=>action("start",op.id)));if(manage&&!["completed","approved","cancelled","canceled"].includes(s)){actions.appendChild(button("Edit","ct-op-button ct-op-button-secondary",()=>{setView(root,detail.dataset.returnView||"directory");showForm(root,op);}));actions.appendChild(button("Reassign","ct-op-button ct-op-button-secondary",()=>reassign(detail,op)));if(s==="submitted"&&String(op.assigned_to_id)!==String(user.id)){actions.appendChild(button("Verify and complete","ct-op-button ct-op-button-primary",()=>review(op.id,"approve")));actions.appendChild(button("Reject with reason","ct-op-button ct-op-button-danger",()=>review(op.id,"reject")));}actions.appendChild(button("Cancel operation","ct-op-button ct-op-button-danger",()=>cancel(op.id)));}header.append(back,intro,actions);detail.appendChild(header);
+ const directory=root._opQueueModal?.querySelector("[data-op-directory]")||root.querySelector("[data-op-directory]");if(!detail||!directory)return;rememberOperationsView(root,"detail");detail.dataset.returnView=activeView;detail.hidden=false;detail.classList.add("ct-op-detail-panel");const backdrop=root._opDetailBackdrop||root.querySelector("[data-op-detail-backdrop]");if(backdrop){backdrop.hidden=false;document.body.appendChild(backdrop);}document.body.appendChild(detail);directory.hidden=!(root._opQueueModal&&!root._opQueueModal.hidden);const calendarPanel=root.querySelector("[data-op-calendar]");if(calendarPanel&&!calendarPanel.hidden)calendarPanel.hidden=true;detail.replaceChildren(el("p","ct-op-muted","Loading operation details…"));try{const res=await API.get("operations/"+id),op=res.operation||res,user=AUTH.getCurrentUser(),manage=canManage(op),s=status(op);detail.replaceChildren();const header=el("header","ct-op-detail-header"),back=button("← Back to operations","ct-op-button ct-op-button-secondary",()=>{closeDetail(root);});const intro=el("div");const pill=el("div","ct-op-detail-pills");pill.appendChild(el("span","ct-op-pill ct-op-status-"+norm(sLabel(op)).replace(/\s+/g,"-"),sLabel(op)));intro.append(el("p","ct-op-eyebrow","OPERATION "+op.id),el("h2","",op.title||"Untitled operation"),pill);const actions=el("div","ct-op-actions");const staffCanExecute=role()==="staff"&&(String(op.assigned_to_id)===String(user.id)||(op.assigned_to_id==null&&opts.teams.some(t=>String(t.id)===String(op.team_id))));if(staffCanExecute&&["assigned","pending","rejected"].includes(s))actions.appendChild(button("Start work","ct-op-button ct-op-button-primary",()=>action("start",op.id)));if(manage&&!["completed","approved","cancelled","canceled"].includes(s)){actions.appendChild(button("Edit","ct-op-button ct-op-button-secondary",()=>{setView(root,detail.dataset.returnView||"directory");showForm(root,op);}));actions.appendChild(button("Reassign","ct-op-button ct-op-button-secondary",()=>reassign(detail,op)));if(s==="submitted"&&String(op.assigned_to_id)!==String(user.id)){actions.appendChild(button("Verify and complete","ct-op-button ct-op-button-primary",()=>review(op.id,"approve")));actions.appendChild(button("Reject with reason","ct-op-button ct-op-button-danger",()=>review(op.id,"reject")));}actions.appendChild(button("Cancel operation","ct-op-button ct-op-button-danger",()=>cancel(op.id)));}header.append(back,intro,actions);detail.appendChild(header);
 const grid=el("div","ct-op-detail-grid"),info=card("Operation information"),dl=el("dl","ct-op-detail-data");const infoRows=[["Operation type",op.task_type||op.category],["Priority",op.priority],["Description",op.description],["Instructions",op.instructions],["Created by",op.created_by_name||("User "+op.created_by_id)],["Created on",date(op.created_at)],["Last updated",date(op.updated_at)],["Assigned by",((op.history||[]).find(h=>["assigned","created","reassigned"].includes(norm(h.action)))||{}).actor_name||"Not recorded"],["Current assignee",op.assigned_to_name||"Unassigned"],["Original assignment",op.original_assigned_to_name||"Not recorded"],["Supervisor",op.assigned_supervisor_name||"Not assigned"],["Team",idName(opts.teams,op.team_id)||"Not assigned"],["Location",idName(opts.locations,op.location_id)||"Not assigned"],["Zone",idName(opts.zones,op.zone_id)||"Not assigned"],["Due date",date(op.due_at)],["Original deadline",date(op.original_due_at)],["Schedule",op.schedule_type||"one_time"],["Time estimate",op.estimated_minutes?op.estimated_minutes+" minutes":"Not set"],["Verification",op.requires_verification===false?"Not required":"Required"],["Required qualifications",(op.required_qualifications||[]).join(", ")||"None"],["Submitted",date(op.submitted_at)],["Reviewed",date(op.reviewed_at)]];infoRows.forEach(([k,v])=>dl.append(el("dt","",k),el("dd","",v||"—")));info.appendChild(dl);grid.appendChild(info);grid.appendChild(buildExecutionCard(op));const ev=card("Checklist and execution evidence","Evidence is recorded against execution, not attached to the reusable operation definition.");const list=el("ul","ct-op-checklist");(op.checklist||[]).forEach(x=>list.appendChild(el("li","",x)));if(!list.childElementCount)list.appendChild(el("li","ct-op-muted","No checklist defined."));ev.append(el("h3","","Checklist"),list,el("h3","","Required evidence"));const required=el("ul","ct-op-checklist");(op.required_evidence||[]).forEach(x=>required.appendChild(el("li","",({photo:"Photo evidence (any stage)",before_photo:"Before-work photo",after_photo:"After-work photo",document:"Document or attachment",note:"Completion note"})[x]||x)));if(!required.childElementCount)required.appendChild(el("li","ct-op-muted","No evidence types required."));ev.append(required);const uploaded=Array.isArray(op.evidence)?op.evidence:[],uploadedList=el("div","ct-op-evidence-list");if(!uploaded.length)uploadedList.appendChild(el("p","ct-op-muted","No execution evidence has been uploaded yet."));uploaded.forEach(item=>{const row=el("div","ct-op-evidence-item"),copy=el("div");copy.append(el("strong","",item.original_filename||"Evidence file"),el("small","ct-op-muted",(item.evidence_type||"document")+" · "+(item.stage||"execution")+(item.execution_id&&Array.isArray(op.executions)?" · Attempt "+((op.executions.find(x=>String(x.id)===String(item.execution_id))||{}).attempt_number||"—"):"")+" · "+(item.uploaded_by_name||("User "+item.uploaded_by_id))+" · "+date(item.created_at)));const download=button("Download","ct-op-button ct-op-button-secondary",()=>downloadEvidence(op.id,item));row.append(copy,download);uploadedList.appendChild(row);});ev.appendChild(uploadedList);if(role()==="staff"&&String(op.assigned_to_id)===String(AUTH.getCurrentUser()?.id)&&["in progress","submitted","completed","approved","verified"].includes(s)){const uploadForm=el("form","ct-op-evidence-upload"),fileInput=input("file",null,"file"),stageSelect=select([["before","Before-work photo"],["after","After-work photo"],["general","General evidence"]],"after","stage","Photo stage");fileInput.accept=".jpg,.jpeg,.png,.webp,.pdf,.txt,.doc,.docx";fileInput.required=true;fileInput.addEventListener("change",()=>{const file=fileInput.files&&fileInput.files[0];if(!file)return;if(file.type.startsWith("image/")){if(stageSelect.value==="general")stageSelect.value="after";}else{stageSelect.value="general";}});const statusNote=el("p","ct-op-notice");statusNote.hidden=true;const uploadButton=el("button","ct-op-button ct-op-button-primary","Upload execution evidence");uploadButton.type="submit";uploadForm.append(field("Photo or document (up to 8 MB)",fileInput,"Before/after photos are attached to the execution record; voice notes are not accepted here."),field("Photo stage",stageSelect,"For documents, the backend records the execution stage."),uploadButton,statusNote);uploadForm.addEventListener("submit",async event=>{event.preventDefault();const file=fileInput.files&&fileInput.files[0];if(!file)return;const body=new FormData();body.append("file",file);body.append("stage",stageSelect.value);uploadButton.disabled=true;try{const response=await API.post("operations/"+op.id+"/evidence",body);notice(statusNote,response.message||"Evidence uploaded.");await loadData();await openDetail(op.id);}catch(error){notice(statusNote,error.message||"Evidence could not be uploaded.",true);}finally{uploadButton.disabled=false;}});ev.appendChild(uploadForm);}else{ev.appendChild(el("p","ct-op-muted","Evidence upload becomes available after work has started."));}if(op.review_feedback)ev.append(el("h3","","Latest review / rejection reason"),el("p","ct-op-review-feedback",op.review_feedback));grid.appendChild(ev);detail.appendChild(grid);
 const history=card("Operation history","Chronological record of assignments, changes, execution, evidence, deadlines and review decisions.");const events=el("ol","ct-op-history");
  const prettyKey=key=>String(key||"").replace(/_/g," ").replace(/\b\w/g,ch=>ch.toUpperCase());
@@ -585,17 +604,18 @@ const history=card("Operation history","Chronological record of assignments, cha
  }}catch(err){detail.replaceChildren(el("p","ct-op-error",err.message||"Details could not be loaded."),button("Back to operations","ct-op-button",()=>closeDetail(root)));}}
 
 async function openMaintenancePanel(root){
+ rememberOperationsView(root,"maintenance");
  let modal=root._maintenanceModal;
  if(!modal){
   modal=el("div","ct-op-maintenance-modal");modal.hidden=true;modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","Maintenance and repairs");
-  const backdrop=button("","ct-op-maintenance-backdrop",()=>{modal.hidden=true;});
+  const backdrop=button("","ct-op-maintenance-backdrop",()=>{modal.hidden=true;restoreOperationsView(root,"maintenance");});
   const panel=el("section","ct-op-maintenance-dialog");
   const head=el("header","ct-op-maintenance-head");
   const heading=el("div","");heading.append(el("span","ct-op-eyebrow","OPERATIONS SUPPORT"),el("h2","","Maintenance & repairs"),el("p","ct-op-muted",role()==="supervisor"?"Report a fault to your organization Admin and follow its review status.":"Review maintenance requests raised by your Supervisors."));
-  const close=button("×","ct-op-maintenance-close",()=>{modal.hidden=true;});close.setAttribute("aria-label","Close maintenance panel");head.append(heading,close);
+  const close=button("×","ct-op-maintenance-close",()=>{modal.hidden=true;restoreOperationsView(root,"maintenance");});close.setAttribute("aria-label","Close maintenance panel");head.append(heading,close);
   const body=el("div","ct-op-maintenance-body");body.dataset.maintenanceBody="true";
   panel.append(head,body);modal.append(backdrop,panel);document.body.appendChild(modal);root._maintenanceModal=modal;
-  modal.addEventListener("keydown",event=>{if(event.key==="Escape")modal.hidden=true;});
+  modal.addEventListener("keydown",event=>{if(event.key==="Escape"){modal.hidden=true;restoreOperationsView(root,"maintenance");}});
  }
  modal.hidden=false;
  await renderMaintenancePanel(root);
@@ -666,8 +686,10 @@ function closeStatsPanel(root){
  if(stats&&modal._body&&stats.parentNode===modal._body)root.insertBefore(stats,modal);
  if(stats&&role()==="supervisor")stats.hidden=true;
  modal.hidden=true;
+ restoreOperationsView(root,"stats");
 }
 function openStatsPanel(root){
+ rememberOperationsView(root,"stats");
  const stats=root.querySelector("[data-op-stats]");if(!stats)return;
  let modal=root._opStatsModal;
  if(!modal){
@@ -847,11 +869,13 @@ function closeQueueModal(root){
  if(listCard&&directory&&listCard.parentNode===modal._body)directory.appendChild(listCard);
  if(directory)directory.hidden=true;
  modal.hidden=true;
+ restoreOperationsView(root,"queue");
 }
 function openQueueModal(root){
  const directory=root?.querySelector("[data-op-directory]");
  const listCard=directory?.querySelector('[data-op-rows]')?.closest(".ct-op-card");
  if(!directory||!listCard)return;
+ rememberOperationsView(root,"queue");
  let modal=root._opQueueModal;
  if(!modal){
   modal=el("div","ct-op-queue-modal");modal.dataset.opQueueModal="true";
