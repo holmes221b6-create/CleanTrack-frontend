@@ -712,3 +712,24 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 .mw-workspace-utility-footer a:hover,.mw-workspace-utility-footer a:focus-visible{color:#fff;text-decoration:underline}
 .mw-workspace-utility-footer span{color:#56617e}
 @media(max-width:560px){.mw-workspace-utility-footer{justify-content:center;flex-direction:column;gap:7px}.mw-workspace-help-links,.mw-workspace-legal-links{justify-content:center}}
+
+
+/* Small hub clearance adjustment: keep the isometric destinations off the left priority rail. */
+.mw-command-layout{column-gap:16px}
+.mw-hub-stage{margin-left:8px;margin-right:8px}
+.mw-platform-shadow{width:76%;height:45%}
+.mw-platform{width:76%;height:45%}
+.mw-node-review{left:28%}
+.mw-node-personnel{right:25%}
+.mw-node-building{width:78px;height:60px}
+.mw-node-channel .mw-node-building{width:70px;height:52px}
+@media(max-width:1050px){
+ .mw-command-layout{column-gap:10px}
+ .mw-hub-stage{margin-left:5px;margin-right:5px}
+ .mw-platform-shadow,.mw-platform{width:73%;height:43%}
+ .mw-node-review{left:24%}
+ .mw-node-personnel{right:21%}
+}
+@media(max-width:760px){
+ .mw-hub-stage{margin-left:0;margin-right:0}
+}
