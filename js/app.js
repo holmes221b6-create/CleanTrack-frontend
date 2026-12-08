@@ -1427,6 +1427,38 @@
         #mechnar-settings-overlay .ct-settings-nav{top:18px}
         #mechnar-settings-overlay .mn-settings-loading{padding:30px;text-align:center;color:var(--text-secondary)}
         @media(max-width:760px){#mechnar-settings-overlay{padding:12px}#mechnar-settings-overlay .ct-settings-layout{grid-template-columns:minmax(0,1fr);gap:14px}#mechnar-settings-overlay .ct-settings-nav{position:static;display:flex;overflow-x:auto;gap:6px}#mechnar-settings-overlay .ct-settings-nav-item{flex:0 0 auto;white-space:nowrap}#mechnar-settings-overlay .ct-settings-grid{grid-template-columns:minmax(0,1fr)}}
+        /* Shared compact Settings layout for Admin, Supervisor and Staff. */
+        #mechnar-settings-overlay{padding:4px 7px!important}
+        #mechnar-settings-overlay .mn-settings-top{height:25px!important;min-height:25px!important;flex-basis:25px!important;margin:0 0 4px!important;padding:0 0 3px!important;gap:7px!important}
+        #mechnar-settings-overlay .mn-settings-body{overflow-x:hidden!important;overflow-y:auto!important;padding:0!important;scroll-behavior:auto!important;overscroll-behavior:contain}
+        #mechnar-settings-overlay .ct-settings-page{box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;padding:0 0 5px!important}
+        #mechnar-settings-overlay .ct-settings-layout{display:grid!important;grid-template-columns:164px minmax(0,1fr)!important;gap:6px!important;align-items:start!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+        #mechnar-settings-overlay .ct-settings-nav{position:static!important;top:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2px!important;max-height:none!important;overflow:visible!important;padding:3px!important;margin:0!important;border-radius:8px!important}
+        #mechnar-settings-overlay .ct-settings-nav-item{display:flex!important;min-width:0!important;min-height:23px!important;height:23px!important;gap:6px!important;padding:2px 5px!important;border-radius:5px!important;font-size:10px!important;line-height:1.1!important}
+        #mechnar-settings-overlay .ct-settings-nav-item .ct-settings-icon{flex:0 0 17px!important;width:17px!important;height:17px!important;font-size:11px!important;border-radius:4px!important}
+        #mechnar-settings-overlay .ct-settings-panels{width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+        #mechnar-settings-overlay .ct-settings-panel:not([hidden]){display:grid!important;gap:6px!important;width:100%!important;min-width:0!important;margin:0!important}
+        #mechnar-settings-overlay .ct-settings-card{min-width:0!important;padding:8px 10px!important;border-radius:8px!important}
+        #mechnar-settings-overlay .ct-settings-card-header{gap:7px!important;margin:0 0 5px!important}
+        #mechnar-settings-overlay .ct-settings-card-header h2{margin:0 0 2px!important;font-size:14px!important;line-height:1.2!important}
+        #mechnar-settings-overlay .ct-settings-card-header p{font-size:11px!important;line-height:1.35!important}
+        #mechnar-settings-overlay .ct-settings-form{gap:6px!important}
+        #mechnar-settings-overlay .ct-settings-grid{gap:6px 8px!important}
+        #mechnar-settings-overlay .ct-settings-field{gap:3px!important;font-size:11px!important}
+        #mechnar-settings-overlay .ct-settings-field small{font-size:10px!important;line-height:1.25!important}
+        #mechnar-settings-overlay .ct-settings-input{min-height:27px!important;padding:4px 7px!important;font-size:11px!important}
+        #mechnar-settings-overlay .ct-settings-button{min-height:25px!important;padding:4px 8px!important;font-size:11px!important}
+        #mechnar-settings-overlay .ct-settings-account-data{gap:4px 10px!important;font-size:11px!important}
+        #mechnar-settings-overlay .ct-settings-scope-grid{gap:6px!important}
+        #mechnar-settings-overlay .ct-settings-scope-group{padding:7px!important}
+        #mechnar-settings-overlay .ct-settings-chip-list li{font-size:10px!important;padding:3px 5px!important}
+        @media(max-width:760px){
+          #mechnar-settings-overlay{padding:5px!important}
+          #mechnar-settings-overlay .ct-settings-layout{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+          #mechnar-settings-overlay .ct-settings-nav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:3px!important;padding:3px!important}
+          #mechnar-settings-overlay .ct-settings-nav-item{flex:0 0 auto!important;width:auto!important}
+          #mechnar-settings-overlay .ct-settings-grid{grid-template-columns:minmax(0,1fr)!important}
+        }
       `;
       document.head.appendChild(style);
     }
