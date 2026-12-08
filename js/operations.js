@@ -92,13 +92,23 @@ function renderStats(root){
   if(overdue(op))c.overdue++;
   if(st==="rejected")c.rejected++;
   if(cancelled(op))c.cancelled++;
-  const duration=Number(op.time_taken_minutes);
-  if(Number.isFinite(duration)&&duration>=0)c.minutes.push(duration);
+  // Average only real completed executions. The list API exposes execution
+  // duration when an attempt has both start and submission timestamps.
+  if(completed(op)){
+   let duration=Number(op.time_taken_minutes);
+   if((op.time_taken_minutes===null||op.time_taken_minutes===undefined||op.time_taken_minutes==="")&&op.started_at){
+    const end=op.execution_submitted_at||op.completed_at||op.submitted_at;
+    const startAt=new Date(op.started_at),endAt=end?new Date(end):null;
+    duration=endAt&&Number.isFinite(startAt.getTime())&&Number.isFinite(endAt.getTime())
+      ?Math.max(0,Math.round((endAt-startAt)/60000)):NaN;
+   }
+   if(Number.isFinite(duration)&&duration>=0)c.minutes.push(duration);
+  }
  });
  const avg=c.minutes.length?(c.minutes.reduce((a,b)=>a+b,0)/c.minutes.length):null;
  const fmt=n=>n>=1440?(n/1440).toFixed(1)+" days":n>=60?(n/60).toFixed(1)+" hrs":Math.round(n)+" min";
  const heading=el("div","ct-op-status-sidebar-heading");heading.append(el("span","","OPERATIONS"),el("small","","LIVE STATUS SUMMARY"));
- const items=[["total","Total operations",c.total],["progress","In progress",c.progress],["pending","Pending",c.pending],["completed","Completed",c.completed],["overdue","Overdue",c.overdue],["rejected","Rejected",c.rejected],["approved","Approved",c.approved],["average","Average completion time",avg===null?"Not available":fmt(avg)]];
+ const items=[["total","Total operations",c.total],["progress","In progress",c.progress],["pending","Pending",c.pending],["completed","Completed",c.completed],["overdue","Overdue",c.overdue],["rejected","Rejected",c.rejected],["approved","Approved",c.approved],["average","Average completion time",avg===null?(c.completed?"Duration not recorded":"No completed runs yet"):fmt(avg)]];
  const list=el("div","ct-op-status-sidebar-list");
  items.forEach(([key,label,value])=>{const row=el("div","ct-op-status-sidebar-row ct-op-status-"+key);row.append(el("span","ct-op-status-sidebar-label",label),el("strong","ct-op-status-sidebar-value",value));if(key==="total")row.classList.add("is-total");if(key==="average")row.classList.add("is-average");list.appendChild(row);});
  box.replaceChildren(heading,list);
