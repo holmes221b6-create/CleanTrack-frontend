@@ -764,7 +764,7 @@ function renderSupervisorCommandDeck(root){
  svg.appendChild(sweep);
  const outer=opSvg("g",{class:"ct-op-orbit-rotor"});
  const outerCount=queueItems.length+destinations.length;
- const outerRadius=268;
+ const outerRadius=290;
  [...queueItems.map(x=>({...x,kind:"queue"})),...destinations.map(x=>({...x,kind:"destination"}))].forEach((item,index)=>{
   const angle=(-Math.PI/2)+(2*Math.PI*index/outerCount);
   const x=cx+Math.cos(angle)*outerRadius,y=cy+Math.sin(angle)*outerRadius;
@@ -779,6 +779,7 @@ function renderSupervisorCommandDeck(root){
   lines.forEach((line,lineIndex)=>label.appendChild(opSvg("tspan",{x,dy:lineIndex===0?0:11},line)));
   g.appendChild(label);
   if(count!==null)g.append(opSvg("text",{x,y:y+23,"text-anchor":"middle",fill:activeNode?"#b9d2f4":"#93a4c2","font-size":"14","font-weight":"700"},String(count)));
+  g.append(opSvg("circle",{cx:x,cy:y,r:56,fill:"transparent",stroke:"none","pointer-events":"all"}));
   const activate=()=>{
    if(item.kind==="queue"){setSupervisorQueue(root,item[0]);return;}
    if(item[0]==="calendar"){setView(root,"calendar");return;}
@@ -796,7 +797,7 @@ function renderSupervisorCommandDeck(root){
  const shown=visible.slice(0,operationLimit);
  shown.forEach((op,index)=>{
   const angle=(-Math.PI/2)+(2*Math.PI*index/Math.max(shown.length,1));
-  const radius=shown.length<=6?155:192;
+  const radius=shown.length<=6?155:185;
   const x=cx+Math.cos(angle)*radius,y=cy+Math.sin(angle)*radius;
   const isLate=overdue(op),node=opSvg("g",{class:"ct-op-orbit-operation"+(isLate?" is-overdue":""),tabindex:"0",role:"button","aria-label":"Open "+(op.title||"Untitled operation")});
   node.append(opSvg("circle",{cx:x,cy:y,r:35,fill:"#111c30",stroke:isLate?"#d99b50":"#7792ba","stroke-width":"1.8"}));
@@ -810,6 +811,7 @@ function renderSupervisorCommandDeck(root){
   const context=zone?location+" / "+zone:location;
   node.append(opSvg("text",{x,y:y+25,"text-anchor":"middle",fill:"#8295b5","font-size":"7.5"},String(context).length>20?String(context).slice(0,19)+"…":context));
   node.append(opSvg("title",{},title+" · "+context+" · "+sLabel(op)));
+  node.append(opSvg("circle",{cx:x,cy:y,r:42,fill:"transparent",stroke:"none","pointer-events":"all"}));
   const open=()=>openDetail(op.id);
   node.addEventListener("click",open);
   node.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
