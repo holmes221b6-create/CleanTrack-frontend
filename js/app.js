@@ -1414,13 +1414,14 @@
       const style=document.createElement("style");
       style.id="mn-settings-overlay-style";
       style.textContent=`
-        #mechnar-settings-overlay{position:fixed;inset:0;z-index:2147482500;display:flex;flex-direction:column;overflow:auto;background:var(--bg,#101018);color:var(--text,#f4f1fa);padding:clamp(14px,2.5vw,30px);box-sizing:border-box}
-        #mechnar-settings-overlay .mn-settings-top{width:min(100%,1440px);margin:0 auto 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 0 18px;border-bottom:1px solid var(--border,rgba(255,255,255,.14))}
-        #mechnar-settings-overlay .mn-settings-kicker{display:block;font-size:.7rem;letter-spacing:.2em;font-weight:800;color:var(--primary);margin-bottom:4px}
-        #mechnar-settings-overlay .mn-settings-heading h1{margin:0;font-size:clamp(1.5rem,3vw,2.1rem)}
-        #mechnar-settings-overlay .mn-settings-close{width:42px;height:42px;flex:0 0 42px;border:1px solid var(--border-strong,var(--border));border-radius:11px;background:var(--bg-elevated,var(--surface));color:var(--text);font-size:1.6rem;cursor:pointer}
-        #mechnar-settings-overlay .mn-settings-body{width:min(100%,1440px);margin:0 auto;flex:1;min-height:0}
-        #mechnar-settings-overlay .ct-settings-page{width:100%;max-width:1200px;margin:0 auto;padding:0 0 42px}
+        #mechnar-settings-overlay{position:fixed;inset:0;z-index:2147482500;display:flex;flex-direction:column;overflow:hidden;background:var(--bg,#101018);color:var(--text,#f4f1fa);padding:5px 8px;box-sizing:border-box}
+        #mechnar-settings-overlay .mn-settings-top{width:100%;max-width:none;flex:0 0 27px;min-height:27px;height:27px;box-sizing:border-box;margin:0 0 5px;padding:0 0 4px;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:9px;border-bottom:1px solid var(--border,rgba(255,255,255,.14))}
+        #mechnar-settings-overlay .mn-settings-heading{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;gap:5px;min-width:0;margin:0;padding:0;white-space:nowrap}
+        #mechnar-settings-overlay .mn-settings-kicker{display:inline!important;flex:0 0 auto;font-size:11px;line-height:20px;letter-spacing:.08em;font-weight:750;color:var(--primary);margin:0!important;white-space:nowrap}
+        #mechnar-settings-overlay .mn-settings-heading h1{display:inline!important;flex:0 0 auto;margin:0!important;padding:0!important;font-size:14px!important;line-height:20px!important;white-space:nowrap}
+        #mechnar-settings-overlay .mn-settings-close{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;min-width:23px;flex:0 0 23px;margin:0;padding:0;border:1px solid var(--border-strong,var(--border));border-radius:5px;background:var(--bg-elevated,var(--surface));color:var(--text);font-size:15px;line-height:1;cursor:pointer}
+        #mechnar-settings-overlay .mn-settings-body{width:100%;max-width:none;margin:0;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-behavior:auto}
+        #mechnar-settings-overlay .ct-settings-page{width:100%;max-width:none;margin:0;padding:0 0 8px}
         #mechnar-settings-overlay .ct-settings-header{display:none}
         #mechnar-settings-overlay .ct-settings-layout{align-items:start}
         #mechnar-settings-overlay .ct-settings-nav{top:18px}
