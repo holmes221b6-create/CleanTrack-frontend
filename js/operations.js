@@ -664,6 +664,7 @@ function closeStatsPanel(root){
  const modal=root?._opStatsModal,stats=root?.querySelector("[data-op-stats]");
  if(!modal)return;
  if(stats&&modal._body&&stats.parentNode===modal._body)root.insertBefore(stats,modal);
+ if(stats&&role()==="supervisor")stats.hidden=true;
  modal.hidden=true;
 }
 function openStatsPanel(root){
@@ -830,7 +831,7 @@ const zoneId=params.get("zone_id")||params.get("zone")||"";
 const supervisorId=role()==="admin"?(params.get("supervisor_id")||""):"";
 if(supervisorId)filter.supervisor=supervisorId;
 if(locationId||zoneId){filter.location=locationId;filter.zone=zoneId;}
-makeFilters(root);renderStats(root);renderRows(root);
+makeFilters(root);renderStats(root);renderRows(root);renderSupervisorCommandDeck(root);
 const context=root.querySelector("[data-op-notice]");
 if(locationId||zoneId){
 const loc=opts.locations.find(x=>String(x.id)===String(locationId));
