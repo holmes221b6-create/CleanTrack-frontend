@@ -1845,3 +1845,114 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
 .ct-op-execution-attempt{padding:14px!important;margin:10px 0!important;border:1px solid var(--border,rgba(145,165,195,.18))!important;border-radius:10px!important;background:rgba(5,13,25,.25)!important}
 .ct-op-execution-attempt h3{margin:0 0 7px!important;font-size:.95rem!important}
 .ct-op-execution-attempt p{white-space:pre-wrap!important;line-height:1.5!important}
+
+
+/* Supervisor Operations — command-console structure (layout only).
+   Keeps the existing operation data, filters, actions and detail workflows intact. */
+#page-content .ct-operations-page.ct-op-supervisor-page{display:flex;flex-direction:column;gap:0;max-width:none}
+#page-content .ct-op-supervisor-page .ct-op-header{
+ display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
+ padding:10px 2px 20px;margin:0 0 14px;border:0;border-bottom:1px solid #302c3b;
+ border-radius:0;background:transparent;box-shadow:none;overflow:visible
+}
+#page-content .ct-op-supervisor-page .ct-op-header h1{font-size:clamp(2rem,3vw,2.65rem);letter-spacing:-.055em;margin:4px 0 5px}
+#page-content .ct-op-supervisor-page .ct-op-header .ct-op-muted{max-width:760px;margin:0;line-height:1.55}
+#page-content .ct-op-supervisor-page .ct-op-header-actions{display:flex;gap:9px;flex-wrap:wrap;flex-shrink:0}
+#page-content .ct-op-supervisor-page .ct-op-header-actions .ct-op-button{border-radius:4px;min-height:38px}
+#page-content .ct-op-supervisor-page .ct-op-header-actions .ct-op-button-primary{background:#292238;border-color:#65547f;color:#e6dafa}
+#page-content .ct-op-supervisor-page .ct-op-supervisor-queues{
+ display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:0 0 12px;
+ border-top:1px solid #272632;border-bottom:1px solid #272632;background:linear-gradient(90deg,#101017,#12121a 55%,#0d1016)
+}
+#page-content .ct-op-supervisor-page .ct-op-queue-group{display:flex;flex-direction:column;gap:8px;padding:12px 16px 11px;border-right:1px solid #292733;min-width:0}
+#page-content .ct-op-supervisor-page .ct-op-queue-group:first-child{padding-left:4px}
+#page-content .ct-op-supervisor-page .ct-op-queue-group-label{font-size:.62rem;font-weight:800;letter-spacing:.17em;color:#827a96}
+#page-content .ct-op-supervisor-page .ct-op-queue-group-items{display:flex;gap:5px;flex-wrap:wrap}
+#page-content .ct-op-supervisor-page .ct-op-queue-button{
+ border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;
+ color:#a7a3b2;padding:7px 9px;font:600 .8rem/1.2 inherit;white-space:nowrap;
+ transition:color .16s ease,border-color .16s ease,background .16s ease;cursor:pointer
+}
+#page-content .ct-op-supervisor-page .ct-op-queue-button:hover{color:#f0eafa;background:#211d2a}
+#page-content .ct-op-supervisor-page .ct-op-queue-button.is-active{
+ color:#eee6fa;border-bottom-color:#9a80c5;background:linear-gradient(180deg,transparent,#211b2b)
+}
+#page-content .ct-op-supervisor-page .ct-op-stats.ct-op-status-sidebar{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px;
+ margin:0 0 9px;padding:12px 14px;border:1px solid #292733;border-left:2px solid #74608f;
+ border-radius:0;background:#101117;box-shadow:none
+}
+#page-content .ct-op-supervisor-page .ct-op-status-sidebar-heading{display:flex;flex-direction:column;gap:3px;min-width:120px}
+#page-content .ct-op-supervisor-page .ct-op-status-sidebar-heading span{font-size:.78rem;font-weight:800;letter-spacing:.13em;color:#e5deef}
+#page-content .ct-op-supervisor-page .ct-op-status-sidebar-heading small{font-size:.59rem;letter-spacing:.13em;color:#827a96}
+#page-content .ct-op-supervisor-page .ct-op-status-sidebar-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
+#page-content .ct-op-supervisor-page .ct-op-status-sidebar-row{
+ display:flex;flex-direction:column;gap:4px;padding:2px 12px;border-left:1px solid #292733;min-width:0
+}
+#page-content .ct-op-supervisor-page .ct-op-status-sidebar-label{font-size:.65rem;color:#8f8b9b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-content .ct-op-supervisor-page .ct-op-status-sidebar-value{font-size:1.18rem;font-weight:700;color:#e7e2ee;font-variant-numeric:tabular-nums}
+#page-content .ct-op-supervisor-page .ct-op-status-average .ct-op-status-sidebar-value{font-size:.85rem}
+#page-content .ct-op-supervisor-page .ct-op-supervisor-scope-note{
+ margin:0 0 14px;padding:0 2px;color:#777487;font-size:.62rem;letter-spacing:.09em;text-transform:uppercase
+}
+#page-content .ct-op-supervisor-page .ct-op-viewbar{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px;padding-bottom:11px;border-bottom:1px solid #292733}
+#page-content .ct-op-supervisor-page .ct-op-viewbar .ct-op-button{border-radius:3px;background:transparent;border-color:#34313e;color:#a9a4b4}
+#page-content .ct-op-supervisor-page .ct-op-viewbar .ct-op-button:hover,
+#page-content .ct-op-supervisor-page .ct-op-viewbar .ct-op-button.is-active{background:#201c29;border-color:#65547f;color:#eee7f8}
+#page-content .ct-op-supervisor-page .ct-op-directory{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#page-content .ct-op-supervisor-page .ct-op-directory .ct-op-card{
+ border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;margin:0
+}
+#page-content .ct-op-supervisor-page .ct-op-directory .ct-op-card-head{padding:0 0 9px;border-bottom:1px solid #292733;margin-bottom:12px}
+#page-content .ct-op-supervisor-page .ct-op-directory .ct-op-card-head h2{font-size:1rem;letter-spacing:.02em}
+#page-content .ct-op-supervisor-page .ct-op-directory .ct-op-card-head p{font-size:.76rem}
+#page-content .ct-op-supervisor-page .ct-op-filters{
+ display:grid;grid-template-columns:minmax(180px,1.6fr) repeat(4,minmax(125px,1fr));
+ gap:9px;padding:0 0 14px;margin:0 0 14px;border:0;border-bottom:1px solid #292733;border-radius:0;background:transparent
+}
+#page-content .ct-op-supervisor-page .ct-op-filters .ct-op-field{gap:4px}
+#page-content .ct-op-supervisor-page .ct-op-filters .ct-op-field>span{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase}
+#page-content .ct-op-supervisor-page .ct-op-input{border-radius:3px;min-height:36px}
+#page-content .ct-op-supervisor-page .ct-op-list-toolbar{padding:0 0 8px}
+#page-content .ct-op-supervisor-page .ct-op-table-head{
+ display:grid;grid-template-columns:minmax(190px,1.65fr) minmax(135px,1fr) minmax(130px,1fr) minmax(140px,1fr) minmax(145px,1fr) 76px;
+ gap:12px;padding:9px 12px;border-top:1px solid #35313f;border-bottom:1px solid #35313f;
+ background:#17151f;color:#8f899d;font-size:.62rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase
+}
+#page-content .ct-op-supervisor-page .ct-op-rows{display:grid;gap:0}
+#page-content .ct-op-supervisor-page .ct-op-row{
+ display:grid;grid-template-columns:minmax(190px,1.65fr) minmax(135px,1fr) minmax(130px,1fr) minmax(140px,1fr) minmax(145px,1fr) 76px;
+ gap:12px;align-items:center;padding:14px 12px;border:0;border-bottom:1px solid #292733;border-radius:0;
+ background:transparent;box-shadow:none;transition:background .16s ease
+}
+#page-content .ct-op-supervisor-page .ct-op-row:hover{background:#17151f}
+#page-content .ct-op-supervisor-page .ct-op-row-title strong{font-size:.86rem;color:#e9e4f0}
+#page-content .ct-op-supervisor-page .ct-op-row-title small,
+#page-content .ct-op-supervisor-page .ct-op-row small{font-size:.68rem}
+#page-content .ct-op-supervisor-page .ct-op-row-flags{display:flex;gap:5px;flex-wrap:wrap}
+#page-content .ct-op-supervisor-page .ct-op-pill{border-radius:3px;font-size:.62rem;padding:4px 6px}
+#page-content .ct-op-supervisor-page .ct-op-row-actions .ct-op-button{border-radius:3px;padding:6px 9px}
+#page-content .ct-op-supervisor-page .ct-op-notice{border-radius:3px}
+@media(max-width:1100px){
+ #page-content .ct-op-supervisor-page .ct-op-queue-group{padding:10px 12px}
+ #page-content .ct-op-supervisor-page .ct-op-status-sidebar-list{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}
+ #page-content .ct-op-supervisor-page .ct-op-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #page-content .ct-op-supervisor-page .ct-op-table-head{display:none}
+ #page-content .ct-op-supervisor-page .ct-op-row{grid-template-columns:minmax(0,1.4fr) minmax(120px,1fr) minmax(120px,1fr) auto}
+ #page-content .ct-op-supervisor-page .ct-op-row-owner{display:none}
+}
+@media(max-width:700px){
+ #page-content .ct-op-supervisor-page .ct-op-header{align-items:flex-start;flex-direction:column}
+ #page-content .ct-op-supervisor-page .ct-op-stats.ct-op-status-sidebar{grid-template-columns:1fr}
+ #page-content .ct-op-supervisor-page .ct-op-status-sidebar-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-content .ct-op-supervisor-page .ct-op-queue-group{width:100%;border-right:0;border-bottom:1px solid #292733;padding:10px 4px}
+ #page-content .ct-op-supervisor-page .ct-op-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-content .ct-op-supervisor-page .ct-op-row{grid-template-columns:minmax(0,1fr) auto}
+ #page-content .ct-op-supervisor-page .ct-op-row-place,#page-content .ct-op-supervisor-page .ct-op-row-due{grid-column:1}
+ #page-content .ct-op-supervisor-page .ct-op-row-flags{grid-column:1}
+ #page-content .ct-op-supervisor-page .ct-op-row-actions{grid-column:2;grid-row:1/4}
+}
+@media(prefers-reduced-motion:reduce){
+ #page-content .ct-op-supervisor-page .ct-op-queue-button,
+ #page-content .ct-op-supervisor-page .ct-op-row{transition:none}
+}
