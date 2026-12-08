@@ -2118,3 +2118,22 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
  #page-content .ct-op-supervisor-page .ct-op-command-health-metric{padding:0 7px}
  #page-content .ct-op-supervisor-page .ct-op-command-health-metric:first-child{padding-left:0;border-left:0}
 }
+
+
+/* Operations overlays: all panels open in the visual center of the viewport. */
+.ct-op-detail-backdrop{position:fixed!important;inset:0!important;z-index:2147483003!important;background:rgba(5,7,13,.62)!important;backdrop-filter:blur(4px)!important}
+.ct-op-detail-panel{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(900px,calc(100vw - 40px))!important;height:auto!important;max-height:88dvh!important;overflow-y:auto!important;margin:0!important;border-radius:16px!important;animation:ctOpCenteredPanelIn .18s ease-out both!important}
+@keyframes ctOpCenteredPanelIn{from{opacity:0;transform:translate(-50%,-48%) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.ct-op-detail-panel[hidden],.ct-op-detail-backdrop[hidden]{display:none!important}
+.ct-op-queue-modal{place-items:center!important}
+.ct-op-queue-modal-panel{margin:0!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important}
+.ct-op-form-modal,.ct-op-stats-modal,.ct-op-maintenance-modal{place-items:center!important}
+.ct-op-form-modal-dialog,.ct-op-stats-dialog,.ct-op-maintenance-dialog{margin:0!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important}
+.ct-op-supervisor-page .ct-op-command-queue-action{display:flex;justify-content:center;margin:0;padding:0}
+.ct-op-supervisor-page .ct-op-command-queue-action .ct-op-button{min-height:34px;padding:6px 15px;font-size:.75rem}
+.ct-op-calendar-panel{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(760px,calc(100vw - 32px))!important;max-height:86dvh!important;overflow:auto!important;z-index:2147483004!important}
+@media(max-width:700px){
+ .ct-op-detail-panel{width:calc(100vw - 20px)!important;max-height:90dvh!important;padding:14px!important}
+ .ct-op-calendar-panel{width:calc(100vw - 16px)!important;max-height:90dvh!important}
+}
+@media(prefers-reduced-motion:reduce){.ct-op-detail-panel{animation:none!important}}
