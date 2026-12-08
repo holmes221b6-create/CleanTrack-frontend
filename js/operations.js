@@ -736,7 +736,7 @@ function renderSupervisorCommandDeck(root){
  top.append(identity,objective);
  const health=el("div","ct-op-command-health");
  const healthSummary=el("div","ct-op-command-health-summary");
- const healthPercent=el("strong","",integrity===null?"—":integrity+"%");
+ const healthPercent=el("strong","",String(all.length-late.length));
  healthSummary.append(el("span","","ON TRACK"),healthPercent);
  const healthMetrics=el("div","ct-op-command-health-metrics");
  [["TOTAL",all.length],["ACTIVE",active.length],["OVERDUE",late.length],["AWAITING REVIEW",review.length]].forEach(([label,value])=>{
