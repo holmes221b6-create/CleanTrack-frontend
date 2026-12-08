@@ -737,7 +737,7 @@ function renderSupervisorCommandDeck(root){
  const health=el("div","ct-op-command-health");
  const healthSummary=el("div","ct-op-command-health-summary");
  const healthPercent=el("strong","",String(all.length-late.length));
- healthSummary.append(el("span","","ON TRACK"),healthPercent);
+ healthSummary.append(el("span","","NOT OVERDUE"),healthPercent);
  const healthMetrics=el("div","ct-op-command-health-metrics");
  [["TOTAL",all.length],["ACTIVE",active.length],["OVERDUE",late.length],["AWAITING REVIEW",review.length]].forEach(([label,value])=>{
   const metric=el("span","ct-op-command-health-metric");
@@ -828,10 +828,6 @@ function renderSupervisorCommandDeck(root){
  const legend=el("div","ct-op-orbit-legend");
  legend.append(el("span","","OUTER ORBIT · OPERATION QUEUES"),el("span","","INNER ORBIT · LIVE OPERATION RECORDS"),el("span","","SELECT A NODE TO INTERACT"));
  section.append(head,map,legend);
- const telemetry=el("div","ct-op-command-ledger");
- [["TOTAL",all.length],["ACTIVE",active.length],["OVERDUE",late.length],["AWAITING REVIEW",review.length],["VISIBLE",visible.length]].forEach(([label,value])=>{
-  const cell=el("div","ct-op-command-ledger-item");cell.append(el("span","",label),el("strong","",value));telemetry.appendChild(cell);
- });
  deck.append(top,health,section);
 }
 function buildSupervisorCommandDeck(root){
