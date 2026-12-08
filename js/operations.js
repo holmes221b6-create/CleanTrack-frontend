@@ -709,120 +709,126 @@ function renderSupervisorCommandDeck(root){
  const deck=root?.querySelector("[data-supervisor-command-deck]");
  if(!deck)return;
  deck.replaceChildren();
- const all=rows.slice(),late=all.filter(op=>overdue(op));
+ const all=rows.slice(),visible=filtered();
+ const late=all.filter(op=>overdue(op));
  const review=all.filter(op=>status(op)==="submitted"&&op.requires_verification!==false);
  const active=all.filter(op=>["assigned","pending","in progress","submitted"].includes(status(op))&&!completed(op)&&!cancelled(op));
- const clear=all.length-late.length,integrity=all.length?Math.round(clear/all.length*100):null;
+ const integrity=all.length?Math.round((all.length-late.length)/all.length*100):null;
+ const queueItems=[
+  ["all","ALL OPERATIONS"],["admin","ADMIN ASSIGNED"],["issued","ASSIGNED BY ME"],
+  ["mine","ASSIGNED TO ME"],["team","MY TEAM"],["attention","NEEDS ATTENTION"],
+  ["review","AWAITING REVIEW"],["scheduled","SCHEDULED"],["recurring","RECURRING"]
+ ];
+ const destinations=[
+  ["calendar","SCHEDULE"],["maintenance","MAINTENANCE"],["blockers","BLOCKERS"],["analytics","ANALYTICS"]
+ ];
+ const baseFilter=filter,baseQueue=supervisorQueue;
+ const queueCount=key=>{
+  try{
+   filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};
+   supervisorQueue=key;return filtered().length;
+  }finally{filter=baseFilter;supervisorQueue=baseQueue;}
+ };
+ const selectedLabel=queueItems.find(x=>x[0]===supervisorQueue)?.[1]||"OPERATIONS";
  const top=el("div","ct-op-command-topline"),identity=el("div","ct-op-command-identity");
  identity.append(el("span","ct-op-command-kicker","SUPERVISOR OPERATIONS / LIVE CONTROL"),el("h2","","Command deck"));
  const objective=el("div","ct-op-command-objective");
- objective.append(el("span","","CURRENT OBJECTIVE"),el("strong","",late.length?("Resolve "+late.length+" overdue operation"+(late.length===1?"":"s")):"Maintain operational flow"),el("small","",review.length+" awaiting review"));
+ objective.append(el("span","","ACTIVE CHANNEL"),el("strong","",selectedLabel),el("small","",visible.length+" operations in this channel"));
  top.append(identity,objective);
  const health=el("div","ct-op-command-health"),healthLabel=el("div","ct-op-command-health-label");
  healthLabel.append(el("span","","OPERATIONS WITHOUT AN OVERDUE FLAG"),el("strong","",integrity===null?"—":integrity+"%"));
  const bars=el("div","ct-op-command-integrity-bars");
  for(let i=0;i<10;i++)bars.appendChild(el("i",i<Math.round((integrity||0)/10)?"is-lit":""));
  health.append(healthLabel,bars,el("small","",all.length+" operations · "+active.length+" active · "+late.length+" overdue"));
- const nav=el("nav","ct-op-command-nav");nav.setAttribute("aria-label","Supervisor operation queues");
- supervisorQueueGroups().forEach(([groupName,items])=>{
-  const group=el("div","ct-op-command-nav-group");group.appendChild(el("span","ct-op-command-nav-label",groupName));
-  const links=el("div","ct-op-command-nav-links");
-  items.forEach(([key,label])=>{
-   const b=button(label,"ct-op-command-nav-button"+(key===supervisorQueue?" is-active":""),()=>setSupervisorQueue(root,key));
-   b.dataset.queue=key;b.setAttribute("aria-pressed",key===supervisorQueue?"true":"false");links.appendChild(b);
-  });
-  group.appendChild(links);nav.appendChild(group);
- });
- const mapSection=el("section","ct-op-command-map-section"),mapHead=el("div","ct-op-command-section-head");
- mapHead.append(el("span","","01 / SITE NETWORK"),el("small","","SELECT A SITE NODE TO FILTER THE REGISTER"));
- const map=el("div","ct-op-command-map");
- const svg=opSvg("svg",{viewBox:"0 0 1280 590",role:"img","aria-label":"Live operational site network. Select a site node to filter operations."});
- const defs=opSvg("defs"),pattern=opSvg("pattern",{id:"ct-op-map-grid",width:"40",height:"40",patternUnits:"userSpaceOnUse"});
- pattern.appendChild(opSvg("path",{d:"M40 0H0V40",fill:"none",stroke:"#182342","stroke-width":"1"}));
- const glow=opSvg("radialGradient",{id:"ct-op-map-glow",cx:"50%",cy:"49%",r:"58%"});
- glow.append(opSvg("stop",{offset:"0","stop-color":"#17264b"}),opSvg("stop",{offset:"1","stop-color":"#0b1020"}));
- const beam=opSvg("linearGradient",{id:"ct-op-map-beam",x1:"0",y1:"1",x2:"1",y2:"0"});
- beam.append(opSvg("stop",{offset:"0","stop-color":"#4fd1c5","stop-opacity":"0"}),opSvg("stop",{offset:"1","stop-color":"#4fd1c5","stop-opacity":".22"}));
- defs.append(pattern,glow,beam);svg.appendChild(defs);
- svg.append(opSvg("rect",{width:"1280",height:"590",fill:"url(#ct-op-map-glow)"}),opSvg("rect",{width:"1280",height:"590",fill:"url(#ct-op-map-grid)"}));
- const cx=640,cy=270;
- [90,175,260].forEach((radius,index)=>svg.appendChild(opSvg("circle",{cx,cy,r:radius,fill:"none",stroke:"#243153","stroke-width":"1.4","stroke-dasharray":index===2?"4 10":"none",opacity:".85"})));
- svg.appendChild(opSvg("path",{class:"ct-op-map-sweep",d:"M640 270 L640 10 A260 260 0 0 1 824 86 Z",fill:"url(#ct-op-map-beam)"}));
- const locations=opts.locations.slice();
- const positioned=locations.map((loc,index)=>{
-  const angle=(-Math.PI/2)+(2*Math.PI*index/Math.max(locations.length,1));
-  const radius=locations.length>10&&index>=10?300:220;
-  return {loc,x:cx+Math.cos(angle)*radius,y:cy+Math.sin(angle)*radius};
- });
- positioned.forEach(({x,y})=>svg.appendChild(opSvg("line",{x1:cx,y1:cy,x2:x,y2:y,stroke:"#4fd1c5","stroke-width":"1.5","stroke-dasharray":"5 8","stroke-opacity":".38"})));
- const hq=opSvg("g",{class:"ct-op-map-hq"});
- hq.append(opSvg("circle",{cx,cy,r:37,fill:"#17213c",stroke:"#e8ecf8","stroke-width":"2"}),opSvg("text",{x:cx,y:cy+6,"text-anchor":"middle",fill:"#e8ecf8","font-size":"17","font-weight":"700"},"HQ"));
- svg.appendChild(hq);
- positioned.forEach(({loc,x,y})=>{
-  const siteRows=all.filter(op=>String(op.location_id??"")===String(loc.id));
-  const siteLate=siteRows.filter(op=>overdue(op)).length;
-  const siteActive=siteRows.filter(op=>!completed(op)&&!cancelled(op)).length;
-  const stroke=siteLate?"#ffb547":siteActive?"#4fd1c5":"#64749b";
-  const radius=siteRows.length?Math.min(48,34+Math.min(siteRows.length,7)*2):30;
-  const node=opSvg("g",{class:"ct-op-map-site","data-location-id":loc.id,tabindex:"0",role:"button","aria-label":loc.name+", "+siteRows.length+" operations, "+siteLate+" overdue. Activate to filter."});
-  if(siteLate){node.append(opSvg("circle",{class:"ct-op-map-ping",cx:x,cy:y,r:radius+8,fill:"none",stroke:"#ffb547","stroke-width":"2"}),opSvg("circle",{class:"ct-op-map-ping ct-op-map-ping-delay",cx:x,cy:y,r:radius+8,fill:"none",stroke:"#ffb547","stroke-width":"2"}));}
-  node.append(opSvg("circle",{cx:x,cy:y,r:radius,fill:"#1b2747",stroke,"stroke-width":"3"}));
-  node.append(opSvg("text",{x,y:y+7,"text-anchor":"middle",fill:siteLate?"#ffb547":"#e8ecf8","font-size":"26","font-weight":"700"},siteRows.length));
-  node.append(opSvg("text",{x,y:y+radius+28,"text-anchor":"middle",fill:"#e8ecf8","font-size":"16","font-weight":"600"},String(loc.name||"Site").slice(0,22)));
-  node.append(opSvg("text",{x,y:y+radius+48,"text-anchor":"middle",fill:siteLate?"#ffb547":"#9aa6c7","font-size":"12"},siteLate?(siteLate+" overdue · "+siteActive+" active"):(siteActive+" active · "+siteRows.length+" total")));
+ const section=el("section","ct-op-command-map-section");
+ const head=el("div","ct-op-command-section-head");
+ head.append(el("span","","OPERATIONS ORBIT"),el("small","","SELECT A ROTATING CHANNEL · SELECT AN OPERATION TO OPEN ITS RECORD"));
+ const map=el("div","ct-op-command-map ct-op-command-orbit");
+ const svg=opSvg("svg",{viewBox:"0 0 1280 720",role:"group","aria-label":"Interactive rotating operations orbit. Select an orbital channel to change the operations shown, or select an operation to open it."});
+ const defs=opSvg("defs");
+ const glow=opSvg("radialGradient",{id:"ct-op-orbit-glow",cx:"50%",cy:"49%",r:"58%"});
+ glow.append(opSvg("stop",{offset:"0","stop-color":"#202d4b"}),opSvg("stop",{offset:"1","stop-color":"#090f1d"}));
+ const grid=opSvg("pattern",{id:"ct-op-orbit-grid",width:"36",height:"36",patternUnits:"userSpaceOnUse"});
+ grid.appendChild(opSvg("path",{d:"M36 0H0V36",fill:"none",stroke:"#1b2941","stroke-width":"1"}));
+ defs.append(glow,grid);svg.appendChild(defs);
+ svg.append(opSvg("rect",{width:"1280",height:"720",fill:"url(#ct-op-orbit-glow)"}),opSvg("rect",{width:"1280",height:"720",fill:"url(#ct-op-orbit-grid)",opacity:".42"}));
+ const cx=640,cy=350;
+ [105,205,300].forEach((r,i)=>svg.appendChild(opSvg("circle",{cx,cy,r,fill:"none",stroke:i===2?"#465777":"#293956","stroke-width":i===2?"1.5":"1","stroke-dasharray":i===1?"3 9":"none",opacity:".85"})));
+ svg.appendChild(opSvg("circle",{cx,cy,r:300,fill:"none",stroke:"#7185aa","stroke-width":"1","stroke-dasharray":"2 18",opacity:".7",class:"ct-op-orbit-track"}));
+ const sweep=opSvg("path",{d:"M640 350 L640 50 A300 300 0 0 1 852 138 Z",fill:"#4fd1c5",opacity:".07",class:"ct-op-orbit-sweep"});
+ svg.appendChild(sweep);
+ const outer=opSvg("g",{class:"ct-op-orbit-rotor"});
+ const outerCount=queueItems.length+destinations.length;
+ const outerRadius=268;
+ [...queueItems.map(x=>({...x,kind:"queue"})),...destinations.map(x=>({...x,kind:"destination"}))].forEach((item,index)=>{
+  const angle=(-Math.PI/2)+(2*Math.PI*index/outerCount);
+  const x=cx+Math.cos(angle)*outerRadius,y=cy+Math.sin(angle)*outerRadius;
+  const activeNode=item.kind==="queue"&&item[0]===supervisorQueue;
+  const count=item.kind==="queue"?queueCount(item[0]):null;
+  const g=opSvg("g",{class:"ct-op-orbit-channel"+(activeNode?" is-active":""),"data-orbit-channel":item[0],tabindex:"0",role:"button","aria-label":item[1]+(count===null?"":", "+count+" operations")});
+  g.append(opSvg("circle",{cx:x,cy:y,r:activeNode?48:40,fill:activeNode?"#243a59":item.kind==="destination"?"#18243a":"#121d32",stroke:activeNode?"#a9c5ec":item.kind==="destination"?"#687b9d":"#4c6287","stroke-width":activeNode?"2.8":"1.6"}));
+  g.append(opSvg("circle",{cx:x,cy:y,r:activeNode?55:46,fill:"none",stroke:activeNode?"#9fbde8":"#405575","stroke-width":"1",opacity:activeNode?".72":".38",class:"ct-op-orbit-node-halo"}));
+  g.append(opSvg("text",{x,y:y-3,"text-anchor":"middle",fill:"#edf3ff","font-size":item.kind==="queue"?"10":"9","font-weight":"700","letter-spacing":".7"},item[1].split(" ").map((word,i)=>word).join(" ")));
+  if(count!==null)g.append(opSvg("text",{x,y:y+15,"text-anchor":"middle",fill:activeNode?"#b9d2f4":"#93a4c2","font-size":"14","font-weight":"700"},String(count)));
   const activate=()=>{
-   filter.location=String(loc.id);filter.q="";supervisorQueue="all";
-   root.querySelectorAll("[data-queue]").forEach(b=>{const selected=b.dataset.queue==="all";b.classList.toggle("is-active",selected);b.setAttribute("aria-pressed",selected?"true":"false");});
-   makeFilters(root);renderRows(root);renderSupervisorCommandDeck(root);
-   root.querySelector("[data-op-directory]")?.scrollIntoView({behavior:"smooth",block:"start"});
+   if(item.kind==="queue"){setSupervisorQueue(root,item[0]);return;}
+   if(item[0]==="calendar"){setView(root,"calendar");return;}
+   if(item[0]==="maintenance"){openMaintenancePanel(root);return;}
+   if(item[0]==="blockers"){setView(root,"blockers");return;}
+   if(item[0]==="analytics"){openStatsPanel(root);return;}
   };
-  node.addEventListener("click",activate);
-  node.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}});
-  svg.appendChild(node);
+  g.addEventListener("click",activate);
+  g.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();activate();}});
+  outer.appendChild(g);
  });
- if(!locations.length)svg.appendChild(opSvg("text",{x:cx,y:cy+85,"text-anchor":"middle",fill:"#9aa6c7","font-size":"16"},"No operational sites are configured in your scope."));
- const unlocated=all.filter(op=>op.location_id==null).length;
- const reviewX=1110,reviewY=430;
- svg.append(opSvg("line",{x1:cx,y1:cy,x2:reviewX,y2:reviewY,stroke:"#4fd1c5","stroke-width":"1.5","stroke-dasharray":"4 8","stroke-opacity":".4"}));
- svg.append(opSvg("circle",{cx:reviewX,cy:reviewY,r:43,fill:"#17213c",stroke:review.length?"#ffb547":"#64749b","stroke-width":"3"}));
- svg.append(opSvg("text",{x:reviewX,y:reviewY+8,"text-anchor":"middle",fill:"#e8ecf8","font-size":"27","font-weight":"700"},review.length));
- svg.append(opSvg("text",{x:reviewX,y:reviewY+68,"text-anchor":"middle",fill:"#e8ecf8","font-size":"15","font-weight":"600"},"REVIEW DOCK"));
- svg.append(opSvg("text",{x:reviewX,y:reviewY+88,"text-anchor":"middle",fill:"#9aa6c7","font-size":"12"},"awaiting verification"));
- svg.append(opSvg("circle",{cx:170,cy:425,r:32,fill:"#17213c",stroke:"#607096","stroke-width":"2"}));
- svg.append(opSvg("text",{x:170,y:432,"text-anchor":"middle",fill:"#e8ecf8","font-size":"22","font-weight":"700"},unlocated));
- svg.append(opSvg("text",{x:170,y:483,"text-anchor":"middle",fill:"#9aa6c7","font-size":"13"},"UNLOCATED"));
- svg.append(opSvg("text",{x:40,y:40,fill:"#9aa6c7","font-size":"12","letter-spacing":"2"},"NETWORK / LIVE"));
- svg.append(opSvg("text",{x:1240,y:40,"text-anchor":"end",fill:"#9aa6c7","font-size":"12","letter-spacing":"2"},locations.length+" SITES IN SCOPE"));
- map.appendChild(svg);mapSection.append(mapHead,map);
- const crewSection=el("section","ct-op-command-crew"),crewHead=el("div","ct-op-command-section-head");
- crewHead.append(el("span","","02 / CREW DOCK"),el("small","","SELECT A PERSON TO FIND THEIR ASSIGNMENTS"));
- const crewRail=el("div","ct-op-command-crew-rail");
- const crew=opts.members.filter(member=>["staff","supervisor"].includes(norm(member.role)));
- if(!crew.length)crewRail.appendChild(el("p","ct-op-command-empty","No team members are available in your authorised scope."));
- crew.forEach(member=>{
-  const assigned=all.filter(op=>String(op.assigned_to_id??"")===String(member.id));
-  const initials=String(member.name||"").split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase()||"—";
-  const item=button("","ct-op-command-crew-member",()=>{
-   filter.q=String(member.name||"");supervisorQueue="all";
-   root.querySelectorAll("[data-queue]").forEach(b=>{const selected=b.dataset.queue==="all";b.classList.toggle("is-active",selected);b.setAttribute("aria-pressed",selected?"true":"false");});
-   makeFilters(root);renderRows(root);renderSupervisorCommandDeck(root);
-   root.querySelector("[data-op-directory]")?.scrollIntoView({behavior:"smooth",block:"start"});
-  });
-  item.append(el("span","ct-op-command-avatar",initials),el("strong","",member.name||"Team member"),el("small","",member.role+" · "+assigned.length+" assigned"));
-  crewRail.appendChild(item);
+ svg.appendChild(outer);
+ const inner=opSvg("g",{class:"ct-op-orbit-inner"});
+ const operationLimit=12;
+ const shown=visible.slice(0,operationLimit);
+ shown.forEach((op,index)=>{
+  const angle=(-Math.PI/2)+(2*Math.PI*index/Math.max(shown.length,1));
+  const radius=shown.length<=6?155:192;
+  const x=cx+Math.cos(angle)*radius,y=cy+Math.sin(angle)*radius;
+  const isLate=overdue(op),node=opSvg("g",{class:"ct-op-orbit-operation"+(isLate?" is-overdue":""),tabindex:"0",role:"button","aria-label":"Open "+(op.title||"Untitled operation")});
+  node.append(opSvg("circle",{cx:x,cy:y,r:35,fill:"#111c30",stroke:isLate?"#d99b50":"#7792ba","stroke-width":"1.8"}));
+  node.append(opSvg("circle",{cx:x,cy:y,r:41,fill:"none",stroke:isLate?"#d99b50":"#597397","stroke-width":"1",opacity:".35"}));
+  const title=String(op.title||"Untitled operation");
+  const shortTitle=title.length>17?title.slice(0,16)+"…":title;
+  node.append(opSvg("text",{x,y:y-3,"text-anchor":"middle",fill:"#f0f4fc","font-size":"10","font-weight":"700"},shortTitle));
+  node.append(opSvg("text",{x,y:y+13,"text-anchor":"middle",fill:isLate?"#ffc06c":"#9eb0ce","font-size":"9"},sLabel(op).toUpperCase().slice(0,14)));
+  const location=idName(opts.locations,op.location_id)||"No location";
+  const zone=idName(opts.zones,op.zone_id);
+  const context=zone?location+" / "+zone:location;
+  node.append(opSvg("title",{},title+" · "+context+" · "+sLabel(op)));
+  const open=()=>openDetail(op.id);
+  node.addEventListener("click",open);
+  node.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
+  inner.appendChild(node);
  });
- crewSection.append(crewHead,crewRail);
- const ledger=el("div","ct-op-command-ledger");
- [["TOTAL",all.length],["ACTIVE",active.length],["OVERDUE",late.length],["AWAITING REVIEW",review.length],["UNLOCATED",unlocated]].forEach(([label,value])=>{
-  const cell=el("div","ct-op-command-ledger-item");cell.append(el("span","",label),el("strong","",value));ledger.appendChild(cell);
+ svg.appendChild(inner);
+ const center=opSvg("g",{class:"ct-op-orbit-core"});
+ center.append(opSvg("circle",{cx,cy,r:76,fill:"#101a2e",stroke:"#8299bd","stroke-width":"2"}),opSvg("circle",{cx,cy,r:66,fill:"none",stroke:"#4fd1c5","stroke-width":"1","stroke-dasharray":"3 7",class:"ct-op-orbit-core-ring"}));
+ center.append(opSvg("text",{x:cx,y:cy-17,"text-anchor":"middle",fill:"#9eafcc","font-size":"10","letter-spacing":"2"},"ACTIVE CHANNEL"));
+ center.append(opSvg("text",{x:cx,y:cy+10,"text-anchor":"middle",fill:"#f2f5fc","font-size":"17","font-weight":"800"},String(visible.length)));
+ center.append(opSvg("text",{x:cx,y:cy+31,"text-anchor":"middle",fill:"#9eafcc","font-size":"10","letter-spacing":"1"},selectedLabel.slice(0,18)));
+ svg.appendChild(center);
+ if(!visible.length)svg.appendChild(opSvg("text",{x:cx,y:cy+128,"text-anchor":"middle",fill:"#9eafcc","font-size":"13"},"No operations in this channel"));
+ if(visible.length>operationLimit)svg.appendChild(opSvg("text",{x:cx,y:cy+112,"text-anchor":"middle",fill:"#9eafcc","font-size":"11"},"+"+(visible.length-operationLimit)+" more in the register below"));
+ map.appendChild(svg);
+ const legend=el("div","ct-op-orbit-legend");
+ legend.append(el("span","","OUTER ORBIT · OPERATION QUEUES"),el("span","","INNER ORBIT · LIVE OPERATION RECORDS"),el("span","","SELECT A NODE TO INTERACT"));
+ section.append(head,map,legend);
+ const telemetry=el("div","ct-op-command-ledger");
+ [["TOTAL",all.length],["ACTIVE",active.length],["OVERDUE",late.length],["AWAITING REVIEW",review.length],["VISIBLE",visible.length]].forEach(([label,value])=>{
+  const cell=el("div","ct-op-command-ledger-item");cell.append(el("span","",label),el("strong","",value));telemetry.appendChild(cell);
  });
- deck.append(top,health,nav,mapSection,crewSection,ledger);
+ deck.append(top,health,section,telemetry);
 }
 function buildSupervisorCommandDeck(root){
  const deck=el("section","ct-op-command-deck");deck.dataset.supervisorCommandDeck="true";
  root.appendChild(deck);renderSupervisorCommandDeck(root);
 }
-function shell(container,mode){container.replaceChildren();const root=el("section","ct-operations-page"+(role()==="supervisor"?" ct-op-supervisor-page":"")),user=AUTH.getCurrentUser(),isEmployee=role()==="staff",header=el("header","ct-op-header"),intro=el("div");intro.append(el("p","ct-op-eyebrow",isEmployee?"ASSIGNED WORK":role()==="supervisor"?"SUPERVISOR OPERATIONS":"OPERATIONS MANAGEMENT"),el("h1","",mode==="history"?"Work History":isEmployee?"My Work":role()==="supervisor"?"Command deck":"Operations Management"),el("p","ct-op-muted",isEmployee?"Review assigned work, follow instructions, and submit completion for verification.":role()==="supervisor"?"Coordinate your team’s operations, distribute work, monitor execution, manage schedules and review submitted evidence within your authorized scope.":"Manage real operation records, assignments, deadlines and verification. Execution history is separate from the operation definition."));const actions=el("div","ct-op-header-actions");actions.appendChild(button("↻ Refresh","ct-op-button ct-op-button-secondary",async()=>{try{await loadData();renderStats(root);makeFilters(root);renderRows(root);renderSupervisorCommandDeck(root);actionNotice("Operations refreshed.");}catch(e){actionNotice(e.message,true);}}));if(role()==="supervisor")actions.appendChild(button("Operation analytics","ct-op-button ct-op-button-secondary",()=>openStatsPanel(root)));if(["admin","supervisor"].includes(role()))actions.appendChild(button("+ Create operation","ct-op-button ct-op-button-primary",()=>showForm(root)));header.append(intro,actions);root.appendChild(header);const msg=el("p","ct-op-notice");msg.hidden=true;msg.dataset.opNotice="true";root.appendChild(msg);const stats=el("aside","ct-op-stats ct-op-status-sidebar");stats.dataset.opStats="true";if(role()!=="supervisor")root.appendChild(stats);else{stats.hidden=false;stats.dataset.analyticsPanel="true";root.appendChild(stats);}if(role()==="supervisor"){buildSupervisorCommandDeck(root);stats.hidden=true;}const viewbar=el("div","ct-op-viewbar");viewbar.append(button(role()==="supervisor"?"All operations":"Operations directory","ct-op-button ct-op-button-secondary",()=>{filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};supervisorQueue="all";activeView="directory";setView(root,"directory");root.querySelectorAll("[data-queue]").forEach(x=>{const active=x.dataset.queue==="all";x.classList.toggle("is-active",active);x.setAttribute("aria-pressed",active?"true":"false");});makeFilters(root);renderRows(root);notice(root.querySelector("[data-op-notice]"),"All operations · "+(root.querySelector("[data-op-count]")?.textContent||"0 operations"),false);}),button("Maintenance & repairs","ct-op-button ct-op-button-secondary",()=>openMaintenancePanel(root)),);Array.from(viewbar.children).forEach((x,i)=>{x.dataset.opView=i===0?"directory":i===1?"directory":"calendar";if(i===1)x.dataset.opCalendarTrigger="true";});if(role()==="supervisor"){const blockersButton=button("Blockers & escalations","ct-op-button ct-op-button-secondary",()=>setView(root,"blockers"));blockersButton.dataset.opView="blockers";viewbar.appendChild(blockersButton);}const queryContext=new URLSearchParams(window.location.search);if(queryContext.has("supervisor_id")||queryContext.has("location_id")||queryContext.has("zone_id")||queryContext.has("location")||queryContext.has("zone")){viewbar.appendChild(button("Clear QR / supervisor view","ct-op-button ct-op-button-secondary",()=>{["supervisor_id","location_id","zone_id","location","zone"].forEach(k=>queryContext.delete(k));const q=queryContext.toString();history.replaceState(null,"",window.location.pathname+(q?"?"+q:"")+window.location.hash);filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};activeView="directory";render(host,mode);}));}root.appendChild(viewbar);const directory=el("div","ct-op-directory");directory.dataset.opDirectory="true";const filtersCard=card("Operations directory","Search and narrow real operations by status, type, assignment and due date."),filters=el("div","ct-op-filters");filters.dataset.opFilters="true";filtersCard.appendChild(filters);const listCard=card("Work queue","Open an operation for its assignment details, checklist and full history."),toolbar=el("div","ct-op-list-toolbar"),count=el("p","ct-op-muted","");count.dataset.opCount="true";toolbar.appendChild(count);listCard.append(toolbar);const tableHead=el("div","ct-op-table-head");["Operation","Site / team","Assigned to","Due date","Status / priority",""].forEach(label=>tableHead.appendChild(el("span","",label)));listCard.appendChild(tableHead);const rowsBox=el("div","ct-op-rows");rowsBox.dataset.opRows="true";listCard.appendChild(rowsBox);directory.append(filtersCard,listCard);if(role()==="supervisor"){root.appendChild(directory);}else root.appendChild(directory);const blockersPanel=el("section","ct-op-blockers-view");blockersPanel.dataset.opBlockers="true";blockersPanel.hidden=true;root.appendChild(blockersPanel);const formPanel=el("section","ct-op-card ct-op-form-panel");formPanel.dataset.opFormPanel="true";formPanel.hidden=true;root.appendChild(formPanel);const backdrop=el("button","ct-op-detail-backdrop");backdrop.type="button";backdrop.dataset.opDetailBackdrop="true";backdrop.setAttribute("aria-label","Close operation details");backdrop.hidden=true;backdrop.addEventListener("click",()=>closeDetail(root));root.appendChild(backdrop);const detail=el("section","ct-op-detail ct-op-detail-panel");detail.dataset.opDetail="true";detail.hidden=true;root.appendChild(detail);if(role()==="supervisor"){const formModal=el("div","ct-op-form-modal");formModal.dataset.opFormModal="true";formModal.setAttribute("role","dialog");formModal.setAttribute("aria-modal","true");formModal.setAttribute("aria-label","Create or edit operation");formModal.hidden=true;const formBackdrop=button("","ct-op-form-modal-backdrop",()=>closeForm(root));formBackdrop.setAttribute("aria-label","Close operation form");const formDialog=el("section","ct-op-form-modal-dialog");formDialog.appendChild(formPanel);formModal.append(formBackdrop,formDialog);root.appendChild(formModal);root._opFormModal=formModal;formModal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeForm(root);}});}container.appendChild(root);root._opDetailPanel=detail;root._opDetailBackdrop=backdrop;return root;}
+function shell(container,mode){container.replaceChildren();const root=el("section","ct-operations-page"+(role()==="supervisor"?" ct-op-supervisor-page":"")),user=AUTH.getCurrentUser(),isEmployee=role()==="staff",header=el("header","ct-op-header"),intro=el("div");intro.append(el("p","ct-op-eyebrow",isEmployee?"ASSIGNED WORK":role()==="supervisor"?"SUPERVISOR OPERATIONS":"OPERATIONS MANAGEMENT"),el("h1","",mode==="history"?"Work History":isEmployee?"My Work":role()==="supervisor"?"Command deck":"Operations Management"),el("p","ct-op-muted",isEmployee?"Review assigned work, follow instructions, and submit completion for verification.":role()==="supervisor"?"Coordinate your team’s operations, distribute work, monitor execution, manage schedules and review submitted evidence within your authorized scope.":"Manage real operation records, assignments, deadlines and verification. Execution history is separate from the operation definition."));const actions=el("div","ct-op-header-actions");actions.appendChild(button("↻ Refresh","ct-op-button ct-op-button-secondary",async()=>{try{await loadData();renderStats(root);makeFilters(root);renderRows(root);renderSupervisorCommandDeck(root);actionNotice("Operations refreshed.");}catch(e){actionNotice(e.message,true);}}));if(role()==="supervisor")actions.appendChild(button("Operation analytics","ct-op-button ct-op-button-secondary",()=>openStatsPanel(root)));if(["admin","supervisor"].includes(role()))actions.appendChild(button("+ Create operation","ct-op-button ct-op-button-primary",()=>showForm(root)));header.append(intro,actions);root.appendChild(header);const msg=el("p","ct-op-notice");msg.hidden=true;msg.dataset.opNotice="true";root.appendChild(msg);const stats=el("aside","ct-op-stats ct-op-status-sidebar");stats.dataset.opStats="true";if(role()!=="supervisor")root.appendChild(stats);else{stats.hidden=false;stats.dataset.analyticsPanel="true";root.appendChild(stats);}if(role()==="supervisor"){buildSupervisorCommandDeck(root);stats.hidden=true;}const viewbar=el("div","ct-op-viewbar");viewbar.append(button(role()==="supervisor"?"All operations":"Operations directory","ct-op-button ct-op-button-secondary",()=>{filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};supervisorQueue="all";activeView="directory";setView(root,"directory");root.querySelectorAll("[data-queue]").forEach(x=>{const active=x.dataset.queue==="all";x.classList.toggle("is-active",active);x.setAttribute("aria-pressed",active?"true":"false");});makeFilters(root);renderRows(root);notice(root.querySelector("[data-op-notice]"),"All operations · "+(root.querySelector("[data-op-count]")?.textContent||"0 operations"),false);}),button("Maintenance & repairs","ct-op-button ct-op-button-secondary",()=>openMaintenancePanel(root)),);Array.from(viewbar.children).forEach((x,i)=>{x.dataset.opView=i===0?"directory":i===1?"directory":"calendar";if(i===1)x.dataset.opCalendarTrigger="true";});if(role()==="supervisor"){const blockersButton=button("Blockers & escalations","ct-op-button ct-op-button-secondary",()=>setView(root,"blockers"));blockersButton.dataset.opView="blockers";viewbar.appendChild(blockersButton);}const queryContext=new URLSearchParams(window.location.search);if(queryContext.has("supervisor_id")||queryContext.has("location_id")||queryContext.has("zone_id")||queryContext.has("location")||queryContext.has("zone")){viewbar.appendChild(button("Clear QR / supervisor view","ct-op-button ct-op-button-secondary",()=>{["supervisor_id","location_id","zone_id","location","zone"].forEach(k=>queryContext.delete(k));const q=queryContext.toString();history.replaceState(null,"",window.location.pathname+(q?"?"+q:"")+window.location.hash);filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};activeView="directory";render(host,mode);}));}if(role()!=="supervisor")root.appendChild(viewbar);const directory=el("div","ct-op-directory");directory.dataset.opDirectory="true";const filtersCard=card("Operations directory","Search and narrow real operations by status, type, assignment and due date."),filters=el("div","ct-op-filters");filters.dataset.opFilters="true";filtersCard.appendChild(filters);const listCard=card("Work queue","Open an operation for its assignment details, checklist and full history."),toolbar=el("div","ct-op-list-toolbar"),count=el("p","ct-op-muted","");count.dataset.opCount="true";toolbar.appendChild(count);listCard.append(toolbar);const tableHead=el("div","ct-op-table-head");["Operation","Site / team","Assigned to","Due date","Status / priority",""].forEach(label=>tableHead.appendChild(el("span","",label)));listCard.appendChild(tableHead);const rowsBox=el("div","ct-op-rows");rowsBox.dataset.opRows="true";listCard.appendChild(rowsBox);directory.append(filtersCard,listCard);if(role()==="supervisor"){root.appendChild(directory);}else root.appendChild(directory);const blockersPanel=el("section","ct-op-blockers-view");blockersPanel.dataset.opBlockers="true";blockersPanel.hidden=true;root.appendChild(blockersPanel);const formPanel=el("section","ct-op-card ct-op-form-panel");formPanel.dataset.opFormPanel="true";formPanel.hidden=true;root.appendChild(formPanel);const backdrop=el("button","ct-op-detail-backdrop");backdrop.type="button";backdrop.dataset.opDetailBackdrop="true";backdrop.setAttribute("aria-label","Close operation details");backdrop.hidden=true;backdrop.addEventListener("click",()=>closeDetail(root));root.appendChild(backdrop);const detail=el("section","ct-op-detail ct-op-detail-panel");detail.dataset.opDetail="true";detail.hidden=true;root.appendChild(detail);if(role()==="supervisor"){const formModal=el("div","ct-op-form-modal");formModal.dataset.opFormModal="true";formModal.setAttribute("role","dialog");formModal.setAttribute("aria-modal","true");formModal.setAttribute("aria-label","Create or edit operation");formModal.hidden=true;const formBackdrop=button("","ct-op-form-modal-backdrop",()=>closeForm(root));formBackdrop.setAttribute("aria-label","Close operation form");const formDialog=el("section","ct-op-form-modal-dialog");formDialog.appendChild(formPanel);formModal.append(formBackdrop,formDialog);root.appendChild(formModal);root._opFormModal=formModal;formModal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeForm(root);}});}container.appendChild(root);root._opDetailPanel=detail;root._opDetailBackdrop=backdrop;return root;}
 function closeQueueModal(root){const modal=root?._opQueueModal;if(modal)modal.hidden=true;}
 async function render(container,mode="operations"){host=container;const root=shell(container,mode);if(role()==="supervisor")startSupervisorAutoRefresh(root);else stopSupervisorAutoRefresh();if(!API||!AUTH?.getCurrentUser?.()){root.replaceChildren(el("p","ct-op-error","Sign in to view operations."));return;}if(mode==="operations"&&!["admin","supervisor"].includes(role())){root.replaceChildren(el("p","ct-op-error","Operations management is available to Admins and Supervisors. Open My Work to execute assigned operations."));return;}try{await loadData();buildForm(root);
 const params=new URLSearchParams(window.location.search);
