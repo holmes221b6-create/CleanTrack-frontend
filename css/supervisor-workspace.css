@@ -771,20 +771,20 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 }
 
 
-/* Place the four destinations at the four visual corners of the isometric hub. */
-.mw-node-operations{left:50%;top:2%;right:auto;bottom:auto;transform:translateX(-50%)}
-.mw-node-review{left:1%;right:auto;top:43%;bottom:auto;transform:none}
-.mw-node-personnel{right:1%;left:auto;top:43%;bottom:auto;transform:none}
-.mw-node-channel{left:50%;right:auto;top:auto;bottom:1%;transform:translateX(-50%)}
+/* Keep all four destinations INSIDE the visible diamond, inset from its edges. */
+.mw-node-operations{left:50%;top:23%;right:auto;bottom:auto;transform:translateX(-50%)}
+.mw-node-review{left:23%;right:auto;top:47%;bottom:auto;transform:translate(-50%,-50%)}
+.mw-node-personnel{right:23%;left:auto;top:47%;bottom:auto;transform:translate(50%,-50%)}
+.mw-node-channel{left:50%;right:auto;top:auto;bottom:19%;transform:translateX(-50%)}
 @media(max-width:1050px){
-  .mw-node-operations{left:50%;top:2%;transform:translateX(-50%)}
-  .mw-node-review{left:0;top:43%}
-  .mw-node-personnel{right:0;top:43%}
-  .mw-node-channel{left:50%;bottom:1%;transform:translateX(-50%)}
+  .mw-node-operations{left:50%;top:24%;transform:translateX(-50%)}
+  .mw-node-review{left:24%;top:47%;transform:translate(-50%,-50%)}
+  .mw-node-personnel{right:24%;top:47%;transform:translate(50%,-50%)}
+  .mw-node-channel{left:50%;bottom:20%;transform:translateX(-50%)}
 }
 @media(max-width:760px){
-  .mw-node-operations{left:50%;top:2%;transform:translateX(-50%)}
-  .mw-node-review{left:1%;top:43%}
-  .mw-node-personnel{right:1%;top:43%}
-  .mw-node-channel{left:50%;bottom:1%;transform:translateX(-50%)}
+  .mw-node-operations{left:50%;top:24%;transform:translateX(-50%)}
+  .mw-node-review{left:24%;top:47%;transform:translate(-50%,-50%)}
+  .mw-node-personnel{right:24%;top:47%;transform:translate(50%,-50%)}
+  .mw-node-channel{left:50%;bottom:20%;transform:translateX(-50%)}
 }
