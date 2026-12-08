@@ -2137,3 +2137,10 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
  .ct-op-calendar-panel{width:calc(100vw - 16px)!important;max-height:90dvh!important}
 }
 @media(prefers-reduced-motion:reduce){.ct-op-detail-panel{animation:none!important}}
+
+/* Keep nested Operations dialogs above the queue and detail layers. */
+.ct-op-detail-panel{z-index:2147483004!important}
+.ct-op-detail-backdrop{z-index:2147483003!important}
+.ct-op-form-modal{z-index:2147483006!important}
+.ct-op-stats-modal,.ct-op-maintenance-modal{z-index:2147483005!important}
+.ct-op-calendar-panel{z-index:2147483007!important}
