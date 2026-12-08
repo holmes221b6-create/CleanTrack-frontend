@@ -847,3 +847,25 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
   }
   .mw-hub-stage{margin:0!important;transform:scale(.94)!important;transform-origin:center center}
 }
+
+
+/* Reduce the empty perimeter around the four-destination command hub. */
+.mw-platform-shadow,.mw-platform{width:80%!important;height:48%!important}
+.mw-node-operations{top:22%!important}
+.mw-node-review{left:23%!important;top:47%!important}
+.mw-node-personnel{right:23%!important;top:47%!important}
+.mw-node-channel{bottom:18%!important}
+@media(max-width:1050px){
+  .mw-platform-shadow,.mw-platform{width:77%!important;height:46%!important}
+  .mw-node-operations{top:23%!important}
+  .mw-node-review{left:24%!important;top:47%!important}
+  .mw-node-personnel{right:24%!important;top:47%!important}
+  .mw-node-channel{bottom:19%!important}
+}
+@media(max-width:760px){
+  .mw-platform-shadow,.mw-platform{width:78%!important;height:47%!important}
+  .mw-node-operations{top:23%!important}
+  .mw-node-review{left:24%!important;top:47%!important}
+  .mw-node-personnel{right:24%!important;top:47%!important}
+  .mw-node-channel{bottom:19%!important}
+}
