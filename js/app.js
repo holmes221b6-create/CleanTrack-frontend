@@ -762,7 +762,7 @@
       return false;
     }
   }
-  function showSetupGuide(user, startIndex) {
+  function showSetupGuide(user, startIndex, settingsRoot) {
     if (!user || !window.CleanTrackNavigation) return;
     const role = String(user.role || "employee").toLowerCase();
     const pages = window.CleanTrackNavigation.getMenu(role);
@@ -770,6 +770,7 @@
     let index = Math.max(0, Math.min(Number(startIndex) || 0, pages.length - 1));
     let panel = null;
     let mountedPage = "";
+    const originalActivePage = window.CleanTrackNavigation.getActivePage();
     const descriptions = {
       home: ["Organisation home","Your organisation’s starting point. Use this page to orient yourself and reach the main areas available to your role."],
       dashboard: ["Organisation dashboard","A high-level view of organisation activity and operational status. Review the available summaries before opening the detailed pages."],
@@ -805,7 +806,7 @@
       announcements: ["Announcements","Read updates published by your organisation and check for information relevant to your work."],
       skills: ["My skills","Review the skills information and any skill-related actions available to your account."]
     };
-    function clearPanel(){ if(panel && panel.isConnected) panel.closest('.ct-page-guide-overlay')?.remove(); panel=null; }
+    function clearPanel(restoreRoute){ const guideOverlay=panel&&panel.closest('.ct-page-guide-overlay'); if(guideOverlay&&guideOverlay.isConnected)guideOverlay.remove(); panel=null; if(restoreRoute!==false&&settingsRoot&&settingsRoot.isConnected&&originalActivePage&&window.CleanTrackNavigation.getActivePage()!==originalActivePage)window.CleanTrackNavigation.setActivePage(originalActivePage); }
     function describeCurrentPage(){
       const page = pages[index];
       const content = document.getElementById("page-content");
@@ -822,7 +823,7 @@
       panel=document.createElement("section");
       panel.className="ct-page-guide";
       panel.setAttribute("aria-label","Page guide"); panel.setAttribute("role","dialog"); panel.setAttribute("aria-modal","true");
-      panel.innerHTML='<div class="ct-page-guide-top"><div><span class="ct-page-guide-kicker">MECHNAR PAGE GUIDE · '+(index+1)+' / '+pages.length+'</span><h2></h2><p class="ct-page-guide-description"></p></div><button type="button" class="ct-page-guide-close" aria-label="Close page guide" title="Close guide">×</button></div><div class="ct-page-guide-details"></div><div class="ct-page-guide-footer"><button type="button" class="ct-page-guide-prev">Previous page</button><span class="ct-page-guide-count"></span><button type="button" class="ct-page-guide-next">Next page</button></div>';
+      panel.innerHTML='<div class="ct-page-guide-top"><div><span class="ct-page-guide-kicker">YOUR MECHNAR GUIDE · SHADOW</span><h2></h2><p class="ct-page-guide-description"></p></div><button type="button" class="ct-page-guide-close" aria-label="Close page guide" title="Close guide">×</button></div><div class="ct-page-guide-details"></div><div class="ct-page-guide-footer"><button type="button" class="ct-page-guide-prev">Previous page</button><span class="ct-page-guide-count"></span><button type="button" class="ct-page-guide-next">Next page</button></div>';
       panel.querySelector("h2").textContent=copy[0];
       panel.querySelector(".ct-page-guide-description").textContent=copy[1];
       const details=panel.querySelector(".ct-page-guide-details");
@@ -871,7 +872,14 @@
         style.textContent=".ct-page-guide-overlay{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgb(2 7 15 / 68%);backdrop-filter:blur(4px);box-sizing:border-box}.ct-page-guide{position:relative;width:min(760px,94vw);max-height:min(82vh,900px);overflow:auto;padding:24px 26px;border:1px solid #294768;border-top:3px solid #8e70c8;border-radius:14px;background:#0d1c32;color:#edf3fc;box-shadow:0 24px 80px rgb(0 0 0 / 48%);box-sizing:border-box}.ct-page-guide-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.ct-page-guide-kicker{font-size:10px;letter-spacing:.14em;font-weight:800;color:#b49ade}.ct-page-guide h2{font-size:19px;margin:6px 0}.ct-page-guide-description{margin:0;line-height:1.55;opacity:.82;max-width:900px}.ct-page-guide-close{flex:0 0 34px;width:34px;height:34px;border:1px solid var(--border,#454052);border-radius:8px;background:transparent;color:inherit;font-size:22px;cursor:pointer}.ct-page-guide-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.ct-page-guide-section{min-width:0;padding:12px 14px;border:1px solid var(--border,#34313c);border-radius:9px}.ct-page-guide-section h3{font-size:12px;margin:0 0 7px}.ct-page-guide-section p{font-size:12px;line-height:1.55;margin:0;opacity:.76;overflow-wrap:anywhere}.ct-page-guide-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}.ct-page-guide-footer button{padding:9px 13px;border:1px solid var(--border,#454052);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer}.ct-page-guide-footer button:disabled{opacity:.35;cursor:default}.ct-page-guide-footer .ct-page-guide-next{background:#f1eff5;color:#17131d;border-color:#f1eff5;font-weight:700}.ct-page-guide-count{font-size:11px;opacity:.62;text-align:center}@media(max-width:700px){.ct-page-guide{padding:15px}.ct-page-guide-details{grid-template-columns:1fr}.ct-page-guide-footer{flex-wrap:wrap}.ct-page-guide-count{order:3;width:100%}}";
         document.head.appendChild(style);
       }
-      const overlay=document.createElement('div'); overlay.className='ct-page-guide-overlay'; overlay.addEventListener('click',event=>{if(event.target===overlay)clearPanel()}); overlay.appendChild(panel); document.body.appendChild(overlay);
+      const overlay=document.createElement("div");overlay.className="ct-page-guide-overlay ct-shadow-all-pages-guide";overlay.setAttribute("role","presentation");
+      const avatar=document.createElement("div");avatar.className="ct-shadow-guide-avatar";avatar.setAttribute("role","img");avatar.setAttribute("aria-label","Shadow, your MECHNAR guide");
+      const shadowImage=document.createElement("img");shadowImage.className="ct-shadow-guide-image";shadowImage.src="assets/shadow-character-imu.svg?v=4";shadowImage.alt="Shadow";shadowImage.draggable=false;avatar.appendChild(shadowImage);
+      overlay.append(avatar,panel);
+      overlay.addEventListener("click",event=>{if(event.target===overlay)clearPanel()});
+      if(!document.getElementById("ct-shadow-all-pages-guide-style")){const style=document.createElement("style");style.id="ct-shadow-all-pages-guide-style";style.textContent=".ct-shadow-all-pages-guide{z-index:2147483006!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:clamp(8px,2vw,28px)!important;padding:2vh 3vw!important;background:radial-gradient(ellipse at 22% 65%,rgba(35,31,86,.34),transparent 48%),rgba(2,4,12,.94)!important;overflow:hidden!important}.ct-shadow-all-pages-guide .ct-shadow-guide-avatar{flex:0 1 min(34vw,430px);height:min(84vh,790px);min-width:180px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;animation:ct-shadow-arrive .8s cubic-bezier(.18,.8,.22,1) both}.ct-shadow-all-pages-guide .ct-shadow-guide-image{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 28px rgba(73,67,170,.24))}.ct-shadow-all-pages-guide .ct-page-guide{flex:0 1 760px;width:min(760px,60vw)!important;max-height:84vh!important;overflow:auto!important;padding:clamp(20px,2.5vw,32px)!important;border:1px solid #69518d!important;border-top:2px solid #b18adf!important;border-radius:26px 26px 26px 12px!important;background:radial-gradient(ellipse at 12% 0%,#211831,#0a0912 64%,#05050a)!important;color:#f5f0fb!important;box-shadow:0 24px 90px #000d,0 0 38px #702bb933!important;animation:ct-shadow-speech-in .55s .12s ease-out both}.ct-shadow-all-pages-guide .ct-page-guide:before{content:'';position:absolute;left:-13px;top:48px;width:24px;height:24px;background:#171020;border-left:1px solid #69518d;border-bottom:1px solid #69518d;transform:rotate(45deg)}.ct-shadow-all-pages-guide .ct-page-guide-top{position:relative;z-index:1}.ct-shadow-all-pages-guide .ct-page-guide-kicker{color:#d3a8ff!important}.ct-shadow-all-pages-guide .ct-page-guide h2{color:#fff!important;font-size:clamp(21px,2vw,29px)!important}.ct-shadow-all-pages-guide .ct-page-guide-description{color:#e9e2f4!important}.ct-shadow-all-pages-guide .ct-page-guide-section{border-color:rgba(177,138,223,.2)!important;background:rgba(255,255,255,.025)!important}.ct-shadow-all-pages-guide .ct-page-guide-section h3{color:#d1b2f2!important}.ct-shadow-all-pages-guide .ct-page-guide-section p{color:#e1d9eb!important;opacity:1!important}.ct-shadow-all-pages-guide .ct-page-guide-footer button{border-color:#554568!important;color:#f8f4ff!important}.ct-shadow-all-pages-guide .ct-page-guide-footer button.ct-page-guide-next{background:#6b2caa!important;border-color:#a66be8!important;color:#fff!important}.ct-shadow-all-pages-guide .ct-page-guide-count{color:#bcaaca!important}@keyframes ct-shadow-arrive{from{opacity:0;transform:translateX(-36px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}@keyframes ct-shadow-speech-in{from{opacity:0;transform:translateX(18px) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}@media(max-width:760px){.ct-shadow-all-pages-guide{flex-direction:column!important;gap:0!important;padding:8px!important}.ct-shadow-all-pages-guide .ct-shadow-guide-avatar{flex:0 0 auto;width:100%;height:27vh;min-width:0;justify-content:center}.ct-shadow-all-pages-guide .ct-shadow-guide-image{height:100%;max-width:58vw}.ct-shadow-all-pages-guide .ct-page-guide{flex:1 1 auto;width:100%!important;max-height:67vh!important;margin-top:-2vh}.ct-shadow-all-pages-guide .ct-page-guide:before{display:none}}";document.head.appendChild(style);}
+      if(settingsRoot&&settingsRoot.isConnected){overlay.style.position="absolute";overlay.style.inset="0";settingsRoot.appendChild(overlay);}else{overlay.style.position="fixed";overlay.style.inset="0";document.body.appendChild(overlay);}
+      playShadowArrivalSound(false);
       mountedPage=pageId;
     }
     function move(delta){
@@ -880,7 +888,7 @@
       index=nextIndex;
       const moved=window.CleanTrackNavigation.setActivePage(pages[index].id);
       if(!moved)return;
-      clearPanel();
+      clearPanel(false);
       window.setTimeout(describeCurrentPage,420);
     }
     const selected=pages[index];
@@ -1097,7 +1105,7 @@
     document.querySelectorAll(".ct-page-setup-trigger").forEach(node=>node.remove());
   }
   // The Workspace guide is mounted by renderPage after the real page DOM is ready.
-  window.CleanTrackSetupGuide = Object.freeze({ open: function(container){ const user=auth.getCurrentUser(); if(!user)return; const target=container&&container.isConnected?container:document.querySelector("#mechnar-settings-overlay .ct-settings-panel[data-settings-panel=\"setup\"]"); if(target){showContextualPageGuide(user,"settings",target,target);return;} const page=window.CleanTrackNavigation.getActivePage(); const menu=window.CleanTrackNavigation.getMenu(user.role); const index=menu.findIndex(item=>item.id===page); showSetupGuide(user,Math.max(0,index)); } });
+  window.CleanTrackSetupGuide = Object.freeze({ open: function(container){ const user=auth.getCurrentUser(); if(!user)return; const target=container&&container.isConnected?container:document.querySelector("#mechnar-settings-overlay .ct-settings-panel[data-settings-panel=\"setup\"]"); const settingsRoot=target&&target.closest("#mechnar-settings-overlay"); showSetupGuide(user,0,settingsRoot||null); } });
   function showUnauthenticatedLayout() {
     // Launcher utilities must never appear on login, registration, or recovery screens.
     document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
