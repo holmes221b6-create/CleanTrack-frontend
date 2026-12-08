@@ -498,3 +498,115 @@
  #page-content .ct-settings-theme-options{grid-template-columns:1fr!important}
  #page-content .ct-settings-grid{grid-template-columns:1fr!important}
 }
+
+
+/* Settings correction: inactive sections must not participate in document flow.
+   The previous display:grid rule overrode the browser's [hidden] behaviour,
+   stacking every settings category and creating the unnecessary page scroll. */
+#page-content .ct-settings-panel[hidden]{
+  display:none!important;
+}
+#page-content .ct-settings-panel:not([hidden]){
+  display:grid!important;
+  gap:8px!important;
+  align-content:start;
+}
+#page-content .ct-settings-page{
+  width:100%!important;
+  max-width:1440px!important;
+  margin:0 auto!important;
+  padding:0 0 8px!important;
+}
+#page-content .ct-settings-header{
+  min-height:0!important;
+  margin:0 0 6px!important;
+  padding:0 0 6px!important;
+  border:0!important;
+}
+#page-content .ct-settings-title-group h1{
+  font-size:19px!important;
+  line-height:1.15!important;
+}
+#page-content .ct-settings-layout{
+  grid-template-columns:190px minmax(0,1fr)!important;
+  gap:10px!important;
+}
+#page-content .ct-settings-nav{
+  position:sticky!important;
+  top:12px!important;
+  max-height:calc(100vh - 24px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  padding:4px!important;
+  gap:1px!important;
+}
+#page-content .ct-settings-nav-item{
+  min-height:29px!important;
+  padding:2px 6px!important;
+  gap:6px!important;
+  font-size:10.5px!important;
+}
+#page-content .ct-settings-nav-item .ct-settings-icon{
+  width:18px!important;height:18px!important;flex-basis:18px!important;
+  font-size:9px!important;
+}
+#page-content .ct-settings-card{
+  padding:11px 13px!important;
+  border-radius:8px!important;
+}
+#page-content .ct-settings-card-header{
+  margin-bottom:8px!important;
+  padding-bottom:6px!important;
+  gap:7px!important;
+}
+#page-content .ct-settings-card-header .ct-settings-icon{
+  width:25px!important;height:25px!important;flex-basis:25px!important;
+  font-size:11px!important;
+}
+#page-content .ct-settings-card-header h2{
+  font-size:12px!important;
+}
+#page-content .ct-settings-card-header p{
+  font-size:10px!important;line-height:1.32!important;
+}
+#page-content .ct-settings-form{gap:8px!important}
+#page-content .ct-settings-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px 10px!important;
+}
+#page-content .ct-settings-field{
+  gap:3px!important;font-size:10.5px!important;
+}
+#page-content .ct-settings-field small{
+  font-size:9.2px!important;line-height:1.25!important;
+}
+#page-content .ct-settings-input{
+  min-height:32px!important;padding:5px 8px!important;
+  font-size:10.5px!important;
+}
+#page-content .ct-settings-actions{margin-top:2px!important;gap:6px!important}
+#page-content .ct-settings-button{
+  min-height:29px!important;padding:5px 9px!important;font-size:10px!important;
+}
+#page-content .ct-settings-account-data{
+  grid-template-columns:140px minmax(0,1fr)!important;
+  gap:5px 12px!important;font-size:10.5px!important;
+}
+#page-content .ct-settings-scope-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+#page-content .ct-settings-scope-group{padding:7px!important}
+#page-content .ct-settings-scope-group h3{margin:0 0 4px!important;font-size:10.5px!important}
+#page-content .ct-settings-chip-list li{font-size:9.5px!important;padding:3px 5px!important}
+#page-content .ct-settings-status{margin-top:5px!important;padding:6px 8px!important}
+@media(max-width:900px){
+ #page-content .ct-settings-layout{grid-template-columns:1fr!important}
+ #page-content .ct-settings-nav{
+  position:static!important;max-height:none!important;overflow:visible!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ }
+}
+@media(max-width:620px){
+ #page-content .ct-settings-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-content .ct-settings-grid{grid-template-columns:1fr!important}
+ #page-content .ct-settings-scope-grid{grid-template-columns:1fr!important}
+ #page-content .ct-settings-account-data{grid-template-columns:1fr!important;gap:2px!important}
+}
