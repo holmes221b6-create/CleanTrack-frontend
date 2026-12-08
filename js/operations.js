@@ -740,7 +740,7 @@ function renderSupervisorCommandDeck(root){
  const bars=el("div","ct-op-command-integrity-bars");
  for(let i=0;i<10;i++)bars.appendChild(el("i",i<Math.round((integrity||0)/10)?"is-lit":""));
  health.append(healthLabel,bars,el("small","",all.length+" operations · "+active.length+" active · "+late.length+" overdue"));
- const section=el("section","ct-op-command-map-section");
+ const section=el("section","ct-op-command-map-section ct-op-command-orbit-section");
  const head=el("div","ct-op-command-section-head");
  head.append(el("span","","OPERATIONS ORBIT"),el("small","","SELECT A ROTATING CHANNEL · SELECT AN OPERATION TO OPEN ITS RECORD"));
  const map=el("div","ct-op-command-map ct-op-command-orbit");
@@ -796,6 +796,7 @@ function renderSupervisorCommandDeck(root){
   const shortTitle=title.length>17?title.slice(0,16)+"…":title;
   node.append(opSvg("text",{x,y:y-3,"text-anchor":"middle",fill:"#f0f4fc","font-size":"10","font-weight":"700"},shortTitle));
   node.append(opSvg("text",{x,y:y+13,"text-anchor":"middle",fill:isLate?"#ffc06c":"#9eb0ce","font-size":"9"},sLabel(op).toUpperCase().slice(0,14)));
+  node.append(opSvg("text",{x,y:y+25,"text-anchor":"middle",fill:"#8295b5","font-size":"7.5"},String(context).length>20?String(context).slice(0,19)+"…":context));
   const location=idName(opts.locations,op.location_id)||"No location";
   const zone=idName(opts.zones,op.zone_id);
   const context=zone?location+" / "+zone:location;
