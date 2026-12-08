@@ -775,3 +775,47 @@
  #page-content .ct-settings-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #page-content .ct-settings-grid{grid-template-columns:1fr!important}
 }
+
+
+/* Keep the full MECHNAR Settings title on one line and give the workspace
+   the remaining horizontal space instead of reserving a large title area. */
+#page-content .ct-settings-page{
+  width:100%!important;
+  max-width:none!important;
+}
+#page-content .ct-settings-header{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0 0 5px!important;
+  padding:0 0 5px!important;
+}
+#page-content .ct-settings-title-group{
+  display:flex!important;
+  align-items:center!important;
+  min-width:0!important;
+  width:100%!important;
+}
+#page-content .ct-settings-title-group h1{
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+  font-size:14px!important;
+  line-height:1.15!important;
+}
+#page-content .ct-settings-layout{
+  width:100%!important;
+  grid-template-columns:164px minmax(0,1fr)!important;
+  gap:7px!important;
+}
+#page-content .ct-settings-panels,
+#page-content .ct-settings-panel:not([hidden]){
+  min-width:0!important;
+  width:100%!important;
+}
+@media(max-width:380px){
+  #page-content .ct-settings-title-group h1{font-size:12px!important}
+}
