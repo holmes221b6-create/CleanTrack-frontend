@@ -70,6 +70,12 @@ const css=`
 `;
 function notify(message,type=""){const n=host?.querySelector("[data-notice]");if(n){n.textContent=message||"";n.className="msz-notice "+type;}}
 function siteZones(site){return zones.filter(z=>String(z.location_id)===String(site.id));}
+const FAV_KEY="mechnar.supervisor.site-zone-favourites.v1";
+function readZoneFavourites(){try{const v=JSON.parse(localStorage.getItem(FAV_KEY)||"{}");return v&&typeof v==="object"?v:{}}catch(_){return {}}}
+function zoneFavourites(site){const all=readZoneFavourites(),ids=Array.isArray(all[String(site.id)])?all[String(site.id)].map(String):[];return ids.filter(id=>siteZones(site).some(z=>String(z.id)===id)).slice(0,3);}
+function saveZoneFavourites(site,ids){const all=readZoneFavourites();all[String(site.id)]=ids.slice(0,3);try{localStorage.setItem(FAV_KEY,JSON.stringify(all));return true}catch(_){notify("Could not save zone favourites in this browser.","error");return false;}}
+function showOtherZones(site,otherZones){modal("Other zones · "+site.name,(body)=>{body.append($("p","msz-intro","These zones are not pinned to the site directory. Favourite up to three to show them on the site card."));otherZones.forEach(zone=>{const item=$("article","msz-zone-row"),title=$("div","msz-zone-title");title.append($("strong","",zone.name),$("span","msz-status",val(zone.status)));item.append(title,$("p","",[(zone.floor_label||"Area not specified"),zone.description].filter(Boolean).join(" · ")));const actions=$("div","msz-actions");actions.append(button("☆ Add to favourites","msz-btn",()=>{const favs=zoneFavourites(site);if(favs.length>=3){notify("You can favourite up to 3 zones for each site. Remove one first.","error");return;}if(saveZoneFavourites(site,[...favs,String(zone.id)])){drawDirectory();notify("Zone added to site favourites.","success");}}),button("View details","msz-btn",()=>selectZone(zone.id)));item.append(actions);body.append(item);});});}
+
 function siteOps(site){const ids=new Set(siteZones(site).map(z=>String(z.id)));return operations.filter(o=>String(o.location_id)===String(site.id)||ids.has(String(o.zone_id)));}
 function authorized(site){return site?.supervisor_authorized===true;}
 function modal(title,build){const bg=$("div","msz-modal-bg"),box=$("section","msz-modal"),head=$("header","msz-modal-head"),body=$("div","msz-modal-body");head.append($("h2","",title),button("×","msz-close",()=>bg.remove()));box.append(head,body);bg.append(box);bg.addEventListener("click",e=>{if(e.target===bg)bg.remove();});const esc=e=>{if(e.key==="Escape"){bg.remove();document.removeEventListener("keydown",esc);}};document.addEventListener("keydown",esc);document.body.append(bg);build(body,bg);return bg;}
@@ -83,29 +89,30 @@ function drawDirectory(){
   const card=$("article","msz-site-card"),top=$("div","msz-site-card-top"),copy=$("div","msz-site-card-copy"),meta=$("div","msz-site-meta");
   copy.append($("h3","",site.name),$("p","msz-site-address",val(site.address,"Address not recorded")));
   if(site.team_name)copy.append($("p","msz-site-team","Team: "+site.team_name));
-  meta.append($("span","msz-status",val(site.status,"active")),$("p","",authorized(site)?siteZones(site).length+" authorised zones":"Directory only · outside team scope"));
+  const own=siteZones(site),favs=zoneFavourites(site),favZones=favs.map(id=>own.find(z=>String(z.id)===id)).filter(Boolean),otherZones=own.filter(z=>!favs.includes(String(z.id)));
+  meta.append($("span","msz-status",val(site.status,"active")),$("p","",authorized(site)?own.length+" authorised zones":"Directory only · outside team scope"));
   top.append(copy,meta);card.append(top);
   const actions=$("div","msz-site-actions");
   actions.append(button("Open site details","msz-btn",()=>openSiteDetails(site)));
   if(authorized(site))actions.append(button("+ Create zone","msz-btn msz-primary",()=>zoneForm(null,site)));
   card.append(actions);
   const zoneSection=$("section","msz-site-zones"),zoneHead=$("div","msz-site-zones-head");
-  zoneHead.append($("h4","","Operational zones"));
-  if(authorized(site))zoneHead.append($("span","msz-site-zone-count",siteZones(site).length+" zones"));
+  zoneHead.append($("h4","","Favourite zones"));
+  if(authorized(site))zoneHead.append($("span","msz-site-zone-count",favs.length+" / 3 favourites"));
   zoneSection.append(zoneHead);
   if(!authorized(site)){zoneSection.append($("p","msz-empty","Zone management is outside your authorised team scope."));}
   else{
-   const own=siteZones(site);
-   if(!own.length)zoneSection.append($("p","msz-empty","No zones have been created for this site yet."));
-   own.forEach(zone=>{
+   if(!favZones.length)zoneSection.append($("p","msz-empty","No favourite zones yet. Add up to three from the other-zones panel."));
+   favZones.forEach(zone=>{
     const item=$("article","msz-zone-row"),title=$("div","msz-zone-title");
-    title.append($("strong","",zone.name),$("span","msz-status",val(zone.status)));
+    title.append($("strong","","★ "+zone.name),$("span","msz-status",val(zone.status)));
     item.append(title,$("p","",[(zone.floor_label||"Area not specified"),zone.description].filter(Boolean).join(" · ")));
     item.append($("p","",val(zone.effective_team_name||zone.team_name,"Team not recorded")+" · "+val(zone.member_count,0)+" assigned members · "+val(zone.operation_count,0)+" operations"));
     const zoneActions=$("div","msz-actions");
-    zoneActions.append(button("View details","msz-btn",()=>selectZone(zone.id)),button("Edit zone","msz-btn",()=>zoneForm(zone,site)),button("QR code","msz-btn",()=>zoneQr(zone)),button("Activity","msz-btn",()=>zoneHistory(zone)));
+    zoneActions.append(button("View details","msz-btn",()=>selectZone(zone.id)),button("Remove favourite","msz-btn",()=>{saveZoneFavourites(site,favs.filter(id=>id!==String(zone.id)));drawDirectory();}),button("Edit zone","msz-btn",()=>zoneForm(zone,site)),button("QR code","msz-btn",()=>zoneQr(zone)),button("Activity","msz-btn",()=>zoneHistory(zone)));
     item.append(zoneActions);zoneSection.append(item);
    });
+   if(otherZones.length)zoneSection.append(button("View other zones ("+otherZones.length+")","msz-btn msz-other-zones",()=>showOtherZones(site,otherZones)));
   }
   card.append(zoneSection);n.append(card);
  });
