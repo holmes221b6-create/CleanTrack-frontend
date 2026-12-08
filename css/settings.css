@@ -911,3 +911,130 @@ html body #workspace-view #page-content .ct-settings-panels{
 @media(max-width:900px){
  html body #workspace-view #page-content .ct-settings-layout{grid-template-columns:1fr!important}
 }
+
+
+/* Settings final: single-line heading, zero wasted workspace gutters, one predictable scroll surface. */
+html body #workspace-view .workspace-main:has(#page-content .ct-settings-page){
+  box-sizing:border-box!important;
+  min-width:0!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+html body #workspace-view #page-content.page-content:has(.ct-settings-page){
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:2px 4px 6px!important;
+  overflow:visible!important;
+  scroll-behavior:auto!important;
+  animation:none!important;
+}
+html body #workspace-view #page-content .ct-settings-page{
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  animation:none!important;
+}
+html body #workspace-view #page-content .ct-settings-header{
+  display:block!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0 0 4px!important;
+  padding:0 0 4px!important;
+  text-align:left!important;
+}
+html body #workspace-view #page-content .ct-settings-title-group{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body #workspace-view #page-content h1.ct-settings-heading{
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  font-size:14px!important;
+  font-weight:650!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:keep-all!important;
+  writing-mode:horizontal-tb!important;
+}
+html body #workspace-view #page-content .ct-settings-layout{
+  display:grid!important;
+  grid-template-columns:158px minmax(0,1fr)!important;
+  align-items:start!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  gap:5px!important;
+}
+html body #workspace-view #page-content .ct-settings-nav{
+  position:static!important;
+  top:auto!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  overscroll-behavior:auto!important;
+  margin:0!important;
+  padding:3px!important;
+}
+html body #workspace-view #page-content .ct-settings-nav-item{
+  min-height:25px!important;
+  padding:2px 5px!important;
+  font-size:10px!important;
+}
+html body #workspace-view #page-content .ct-settings-panels,
+html body #workspace-view #page-content .ct-settings-panel:not([hidden]){
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+html body #workspace-view #page-content .ct-settings-panel:not([hidden]){
+  gap:7px!important;
+}
+html body #workspace-view #page-content .ct-settings-card{
+  padding:8px 10px!important;
+}
+html body #workspace-view #page-content .ct-settings-card-header{
+  margin-bottom:5px!important;
+  padding-bottom:4px!important;
+}
+html body #workspace-view #page-content .ct-settings-form{
+  gap:6px!important;
+}
+html body #workspace-view #page-content .ct-settings-grid{
+  gap:5px 8px!important;
+}
+html body #workspace-view #page-content .ct-settings-input{
+  min-height:29px!important;
+  padding:4px 7px!important;
+}
+html body #workspace-view #page-content .ct-settings-button{
+  min-height:26px!important;
+  padding:4px 8px!important;
+}
+@media(max-width:900px){
+ html body #workspace-view #page-content .ct-settings-layout{grid-template-columns:1fr!important}
+ html body #workspace-view #page-content .ct-settings-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ html body #workspace-view #page-content .ct-settings-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body #workspace-view #page-content .ct-settings-grid{grid-template-columns:1fr!important}
+}
