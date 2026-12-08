@@ -874,3 +874,16 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
 /* Remove only the dark backing platform; keep all four animated destination icons. */
 .mw-command-shell .mw-platform-shadow,
 .mw-command-shell .mw-platform{display:none!important}
+
+
+/* Restore the shared blue command platform; remove only the individual icon backplates. */
+.mw-command-shell .mw-platform-shadow{display:block!important}
+.mw-command-shell .mw-platform{display:block!important}
+.mw-command-shell .mw-node-building{
+  background:transparent!important;
+  border:0!important;
+  clip-path:none!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+.mw-command-shell .mw-node-building:before{display:none!important}
