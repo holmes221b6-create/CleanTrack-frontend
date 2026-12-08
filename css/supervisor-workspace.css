@@ -847,3 +847,35 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
   }
   .mw-hub-stage{margin:0!important;transform:scale(.94)!important;transform-origin:center center}
 }
+
+
+/* Restore the original coloured floating destination tiles from the first command-hub design. */
+.mw-command-shell .mw-node-review .mw-node-building{
+  background:linear-gradient(145deg,#1f544e,#12332f)!important;
+  clip-path:polygon(50% 0,100% 27%,100% 78%,50% 100%,0 73%,0 27%)!important;
+  filter:drop-shadow(0 10px 12px #0008)!important;
+  border:0!important;
+}
+.mw-command-shell .mw-node-personnel .mw-node-building{
+  background:linear-gradient(145deg,#40397f,#2a2350)!important;
+  clip-path:polygon(50% 0,100% 27%,100% 78%,50% 100%,0 73%,0 27%)!important;
+  filter:drop-shadow(0 10px 12px #0008)!important;
+  border:0!important;
+}
+.mw-command-shell .mw-node-channel .mw-node-building{
+  background:linear-gradient(145deg,#3a4a8c,#222c57)!important;
+  clip-path:polygon(50% 0,100% 27%,100% 78%,50% 100%,0 73%,0 27%)!important;
+  filter:drop-shadow(0 10px 12px #0008)!important;
+  border:0!important;
+}
+.mw-command-shell .mw-node-building:before{display:block!important}
+.mw-command-shell .mw-node-building b{
+  background:#1d2644!important;
+  border:1.5px solid #4fd1c5!important;
+  color:#e8ecf8!important;
+}
+.mw-command-shell .mw-node-personnel .mw-node-building b{border-color:#ffb547!important}
+.mw-command-shell .mw-node-channel .mw-node-building b{
+  width:38px!important;height:20px!important;border:0!important;border-radius:50%!important;
+  background:#e8ecf8!important;color:#222c57!important;font-size:9px!important;letter-spacing:2px!important;
+}
