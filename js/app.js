@@ -813,10 +813,12 @@
       if(!content) return;
       const pageId = page.id;
       const copy = descriptions[pageId] || [page.label, "This page contains the "+page.label.toLowerCase()+" tools available to your role. Review the visible sections and controls to understand the actions supported here."];
-      const headings = Array.from(content.querySelectorAll("h1,h2,h3,h4,[role='heading']"))
-        .filter(el=>el.offsetParent!==null && !el.closest(".ct-page-guide"))
-        .map(el=>(el.innerText||el.textContent||"").trim()).filter(Boolean);
-      const controls = Array.from(content.querySelectorAll("button,[role='button'],input[type='button'],input[type='submit']"))
+      const headings = settingsRoot
+        ? [copy[0], "Page overview", "Page actions and workflows"]
+        : Array.from(content.querySelectorAll("h1,h2,h3,h4,[role='heading']"))
+            .filter(el=>el.offsetParent!==null && !el.closest(".ct-page-guide"))
+            .map(el=>(el.innerText||el.textContent||"").trim()).filter(Boolean);
+      const controls = settingsRoot ? [] : Array.from(content.querySelectorAll("button,[role='button'],input[type='button'],input[type='submit']"))
         .filter(el=>el.offsetParent!==null && !el.disabled && !el.closest(".ct-page-guide"))
         .map(el=>(el.innerText||el.value||el.getAttribute("aria-label")||el.title||"").trim())
         .filter(Boolean);
@@ -886,16 +888,12 @@
       const nextIndex=Math.max(0,Math.min(pages.length-1,index+delta));
       if(nextIndex===index)return;
       index=nextIndex;
-      const moved=window.CleanTrackNavigation.setActivePage(pages[index].id);
-      if(!moved)return;
       clearPanel(false);
-      window.setTimeout(describeCurrentPage,420);
+      describeCurrentPage();
     }
-    const selected=pages[index];
-    const active=window.CleanTrackNavigation.getActivePage();
-    if(active===selected.id){describeCurrentPage();return;}
-    if(!window.CleanTrackNavigation.setActivePage(selected.id))return;
-    window.setTimeout(describeCurrentPage,420);
+    // The Settings walkthrough is an informational overlay: never navigate the
+    // underlying app, mount another page, or disturb the user's current view.
+    describeCurrentPage();
   }
   // A page Guide is a local help panel, not the global multi-page tour.
   // It is mounted inside the active page/panel so it cannot appear after that
