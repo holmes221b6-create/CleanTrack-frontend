@@ -730,15 +730,21 @@ function renderSupervisorCommandDeck(root){
  };
  const selectedLabel=queueItems.find(x=>x[0]===supervisorQueue)?.[1]||"OPERATIONS";
  const top=el("div","ct-op-command-topline"),identity=el("div","ct-op-command-identity");
- identity.append(el("span","ct-op-command-kicker","SUPERVISOR OPERATIONS / LIVE CONTROL"),el("h2","","Command deck"));
+ identity.append(el("h2","","My Team"));
  const objective=el("div","ct-op-command-objective");
- objective.append(el("span","","ACTIVE CHANNEL"),el("strong","",selectedLabel),el("small","",visible.length+" operations in this channel"));
+ objective.append(el("strong","",all.length+" operations"),el("small","","Your team’s operational workload"));
  top.append(identity,objective);
- const health=el("div","ct-op-command-health"),healthLabel=el("div","ct-op-command-health-label");
- healthLabel.append(el("span","","OPERATIONS WITHOUT AN OVERDUE FLAG"),el("strong","",integrity===null?"—":integrity+"%"));
- const bars=el("div","ct-op-command-integrity-bars");
- for(let i=0;i<10;i++)bars.appendChild(el("i",i<Math.round((integrity||0)/10)?"is-lit":""));
- health.append(healthLabel,bars,el("small","",all.length+" operations · "+active.length+" active · "+late.length+" overdue"));
+ const health=el("div","ct-op-command-health");
+ const healthSummary=el("div","ct-op-command-health-summary");
+ const healthPercent=el("strong","",integrity===null?"—":integrity+"%");
+ healthSummary.append(el("span","","ON TRACK"),healthPercent);
+ const healthMetrics=el("div","ct-op-command-health-metrics");
+ [["TOTAL",all.length],["ACTIVE",active.length],["OVERDUE",late.length],["AWAITING REVIEW",review.length]].forEach(([label,value])=>{
+  const metric=el("span","ct-op-command-health-metric");
+  metric.append(el("b","",String(value)),el("small","",label));
+  healthMetrics.appendChild(metric);
+ });
+ health.append(healthSummary,healthMetrics);
  const section=el("section","ct-op-command-map-section ct-op-command-orbit-section");
  const head=el("div","ct-op-command-section-head");
  head.append(el("span","","OPERATIONS ORBIT"),el("small","","SELECT A ROTATING CHANNEL · SELECT AN OPERATION TO OPEN ITS RECORD"));
@@ -826,7 +832,7 @@ function renderSupervisorCommandDeck(root){
  [["TOTAL",all.length],["ACTIVE",active.length],["OVERDUE",late.length],["AWAITING REVIEW",review.length],["VISIBLE",visible.length]].forEach(([label,value])=>{
   const cell=el("div","ct-op-command-ledger-item");cell.append(el("span","",label),el("strong","",value));telemetry.appendChild(cell);
  });
- deck.append(top,health,section,telemetry);
+ deck.append(top,health,section);
 }
 function buildSupervisorCommandDeck(root){
  const deck=el("section","ct-op-command-deck");deck.dataset.supervisorCommandDeck="true";
