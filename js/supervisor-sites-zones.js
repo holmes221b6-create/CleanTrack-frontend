@@ -51,6 +51,22 @@ const css=`
 .msz-map-link{font-size:12px;color:inherit;display:inline-block;margin-top:9px}
 @media(max-width:850px){.msz-columns{grid-template-columns:1fr}.msz-map{height:420px}}
 @media(max-width:560px){.msz-form{grid-template-columns:1fr}.msz-field.full,.msz-form-actions{grid-column:auto}.msz-map-search{flex-wrap:wrap}.msz-map-search input{min-width:100%}.msz-map{height:340px}.msz-map-head{align-items:flex-start;flex-direction:column}.msz-map-footer{align-items:flex-start;flex-direction:column}.msz-site{align-items:flex-start}.msz-site-meta{white-space:normal}}
+
+/* Unified site card: details and its zones live together in one directory entry. */
+.msz-site-card{padding:17px 0 15px;border-bottom:1px solid var(--border,#303039);min-width:0}
+.msz-site-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.msz-site-card-copy{min-width:0}.msz-site-card-copy h3{font-size:15px;margin:0 0 6px}
+.msz-site-card-copy p{font-size:11px;color:var(--muted,#999);line-height:1.55;margin:3px 0;overflow-wrap:anywhere}
+.msz-site-meta{flex:0 0 auto;text-align:right;white-space:normal}
+.msz-site-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+.msz-site-zones{margin-top:4px;padding:12px 14px;border:1px solid var(--border,#383840);border-radius:9px;background:rgba(255,255,255,.018)}
+.msz-site-zones-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.msz-site-zones-head h4{font-size:12px;font-weight:700;margin:0}
+.msz-site-zone-count{font-size:10px;color:var(--muted,#999)}
+.msz-site-zones .msz-empty{padding:9px 0 2px}
+.msz-site-zones .msz-zone-row:last-child{border-bottom:0}
+@media(max-width:560px){.msz-site-card-top{flex-direction:column}.msz-site-meta{text-align:left}.msz-site-actions{margin-top:10px}}
+
 `;
 function notify(message,type=""){const n=host?.querySelector("[data-notice]");if(n){n.textContent=message||"";n.className="msz-notice "+type;}}
 function siteZones(site){return zones.filter(z=>String(z.location_id)===String(site.id));}
