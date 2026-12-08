@@ -2227,3 +2227,67 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
 #page-content .ct-op-supervisor-page [data-op-stats][hidden]{
  display:none!important;
 }
+
+
+/* Supervisor Operations header: compact, aligned command bar without crowding. */
+#page-content .ct-op-supervisor-page>.ct-op-header{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ align-items:center!important;
+ column-gap:18px!important;
+ row-gap:5px!important;
+ margin:0 0 10px!important;
+ padding:2px 0 10px!important;
+}
+#page-content .ct-op-supervisor-page>.ct-op-header>div:first-child{
+ min-width:0;
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr);
+ align-items:baseline;
+ column-gap:12px;
+ row-gap:3px;
+}
+#page-content .ct-op-supervisor-page>.ct-op-header .ct-op-eyebrow{
+ grid-column:1/-1;
+ margin:0!important;
+ font-size:.62rem!important;
+ line-height:1.2;
+ letter-spacing:.16em!important;
+}
+#page-content .ct-op-supervisor-page>.ct-op-header h1{
+ margin:0!important;
+ font-size:clamp(1.35rem,2vw,1.7rem)!important;
+ line-height:1.15!important;
+ white-space:nowrap;
+}
+#page-content .ct-op-supervisor-page>.ct-op-header .ct-op-muted{
+ max-width:650px!important;
+ font-size:.78rem!important;
+ line-height:1.4!important;
+}
+#page-content .ct-op-supervisor-page>.ct-op-header .ct-op-header-actions{
+ display:flex!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:flex-end;
+ gap:6px!important;
+ margin:0!important;
+}
+#page-content .ct-op-supervisor-page>.ct-op-header .ct-op-button{
+ min-height:33px!important;
+ padding:6px 10px!important;
+ border-radius:6px!important;
+ font-size:.72rem!important;
+ line-height:1.15!important;
+ white-space:nowrap;
+}
+#page-content .ct-op-supervisor-page .ct-op-command-deck{gap:12px!important}
+@media(max-width:900px){
+ #page-content .ct-op-supervisor-page>.ct-op-header{grid-template-columns:minmax(0,1fr)!important;row-gap:9px!important}
+ #page-content .ct-op-supervisor-page>.ct-op-header .ct-op-header-actions{justify-content:flex-start}
+}
+@media(max-width:600px){
+ #page-content .ct-op-supervisor-page>.ct-op-header>div:first-child{grid-template-columns:minmax(0,1fr)}
+ #page-content .ct-op-supervisor-page>.ct-op-header h1{white-space:normal}
+ #page-content .ct-op-supervisor-page>.ct-op-header .ct-op-header-actions{flex-wrap:wrap!important}
+}
