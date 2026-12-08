@@ -826,3 +826,24 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
   .mw-node-personnel{right:27%!important;top:47%!important}
   .mw-node-channel{bottom:21%!important}
 }
+
+
+/* Rebalance the command layout: wider side information rails and tighter clearance around the hub. */
+@media(min-width:1051px){
+  .mw-command-layout{
+    grid-template-columns:minmax(220px,1fr) minmax(360px,1.65fr) minmax(220px,1fr)!important;
+    column-gap:6px!important;
+  }
+  .mw-hub-stage{
+    margin-left:0!important;margin-right:0!important;
+    transform:scale(.96)!important;transform-origin:center center;
+  }
+  .mw-command-left,.mw-command-right{min-width:0}
+}
+@media(min-width:761px) and (max-width:1050px){
+  .mw-command-layout{
+    grid-template-columns:minmax(175px,.9fr) minmax(330px,1.55fr) minmax(175px,.9fr)!important;
+    column-gap:5px!important;
+  }
+  .mw-hub-stage{margin:0!important;transform:scale(.94)!important;transform-origin:center center}
+}
