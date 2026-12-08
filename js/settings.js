@@ -169,9 +169,7 @@ p.integrations.append(providerCard,smsCard,syncInfo);
 // BUILDING-LEVEL PLACE DIRECTORY
 // SETUP GUIDE
 const setup=card("Setup Guide","Role-specific guidance for getting your CleanTrack workspace ready. Reopen this guide whenever you need it.","✧");
-const setupIntro=el("p","ct-settings-muted","Choose your role to see the setup checklist. These steps are guidance and do not create or change records for you.");
-const setupRole=sel([["admin","Administrator"],["supervisor","Supervisor"],["employee","Employee"]],role||"employee","setup-role");
-const setupList=el("div","ct-settings-setup-list");
+
 const guidePrefs=card("Guide settings","Choose how the guided tour behaves.","✧");
 const soundRow=el("div","ct-settings-guide-switch-row");soundRow.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0";
 const soundCopy=el("div");soundCopy.append(el("strong","","Sound effects"),el("p","ct-settings-muted","Play a short atmospheric sound when Shadow appears."));
@@ -181,11 +179,8 @@ const soundKnob=el("span","");soundKnob.style.cssText="display:block;width:25px;
 function paintSoundSwitch(enabled){soundSwitch.setAttribute("aria-checked",enabled?"true":"false");soundSwitch.setAttribute("aria-label",enabled?"Turn sound effects off":"Turn sound effects on");soundSwitch.style.background=enabled?"#16865b":"#6b7280";soundKnob.style.transform=enabled?"translateX(21px)":"translateX(0)";}
 paintSoundSwitch(localRead("cleantrack.shadow.sound")!=="off");soundRow.append(soundCopy,soundSwitch);guidePrefs.appendChild(soundRow);
 
-const setupSteps={admin:[["Organisation","Confirm organisation details in Admin settings."],["Locations & maps","Add your real work locations and upload maps or floor plans."],["Zones","Create or import zones linked to locations."],["Teams & employees","Invite staff and assign roles and teams."],["Operations & schedules","Create operations and schedule work."],["Review & reports","Review logs and export Analytics visuals."]],supervisor:[["Assigned locations","Review locations and zones assigned to you."],["Team","Check team members and responsibilities."],["Operations","Review assigned operations and schedules."],["Reviews & logs","Review submissions and track completed work."]],employee:[["Profile","Check your profile and notification preferences."],["Schedule","Review your assigned work and due times."],["Complete work","Follow operation instructions and record progress."],["Submit evidence","Add required before/after photos and submit work."],["Notifications","Check announcements and review feedback."]]};
-function drawSetupChecklist(){setupList.replaceChildren();(setupSteps[setupRole.value]||setupSteps.employee).forEach((step,i)=>{const row=el("div","ct-settings-info-row"),copy=el("div");copy.append(el("strong","",String(i+1)+". "+step[0]),el("p","ct-settings-muted",step[1]));row.appendChild(copy);setupList.appendChild(row)});}
-setupRole.addEventListener("change",drawSetupChecklist);
-setup.append(setupIntro,fld("Account role",setupRole,"Checklist adapts to the selected role."),guidePrefs,setupList,btn("Start guided setup","ct-settings-button ct-settings-button-primary",()=>{if(window.CleanTrackSetupGuide&&typeof window.CleanTrackSetupGuide.open==="function")window.CleanTrackSetupGuide.open(p.setup);else alert("The guided setup is unavailable. Refresh CleanTrack and try again.");}));
-drawSetupChecklist();p.setup.appendChild(setup);
+setup.append(guidePrefs,btn("Start guided setup","ct-settings-button ct-settings-button-primary",()=>{if(window.CleanTrackSetupGuide&&typeof window.CleanTrackSetupGuide.open==="function")window.CleanTrackSetupGuide.open(p.setup);else alert("The guided setup is unavailable. Refresh CleanTrack and try again.");}));
+
 // HELP
 const help=card("Help and support","Available published help resources.","?");[["Help Center","center"],["User/Admin guide","guide"],["Contact support","contact"],["Report a problem","problem"],["Feedback","feedback"]].forEach(([label,id])=>help.appendChild(btn(label,"ct-settings-button",()=>{const target=document.querySelector('[data-help-action="'+id+'"]');if(target)target.click();else alert("No support destination is configured yet. No message was sent.")})));p.help.appendChild(help);
 // LEGAL
