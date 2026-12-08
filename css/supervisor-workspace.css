@@ -703,3 +703,12 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
  .mw-node-review{left:13%}.mw-node-personnel{right:11%}
  .mw-node-building{width:70px;height:56px}
 }
+
+
+/* Restore the shared workspace utility footer in the command-hub layout. */
+.mw-workspace-utility-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 2px 3px;border-top:1px solid #263150;color:#8995b5;font-size:9px}
+.mw-workspace-help-links,.mw-workspace-legal-links{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mw-workspace-utility-footer a{color:#aeb8d2;text-decoration:none;transition:color .18s ease}
+.mw-workspace-utility-footer a:hover,.mw-workspace-utility-footer a:focus-visible{color:#fff;text-decoration:underline}
+.mw-workspace-utility-footer span{color:#56617e}
+@media(max-width:560px){.mw-workspace-utility-footer{justify-content:center;flex-direction:column;gap:7px}.mw-workspace-help-links,.mw-workspace-legal-links{justify-content:center}}
