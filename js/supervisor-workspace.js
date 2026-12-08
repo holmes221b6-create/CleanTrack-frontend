@@ -209,7 +209,12 @@
           '<section class="mw-footer-section"><h2>TEAM PULSE · '+members.length+' MEMBERS</h2><div class="mw-member-list">'+memberRows+'</div><p class="mw-notice-schedule">Open Personnel to manage the full team roster.</p><button class="mw-link-button" data-mw-page="personnel">Open Personnel →</button></section>'+
           '<section class="mw-footer-section"><h2>REVIEW QUEUE · '+reviewItems.length+' WAITING</h2>'+(reviewItems.length?'<div class="mw-record-list">'+reviewItems.slice(0,3).map(o=>recordRow(o,"Awaiting review")).join("")+'</div>':empty("No submissions are awaiting review."))+'<button class="mw-link-button" data-mw-page="reviews">Open Review Queue →</button></section>'+
         '</footer>'+
+        '<nav class="mw-workspace-utility-footer" aria-label="Help, support and legal links">'+
+          '<div class="mw-workspace-help-links"><a href="#" data-mw-footer-action="center">Help Center</a><span>·</span><a href="#" data-mw-footer-action="guide">Supervisor Guide</a><span>·</span><a href="#" data-mw-footer-action="contact">Contact Support</a></div>'+
+          '<div class="mw-workspace-legal-links"><a href="legal/privacy.html">Privacy</a><span>·</span><a href="legal/terms.html">Terms</a></div>'+
+        '</nav>'+
       '</div>';
+    root.querySelectorAll("[data-mw-footer-action]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const action=link.dataset.mwFooterAction;const original=document.querySelector('#app-footer [data-help-action="'+action+'"]');if(original)original.click();}));
     root.querySelectorAll("[data-mw-page]").forEach(btn=>btn.addEventListener("click",()=>nav?.setActivePage(btn.dataset.mwPage)));
     setupOperationsSummary(root, metrics);
     setupScheduledOperations(root, operations);
