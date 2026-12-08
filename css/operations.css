@@ -1764,92 +1764,51 @@ html[data-theme="light"] .ct-op-maintenance-head{background:#fff!important}
 }
 
 
-/* Supervisor Operations queue panel — charcoal treatment.
-   Limited to the separate queue-navigation panel and its queue buttons. */
-#page-content .ct-op-supervisor-page .ct-op-supervisor-queues{
-  background:#242629!important;
-  background-image:none!important;
-  border:1px solid #3b3e42!important;
-  border-radius:11px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.025)!important;
+/* Supervisor Operations panels follow MECHNAR's authenticated default navy theme.
+   Scoped to the default theme so Light and Black modes retain their own palettes. */
+html[data-theme="default"] #page-content .ct-op-supervisor-page .ct-op-supervisor-queues{
+  background:#0d1c32!important;background-image:none!important;border:1px solid #203d5e!important;
+  border-radius:11px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.025)!important;color:#e8eef8!important;
 }
-#page-content .ct-op-supervisor-page .ct-op-supervisor-queues .ct-op-queue-group{
-  border-color:#3b3e42!important;
+html[data-theme="default"] #page-content .ct-op-supervisor-page .ct-op-supervisor-queues .ct-op-queue-group{border-color:#203d5e!important}
+html[data-theme="default"] #page-content .ct-op-supervisor-page .ct-op-supervisor-queues .ct-op-queue-group-label{color:#a9bad0!important}
+html[data-theme="default"] #page-content .ct-op-supervisor-page .ct-op-supervisor-queues .ct-op-queue-button{
+  background:#09172a!important;border:1px solid #294768!important;color:#dce7f5!important;box-shadow:none!important;
 }
-#page-content .ct-op-supervisor-page .ct-op-supervisor-queues .ct-op-queue-group-label{
-  color:#a6a8ab!important;
+html[data-theme="default"] #page-content .ct-op-supervisor-page .ct-op-supervisor-queues .ct-op-queue-button:hover{
+  background:#132844!important;border-color:#41658a!important;color:#edf3fc!important;
 }
-#page-content .ct-op-supervisor-page .ct-op-supervisor-queues .ct-op-queue-button{
-  background:#2b2e32!important;
-  border:1px solid #414449!important;
-  color:#c5c7ca!important;
-  box-shadow:none!important;
+html[data-theme="default"] #page-content .ct-op-supervisor-page .ct-op-supervisor-queues .ct-op-queue-button.is-active{
+  background:#173252!important;border-color:#527aa3!important;color:#ffffff!important;box-shadow:inset 0 -2px #8eacd0!important;
 }
-#page-content .ct-op-supervisor-page .ct-op-supervisor-queues .ct-op-queue-button:hover{
-  background:#35393e!important;
-  border-color:#555a60!important;
-  color:#f0f1f2!important;
-}
-#page-content .ct-op-supervisor-page .ct-op-supervisor-queues .ct-op-queue-button.is-active{
-  background:#41464c!important;
-  border-color:#666c73!important;
-  color:#ffffff!important;
-  box-shadow:inset 0 -2px #9299a1!important;
-}
-#page-content .ct-op-supervisor-page .ct-op-supervisor-queues button:focus-visible{
-  outline:2px solid #9ba1a8!important;
-  outline-offset:2px!important;
-}
+html[data-theme="default"] #page-content .ct-op-supervisor-page .ct-op-supervisor-queues button:focus-visible{outline:2px solid #8eacd0!important;outline-offset:2px!important}
 
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-panel{
+  background:#0d1c32!important;color:#e8eef8!important;border-color:#203d5e!important;
+}
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-head,
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-body{
+  background:#0d1c32!important;color:#e8eef8!important;border-color:#203d5e!important;
+}
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-head h1,
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-head h2,
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-head h3{color:#e8eef8!important}
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-eyebrow{color:#a9bad0!important}
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-card,
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-directory>.ct-op-card,
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-form-panel{
+  background:#0b192d!important;color:#e8eef8!important;border-color:#203d5e!important;box-shadow:none!important;
+}
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-panel :is(p,span,label,strong,b,small,div,td){color:#e8eef8}
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-panel :is(.ct-op-card-head p,.ct-op-field>span,.ct-op-list-toolbar p,.ct-op-empty,.ct-op-muted){color:#a9bad0!important}
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-panel :is(.ct-op-table-head,th){
+  color:#a9bad0!important;border-color:#203d5e!important;background:#09172a!important;
+}
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-row{color:#e8eef8!important;border-color:#203d5e!important}
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-button:not(.ct-op-button-primary){color:#dce7f5!important}
+html[data-theme="default"] body .ct-op-queue-modal .ct-op-queue-modal-close{color:#dce7f5!important;border-color:#294768!important}
 
-/* Supervisor Operations — charcoal styling continues through the opened queue panel,
-   not only the queue selector above it. Keep typography softly muted rather than pure white. */
-body .ct-op-queue-modal .ct-op-queue-modal-panel{
-  background:#242629!important;
-  color:#c5c7ca!important;
-  border-color:#3b3e42!important;
-}
-body .ct-op-queue-modal .ct-op-queue-modal-head,
-body .ct-op-queue-modal .ct-op-queue-modal-body{
-  background:#242629!important;
-  color:#c5c7ca!important;
-  border-color:#3b3e42!important;
-}
-body .ct-op-queue-modal .ct-op-queue-modal-head h1,
-body .ct-op-queue-modal .ct-op-queue-modal-head h2,
-body .ct-op-queue-modal .ct-op-queue-modal-head h3{
-  color:#d0d2d4!important;
-}
-body .ct-op-queue-modal .ct-op-queue-modal-eyebrow{
-  color:#a6a8ab!important;
-}
-body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-card,
-body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-directory>.ct-op-card,
-body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-form-panel{
-  background:#2b2e32!important;
-  color:#c5c7ca!important;
-  border-color:#414449!important;
-  box-shadow:none!important;
-}
-body .ct-op-queue-modal .ct-op-queue-modal-panel :is(p,span,label,strong,b,small,div,td){
-  color:#c5c7ca;
-}
-body .ct-op-queue-modal .ct-op-queue-modal-panel :is(.ct-op-card-head p,.ct-op-field>span,.ct-op-list-toolbar p,.ct-op-empty,.ct-op-muted){
-  color:#a6a8ab!important;
-}
-body .ct-op-queue-modal .ct-op-queue-modal-panel :is(.ct-op-table-head,th){
-  color:#a6a8ab!important;
-  border-color:#414449!important;
-  background:#292c30!important;
-}
-body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-row{
-  color:#c5c7ca!important;
-  border-color:#414449!important;
-}
-body .ct-op-queue-modal .ct-op-queue-modal-panel .ct-op-button:not(.ct-op-button-primary){
-  color:#c5c7ca!important;
-}
-body .ct-op-queue-modal .ct-op-queue-modal-close{
-  color:#b8bbbf!important;
-  border-color:#414449!important;
+/* Nested operation-detail panel uses the same navy surface when opened from a queue. */
+html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[data-nested-queue="true"]{
+  background:#0d1c32!important;color:#e8eef8!important;border-color:#203d5e!important;
 }
