@@ -2432,3 +2432,33 @@ body>.ct-op-detail-panel{z-index:2147483004!important}
  #page-content .ct-op-supervisor-page .ct-op-command-orbit{height:auto!important;min-height:0!important;max-height:none!important}
  #page-content .ct-op-supervisor-page .ct-op-command-orbit svg{height:auto!important;max-height:none!important;aspect-ratio:16/9!important}
 }
+
+
+/* Prioritise readable orbital labels: enlarge typography and node hit targets, not just the canvas. */
+#page-content .ct-op-supervisor-page .ct-op-command-orbit{
+ height:clamp(430px,calc(100dvh - 205px),700px)!important;
+ min-height:430px!important;max-height:700px!important;
+}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg{
+ overflow:visible!important;
+}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg text{
+ font-size:16px!important;
+ paint-order:stroke!important;
+ stroke:#0b1220!important;stroke-width:2.5px!important;stroke-linejoin:round!important;
+}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg .queue-label,
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg .operation-label{
+ font-size:17px!important;font-weight:650!important;
+}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg .queue-count,
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg .operation-meta{
+ font-size:13px!important;font-weight:550!important;
+}
+@media(max-height:760px) and (min-width:901px){
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit{height:calc(100dvh - 190px)!important;min-height:390px!important;max-height:590px!important}
+}
+@media(max-width:900px){
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit{height:auto!important;min-height:0!important;max-height:none!important}
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit svg{height:auto!important;max-height:none!important}
+}
