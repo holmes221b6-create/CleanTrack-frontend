@@ -869,3 +869,8 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
   .mw-node-personnel{right:24%!important;top:47%!important}
   .mw-node-channel{bottom:19%!important}
 }
+
+
+/* Remove only the dark backing platform; keep all four animated destination icons. */
+.mw-command-shell .mw-platform-shadow,
+.mw-command-shell .mw-platform{display:none!important}
