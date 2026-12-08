@@ -804,3 +804,25 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
   .mw-node-personnel{right:24%;top:47%;transform:translate(50%,-50%)}
   .mw-node-channel{left:50%;bottom:20%;transform:translateX(-50%)}
 }
+
+
+/* Slightly compact the central hub so it no longer dominates the workspace. */
+.mw-platform-shadow,.mw-platform{width:68%!important;height:41%!important}
+.mw-node-operations{top:25%!important}
+.mw-node-review{left:27%!important;top:47%!important}
+.mw-node-personnel{right:27%!important;top:47%!important}
+.mw-node-channel{bottom:21%!important}
+@media(max-width:1050px){
+  .mw-platform-shadow,.mw-platform{width:66%!important;height:40%!important}
+  .mw-node-operations{top:26%!important}
+  .mw-node-review{left:28%!important;top:47%!important}
+  .mw-node-personnel{right:28%!important;top:47%!important}
+  .mw-node-channel{bottom:21%!important}
+}
+@media(max-width:760px){
+  .mw-platform-shadow,.mw-platform{width:70%!important;height:42%!important}
+  .mw-node-operations{top:25%!important}
+  .mw-node-review{left:27%!important;top:47%!important}
+  .mw-node-personnel{right:27%!important;top:47%!important}
+  .mw-node-channel{bottom:21%!important}
+}
