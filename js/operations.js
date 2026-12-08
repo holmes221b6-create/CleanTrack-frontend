@@ -840,28 +840,30 @@ function shell(container,mode){container.replaceChildren();const root=el("sectio
 function closeQueueModal(root){
  if(!root)return;
  const modal=root._opQueueModal,directory=root.querySelector("[data-op-directory]");
+ const listCard=modal?._listCard;
  if(!modal)return;
- if(directory&&modal._body&&directory.parentNode===modal._body)root.insertBefore(directory,modal);
+ if(listCard&&directory&&listCard.parentNode===modal._body)directory.appendChild(listCard);
  if(directory)directory.hidden=true;
  modal.hidden=true;
 }
 function openQueueModal(root){
  const directory=root?.querySelector("[data-op-directory]");
- if(!directory)return;
+ const listCard=directory?.querySelector('[data-op-rows]')?.closest(".ct-op-card");
+ if(!directory||!listCard)return;
  let modal=root._opQueueModal;
  if(!modal){
   modal=el("div","ct-op-queue-modal");modal.dataset.opQueueModal="true";
   modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","Team work queue");
   const backdrop=button("","ct-op-queue-modal-backdrop",()=>closeQueueModal(root));backdrop.setAttribute("aria-label","Close work queue");
   const panel=el("section","ct-op-queue-modal-panel"),head=el("header","ct-op-queue-modal-head"),heading=el("div","");
-  heading.append(el("span","ct-op-queue-modal-eyebrow","SUPERVISOR OPERATIONS"),el("h2","","Team work queue"));
+  heading.append(el("span","ct-op-queue-modal-eyebrow","SUPERVISOR OPERATIONS"),el("h2","","Work queue"));
   const close=button("×","ct-op-queue-modal-close",()=>closeQueueModal(root));close.setAttribute("aria-label","Close work queue");
   const body=el("div","ct-op-queue-modal-body");head.append(heading,close);panel.append(head,body);modal.append(backdrop,panel);
-  modal._body=body;modal._closeButton=close;root.appendChild(modal);root._opQueueModal=modal;
+  modal._body=body;modal._listCard=listCard;modal._closeButton=close;root.appendChild(modal);root._opQueueModal=modal;
   modal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeQueueModal(root);}});
  }
- modal._body.appendChild(directory);directory.hidden=false;modal.hidden=false;
- makeFilters(root);renderRows(root);modal._closeButton?.focus();
+ modal._listCard=listCard;modal._body.appendChild(listCard);directory.hidden=true;modal.hidden=false;
+ renderRows(root);modal._closeButton?.focus();
 }
 async function render(container,mode="operations"){host=container;const root=shell(container,mode);if(role()==="supervisor")startSupervisorAutoRefresh(root);else stopSupervisorAutoRefresh();if(!API||!AUTH?.getCurrentUser?.()){root.replaceChildren(el("p","ct-op-error","Sign in to view operations."));return;}if(mode==="operations"&&!["admin","supervisor"].includes(role())){root.replaceChildren(el("p","ct-op-error","Operations management is available to Admins and Supervisors. Open My Work to execute assigned operations."));return;}try{await loadData();buildForm(root);
 const params=new URLSearchParams(window.location.search);
