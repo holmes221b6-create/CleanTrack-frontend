@@ -2089,3 +2089,32 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
  #page-content .ct-op-supervisor-page .ct-op-command-orbit svg{min-height:250px}
  #page-content .ct-op-supervisor-page .ct-op-orbit-legend{gap:8px;font-size:.55rem}
 }
+
+
+/* Compact Supervisor team header and operational status strip */
+#page-content .ct-op-supervisor-page .ct-op-command-deck{gap:9px}
+#page-content .ct-op-supervisor-page .ct-op-command-topline{align-items:center;gap:12px;padding:0 2px}
+#page-content .ct-op-supervisor-page .ct-op-command-identity{gap:0}
+#page-content .ct-op-supervisor-page .ct-op-command-identity h2{font-size:1.12rem;letter-spacing:-.015em}
+#page-content .ct-op-supervisor-page .ct-op-command-objective{gap:1px}
+#page-content .ct-op-supervisor-page .ct-op-command-objective strong{font-size:.82rem}
+#page-content .ct-op-supervisor-page .ct-op-command-objective small{font-size:.64rem}
+#page-content .ct-op-supervisor-page .ct-op-command-health{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border:1px solid #26304c;background:#10182b}
+#page-content .ct-op-supervisor-page .ct-op-command-health-summary{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#page-content .ct-op-supervisor-page .ct-op-command-health-summary span{font-size:.58rem;letter-spacing:.1em;color:#9aa6c7}
+#page-content .ct-op-supervisor-page .ct-op-command-health-summary strong{font-size:.95rem;color:#75c9b2;font-variant-numeric:tabular-nums}
+#page-content .ct-op-supervisor-page .ct-op-command-health-metrics{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+#page-content .ct-op-supervisor-page .ct-op-command-health-metric{display:flex;align-items:baseline;gap:5px;padding:0 11px;border-left:1px solid #26304c}
+#page-content .ct-op-supervisor-page .ct-op-command-health-metric b{font-size:.85rem;color:#e8ecf8;font-variant-numeric:tabular-nums}
+#page-content .ct-op-supervisor-page .ct-op-command-health-metric small{font-size:.55rem;letter-spacing:.07em;color:#8492b2}
+#page-content .ct-op-supervisor-page .ct-op-command-map-section{margin-top:0}
+#page-content .ct-op-supervisor-page .ct-op-command-section-head{margin-bottom:5px}
+#page-content .ct-op-supervisor-page .ct-op-command-section-head>span{font-size:.65rem}
+#page-content .ct-op-supervisor-page .ct-op-command-section-head>small{font-size:.57rem}
+#page-content .ct-op-supervisor-page .ct-op-command-legend{margin-top:4px}
+@media(max-width:700px){
+ #page-content .ct-op-supervisor-page .ct-op-command-health{align-items:flex-start;flex-direction:column;gap:7px}
+ #page-content .ct-op-supervisor-page .ct-op-command-health-metrics{width:100%;justify-content:space-between}
+ #page-content .ct-op-supervisor-page .ct-op-command-health-metric{padding:0 7px}
+ #page-content .ct-op-supervisor-page .ct-op-command-health-metric:first-child{padding-left:0;border-left:0}
+}
