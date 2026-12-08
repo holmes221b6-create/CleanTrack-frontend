@@ -187,6 +187,7 @@
           '<aside class="mw-command-rail mw-command-left">'+
             '<section class="mw-rail-section"><h2>TODAY’S PRIORITIES</h2>'+priorityContent+'</section>'+
             '<section class="mw-rail-section"><h2>ATTENTION REQUIRED</h2>'+attentionContent+'</section>'+
+            '<section class="mw-rail-section"><h2>UPCOMING OPERATIONS</h2>'+(upcoming.length?upcoming.slice(0,3).map(o=>'<div class="mw-attention-item"><i></i><span>'+esc(o.title||"Untitled operation")+'</span><small>'+esc(dateLabel(o.due_at,{month:"short",day:"numeric"}))+'</small></div>').join(""):empty("Nothing scheduled in the next 7 days."))+'</section>'+
           '</aside>'+
           '<section class="mw-hub-stage" aria-label="Workspace destinations">'+
             '<div class="mw-hub-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
@@ -205,6 +206,8 @@
         '<footer class="mw-command-footer">'+
           '<section class="mw-footer-section"><div class="mw-footer-heading"><h2>RECENT ACTIVITY</h2><button type="button" class="mw-link-button mw-activity-history-trigger" data-mw-activity-history>View history →</button></div>'+(activity.length?'<div class="mw-activity-list">'+recentActivity.map(renderActivityItem).join("")+'</div>':empty("No operation activity has been recorded."))+'</section>'+
           '<section class="mw-footer-section"><h2>NOTICE BOARD</h2>'+announcementContent+(announcements.length?'<button class="mw-link-button" data-mw-page="team-channel">Open Team Channel →</button>':"")+'<p class="mw-notice-schedule">'+upcoming.length+' operation'+(upcoming.length===1?"":"s")+' scheduled in the next 7 days</p></section>'+
+          '<section class="mw-footer-section"><h2>TEAM PULSE · '+members.length+' MEMBERS</h2><div class="mw-member-list">'+memberRows+'</div><p class="mw-notice-schedule">Open Personnel to manage the full team roster.</p><button class="mw-link-button" data-mw-page="personnel">Open Personnel →</button></section>'+
+          '<section class="mw-footer-section"><h2>REVIEW QUEUE · '+reviewItems.length+' WAITING</h2>'+(reviewItems.length?'<div class="mw-record-list">'+reviewItems.slice(0,3).map(o=>recordRow(o,"Awaiting review")).join("")+'</div>':empty("No submissions are awaiting review."))+'<button class="mw-link-button" data-mw-page="reviews">Open Review Queue →</button></section>'+
         '</footer>'+
       '</div>';
     root.querySelectorAll("[data-mw-page]").forEach(btn=>btn.addEventListener("click",()=>nav?.setActivePage(btn.dataset.mwPage)));
