@@ -2291,3 +2291,38 @@ html[data-theme="default"] body .ct-op-queue-modal-panel>.ct-op-detail-panel[dat
  #page-content .ct-op-supervisor-page>.ct-op-header h1{white-space:normal}
  #page-content .ct-op-supervisor-page>.ct-op-header .ct-op-header-actions{flex-wrap:wrap!important}
 }
+
+
+/* Supervisor Operations: compact orbital command deck sized for a laptop viewport. */
+#page-content .ct-op-supervisor-page .ct-op-command-deck{gap:7px!important}
+#page-content .ct-op-supervisor-page .ct-op-command-topline{padding:0 2px!important}
+#page-content .ct-op-supervisor-page .ct-op-command-health{padding:5px 9px!important}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit-section{margin:7px 0 5px!important}
+#page-content .ct-op-supervisor-page .ct-op-command-section-head{margin:0 0 3px!important}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit{
+ min-height:0!important;
+ height:clamp(300px,calc(100dvh - 390px),470px)!important;
+ max-height:470px!important;
+ overflow:hidden!important;
+}
+#page-content .ct-op-supervisor-page .ct-op-command-orbit svg{
+ width:100%!important;
+ height:100%!important;
+ min-height:0!important;
+ max-height:none!important;
+ display:block!important;
+ object-fit:contain!important;
+}
+#page-content .ct-op-supervisor-page .ct-op-command-queue-action{margin-top:3px!important}
+#page-content .ct-op-supervisor-page .ct-op-command-queue-action .ct-op-button{min-height:30px!important;padding:5px 12px!important}
+#page-content .ct-op-supervisor-page .ct-op-orbit-legend{padding:5px 8px!important;gap:14px!important}
+@media(max-height:800px) and (min-width:901px){
+ #page-content .ct-op-supervisor-page>.ct-op-header{margin-bottom:5px!important;padding-bottom:5px!important}
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit{height:clamp(270px,calc(100dvh - 345px),410px)!important}
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit-section{margin:4px 0 2px!important}
+ #page-content .ct-op-supervisor-page .ct-op-command-health{padding:4px 8px!important}
+}
+@media(max-width:900px){
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit{height:auto!important;max-height:none!important;min-height:0!important}
+ #page-content .ct-op-supervisor-page .ct-op-command-orbit svg{height:auto!important;max-height:430px!important}
+}
