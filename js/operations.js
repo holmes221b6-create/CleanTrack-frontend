@@ -81,7 +81,7 @@ function filtered(){
  });
 }
 function renderStats(root){
- const box=root.querySelector("[data-op-stats]");if(!box)return;
+ const box=root.querySelector("[data-op-stats]")||root._opStatsModal?._body?.querySelector("[data-op-stats]");if(!box)return;
  const c={total:rows.length,pending:0,progress:0,completed:0,approved:0,overdue:0,rejected:0,cancelled:0,minutes:[]};
  rows.forEach(op=>{
   const st=status(op);
