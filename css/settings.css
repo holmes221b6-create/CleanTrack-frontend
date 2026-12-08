@@ -819,3 +819,95 @@
 @media(max-width:380px){
   #page-content .ct-settings-title-group h1{font-size:12px!important}
 }
+
+
+/* Final layout correction: horizontal wordmark and edge-to-edge Settings workspace. */
+html body #workspace-view #page-content:has(> .ct-settings-page),
+html body #workspace-view #page-content:has(.ct-settings-page){
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body #workspace-view .ct-workspace-main:has(.ct-settings-page),
+html body #workspace-view .main-content:has(.ct-settings-page){
+  box-sizing:border-box!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+html body #workspace-view #page-content .ct-settings-page{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+html body #workspace-view #page-content .ct-settings-header{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0 0 4px!important;
+  padding:0 0 4px!important;
+  gap:6px!important;
+}
+html body #workspace-view #page-content .ct-settings-title-group{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:auto!important;
+  min-width:0!important;
+  gap:5px!important;
+  white-space:nowrap!important;
+}
+html body #workspace-view #page-content .ct-settings-title-group h1{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:baseline!important;
+  justify-content:flex-start!important;
+  width:auto!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  white-space:nowrap!important;
+  writing-mode:horizontal-tb!important;
+  font-size:14px!important;
+  line-height:1.1!important;
+}
+html body #workspace-view #page-content .ct-settings-title-brand,
+html body #workspace-view #page-content .ct-settings-title-label{
+  display:inline!important;
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+}
+html body #workspace-view #page-content .ct-settings-layout{
+  display:grid!important;
+  grid-template-columns:164px minmax(0,1fr)!important;
+  align-items:start!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  gap:6px!important;
+}
+html body #workspace-view #page-content .ct-settings-nav{
+  margin:0!important;
+}
+html body #workspace-view #page-content .ct-settings-panels{
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+@media(max-width:900px){
+ html body #workspace-view #page-content .ct-settings-layout{grid-template-columns:1fr!important}
+}
