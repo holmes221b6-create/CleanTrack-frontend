@@ -326,7 +326,7 @@ function ensureFacility3D(){
  if(window.MechnarFacility3D)return Promise.resolve();
  if(facility3dLoading)return facility3dLoading;
  facility3dLoading=new Promise((resolve,reject)=>{
-  const script=document.createElement("script");script.src="js/supervisor-sites-zones-3d.js?v=20261209-facility-renderer-v2";
+  const script=document.createElement("script");script.src="js/supervisor-sites-zones-3d.js?v=20261209-facility-renderer-v3";
   script.onload=()=>window.MechnarFacility3D?resolve():reject(new Error("3D renderer loaded but did not initialise."));
   script.onerror=()=>reject(new Error("3D renderer script could not be downloaded."));
   document.head.appendChild(script);
