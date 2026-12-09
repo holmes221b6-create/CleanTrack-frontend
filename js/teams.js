@@ -309,7 +309,7 @@ async function renderSupervisorTeams(container){
  closeWorkspace.type="button";closeWorkspace.setAttribute("aria-label","Close Teams workspace");closeWorkspace.title="Close Teams workspace";
  const guideButton=button("Guide","ct-team-fullscreen-guide");
  window.MechnarPageGuide?.attach(guideButton,"teams");
- brand.prepend(sidebarToggle);brand.append(closeWorkspace);topActions.append(who,guideButton);topbar.append(brand,topActions);
+ brand.prepend(sidebarToggle);brand.append(closeWorkspace);topActions.append(navSearchSlot,who,guideButton);topbar.append(brand,topActions);
  const sidebar=el("aside","ct-team-fullscreen-sidebar");sidebar.append(el("p","ct-team-fullscreen-side-label","TEAM SPACE"));
  const pageHost=el("main","ct-team-fullscreen-main");
  const pageHeading=el("header","ct-team-fullscreen-pagehead");
@@ -1102,7 +1102,47 @@ async function renderSupervisorTeams(container){
    target.append(score);
   }
  }
- function buildTeamSearch(label){
+ // Supervisor-only organisation navigation search; this workspace is mounted only for Supervisors.
+  (function mountNavigationSearch(){
+   const wrap=el("div","ct-team-nav-search"),field=el("input","ct-team-nav-search-input");
+   field.type="search";field.placeholder="Search teams & members";field.setAttribute("aria-label","Search organisation teams and members");
+   const results=el("div","ct-team-nav-search-results");results.hidden=true;results.setAttribute("role","listbox");
+   const detail=el("div","ct-team-nav-search-detail");detail.hidden=true;wrap.append(field,results,detail);navSearchSlot.append(wrap);
+   let timer=null,sequence=0;
+   function addGroup(label,items,kind){
+    if(!items.length)return;results.append(el("div","ct-team-nav-search-group",label));
+    items.forEach(item=>{
+     const row=button("","ct-team-nav-search-result",async()=>{
+      results.hidden=true;detail.hidden=false;detail.replaceChildren();
+      if(kind==="team"){
+       try{const info=await API.get("teams/supervisor/"+encodeURIComponent(item.id)),t=info.team||{};
+        detail.append(el("strong","",t.name||item.name),el("small","ct-team-muted",t.description||"No team description."),el("span","ct-team-nav-search-readonly","View-only team directory result"));
+       }catch(error){detail.append(el("small","ct-team-error",error.message||"Team details unavailable."))}
+      }else{
+       detail.append(el("strong","",item.name),el("small","ct-team-muted",(item.role||"Member")+" · "+(item.team_name||"Team")),el("span","ct-team-nav-search-readonly","Directory result · no personal or operational details shown"));
+      }
+     });
+     row.setAttribute("role","option");row.append(el("strong","",item.name));
+     row.append(el("small","ct-team-muted",kind==="team"?(item.description||"Team"):(item.role||"Member")+" · "+(item.team_name||"Team")));results.append(row);
+    });
+   }
+   async function searchNow(){
+    const q=field.value.trim(),seq=++sequence;detail.hidden=true;detail.replaceChildren();results.replaceChildren();
+    if(q.length<2){results.hidden=true;return}
+    results.hidden=false;results.append(el("div","ct-team-nav-search-empty","Searching…"));
+    try{
+     const data=await API.get("teams/supervisor/navigation-search?q="+encodeURIComponent(q));if(seq!==sequence)return;
+     results.replaceChildren();const ts=Array.isArray(data.teams)?data.teams:[],ms=Array.isArray(data.members)?data.members:[];
+     if(!ts.length&&!ms.length){results.append(el("div","ct-team-nav-search-empty","No matching teams or members."));return}
+     addGroup("TEAMS",ts,"team");addGroup("MEMBERS",ms,"member");
+    }catch(error){if(seq!==sequence)return;results.replaceChildren(el("div","ct-team-nav-search-empty ct-team-error",error.message||"Search unavailable."))}
+   }
+   field.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(searchNow,220)});
+   field.addEventListener("keydown",event=>{if(event.key==="Escape"){results.hidden=true;detail.hidden=true;field.blur()}});
+   document.addEventListener("click",event=>{if(!wrap.contains(event.target))results.hidden=true});
+  })();
+
+  function buildTeamSearch(label){
   const section=el("section","ct-team-supervisor-search");
   section.append(el("h2","",label),el("p","ct-team-muted","Search by team name. Results are limited to your organisation and are view-only."));
   const box=el("div","ct-team-supervisor-searchbox"),inputNode=el("input","ct-team-input");
