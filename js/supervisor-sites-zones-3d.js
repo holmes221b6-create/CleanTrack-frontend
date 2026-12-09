@@ -1,7 +1,11 @@
 (function(){
 "use strict";
 let THREE_PROMISE=null;
-function three(){if(!THREE_PROMISE)THREE_PROMISE=import("https://cdn.jsdelivr.net/npm/three@0.170.0/+esm");return THREE_PROMISE;}
+function three(){
+ if(!THREE_PROMISE)THREE_PROMISE=import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js")
+  .catch(()=>import("https://unpkg.com/three@0.170.0/build/three.module.js"));
+ return THREE_PROMISE;
+}
 const PALETTE={overdue:0xff6478,attention:0xffa45f,"in-progress":0x55c9ed,pending:0xf0c56e,completed:0x5bd7b0,"no-data":0x6d9eb7};
 const DONE=new Set(["completed","complete","approved","verified","done","closed"]);
 const CANCELLED=new Set(["cancelled","canceled"]);
@@ -39,7 +43,7 @@ function create(T,root,initialSite,initialZones,initialOps,options){
  const mat=(color,roughness=.58,metalness=.25,emissive=0,intensity=0,transparent=false,opacity=1)=>new T.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:intensity,transparent,opacity,depthWrite:!transparent});
  try{
   renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setClearColor(0x061321,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;
   scene=new T.Scene();scene.fog=new T.FogExp2(0x061321,.010);
   camera=new T.PerspectiveCamera(34,1,.1,260);raycaster=new T.Raycaster();pointer=new T.Vector2();
   scene.add(new T.HemisphereLight(0xb9e8ff,0x07101d,2.15));
@@ -110,7 +114,7 @@ function create(T,root,initialSite,initialZones,initialOps,options){
    const path=new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(48)),new T.LineBasicMaterial({color:0x31dcec,transparent:true,opacity:.48}));world.add(path);
    const pulse=new T.Mesh(new T.SphereGeometry(.09,12,10),new T.MeshBasicMaterial({color:0xa5fbff}));world.add(pulse);pulseMeshes.push({mesh:pulse,curve,phase:i*.21});
   });
-  const radiusFit=Math.max(w,d)*1.55+10;radius=Math.max(20,Math.min(82,radiusFit));camera.lookAt(0,.4,0);drawSide();
+  const radiusFit=Math.max(w,d)*1.42+8;radius=Math.max(17,Math.min(82,radiusFit));camera.lookAt(0,.4,0);drawSide();
   return{pulseMeshes,zoneCount:n};
  }
  let model=build();
