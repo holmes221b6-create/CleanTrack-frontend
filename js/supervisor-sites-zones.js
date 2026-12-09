@@ -105,6 +105,41 @@ const css=`
 .msz3d-site-select select{min-width:min(100%,280px);max-width:100%;background:var(--surface,#151f31);border:1px solid var(--border,#34445b);border-radius:8px;color:inherit;padding:8px 10px}
 @media(max-width:900px){.msz3d-panel{grid-template-columns:1fr}.msz3d-stage,.msz3d-stage canvas{min-height:360px;height:360px}.msz3d-zone-list{max-height:220px}}
 @media(max-width:560px){.msz3d-panel{padding:8px}.msz3d-stage,.msz3d-stage canvas{min-height:300px;height:300px}.msz3d-mode{top:auto;bottom:42px;right:9px}.msz3d-caption{max-width:60%}}
+/* Supervisor Sites & Zones: 3D-first command view */
+.msz-command-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:16px;padding:2px 0 14px;border-bottom:1px solid rgba(133,151,181,.2)}
+.msz-command-head .msz-intro{max-width:720px;margin:7px 0 0;color:#aab7cb;font-size:12px;line-height:1.55}
+.msz-command-head h1{margin:4px 0 0;font-size:clamp(24px,2.5vw,32px);letter-spacing:-.035em}
+.msz-command-head .msz-kicker{color:#a797d8;font-size:9px;font-weight:800;letter-spacing:.17em}
+.msz-command-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.msz-command-actions .msz-btn{white-space:nowrap}
+.msz3d-hero{position:relative;margin:14px 0 16px;padding:14px;border:1px solid rgba(126,145,178,.27);border-radius:15px;background:radial-gradient(ellipse at 48% 0%,rgba(92,81,137,.18),transparent 44%),linear-gradient(145deg,#111d30,#0a1220 70%);box-shadow:0 16px 42px rgba(0,0,0,.22)}
+.msz3d-hero-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}
+.msz3d-hero-heading{display:grid;gap:3px}.msz3d-hero-heading strong{font-size:14px;color:#f0f3fb}.msz3d-hero-heading span{font-size:10px;color:#93a3ba}
+.msz3d-site-select{margin:0}.msz3d-site-select label{font-size:9px;letter-spacing:.12em}.msz3d-site-select select{min-width:220px;max-width:360px}
+.msz3d-panel{margin:0;padding:9px;min-height:450px;grid-template-columns:minmax(0,1.85fr) minmax(240px,.72fr);background:rgba(5,10,19,.48);border-color:rgba(126,145,178,.2)}
+.msz3d-stage,.msz3d-stage canvas{height:450px;min-height:450px}
+.msz3d-side{padding:8px 7px}
+.msz3d-hint{font-size:9px}
+.msz3d-footnote{margin:9px 2px 0;color:#8191a9;font-size:9px;line-height:1.5}
+.msz-command-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.msz-command-stat{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border:1px solid rgba(124,144,174,.2);border-radius:10px;background:linear-gradient(145deg,rgba(23,35,54,.85),rgba(12,20,33,.9))}
+.msz-command-stat strong{font-size:21px;color:#f0f3fb}.msz-command-stat span{font-size:9px;color:#9baac0;letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.msz-management-drawer{margin:12px 0;border:1px solid rgba(124,144,174,.22);border-radius:11px;background:rgba(13,22,36,.72);overflow:hidden}
+.msz-management-drawer>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;color:#e8edf8;font-size:12px;font-weight:750;cursor:pointer;list-style:none}
+.msz-management-drawer>summary::-webkit-details-marker{display:none}
+.msz-management-drawer>summary:after{content:"＋";color:#b4a4e7;font-size:16px}
+.msz-management-drawer[open]>summary:after{content:"−"}
+.msz-management-drawer>summary small{margin-left:auto;color:#91a0b6;font-size:10px;font-weight:500}
+.msz-management-content{padding:0 14px 14px;border-top:1px solid rgba(124,144,174,.16)}
+.msz-management-content .msz-toolbar{margin:12px 0}
+.msz-management-content .msz-directory{margin-top:8px}
+.msz-management-content .msz-zones{margin-top:10px}
+.msz-management-content h2{font-size:14px;margin:12px 0}
+.msz-management-content .msz-section-sub{font-size:10px}
+.msz-management-content .msz-metrics-row{margin:8px 0}
+@media(max-width:900px){.msz-command-head{align-items:flex-start;flex-direction:column}.msz-command-actions{justify-content:flex-start}.msz3d-panel{grid-template-columns:1fr}.msz3d-stage,.msz3d-stage canvas{height:360px;min-height:360px}.msz-command-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.msz-command-head h1{font-size:24px}.msz3d-hero{padding:9px}.msz3d-hero-head{align-items:flex-start;flex-direction:column}.msz3d-panel{padding:6px}.msz3d-stage,.msz3d-stage canvas{height:300px;min-height:300px}.msz-command-stat{padding:9px}.msz-command-stat strong{font-size:18px}}
+
 
 `;
 function notify(message,type=""){const n=host?.querySelector("[data-notice]");if(n){n.textContent=message||"";n.className="msz-notice "+type;}}
@@ -286,7 +321,18 @@ async function searchPlaces(value){
 }
 function exportCsv(){const header=["Record","Site ID","Site","Address","Site status","Team","Zone ID","Zone","Floor / area","Zone status","Assigned members","Operations"];const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const data=[header];sites.forEach(s=>{const allowed=authorized(s),zs=allowed?siteZones(s):[];if(!zs.length)data.push(["Site",s.id,s.name,s.address,s.status,allowed?(s.team_name||s.team_id):"Restricted","","","","","",""]);zs.forEach(z=>data.push(["Zone",s.id,s.name,s.address,s.status,z.effective_team_name||z.team_name,z.id,z.name,z.floor_label,z.status,z.member_count,z.operation_count]));});const blob=new Blob(["\ufeff"+data.map(r=>r.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=$("a");a.href=url;a.download="mechnar-supervisor-sites-zones.csv";a.click();URL.revokeObjectURL(url);notify("Exported organisation directory and authorised zone information.","success");}
 function exportPdf(){const w=window.open("","_blank");if(!w){notify("Allow pop-ups to create the PDF report.","error");return;}const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const content=sites.map(s=>{const zs=authorized(s)?siteZones(s):[];return "<section><h2>"+esc(s.name)+"</h2><p>"+esc(s.address)+" · "+esc(s.status)+"</p>"+(authorized(s)?"<p>Team: "+esc(s.team_name||s.team_id)+" · Operations: "+siteOps(s).length+"</p>":"<p>Operational details restricted to authorised team scope.</p>")+"<ul>"+zs.map(z=>"<li>"+esc(z.name)+" — "+esc(z.floor_label)+" — "+esc(z.status)+"</li>").join("")+"</ul></section>";}).join("");w.document.write("<!doctype html><html><head><title>MECHNAR Sites & Zones</title><style>body{font:13px Arial;margin:30px;color:#222}h1{font-size:23px}section{break-inside:avoid;margin:22px 0}li{margin:5px 0}</style></head><body><h1>MECHNAR · Supervisor Sites & Zones</h1><p>Generated "+esc(new Date().toLocaleString())+"</p>"+content+"<script>window.onload=()=>window.print()<\/script></body></html>");w.document.close();}
-let facility3d=null,facility3dRequest=0;
+let facility3d=null,facility3dRequest=0,facility3dLoading=null,facility3dSiteId=null;
+function ensureFacility3D(){
+ if(window.MechnarFacility3D)return Promise.resolve();
+ if(facility3dLoading)return facility3dLoading;
+ facility3dLoading=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");script.src="js/supervisor-sites-zones-3d.js?v=20261209-facility-renderer-v2";
+  script.onload=()=>window.MechnarFacility3D?resolve():reject(new Error("3D renderer loaded but did not initialise."));
+  script.onerror=()=>reject(new Error("3D renderer script could not be downloaded."));
+  document.head.appendChild(script);
+ }).finally(()=>{facility3dLoading=null;});
+ return facility3dLoading;
+}
 function refresh3d(){
  const target=host?.querySelector("[data-facility-3d]");if(!target)return;
  const site=sites.find(x=>String(x.id)===String(selectedSite))||sites.find(x=>authorized(x)&&String(x.status||"active").toLowerCase()==="active")||sites[0];
@@ -295,11 +341,67 @@ function refresh3d(){
  const allowed=authorized(site),visibleZones=allowed?siteZones(site):[],visibleOps=allowed?siteOps(site):[];
  if(facility3d&&facility3dSiteId===String(site.id)){facility3d.update(site,visibleZones,visibleOps);return;}
  const request=++facility3dRequest;if(facility3d){facility3d.destroy();facility3d=null;}facility3dSiteId=String(site.id);
- if(!window.MechnarFacility3D){target.textContent="3D facility renderer has not loaded. Refresh the page to retry.";return;}
- target.replaceChildren();
- window.MechnarFacility3D.mount(target,site,visibleZones,visibleOps,{onZoneSelect:id=>selectZone(id)}).then(controller=>{if(request!==facility3dRequest||!target.isConnected){controller.destroy();return;}facility3d=controller;}).catch(err=>{target.replaceChildren($("p","msz-notice error",err.message||"3D site model could not be constructed."));});
+ target.replaceChildren($("div","msz3d-loading","Preparing this location’s 3D environment…"));
+ ensureFacility3D().then(()=>{
+  if(request!==facility3dRequest||!target.isConnected)return;
+  target.replaceChildren();
+  return window.MechnarFacility3D.mount(target,site,visibleZones,visibleOps,{onZoneSelect:id=>selectZone(id)});
+ }).then(controller=>{
+  if(!controller)return;
+  if(request!==facility3dRequest||!target.isConnected){controller.destroy();return;}
+  facility3d=controller;
+ }).catch(err=>{
+  if(request!==facility3dRequest)return;
+  target.replaceChildren($("div","msz3d-loading is-error",err.message||"3D site model could not be constructed."));
+  console.error("MECHNAR facility renderer failed:",err);
+ });
 }
-let facility3dSiteId=null;
-function render(container){host=container;host.replaceChildren();const page=$("main","msz"),style=$("style");style.textContent=css;page.append(style);const header=$("header","msz-head"),intro=$("div");intro.append($("p","msz-kicker","TEAM OPERATIONS  /  PLACE DIRECTORY"),$("h1","","Sites & Zones"),$("p","msz-intro","Browse organisation sites and manage the operational zones within your authorised team scope. Admin retains ownership of organisation-wide locations and team assignments."));const tools=$("div","msz-tools");tools.append(button("Site map","msz-btn",()=>{mapPanel.hidden=false;if(!map)initMap();else setTimeout(()=>map&&map.invalidateSize(),80);}),button("Export CSV","msz-btn",exportCsv),button("PDF report","msz-btn",exportPdf));header.append(intro,tools);page.append(header);const toolbar=$("div","msz-toolbar"),q=$("input","msz-input");q.placeholder="Search site name, address or team";q.addEventListener("input",()=>{search=q.value.trim().toLowerCase();drawDirectory();});const filter=$("select","msz-select");[["all","All statuses"],["active","Active"],["inactive","Inactive"],["archived","Archived"]].forEach(([v,l])=>filter.append(new Option(l,v)));filter.addEventListener("change",()=>{status=filter.value;drawDirectory();});toolbar.append(q,filter);page.append(toolbar);const noticeNode=$("p","msz-notice");noticeNode.dataset.notice="1";page.append(noticeNode);const metricsRow=$("div","msz-metrics-row"),metrics=$("div","msz-metrics");metrics.dataset.metrics="1";const openSitesPanel=button("Operational overview","msz-btn msz-open-sites-panel",openOverviewCards);metricsRow.append(metrics,openSitesPanel);page.append(metricsRow);const mapPanel=$("section","msz-map-panel"),mapHead=$("div","msz-map-head"),mapTitle=$("div");mapPanel.hidden=true;mapPanel.dataset.mapPanel="1";mapTitle.append($("strong","","Site map"),$("p","","Explore this site, its surrounding streets and nearby places. Map controls are available only while this panel is open."));mapHead.append(mapTitle,$("span","msz-map-chip","OpenStreetMap · interactive"),button("Close map ×","msz-btn msz-map-close",()=>{mapPanel.hidden=true;}));const mapSearch=$("form","msz-map-search"),mapInput=$("input","msz-input");mapInput.placeholder="Search a city, neighbourhood, landmark or address";mapInput.autocomplete="off";mapInput.dataset.mapSearch="1";const find=button("Search places","msz-btn msz-primary",null);find.type="submit";find.dataset.mapFind="1";mapSearch.append(mapInput,find);mapSearch.addEventListener("submit",e=>{e.preventDefault();searchPlaces(mapInput.value.trim());});searchResultsNode=$("div","msz-map-results");mapNoticeNode=$("div","msz-map-notice");mapNoticeNode.hidden=true;const mapNode=$("div","msz-map");mapNode.dataset.mapNode="1";mapNode.setAttribute("role","application");mapNode.setAttribute("aria-label","Interactive map showing organisation sites");const mapFooter=$("div","msz-map-footer");mapFooter.append($("p","","Hold Ctrl + drag to move the map, or hold Ctrl + scroll to zoom. Normal page scrolling works without Ctrl."),button("Show all organisation sites","msz-btn",fitAllSitePins));mapPanel.append(mapHead,mapSearch,searchResultsNode,mapNoticeNode,mapNode,mapFooter);page.append(mapPanel);const spatialSection=$("section","msz-section msz-spatial-workspace");spatialSection.append($("h2","","Site digital twin"),$("p","msz-section-sub","A procedurally generated 3D schematic that changes with the selected site and its saved zone records."));const spatialControls=$("div","msz3d-site-select"),spatialLabel=$("label","","Selected site");spatialLabel.htmlFor="msz3d-site-picker";const spatialPicker=$("select","msz-select");spatialPicker.id="msz3d-site-picker";spatialPicker.dataset.sitePicker="1";spatialControls.append(spatialLabel,spatialPicker);const spatialStage=$("div","msz3d-panel");spatialStage.dataset.facility3d="1";spatialSection.append(spatialControls,spatialStage);page.append(spatialSection);const siteSection=$("section","msz-section msz-sites-workspace");siteSection.append($("h2","","Sites & operational zones"),$("p","msz-section-sub","Each site, its details and its zones are managed together below."));const directory=$("div","msz-directory");directory.dataset.sites="1";siteSection.append(directory);const zonesSection=$("section","msz-section msz-zones-workspace"),zonesPanel=$("div","msz-zones");zonesPanel.dataset.zones="1";zonesSection.append(zonesPanel);page.append(siteSection,zonesSection);host.append(page);spatialPicker.addEventListener("change",()=>selectSite(spatialPicker.value));(async()=>{try{await load();if(!selectedSite){const first=sites.find(s=>authorized(s)&&String(s.status||"active").toLowerCase()==="active");if(first)selectedSite=first.id;}draw();const picker=host.querySelector("[data-site-picker]");if(picker){picker.replaceChildren(new Option("Choose a site…",""));sites.forEach(site=>picker.append(new Option(site.name+(authorized(site)?"":" · directory only"),String(site.id))));picker.value=String(selectedSite??"");}refresh3d();}catch(e){notify(e.message||"Sites & Zones could not load. Check your connection and refresh.","error");}})();}
+function render(container){
+ host=container;host.replaceChildren();
+ const page=$("main","msz"),style=$("style");style.textContent=css;page.append(style);
+ const header=$("header","msz-head msz-command-head"),intro=$("div");
+ intro.append($("p","msz-kicker","TEAM OPERATIONS  /  PLACE DIRECTORY"),$("h1","","Sites & Zones"),$("p","msz-intro","Explore your authorised sites as an interactive 3D operational environment. Select a location to inspect its zones, teams and live workload."));
+ const tools=$("div","msz-tools msz-command-actions");
+ tools.append(button("Site map","msz-btn",()=>{mapPanel.hidden=false;if(!map)initMap();else setTimeout(()=>map&&map.invalidateSize(),80);}),button("Export CSV","msz-btn",exportCsv),button("PDF report","msz-btn",exportPdf));
+ header.append(intro,tools);page.append(header);
+ const noticeNode=$("p","msz-notice");noticeNode.dataset.notice="1";page.append(noticeNode);
+ const metricsRow=$("div","msz-command-stats");metricsRow.dataset.metrics="1";page.append(metricsRow);
+ const hero=$("section","msz3d-hero"),heroHead=$("div","msz3d-hero-head"),heroHeading=$("div","msz3d-hero-heading");
+ heroHeading.append($("strong","","LOCATION DIGITAL TWIN"),$("span","","Procedural 3D site model · changes with the selected location"));
+ const spatialControls=$("div","msz3d-site-select"),spatialLabel=$("label","","SELECT LOCATION");spatialLabel.htmlFor="msz3d-site-picker";
+ const spatialPicker=$("select","msz-select");spatialPicker.id="msz3d-site-picker";spatialPicker.dataset.sitePicker="1";spatialControls.append(spatialLabel,spatialPicker);
+ heroHead.append(heroHeading,spatialControls);
+ const spatialStage=$("div","msz3d-panel");spatialStage.dataset.facility3d="1";
+ const footnote=$("p","msz3d-footnote","Schematic geometry is generated from saved location and zone records. It is not a surveyed architectural model; exact building layouts require a floor plan or verified 3D source.");
+ hero.append(heroHead,spatialStage,footnote);page.append(hero);
+ const management=$("details","msz-management-drawer"),summary=$("summary");summary.append(document.createTextNode("Site directory & management"),$("small","","Search, filter, open details and manage authorised sites"));management.append(summary);
+ const managementContent=$("div","msz-management-content"),toolbar=$("div","msz-toolbar"),q=$("input","msz-input");
+ q.placeholder="Search site name, address or team";q.addEventListener("input",()=>{search=q.value.trim().toLowerCase();drawDirectory();});
+ const filter=$("select","msz-select");[["all","All statuses"],["active","Active"],["inactive","Inactive"],["archived","Archived"]].forEach(([v,l])=>filter.append(new Option(l,v)));
+ filter.addEventListener("change",()=>{status=filter.value;drawDirectory();});toolbar.append(q,filter);managementContent.append(toolbar);
+ const metrics=$("div","msz-metrics");metrics.dataset.siteMetrics="1";managementContent.append(metrics);
+ const openSitesPanel=button("Operational overview","msz-btn msz-open-sites-panel",openOverviewCards);managementContent.append(openSitesPanel);
+ const directory=$("div","msz-directory");directory.dataset.sites="1";managementContent.append(directory);
+ const zonesDrawer=$("details","msz-management-drawer msz-zone-drawer"),zonesSummary=$("summary");zonesSummary.append(document.createTextNode("Operational zones"),$("small","","View, create, edit and inspect zone records"));zonesDrawer.append(zonesSummary);
+ const zonesContent=$("div","msz-management-content"),zonesPanel=$("div","msz-zones");zonesPanel.dataset.zones="1";zonesContent.append(zonesPanel);zonesDrawer.append(zonesContent);
+ const mapPanel=$("section","msz-map-panel"),mapHead=$("div","msz-map-head"),mapTitle=$("div");mapPanel.hidden=true;mapPanel.dataset.mapPanel="1";
+ mapTitle.append($("strong","","Site map"),$("p","","Explore this site, its surrounding streets and nearby places."));
+ mapHead.append(mapTitle,$("span","msz-map-chip","OpenStreetMap · interactive"),button("Close map ×","msz-btn msz-map-close",()=>{mapPanel.hidden=true;}));
+ const mapSearch=$("form","msz-map-search"),mapInput=$("input","msz-input");mapInput.placeholder="Search a city, neighbourhood, landmark or address";mapInput.autocomplete="off";mapInput.dataset.mapSearch="1";
+ const find=button("Search places","msz-btn msz-primary",null);find.type="submit";find.dataset.mapFind="1";mapSearch.append(mapInput,find);mapSearch.addEventListener("submit",e=>{e.preventDefault();searchPlaces(mapInput.value.trim());});
+ searchResultsNode=$("div","msz-map-results");mapNoticeNode=$("div","msz-map-notice");mapNoticeNode.hidden=true;
+ const mapNode=$("div","msz-map");mapNode.dataset.mapNode="1";mapNode.setAttribute("role","application");mapNode.setAttribute("aria-label","Interactive map showing organisation sites");
+ const mapFooter=$("div","msz-map-footer");mapFooter.append($("p","","Hold Ctrl + drag to move the map, or hold Ctrl + scroll to zoom. Normal page scrolling works without Ctrl."),button("Show all organisation sites","msz-btn",fitAllSitePins));
+ mapPanel.append(mapHead,mapSearch,searchResultsNode,mapNoticeNode,mapNode,mapFooter);
+ page.append(management,zonesDrawer,mapPanel);host.append(page);
+ spatialPicker.addEventListener("change",()=>selectSite(spatialPicker.value));
+ (async()=>{try{
+  await load();
+  if(!selectedSite){const first=sites.find(site=>authorized(site)&&String(site.status||"active").toLowerCase()==="active");if(first)selectedSite=first.id;}
+  draw();
+  const picker=host.querySelector("[data-site-picker]");if(picker){picker.replaceChildren(new Option("Choose a site…",""));sites.forEach(site=>picker.append(new Option(site.name+(authorized(site)?"":" · directory only"),String(site.id))));picker.value=String(selectedSite??"");}
+  refresh3d();
+ }catch(e){notify(e.message||"Sites & Zones could not load. Check your connection and refresh.","error");}})();
+}
 window.MechnarSupervisorSitesZones=Object.freeze({render});
 })();
