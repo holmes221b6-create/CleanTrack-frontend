@@ -1129,7 +1129,7 @@ async function renderSupervisorTeams(container){
    }
    async function searchNow(){
     const q=field.value.trim(),seq=++sequence;detail.hidden=true;detail.replaceChildren();results.replaceChildren();
-    if(q.length<2){results.hidden=true;return}
+    if(q.length<1){results.hidden=true;return}
     results.hidden=false;results.append(el("div","ct-team-nav-search-empty","Searching…"));
     try{
      const data=await API.get("teams/supervisor/navigation-search?q="+encodeURIComponent(q));if(seq!==sequence)return;
