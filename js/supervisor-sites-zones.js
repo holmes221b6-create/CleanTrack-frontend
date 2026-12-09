@@ -291,6 +291,7 @@ function refresh3d(){
  const target=host?.querySelector("[data-facility-3d]");if(!target)return;
  const site=sites.find(x=>String(x.id)===String(selectedSite))||sites.find(x=>authorized(x)&&String(x.status||"active").toLowerCase()==="active")||sites[0];
  if(!site){target.replaceChildren($("p","msz-empty","No organisation locations are available yet."));return;}
+ selectedSite=site.id;const picker=host?.querySelector("[data-site-picker]");if(picker&&picker.value!==String(site.id))picker.value=String(site.id);
  const allowed=authorized(site),visibleZones=allowed?siteZones(site):[],visibleOps=allowed?siteOps(site):[];
  if(facility3d&&facility3dSiteId===String(site.id)){facility3d.update(site,visibleZones,visibleOps);return;}
  const request=++facility3dRequest;if(facility3d){facility3d.destroy();facility3d=null;}facility3dSiteId=String(site.id);
