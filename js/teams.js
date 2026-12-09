@@ -1178,11 +1178,7 @@ async function renderSupervisorTeams(container){
   document.addEventListener("click",e=>{if(!section.contains(e.target))suggestionNode.hidden=true});
   return section;
  }
- const overviewSearch=buildTeamSearch("Find another team");
- const membersSearch=buildTeamSearch("Find another team");
  pageViews.get("overview").append(wrap);
- pageViews.get("overview").append(overviewSearch);
- pageViews.get("members").append(membersSearch);
 
  // Every workspace page gets an explicit state immediately. A failure while
  // loading/rendering Overview must never leave Performance or Activity blank.
