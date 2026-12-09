@@ -908,7 +908,7 @@ async function renderSupervisorTeams(container){
   contributionOverlay.addEventListener("click",event=>{if(event.target===contributionOverlay){contributionOverlay.hidden=true;contributionButton.focus()}});
   contributionOverlay.addEventListener("keydown",event=>{if(event.key==="Escape"){contributionOverlay.hidden=true;contributionButton.focus()}});
   perf.append(contributionOverlay);
-  const leaderboardButton=button("Leaderboard","ct-team-btn ct-team-btn--primary");
+  const leaderboardButton=button("Leaderboard","ct-team-btn");
   const leaderboardOverlay=el("div","ct-team-leaderboard-overlay");
   leaderboardOverlay.hidden=true;
   const leaderboardPanel=el("section","ct-team-leaderboard-panel");
