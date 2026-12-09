@@ -1882,3 +1882,126 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
   width:auto!important;min-width:0!important;
  }
 }
+
+
+/* Supervisor Performance — compact, consistent report density without reducing readability. */
+#page-content .ct-team-fullscreen-shell .ct-team-performance-overview{
+ gap:15px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-header{
+ align-items:center!important;
+ gap:14px!important;
+ padding-bottom:12px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-header h2{
+ margin:2px 0 4px!important;
+ font-size:clamp(20px,2vw,25px)!important;
+ line-height:1.2!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-header .ct-team-muted{
+ margin:0!important;
+ max-width:620px;
+ font-size:12px!important;
+ line-height:1.45!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-controls{
+ gap:8px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-date-fields{
+ gap:8px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-date-fields .ct-team-field{
+ gap:5px!important;
+ font-size:11px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-date-fields input{
+ height:36px!important;
+ min-height:36px!important;
+ padding:6px 9px!important;
+ font-size:12px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-refresh-row .ct-team-btn{
+ height:36px!important;
+ min-height:36px!important;
+ padding:0 13px!important;
+ font-size:12px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-kpis{
+ gap:9px!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-kpi{
+ gap:5px!important;
+ padding:12px 14px!important;
+ border-radius:10px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-kpi>span{
+ font-size:11px!important;
+ line-height:1.3!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-kpi>strong{
+ font-size:clamp(20px,1.8vw,25px)!important;
+ line-height:1.15!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-kpi>small{
+ font-size:10px!important;
+ line-height:1.35!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-grid{
+ gap:10px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-panel{
+ padding:15px!important;
+ border-radius:11px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-panel h3{
+ margin-bottom:4px!important;
+ font-size:15px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-panel>p{
+ margin-bottom:11px!important;
+ font-size:11px!important;
+ line-height:1.4!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-weekly{
+ gap:9px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-week{
+ grid-template-columns:82px minmax(0,1fr)!important;
+ gap:9px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-status-row{
+ margin:10px 0!important;
+ gap:8px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-contribution-action-row{
+ margin:14px 0 4px!important;
+ padding-top:11px!important;
+ gap:8px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-contribution-action-row .ct-team-btn{
+ min-width:0!important;
+ min-height:36px!important;
+ padding:0 14px!important;
+ font-size:12px!important;
+}
+.ct-team-leaderboard-head{padding:14px 18px!important}
+.ct-team-leaderboard-head h2{font-size:20px!important}
+.ct-team-leaderboard-body{padding:15px 18px 18px!important}
+.ct-team-leaderboard-row{padding:10px 12px!important;gap:9px!important}
+.ct-team-leaderboard-sort select{min-height:36px!important}
+@media(max-width:900px){
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-kpis{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+}
+@media(max-width:600px){
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-overview{gap:12px!important}
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-kpis{gap:8px!important}
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-kpi{padding:11px!important}
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-panel{padding:12px!important}
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-week{grid-template-columns:72px minmax(0,1fr)!important}
+ #page-content .ct-team-fullscreen-shell .ct-team-contribution-action-row .ct-team-btn{flex:1 1 auto}
+ .ct-team-leaderboard-head{padding:12px 14px!important}
+ .ct-team-leaderboard-body{padding:12px!important}
+}
