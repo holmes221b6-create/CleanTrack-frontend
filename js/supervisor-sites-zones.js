@@ -339,8 +339,9 @@ function refresh3d(){
  if(!site){target.replaceChildren($("p","msz-empty","No organisation locations are available yet."));return;}
  selectedSite=site.id;const picker=host?.querySelector("[data-site-picker]");if(picker&&picker.value!==String(site.id))picker.value=String(site.id);
  const allowed=authorized(site),visibleZones=allowed?siteZones(site):[],visibleOps=allowed?siteOps(site):[];
- if(facility3d&&facility3dSiteId===String(site.id)){facility3d.update(site,visibleZones,visibleOps);return;}
- const request=++facility3dRequest;if(facility3d){facility3d.destroy();facility3d=null;}facility3dSiteId=String(site.id);
+ // Keep one Three.js renderer mounted; rebuild its scene when the selected site changes.
+ if(facility3d){facility3dSiteId=String(site.id);facility3d.update(site,visibleZones,visibleOps);return;}
+ const request=++facility3dRequest;facility3dSiteId=String(site.id);
  target.replaceChildren($("div","msz3d-loading","Preparing this location’s 3D environment…"));
  ensureFacility3D().then(()=>{
   if(request!==facility3dRequest||!target.isConnected)return;
@@ -358,7 +359,39 @@ function refresh3d(){
 }
 function render(container){
  host=container;host.replaceChildren();
- const page=$("main","msz"),style=$("style");style.textContent=css;page.append(style);
+ const page=$("main","msz"),style=$("style");
+  style.textContent=css+`
+/* Live connected 3D digital-twin command view */
+.msz3d-hero{padding:12px;background:radial-gradient(ellipse at 50% 38%,rgba(0,191,216,.13),transparent 54%),linear-gradient(145deg,#071b2b,#06111f 70%);border-color:rgba(44,207,224,.25);box-shadow:0 18px 54px rgba(0,0,0,.3)}
+.msz3d-hero-head{padding:2px 5px 10px}.msz3d-hero-heading strong{font-size:13px;letter-spacing:.1em;color:#baf8ff}.msz3d-hero-heading span{color:#8eafbf}
+.msz3d-panel{grid-template-columns:minmax(0,2.1fr) minmax(255px,.62fr);gap:0;padding:0;min-height:620px;border:1px solid rgba(49,205,223,.2);background:#061321;overflow:hidden}
+.msz3d-stage,.msz3d-stage canvas{height:620px;min-height:620px}.msz3d-stage{border:0;border-radius:0;background:radial-gradient(ellipse at 49% 47%,#0d3c4b 0%,#082536 35%,#061624 72%,#04111d 100%)}
+.msz3d-stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 32%,rgba(1,9,18,.2) 78%)}
+.msz3d-title{top:18px;left:20px;font-size:17px;color:#d8fbff;letter-spacing:.03em}.msz3d-caption{top:44px;left:20px;color:#80b5c3}
+.msz3d-live{position:absolute;top:78px;left:20px;z-index:3;display:flex;align-items:center;gap:7px;color:#8bdce4;font-size:9px;letter-spacing:.15em}
+.msz3d-live span{width:7px;height:7px;border-radius:50%;background:#49f2d0;box-shadow:0 0 12px #49f2d0;animation:mszLivePulse 1.7s ease-in-out infinite}
+@keyframes mszLivePulse{50%{opacity:.38;box-shadow:0 0 3px #49f2d0}}
+.msz3d-mode{top:15px;right:15px;border-color:rgba(68,208,221,.3);background:rgba(3,19,31,.84)}.msz3d-mode button.is-active{background:#087b8b;color:#e3fdff}
+.msz3d-hint{bottom:15px;left:18px;color:#79aeba;z-index:2;letter-spacing:.07em}
+.msz3d-legend{position:absolute;bottom:14px;right:15px;z-index:2;display:flex;gap:12px;padding:8px 10px;border:1px solid rgba(78,181,198,.22);border-radius:7px;background:rgba(3,17,29,.78);color:#9bbac4;font-size:8px}
+.msz3d-legend span{display:flex;align-items:center;gap:5px}.msz3d-legend i{width:6px;height:6px;border-radius:50%;display:inline-block}.msz3d-legend .late{background:#ff6478}.msz3d-legend .active{background:#55c9ed}.msz3d-legend .clear{background:#6d9eb7}
+.msz3d-side{padding:18px 14px;background:linear-gradient(180deg,#091c2b,#071523);border-left:1px solid rgba(60,188,204,.2);gap:13px}
+.msz3d-side-head{padding-bottom:13px;border-color:rgba(66,177,191,.2)}.msz3d-side-head span,.msz3d-side-label{color:#5fc9d5;letter-spacing:.15em;font-size:9px;font-weight:800}
+.msz3d-side-head strong{font-size:16px;color:#e2faff}.msz3d-side-head small{font-size:9px;white-space:normal;line-height:1.5;color:#7fa6b4}
+.msz3d-metric{border-color:rgba(66,177,191,.2);background:rgba(17,57,72,.28)}.msz3d-metric strong{color:#d6faff}.msz3d-metric span{color:#79aeba}
+.msz3d-network{padding:10px;border:1px solid rgba(66,177,191,.2);border-radius:8px;background:rgba(8,39,53,.38)}
+.msz3d-network-visual{height:64px;position:relative;margin-top:8px;background:radial-gradient(ellipse at center,rgba(28,213,223,.14),transparent 65%)}
+.msz3d-network-visual:before,.msz3d-network-visual:after{content:"";position:absolute;left:10%;right:10%;top:50%;height:1px;background:linear-gradient(90deg,transparent,#20c7d6,transparent);transform:rotate(-15deg);box-shadow:0 0 9px #20c7d6}
+.msz3d-network-visual:after{transform:rotate(18deg)}
+.msz3d-network-visual span{position:absolute;width:8px;height:8px;border:1px solid #6cf6f2;border-radius:50%;background:#0b6c7a;box-shadow:0 0 12px #32e4e6;top:calc(50% - 4px);left:calc(12% + var(--i,0)*18%);animation:mszNodePulse 2.1s ease-in-out infinite}
+.msz3d-network-visual span:nth-child(2){--i:1;animation-delay:.25s}.msz3d-network-visual span:nth-child(3){--i:2;animation-delay:.5s}.msz3d-network-visual span:nth-child(4){--i:3;animation-delay:.75s}.msz3d-network-visual span:nth-child(5){--i:4;animation-delay:1s}
+@keyframes mszNodePulse{50%{transform:scale(1.6);filter:brightness(1.6)}}
+.msz3d-zone-list{max-height:270px}.msz3d-zone-row{border-color:rgba(66,177,191,.2);background:rgba(14,48,62,.38)}.msz3d-zone-row:hover{border-color:#39c9d6;background:rgba(15,90,102,.28)}
+.msz3d-note,.msz3d-empty,.msz3d-footnote{color:#7296a5}
+@media(max-width:900px){.msz3d-panel{grid-template-columns:1fr}.msz3d-stage,.msz3d-stage canvas{height:480px;min-height:480px}.msz3d-side{border-left:0;border-top:1px solid rgba(60,188,204,.2)}}
+@media(max-width:560px){.msz3d-stage,.msz3d-stage canvas{height:340px;min-height:340px}.msz3d-legend{display:none}}
+  `;
+  page.append(style);
  const header=$("header","msz-head msz-command-head"),intro=$("div");
  intro.append($("p","msz-kicker","TEAM OPERATIONS  /  PLACE DIRECTORY"),$("h1","","Sites & Zones"),$("p","msz-intro","Explore your authorised sites as an interactive 3D operational environment. Select a location to inspect its zones, teams and live workload."));
  const tools=$("div","msz-tools msz-command-actions");
