@@ -908,9 +908,89 @@ async function renderSupervisorTeams(container){
   contributionOverlay.addEventListener("click",event=>{if(event.target===contributionOverlay){contributionOverlay.hidden=true;contributionButton.focus()}});
   contributionOverlay.addEventListener("keydown",event=>{if(event.key==="Escape"){contributionOverlay.hidden=true;contributionButton.focus()}});
   perf.append(contributionOverlay);
+  const leaderboardButton=button("Leaderboard","ct-team-btn ct-team-btn--primary");
+  const leaderboardOverlay=el("div","ct-team-leaderboard-overlay");
+  leaderboardOverlay.hidden=true;
+  const leaderboardPanel=el("section","ct-team-leaderboard-panel");
+  leaderboardPanel.setAttribute("role","dialog");
+  leaderboardPanel.setAttribute("aria-modal","true");
+  leaderboardPanel.setAttribute("aria-label","Team leaderboard");
+  const leaderboardHead=el("header","ct-team-leaderboard-head");
+  const leaderboardTitle=el("div","");
+  leaderboardTitle.append(el("p","ct-team-eyebrow","TEAM RANKINGS"),el("h2","","Leaderboard"),el("p","ct-team-muted","Compare every active member of your team across recorded operational measures."));
+  const closeLeaderboard=button("×","ct-team-leaderboard-close",()=>{leaderboardOverlay.hidden=true;leaderboardButton.focus()});
+  closeLeaderboard.setAttribute("aria-label","Close leaderboard");
+  leaderboardHead.append(leaderboardTitle,closeLeaderboard);
+  const leaderboardBody=el("div","ct-team-leaderboard-body");
+  leaderboardPanel.append(leaderboardHead,leaderboardBody);
+  leaderboardOverlay.append(leaderboardPanel);
+  let latestLeaderboardResult=null;
+  function renderLeaderboard(){
+    leaderboardBody.replaceChildren();
+    if(!latestLeaderboardResult){
+      leaderboardBody.append(el("p","ct-team-muted","Load team performance to populate the leaderboard."));
+      return;
+    }
+    const members=(latestLeaderboardResult.members||[]).slice();
+    const controls=el("div","ct-team-leaderboard-controls");
+    const sortLabel=el("label","ct-team-leaderboard-sort");
+    sortLabel.append(el("span","","Rank members by"));
+    const sortSelect=el("select","ct-team-input");
+    [
+      ["assigned","Most operations assigned"],
+      ["completed","Most operations completed"],
+      ["completion_rate","Highest completion rate"],
+      ["on_time_rate","Highest on-time rate"],
+      ["overdue_rate","Lowest overdue rate"],
+      ["score","Overall performance score"],
+      ["weighted_effort","Most weighted effort"],
+      ["tenure","Longest-serving team member"]
+    ].forEach(([value,label])=>sortSelect.add(new Option(label,value)));
+    sortLabel.append(sortSelect);
+    const period=el("span","ct-team-muted","Operational measures: "+(latestLeaderboardResult.period?.start_date||startInput.value)+" to "+(latestLeaderboardResult.period?.end_date||endInput.value));
+    controls.append(sortLabel,period);leaderboardBody.append(controls);
+    const ranking=el("div","ct-team-leaderboard-ranking");
+    function renderRows(){
+      ranking.replaceChildren();
+      const key=sortSelect.value;
+      const tenureDate=m=>m.assigned_at?new Date(m.assigned_at).getTime():null;
+      const value=m=>key==="tenure"?tenureDate(m):m[key]===null||m[key]===undefined?null:Number(m[key]);
+      const sorted=members.slice().sort((a,b)=>{
+        const av=value(a),bv=value(b);
+        if(av===null&&bv!==null)return 1;if(av!==null&&bv===null)return -1;
+        if(av===null&&bv===null)return String(a.name||"").localeCompare(String(b.name||""));
+        return (key==="tenure"?av-bv:key==="overdue_rate"?av-bv:bv-av)||String(a.name||"").localeCompare(String(b.name||""));
+      });
+      const heading=el("div","ct-team-leaderboard-row ct-team-leaderboard-row--head");
+      ["Rank","Team member","Operations","Completed","Completion","On time","Overdue","Joined"].forEach(x=>heading.append(el("span","",x)));
+      ranking.append(heading);
+      if(!sorted.length){ranking.append(el("p","ct-team-muted","No active team members are available."));return}
+      sorted.forEach((m,index)=>{
+        const row=el("article","ct-team-leaderboard-row");
+        const rankValue=value(m),rank=el("strong","ct-team-leaderboard-rank",rankValue===null?"—":"#"+(index+1));
+        if(index===0&&rankValue!==null)rank.classList.add("is-first");
+        row.append(rank);
+        const identity=el("div","ct-team-leaderboard-person");
+        identity.append(el("strong","",m.name||"Team member"),el("small","ct-team-muted",m.role||"Staff"));
+        row.append(identity);
+        row.append(el("span","",number(m.assigned)),el("span","",number(m.completed)),el("span","",pct(m.completion_rate)),el("span","",pct(m.on_time_rate)),el("span","",pct(m.overdue_rate)),el("span","",m.assigned_at?date(m.assigned_at):"Date unavailable"));
+        if(rankValue===null)row.classList.add("has-no-score");
+        ranking.append(row);
+      });
+    }
+    sortSelect.addEventListener("change",renderRows);
+    renderRows();
+    leaderboardBody.append(ranking);
+    leaderboardBody.append(el("p","ct-team-leaderboard-note",latestLeaderboardResult.methodology||"Rankings use recorded team data only. Missing values are shown as unavailable, not treated as zero."));
+  }
+  leaderboardButton.addEventListener("click",()=>{
+    renderLeaderboard();leaderboardOverlay.hidden=false;closeLeaderboard.focus();
+  });
+  leaderboardOverlay.addEventListener("click",event=>{if(event.target===leaderboardOverlay){leaderboardOverlay.hidden=true;leaderboardButton.focus()}});
+  leaderboardOverlay.addEventListener("keydown",event=>{if(event.key==="Escape"){leaderboardOverlay.hidden=true;leaderboardButton.focus()}});
   const contributionActionRow=el("div","ct-team-contribution-action-row");
-  contributionActionRow.append(contributionButton);
-  perf.append(perfStatus,perfContent,contributionActionRow);performancePage.append(perf);
+  contributionActionRow.append(contributionButton,leaderboardButton);
+  perf.append(leaderboardOverlay,perfStatus,perfContent,contributionActionRow);performancePage.append(perf);
   const pct=v=>v===null||v===undefined||!Number.isFinite(Number(v))?"—":Number(v).toFixed(1)+"%";
   const number=v=>Number(v||0).toLocaleString();
   function performanceMetric(label,value,note,warning){
@@ -919,6 +999,7 @@ async function renderSupervisorTeams(container){
    if(note)item.append(el("small","",note));return item;
   }
   function renderPerformance(result){
+   latestLeaderboardResult=result;
    perfContent.replaceChildren();
    const overview=result.team_overview||{},members=(result.members||[]).slice();
    const ranked=members.filter(m=>m.score!==null&&m.score!==undefined).sort((a,b)=>Number(b.score)-Number(a.score));
