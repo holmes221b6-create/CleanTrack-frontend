@@ -326,7 +326,7 @@ function ensureFacility3D(){
  if(window.MechnarFacility3D)return Promise.resolve();
  if(facility3dLoading)return facility3dLoading;
  facility3dLoading=new Promise((resolve,reject)=>{
-  const script=document.createElement("script");script.src="js/supervisor-sites-zones-3d.js?v=20261209-facility-renderer-v3";
+  const script=document.createElement("script");script.src="js/supervisor-sites-zones-3d.js?v=20261209-supervisor-live-twin-v7";
   script.onload=()=>window.MechnarFacility3D?resolve():reject(new Error("3D renderer loaded but did not initialise."));
   script.onerror=()=>reject(new Error("3D renderer script could not be downloaded."));
   document.head.appendChild(script);
@@ -364,8 +364,8 @@ function render(container){
 /* Live connected 3D digital-twin command view */
 .msz3d-hero{padding:12px;background:radial-gradient(ellipse at 50% 38%,rgba(0,191,216,.13),transparent 54%),linear-gradient(145deg,#071b2b,#06111f 70%);border-color:rgba(44,207,224,.25);box-shadow:0 18px 54px rgba(0,0,0,.3)}
 .msz3d-hero-head{padding:2px 5px 10px}.msz3d-hero-heading strong{font-size:13px;letter-spacing:.1em;color:#baf8ff}.msz3d-hero-heading span{color:#8eafbf}
-.msz3d-panel{grid-template-columns:minmax(0,2.1fr) minmax(255px,.62fr);gap:0;padding:0;min-height:620px;border:1px solid rgba(49,205,223,.2);background:#061321;overflow:hidden}
-.msz3d-stage,.msz3d-stage canvas{height:620px;min-height:620px}.msz3d-stage{border:0;border-radius:0;background:radial-gradient(ellipse at 49% 47%,#0d3c4b 0%,#082536 35%,#061624 72%,#04111d 100%)}
+.msz3d-panel{grid-template-columns:minmax(0,2.45fr) minmax(255px,.62fr);gap:0;padding:0;min-height:700px;border:1px solid rgba(49,205,223,.2);background:#061321;overflow:hidden}
+.msz3d-stage,.msz3d-stage canvas{height:700px;min-height:700px}.msz3d-stage{border:0;border-radius:0;background:radial-gradient(ellipse at 49% 47%,#0d3c4b 0%,#082536 35%,#061624 72%,#04111d 100%)}
 .msz3d-stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 32%,rgba(1,9,18,.2) 78%)}
 .msz3d-title{top:18px;left:20px;font-size:17px;color:#d8fbff;letter-spacing:.03em}.msz3d-caption{top:44px;left:20px;color:#80b5c3}
 .msz3d-live{position:absolute;top:78px;left:20px;z-index:3;display:flex;align-items:center;gap:7px;color:#8bdce4;font-size:9px;letter-spacing:.15em}
@@ -388,7 +388,7 @@ function render(container){
 @keyframes mszNodePulse{50%{transform:scale(1.6);filter:brightness(1.6)}}
 .msz3d-zone-list{max-height:270px}.msz3d-zone-row{border-color:rgba(66,177,191,.2);background:rgba(14,48,62,.38)}.msz3d-zone-row:hover{border-color:#39c9d6;background:rgba(15,90,102,.28)}
 .msz3d-note,.msz3d-empty,.msz3d-footnote{color:#7296a5}
-@media(max-width:900px){.msz3d-panel{grid-template-columns:1fr}.msz3d-stage,.msz3d-stage canvas{height:480px;min-height:480px}.msz3d-side{border-left:0;border-top:1px solid rgba(60,188,204,.2)}}
+@media(max-width:900px){.msz3d-panel{grid-template-columns:1fr}.msz3d-stage,.msz3d-stage canvas{height:520px;min-height:520px}.msz3d-side{border-left:0;border-top:1px solid rgba(60,188,204,.2)}}
 @media(max-width:560px){.msz3d-stage,.msz3d-stage canvas{height:340px;min-height:340px}.msz3d-legend{display:none}}
   `;
   page.append(style);
@@ -405,7 +405,7 @@ function render(container){
  const spatialPicker=$("select","msz-select");spatialPicker.id="msz3d-site-picker";spatialPicker.dataset.sitePicker="1";spatialControls.append(spatialLabel,spatialPicker);
  heroHead.append(heroHeading,spatialControls);
  const spatialStage=$("div","msz3d-panel");spatialStage.dataset.facility3d="1";
- const footnote=$("p","msz3d-footnote","Schematic geometry is generated from saved location and zone records. It is not a surveyed architectural model; exact building layouts require a floor plan or verified 3D source.");
+ const footnote=$("p","msz3d-footnote","Live generated facility view · zones, operational indicators and connections are derived from the selected site records.");
  hero.append(heroHead,spatialStage,footnote);page.append(hero);
  const management=$("details","msz-management-drawer"),summary=$("summary");summary.append(document.createTextNode("Site directory & management"),$("small","","Search, filter, open details and manage authorised sites"));management.append(summary);
  const managementContent=$("div","msz-management-content"),toolbar=$("div","msz-toolbar"),q=$("input","msz-input");
