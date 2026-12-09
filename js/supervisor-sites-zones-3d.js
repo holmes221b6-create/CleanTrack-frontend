@@ -21,7 +21,7 @@ function create(T,root,initialSite,initialZones,initialOps,options){
  const hud=document.createElement("div");hud.className="msz3d-hud";
  const title=document.createElement("div");title.className="msz3d-title";
  const caption=document.createElement("div");caption.className="msz3d-caption";
- const live=document.createElement("div");live.className="msz3d-live"><span></span> LIVE SITE MODEL";
+ const live=document.createElement("div");live.className="msz3d-live";live.innerHTML="<span></span> LIVE SITE MODEL";
  const mode=document.createElement("div");mode.className="msz3d-mode";
  const opsBtn=document.createElement("button"),teamBtn=document.createElement("button");[opsBtn,teamBtn].forEach(b=>b.type="button");opsBtn.textContent="Operational status";teamBtn.textContent="Team coverage";opsBtn.className="is-active";mode.append(opsBtn,teamBtn);
  const hint=document.createElement("div");hint.className="msz3d-hint";hint.textContent="DRAG TO ORBIT  ·  SCROLL TO ZOOM  ·  SELECT A ZONE";
