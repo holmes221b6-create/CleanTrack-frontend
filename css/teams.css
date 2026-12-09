@@ -2005,3 +2005,41 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
  .ct-team-leaderboard-head{padding:12px 14px!important}
  .ct-team-leaderboard-body{padding:12px!important}
 }
+
+
+/* Performance KPI tiles: reduce their footprint substantially while preserving legibility. */
+#page-content .ct-team-fullscreen-shell .ct-team-performance-kpis{
+ gap:7px!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-kpi{
+ min-height:0!important;
+ padding:7px 10px!important;
+ gap:3px!important;
+ border-radius:8px!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-kpi>span{
+ font-size:10px!important;
+ line-height:1.2!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-kpi>strong{
+ font-size:18px!important;
+ line-height:1.1!important;
+}
+#page-content .ct-team-fullscreen-shell .ct-team-performance-kpi>small{
+ font-size:9px!important;
+ line-height:1.25!important;
+}
+@media(max-width:900px){
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-kpis{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+}
+@media(max-width:600px){
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-kpi{
+  padding:7px 9px!important;
+ }
+ #page-content .ct-team-fullscreen-shell .ct-team-performance-kpi>strong{
+  font-size:17px!important;
+ }
+}
