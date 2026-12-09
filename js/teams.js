@@ -1059,7 +1059,7 @@ async function renderSupervisorTeams(container){
     const track=el("div","ct-team-performance-status-track"),fill=el("span","ct-team-performance-status-fill "+kind);
     fill.style.width=(total?Math.max(0,Math.min(100,Number(val||0)/total*100)):0)+"%";track.append(fill);row.append(track);breakdown.append(row);
    });
-   split.append(trendPanel,breakdown);perfContent.append(split);
+   split.append(trendPanel,breakdown);reportBody.replaceChildren(split);
    const people=el("section","ct-team-performance-panel ct-team-performance-people");
    people.append(el("h3","","Individual team contribution"),el("p","ct-team-muted","Ranked using workload-adjusted completion, punctuality and overdue avoidance. Staff identities are limited to your own team."));
    const tableWrap=el("div","ct-team-performance-table-wrap"),tbl=el("table","ct-team-performance-table"),thead=el("thead"),hr=el("tr");
