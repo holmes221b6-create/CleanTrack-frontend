@@ -1062,20 +1062,41 @@ async function renderSupervisorTeams(container){
    contributionBody.replaceChildren(people,el("p","ct-team-performance-methodology",result.methodology||"Metrics are calculated from recorded team operations. No attendance or unrecorded activity is inferred."));
    perfStatus.textContent="Live team data · "+(result.period?.start_date||startInput.value)+" to "+(result.period?.end_date||endInput.value)+" · "+members.length+" staff records";
   }
-  let performanceLoading=false;
+  let performanceRequestSequence=0,performanceDateTimer=null;
   async function loadTeamPerformance(){
-   if(performanceLoading)return;
-   if(!startInput.value||!endInput.value||startInput.value>endInput.value){perfStatus.textContent="Choose a valid reporting date range.";return}
-   performanceLoading=true;refreshPerformance.disabled=true;perfStatus.textContent="Loading live team performance…";
+   const startDate=startInput.value,endDate=endInput.value;
+   const requestId=++performanceRequestSequence;
+   if(!startDate||!endDate||startDate>endDate){
+    perfStatus.textContent="Choose a valid reporting date range.";
+    refreshPerformance.disabled=false;
+    return;
+   }
+   refreshPerformance.disabled=true;
+   perfStatus.textContent="Loading performance for "+startDate+" to "+endDate+"…";
    try{
-    const result=await API.get("teams/supervisor/performance?start_date="+encodeURIComponent(startInput.value)+"&end_date="+encodeURIComponent(endInput.value));
+    const path="teams/supervisor/performance?start_date="+encodeURIComponent(startDate)+"&end_date="+encodeURIComponent(endDate);
+    // Bypass the shared GET cache: a report must always reflect the exact
+    // date range currently selected, including rapid consecutive changes.
+    const result=await API.request(path,{method:"GET",cache:"no-store"});
+    if(requestId!==performanceRequestSequence)return;
     renderPerformance(result);
-   }catch(error){perfContent.replaceChildren(el("p","ct-team-error",error.message||"Unable to load team performance."));perfStatus.textContent="Team performance could not be loaded."}
-   finally{performanceLoading=false;refreshPerformance.disabled=false}
+   }catch(error){
+    if(requestId!==performanceRequestSequence)return;
+    perfContent.replaceChildren(el("p","ct-team-error",error.message||"Unable to load team performance."));
+    perfStatus.textContent="Team performance could not be loaded for "+startDate+" to "+endDate+".";
+   }finally{
+    if(requestId===performanceRequestSequence)refreshPerformance.disabled=false;
+   }
   }
-  refreshPerformance.addEventListener("click",loadTeamPerformance);
-  startInput.addEventListener("change",loadTeamPerformance);
-  endInput.addEventListener("change",loadTeamPerformance);
+  function schedulePerformanceReload(){
+   clearTimeout(performanceDateTimer);
+   performanceDateTimer=setTimeout(loadTeamPerformance,180);
+  }
+  refreshPerformance.addEventListener("click",()=>{clearTimeout(performanceDateTimer);loadTeamPerformance()});
+  startInput.addEventListener("input",schedulePerformanceReload);
+  endInput.addEventListener("input",schedulePerformanceReload);
+  startInput.addEventListener("change",schedulePerformanceReload);
+  endInput.addEventListener("change",schedulePerformanceReload);
   loadTeamPerformance();
   const activity=el("section","ct-team-supervisor-page-section"),activityHead=el("div","ct-team-supervisor-sectionhead"),activityTitle=el("div","");
   activityTitle.append(el("p","ct-team-eyebrow","TEAM HISTORY"),el("h2","","Recent team activity"));
