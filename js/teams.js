@@ -1143,42 +1143,6 @@ async function renderSupervisorTeams(container){
    document.addEventListener("click",event=>{if(!wrap.contains(event.target))results.hidden=true});
   })();
 
-  function buildTeamSearch(label){
-  const section=el("section","ct-team-supervisor-search");
-  section.append(el("h2","",label),el("p","ct-team-muted","Search by team name. Results are limited to your organisation and are view-only."));
-  const box=el("div","ct-team-supervisor-searchbox"),inputNode=el("input","ct-team-input");
-  inputNode.type="search";inputNode.placeholder="Type at least 2 letters…";inputNode.setAttribute("aria-label","Search other teams");
-  const suggestionNode=el("div","ct-team-supervisor-suggestions");suggestionNode.hidden=true;suggestionNode.setAttribute("role","listbox");
-  box.append(inputNode,suggestionNode);section.append(box);
-  const detail=el("section","ct-team-supervisor-other");detail.hidden=true;section.append(detail);
-  let timer=null,requestSeq=0;
-  async function runSearch(){
-   const q=inputNode.value.trim(),seq=++requestSeq;suggestionNode.replaceChildren();
-   if(q.length<2){suggestionNode.hidden=true;return}
-   suggestionNode.hidden=false;suggestionNode.append(el("div","ct-team-supervisor-suggestion","Searching…"));
-   try{
-    const result=await API.get("teams/supervisor/search?q="+encodeURIComponent(q));
-    if(seq!==requestSeq)return;
-    suggestionNode.replaceChildren();
-    const matches=Array.isArray(result.teams)?result.teams:[];
-    if(!matches.length){suggestionNode.append(el("div","ct-team-supervisor-suggestion ct-team-muted","No matching teams found."));return}
-    matches.forEach(team=>{
-     const item=button("","ct-team-supervisor-suggestion",async()=>{
-      suggestionNode.hidden=true;detail.hidden=false;detail.replaceChildren(el("p","ct-team-muted","Loading team information…"));
-      try{const info=await API.get("teams/supervisor/"+encodeURIComponent(team.id));renderOther(info,detail,inputNode,suggestionNode)}
-      catch(e){detail.replaceChildren(el("p","ct-team-error",e.message||"Could not load this team."))}
-     });
-     item.setAttribute("role","option");item.append(el("strong","",team.name));
-     if(team.description)item.append(el("small","ct-team-muted",team.description));
-     suggestionNode.append(item);
-    });
-   }catch(e){if(seq!==requestSeq)return;suggestionNode.replaceChildren(el("div","ct-team-supervisor-suggestion ct-team-error",e.message||"Team search failed."));suggestionNode.hidden=false}
-  }
-  inputNode.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(runSearch,220)});
-  inputNode.addEventListener("keydown",e=>{if(e.key==="Escape"){suggestionNode.hidden=true;detail.hidden=true;detail.replaceChildren()}});
-  document.addEventListener("click",e=>{if(!section.contains(e.target))suggestionNode.hidden=true});
-  return section;
- }
  pageViews.get("overview").append(wrap);
 
  // Every workspace page gets an explicit state immediately. A failure while
