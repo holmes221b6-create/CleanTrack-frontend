@@ -303,6 +303,7 @@ async function renderSupervisorTeams(container){
  API.request("auth/me",{method:"GET",cache:"no-store"}).then(applyPersonnelProfile).catch(()=>{});
 
 
+ const navSearchSlot=el("div","ct-team-nav-search-slot");
  const topActions=el("div","ct-team-fullscreen-topactions");
  const who=el("span","ct-team-fullscreen-user",user?.name||user?.email||"Supervisor");
  const closeWorkspace=button("×","ct-team-fullscreen-close",event=>{event.preventDefault();event.stopPropagation();document.removeEventListener("cleantrack:personnel-profile-updated",syncPersonnelAvatar);document.querySelectorAll(".ct-team-fullscreen-shell").forEach(workspace=>workspace.remove());document.documentElement.classList.remove("ct-team-workspace-open");document.body.classList.remove("ct-team-workspace-open");window.dispatchEvent(new CustomEvent("mechnar:close-teams"));});
