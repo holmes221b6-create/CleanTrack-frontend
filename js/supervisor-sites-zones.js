@@ -385,6 +385,7 @@ function refresh3d(){
  });
 }
 function render(container){
+ facility3dRequest++;if(facility3d){facility3d.destroy();facility3d=null;}facility3dSiteId=null;
  host=container;host.replaceChildren();
  const page=$("main","msz"),style=$("style");
   style.textContent=css+`
