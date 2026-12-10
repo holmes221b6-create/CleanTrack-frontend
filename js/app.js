@@ -3166,7 +3166,8 @@ function bindNavigation() {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
         if (!launchAudioContext || launchAudioContext.state === "closed") {
-          launchAudioContext = new AudioContextClass({ latencyHint: "interactive" });
+          launchAudioContext = window.__MECHNAR_LAUNCH_AUDIO_CONTEXT__ || new AudioContextClass({ latencyHint: "interactive" });
+          window.__MECHNAR_LAUNCH_AUDIO_CONTEXT__ = launchAudioContext;
         }
         const context = launchAudioContext;
         const play = function () {
