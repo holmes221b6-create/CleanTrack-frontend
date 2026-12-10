@@ -397,21 +397,25 @@ html[data-theme="black"] #cleantrack-launch-splash{
  var requested=false;
  function playTapSound(){
   try{
-   var AC=window.AudioContext||window.webkitAudioContext;
-   if(!AC)return;
+   var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
    var ctx=window.__MECHNAR_LAUNCH_AUDIO_CONTEXT__;
    if(!ctx||ctx.state==="closed")ctx=window.__MECHNAR_LAUNCH_AUDIO_CONTEXT__=new AC({latencyHint:"interactive"});
-   if(ctx.state!=="running"){var resumed=ctx.resume();if(resumed&&resumed.catch)resumed.catch(function(){});}
-   var now=ctx.currentTime, master=ctx.createGain(), comp=ctx.createDynamicsCompressor();
-   master.gain.setValueAtTime(0.24,now);master.gain.setTargetAtTime(0.0001,now+1.05,0.24);
-   comp.threshold.setValueAtTime(-20,now);comp.knee.setValueAtTime(18,now);comp.ratio.setValueAtTime(4,now);
-   master.connect(comp);comp.connect(ctx.destination);
-   [{hz:174.61,delay:0,duration:1.20,level:0.22,type:"sine"},{hz:261.63,delay:0,duration:1.05,level:0.13,type:"sine"},{hz:349.23,delay:0,duration:0.90,level:0.075,type:"triangle"},{hz:233.08,delay:0,duration:0.85,level:0.045,type:"sine"}].forEach(function(t){
-    var osc=ctx.createOscillator(),env=ctx.createGain(),at=now+t.delay;osc.type=t.type;osc.frequency.setValueAtTime(t.hz,at);
-    env.gain.setValueAtTime(0.0001,at);env.gain.exponentialRampToValueAtTime(t.level,at+0.006);env.gain.setTargetAtTime(0.0001,at+t.duration*0.55,0.22);
-    osc.connect(env);env.connect(master);osc.start(at);osc.stop(at+t.duration);
-   });
-   window.setTimeout(function(){try{master.disconnect();comp.disconnect();}catch(_){}},1900);
+   var schedule=function(){
+    try{
+     var now=ctx.currentTime,master=ctx.createGain(),comp=ctx.createDynamicsCompressor();
+     master.gain.setValueAtTime(0.24,now);master.gain.setTargetAtTime(0.0001,now+1.05,0.24);
+     comp.threshold.setValueAtTime(-20,now);comp.knee.setValueAtTime(18,now);comp.ratio.setValueAtTime(4,now);
+     master.connect(comp);comp.connect(ctx.destination);
+     [{hz:174.61,duration:1.20,level:0.22,type:"sine"},{hz:261.63,duration:1.05,level:0.13,type:"sine"},{hz:349.23,duration:0.90,level:0.075,type:"triangle"},{hz:233.08,duration:0.85,level:0.045,type:"sine"}].forEach(function(t){
+      var osc=ctx.createOscillator(),env=ctx.createGain();osc.type=t.type;osc.frequency.setValueAtTime(t.hz,now);
+      env.gain.setValueAtTime(0.0001,now);env.gain.exponentialRampToValueAtTime(t.level,now+0.006);env.gain.setTargetAtTime(0.0001,now+t.duration*0.55,0.22);
+      osc.connect(env);env.connect(master);osc.start(now);osc.stop(now+t.duration);
+     });
+     window.setTimeout(function(){try{master.disconnect();comp.disconnect();}catch(_){}},1900);
+    }catch(error){console.warn("MECHNAR tap sound scheduling failed",error);}
+   };
+   if(ctx.state==="running")schedule();
+   else{var resumed=ctx.resume();if(resumed&&typeof resumed.then==="function")resumed.then(schedule).catch(function(error){console.warn("MECHNAR tap audio could not resume",error);});else schedule();}
   }catch(e){console.warn("MECHNAR tap sound unavailable",e);}
  }
  function begin(event){
@@ -451,7 +455,7 @@ html[data-theme="black"] #cleantrack-launch-splash{
  splash.addEventListener("touchstart",begin,{capture:true,passive:false});
  window.addEventListener("keydown",function(event){
   if(splash.isConnected&&splash.classList.contains("ct-launch-title-active")&&(event.key==="Enter"||event.key===" ")&&!event.altKey&&!event.ctrlKey&&!event.metaKey){event.preventDefault();begin(event);}
- });
+ },true);
 })();
 </script>
     <a class="skip-link" href="#main-content">Skip to main content</a>
