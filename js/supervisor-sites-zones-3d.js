@@ -42,7 +42,7 @@ function create(T,root,initialSite,initialZones,initialOps,options){
  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||false;
  const mat=(color,roughness=.58,metalness=.25,emissive=0,intensity=0,transparent=false,opacity=1)=>new T.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:intensity,transparent,opacity,depthWrite:!transparent});
  try{
-  renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"});
+  renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance",preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setClearColor(0x061321,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;
   scene=new T.Scene();scene.fog=new T.FogExp2(0x061321,.010);
   camera=new T.PerspectiveCamera(34,1,.1,260);raycaster=new T.Raycaster();pointer=new T.Vector2();
@@ -132,6 +132,7 @@ function create(T,root,initialSite,initialZones,initialOps,options){
  function animate(){if(disposed)return;raf=requestAnimationFrame(animate);const time=performance.now()*.001;if(!reduced&&!dragging){theta+=.00032;updateCamera();}model.pulseMeshes.forEach(p=>{const t=reduced?.5:(time*.13+p.phase)%1;p.mesh.position.copy(p.curve.getPoint(t));});renderer.render(scene,camera);}
  animate();
  const controller={
+  snapshot(){if(disposed||!renderer)return null;renderer.render(scene,camera);return canvas.toDataURL("image/png");},
   update(nextSite,nextZones,nextOps){site=nextSite;zones=nextZones||[];ops=nextOps||[];title.textContent=site?.name||"SITE DIGITAL TWIN";caption.textContent=site?.address||"Generated from saved location and zone records";build();updateCamera();},
   destroy(){if(disposed)return;disposed=true;cancelAnimationFrame(raf);observer?.disconnect();window.removeEventListener("resize",resize);canvas.removeEventListener("pointerdown",pointerDown);canvas.removeEventListener("pointermove",pointerMove);canvas.removeEventListener("pointerup",pointerUp);canvas.removeEventListener("wheel",wheel);clearWorld();renderer.dispose();root.replaceChildren();}
  };
