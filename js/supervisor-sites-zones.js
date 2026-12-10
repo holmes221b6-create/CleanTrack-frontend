@@ -347,7 +347,7 @@ async function searchPlaces(value){
  finally{if(buttonNode){buttonNode.disabled=false;buttonNode.textContent="Search places";}}
 }
 function exportCsv(){const header=["Record","Site ID","Site","Address","Site status","Team","Zone ID","Zone","Floor / area","Zone status","Assigned members","Operations"];const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const data=[header];sites.forEach(s=>{const allowed=authorized(s),zs=allowed?siteZones(s):[];if(!zs.length)data.push(["Site",s.id,s.name,s.address,s.status,allowed?(s.team_name||s.team_id):"Restricted","","","","","",""]);zs.forEach(z=>data.push(["Zone",s.id,s.name,s.address,s.status,z.effective_team_name||z.team_name,z.id,z.name,z.floor_label,z.status,z.member_count,z.operation_count]));});const blob=new Blob(["\ufeff"+data.map(r=>r.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=$("a");a.href=url;a.download="mechnar-supervisor-sites-zones.csv";a.click();URL.revokeObjectURL(url);notify("Exported organisation directory and authorised zone information.","success");}
-function exportPdf(){
+async function exportPdf(){
  const site=sites.find(s=>String(s.id)===String(selectedSite))||sites.find(s=>authorized(s)&&String(s.status||"active").toLowerCase()==="active")||sites.find(authorized);
  if(!site){notify("There is no site available to report.","error");return;}
  if(!authorized(site)){notify("Operational PDF reports are available only for sites within your authorised team scope.","error");return;}
@@ -393,7 +393,25 @@ function exportPdf(){
   g.fillStyle="#88a9c5";g.font="16px Arial";g.fillText("Schematic territory · not a surveyed floor plan",64,H-42);g.fillText("MECHNAR  /  CONFIDENTIAL OPERATIONAL REPORT",W-550,H-42);
   return cv.toDataURL("image/png");
  }
- let png;try{png=territoryPng();}catch(e){w.close();notify("Could not render the territory PNG: "+e.message,"error");return;}
+ let png;try{
+  png=territoryPng();
+  // Render a fresh off-screen instance of the same live 3D twin used on the page,
+  // using the selected site's actual zones and operations, then capture its canvas.
+  const offscreen=document.createElement("div");
+  offscreen.style.cssText="position:fixed;left:-20000px;top:0;width:1500px;height:900px;overflow:hidden;pointer-events:none;";
+  document.body.append(offscreen);
+  let snapshotController=null;
+  try{
+   await ensureFacility3D();
+   snapshotController=await window.MechnarFacility3D.mount(offscreen,site,zs,ops,{});
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   const liveSnapshot=snapshotController?.snapshot?.();
+   if(liveSnapshot)png=liveSnapshot;
+  }finally{
+   snapshotController?.destroy();
+   offscreen.remove();
+  }
+ }catch(e){w.close();notify("Could not render the 3D territory image: "+e.message,"error");return;}
  const zoneRows=zs.length?joinRows(zs,z=>{const zo=ops.filter(o=>String(o.zone_id)===String(z.id));return "<tr><td>"+esc(z.name)+"</td><td>"+esc(z.floor_label||"—")+"</td><td>"+esc(z.effective_team_name||z.team_name||team)+"</td><td>"+esc(z.status||"active")+"</td><td class='num'>"+esc(val(z.member_count,0))+"</td><td class='num'>"+zo.length+"</td><td class='num'>"+zo.filter(o=>!done.has(String(o.status||"").toLowerCase())).length+"</td></tr>";}):"<tr><td colspan='7'>No zones recorded for this site.</td></tr>";
  const opRows=ops.length?joinRows(ops,(o,i)=>"<tr><td>"+(i+1)+"</td><td>"+esc(o.title||o.name||("Operation "+(o.id??"")))+"</td><td>"+esc(o.status||"Unspecified")+"</td><td>"+esc(o.priority||"—")+"</td><td>"+esc(o.assigned_to_name||o.assignee_name||o.assigned_member_name||"Unassigned")+"</td><td>"+esc(o.zone_name||zs.find(z=>String(z.id)===String(o.zone_id))?.name||"Site-level / unassigned")+"</td><td>"+esc(fmtDate(o.due_at||o.due_date||o.deadline))+"</td></tr>"):"<tr><td colspan='7'>No operations are recorded for this site.</td></tr>";
  const cards=[["TOTAL OPERATIONS",ops.length],["COMPLETED",completed.length],["OPEN",openOps.length],["OVERDUE",overdue.length],["COMPLETION RATE",completion+"%"],["OVERDUE RATE",overdueRate+"%"]];
@@ -409,7 +427,7 @@ function exportPdf(){
  "<h3>PRIORITY DISTRIBUTION</h3><table><thead><tr><th>Critical</th><th>High</th><th>Medium</th><th>Low</th><th>Other / not set</th></tr></thead><tbody><tr>"+Object.values(priority).map(n=>"<td class='num'>"+n+"</td>").join("")+"</tr></tbody></table>",
  "<h3>ZONE WORKLOAD DISTRIBUTION</h3><table><thead><tr><th>Zone</th><th>Floor / area</th><th>Assigned team</th><th>Status</th><th>Members</th><th>Operations</th><th>Open</th></tr></thead><tbody>"+zoneRows+"</tbody></table><p class='small'>Operations without a matching zone: "+unassigned+". Figures are based on records available within this Supervisor's authorised scope.</p>",
  "<div class='foot'><span>MECHNAR · "+esc(site.name)+"</span><span>Page 1 · Performance & zone inventory</span></div>",
- "<div class='page-break'></div><h2>02 / Site territory blueprint</h2><p class='muted'>PNG generated from this site's saved zone records. Every zone block reflects its saved name, floor/area, team, status, member count and operation workload.</p><img class='territory' src='"+png+"' alt='Generated site territory blueprint'><p class='small'>Teal: active zone · Muted: non-active zone · Amber markers: open operations · Teal markers: completed/closed operations. Schematic territory, not a surveyed floor plan.</p>",
+ "<div class='page-break'></div><h2>02 / Site territory blueprint</h2><p class='muted'>PNG generated from this site's saved zone records. Every zone block reflects its saved name, floor/area, team, status, member count and operation workload.</p><img class='territory' src='"+png+"' alt='Generated site territory blueprint'><p class='small'>Live procedural 3D digital-twin snapshot. Model geometry and operational overlays are generated from saved site, zone and operation records; this is not a surveyed architectural plan.</p>",
  "<div class='foot'><span>MECHNAR · "+esc(site.name)+"</span><span>Page 2 · Territory plan (PNG)</span></div>",
  "<div class='page-break'></div><h2>03 / Operation register</h2><p class='muted'>Individual operations associated with this site, including zone, status, priority, assignee and due date where recorded.</p><table><thead><tr><th>#</th><th>Operation</th><th>Status</th><th>Priority</th><th>Assigned to</th><th>Zone</th><th>Due date</th></tr></thead><tbody>"+opRows+"</tbody></table>",
  "<div class='foot'><span>MECHNAR · "+esc(site.name)+"</span><span>Page 3 · Operation register</span></div><script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>"
