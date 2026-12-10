@@ -2020,7 +2020,7 @@
         if (!window.MechnarSupervisorSitesZones?.render) {
           await new Promise((resolve, reject) => {
             const script = document.createElement("script");
-            script.src = "js/supervisor-sites-zones.js?v=20261210-command-interface-v10";
+            script.src = "js/supervisor-sites-zones.js?v=20261210-pdf-live-twin-v11";
             script.onload = resolve;
             script.onerror = () => reject(new Error("The Sites & Zones module script could not be loaded."));
             document.head.appendChild(script);
