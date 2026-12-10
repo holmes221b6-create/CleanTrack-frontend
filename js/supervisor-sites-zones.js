@@ -243,7 +243,7 @@ function drawBlueprint(){
 }
 function draw(){drawMetrics();drawDirectory();drawZones();drawBlueprint();if(map&&mapLayer)drawMapPins();refresh3d();}
 function focusSiteOnMap(site){if(!map){notify("The embedded map is not ready yet.","error");return;}if(site.latitude==null||site.longitude==null){notify("This site has no saved map coordinates. Open its location in Admin and use Browse map to select the exact place, then save it.","error");return;}const lat=Number(site.latitude),lon=Number(site.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat < -90||lat>90||lon < -180||lon>180){notify("This site has invalid saved map coordinates. Correct them in Admin.","error");return;}const point=[lat,lon];map.invalidateSize();map.flyTo(point,18,{animate:true,duration:1.1});let marker=null;mapLayer?.eachLayer(layer=>{const ll=layer.getLatLng?.();if(ll&&Math.abs(ll.lat-lat)<0.000001&&Math.abs(ll.lng-lon)<0.000001)marker=layer;});if(marker)marker.openPopup();}
-function selectSite(id){selectedSite=id;selectedZone=null;drawDirectory();drawZones();drawBlueprint();refresh3d();const site=sites.find(s=>String(s.id)===String(id));if(site&&map)focusSiteOnMap(site);}
+function selectSite(id){selectedSite=id;selectedZone=null;drawBlueprint();const picker=host?.querySelector("[data-site-picker]");if(picker){const label=picker.querySelector(".msz-site-picker-copy");const site=sites.find(s=>String(s.id)===String(id));if(label)label.textContent=site?.name||"Choose a site";picker.classList.add("has-selection");const results=host.querySelector("[data-site-options]");if(results)results.querySelectorAll(".msz-site-option").forEach(x=>x.classList.toggle("is-selected",x.getAttribute("aria-selected")==="true"));}refresh3d();const site=sites.find(s=>String(s.id)===String(id));if(site&&map)focusSiteOnMap(site);}
 function openSiteDetails(site){modal("Site details · "+site.name,(body)=>{body.append($("p","msz-intro",authorized(site)?"Authorised site · operational information available":"Organisation directory entry · operational information restricted to your team"));kv(body,"Address",site.address);kv(body,"Description",site.description);kv(body,"Status",site.status);if(authorized(site)){kv(body,"Assigned team",site.team_name||site.team_id);kv(body,"Zones",siteZones(site).length);const ops=siteOps(site);kv(body,"Operations",ops.length);kv(body,"Open operations",ops.filter(o=>!done.has(String(o.status||"").toLowerCase())).length);if(site.latitude!=null&&site.longitude!=null){const a=$("a","msz-map-link","Open navigation ↗");a.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(site.latitude+","+site.longitude);a.target="_blank";a.rel="noopener noreferrer";body.append(a);}const actions=$("div","msz-actions");actions.append(button("Site activity","msz-btn",()=>siteHistory(site)),button("Report site problem","msz-btn",()=>reportIssue(site)),button("Site QR","msz-btn",()=>siteQr(site)));body.append(actions);renderSiteOperations(body,ops);renderSiteZones(body,site);}else{body.append($("p","msz-empty","This site is visible in the organisation directory, but its operational controls are restricted until Admin assigns it to your team."));const accessActions=$("div","msz-actions");accessActions.append(button("Request team access","msz-btn msz-primary",()=>requestSiteAccess(site)));body.append(accessActions);}});}
 function kv(parent,label,value){const row=$("div","msz-kv");row.append($("span","",label),$("span","",val(value)));parent.append(row);}
 function renderSiteOperations(parent,ops){const section=$("section");section.append($("h3","","Operational activity"));if(!ops.length)section.append($("p","msz-empty","No operations are linked to this site."));else{const wrap=$("div","msz-table-wrap"),table=$("table","msz-table"),head=$("tr");["Operation","Status","Priority","Assigned to","Due"].forEach(t=>head.append($("th","",t)));table.append(head);ops.slice(0,30).forEach(o=>{const tr=$("tr");[o.title||o.name,o.status,o.priority,o.assigned_to_name||o.assignee_name,o.due_at?new Date(o.due_at).toLocaleString():"—"].forEach(v=>tr.append($("td","",val(v))));table.append(tr);});wrap.append(table);section.append(wrap);}parent.append(section);}
@@ -364,7 +364,7 @@ function refresh3d(){
  const target=host?.querySelector("[data-facility-3d]");if(!target)return;
  const site=sites.find(x=>String(x.id)===String(selectedSite))||sites.find(x=>authorized(x)&&String(x.status||"active").toLowerCase()==="active")||sites[0];
  if(!site){target.replaceChildren($("p","msz-empty","No organisation locations are available yet."));return;}
- selectedSite=site.id;const picker=host?.querySelector("[data-site-picker]");if(picker&&picker.value!==String(site.id))picker.value=String(site.id);
+ selectedSite=site.id;const picker=host?.querySelector("[data-site-picker]");if(picker){const label=picker.querySelector(".msz-site-picker-copy");if(label)label.textContent=site.name||"Choose a site";picker.classList.add("has-selection");}
  const allowed=authorized(site),visibleZones=allowed?siteZones(site):[],visibleOps=allowed?siteOps(site):[];
  // Keep one Three.js renderer mounted; rebuild its scene when the selected site changes.
  if(facility3d){facility3dSiteId=String(site.id);facility3d.update(site,visibleZones,visibleOps);return;}
@@ -451,6 +451,31 @@ function render(container){
 @media(max-width:1050px){.msz-blueprint-layout{grid-template-columns:minmax(150px,.7fr) minmax(0,2.5fr)}.msz-territory-right{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:0;border-top:1px solid rgba(103,135,187,.2);padding:12px 4px}.msz-territory-right>.msz-eyebrow{grid-column:1/-1}.msz-operations-rail{grid-column:2/3}}
 @media(max-width:700px){.msz-blueprint-layout{grid-template-columns:1fr;grid-template-rows:auto}.msz-territory-left{padding:8px 4px}.msz-territory-right{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr))}.msz-plan-center{grid-row:2}.msz-operations-rail{grid-column:1}.msz-zone-grid{grid-template-columns:1fr;max-height:480px}.msz-site-plan{padding:10px}.msz-zone-block{min-height:116px}.msz-site-command-top{align-items:flex-start}.msz3d-panel{grid-template-columns:1fr}.msz3d-stage,.msz3d-stage canvas{height:420px;min-height:420px}}
 `;
+  style.textContent += `
+.msz-command-stats,.msz-management-drawer,.msz-zone-drawer,.msz-notice{display:none!important}
+.msz-site-command{padding:17px 18px 18px;border-radius:16px;background-color:#07152b;background-image:linear-gradient(rgba(81,120,178,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(81,120,178,.09) 1px,transparent 1px),radial-gradient(ellipse at 52% 48%,rgba(17,131,163,.16),transparent 58%);background-size:52px 52px,52px 52px,auto;border:1px solid rgba(93,160,201,.3);box-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 0 55px rgba(25,110,154,.06)}
+.msz-site-command-top{padding:3px 2px 14px;border-bottom:1px solid rgba(102,147,195,.16);margin-bottom:14px}
+.msz-site-command-title strong{font-size:15px;letter-spacing:.14em}
+.msz3d-site-select{gap:10px}.msz-site-select-label{font-size:9px;font-weight:800;letter-spacing:.15em;color:#8ea7ca}
+.msz-site-picker-wrap{position:relative;min-width:230px}.msz-site-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:40px;padding:0 13px;border:1px solid rgba(91,190,210,.45);border-radius:8px;background:linear-gradient(120deg,rgba(15,55,81,.96),rgba(10,31,56,.98));color:#e7f7ff;font-size:12px;font-weight:750;text-align:left;cursor:pointer;box-shadow:0 0 20px rgba(36,177,198,.08);transition:border-color .18s,box-shadow .18s}
+.msz-site-picker-trigger:hover,.msz-site-picker-trigger[aria-expanded=true]{border-color:#58e5e2;box-shadow:0 0 0 2px rgba(70,219,216,.1),0 0 26px rgba(36,177,198,.15)}
+.msz-site-picker-copy{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.msz-site-picker-caret{color:#6ee6df;font-size:15px}
+.msz-site-picker-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:80;width:min(340px,82vw);padding:10px;border:1px solid rgba(84,205,211,.45);border-radius:11px;background:rgba(5,19,37,.98);box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 30px rgba(32,168,190,.1);backdrop-filter:blur(16px)}
+.msz-site-picker-menu[hidden]{display:none!important}.msz-site-search{width:100%;height:36px;padding:0 10px;border:1px solid #2b4968;border-radius:6px;background:#091a31;color:#e6f3ff;font-size:11px;outline:none}.msz-site-search:focus{border-color:#55dcd7}
+.msz-site-filter-row{display:flex;gap:4px;margin:8px 0}.msz-site-filter-row button{flex:1;padding:6px 3px;border:1px solid transparent;border-radius:5px;background:transparent;color:#849dbd;font-size:8px;font-weight:800;letter-spacing:.07em;cursor:pointer}.msz-site-filter-row button.is-active{border-color:rgba(73,217,209,.32);background:rgba(37,145,151,.16);color:#6de4dc}
+.msz-site-picker-results{display:grid;gap:4px;max-height:260px;overflow:auto}.msz-site-option{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:9px 10px;border:1px solid transparent;border-radius:6px;background:rgba(21,42,69,.55);color:#e4efff;text-align:left;cursor:pointer}.msz-site-option:hover,.msz-site-option.is-selected{border-color:rgba(75,219,209,.5);background:rgba(20,86,101,.42)}.msz-site-option-name{font-size:11px;font-weight:750}.msz-site-option-meta{font-size:8px;color:#8ca9c5;letter-spacing:.08em}.msz-site-no-results{padding:12px;color:#8da5c2;font-size:10px}
+.msz-blueprint-layout{grid-template-columns:minmax(170px,.68fr) minmax(0,3.2fr) minmax(145px,.56fr);grid-template-rows:minmax(400px,auto) auto;gap:16px}
+.msz-site-plan{min-height:390px;padding:17px;background:linear-gradient(145deg,rgba(9,29,54,.97),rgba(7,22,43,.96));border-color:rgba(79,139,184,.48);box-shadow:inset 0 0 50px rgba(19,118,150,.07),0 15px 42px rgba(0,0,0,.2)}
+.msz-zone-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-content:start;max-height:unset;overflow:visible;gap:12px}
+.msz-zone-block{min-height:150px;border-radius:9px;background:linear-gradient(145deg,rgba(18,69,89,.85),rgba(12,35,61,.97));box-shadow:inset 0 0 25px rgba(54,205,199,.035)}
+.msz-zone-add{min-height:150px;border-style:dashed;background:rgba(9,35,56,.38);transition:background .2s,box-shadow .2s}.msz-zone-add:hover{background:rgba(16,77,89,.45);box-shadow:0 0 24px rgba(60,220,209,.13)}
+.msz-territory-left,.msz-territory-right{padding:12px 10px}.msz-territory-stat strong{font-size:clamp(22px,2.2vw,30px)}
+.msz-operations-rail{grid-column:2/3;margin-top:2px}.msz-ops-dots{min-height:44px}
+.msz-ops-head .msz-plan-link{font-size:9px}
+.msz3d-footnote{margin:10px 2px 0;font-size:9px;color:#7895b3}
+@media(max-width:900px){.msz-site-command-top{align-items:flex-start}.msz-blueprint-layout{grid-template-columns:1fr}.msz-territory-left{display:grid;grid-template-columns:1fr 1fr;align-items:center}.msz-territory-right{grid-column:1;grid-template-columns:repeat(4,minmax(0,1fr));display:grid;border:0;border-top:1px solid rgba(103,135,187,.2)}.msz-operations-rail{grid-column:1}.msz-plan-center{grid-row:auto}}
+@media(max-width:600px){.msz-site-command{padding:12px}.msz-site-command-top{gap:10px}.msz3d-site-select{width:100%;align-items:flex-start;flex-direction:column}.msz-site-picker-wrap{width:100%}.msz-territory-left{display:flex}.msz-territory-right{grid-template-columns:repeat(2,minmax(0,1fr))}.msz-zone-grid{grid-template-columns:1fr}.msz-zone-block,.msz-zone-add{min-height:128px}}
+`;
   page.append(style);
  const header=$("header","msz-head msz-command-head"),intro=$("div");
  intro.append($("p","msz-kicker","TEAM OPERATIONS  /  PLACE DIRECTORY"),$("h1","","Sites & Zones"),$("p","msz-intro","Explore your authorised sites as an interactive 3D operational environment. Select a location to inspect its zones, teams and live workload."));
@@ -461,8 +486,18 @@ function render(container){
  const metricsRow=$("div","msz-command-stats");metricsRow.dataset.metrics="1";page.append(metricsRow);
  const command=$("section","msz-site-command"),commandTop=$("div","msz-site-command-top"),commandTitle=$("div","msz-site-command-title");
   commandTitle.append($("span","msz-eyebrow","LOCATION CONTROL / TEAM OPERATIONS"),$("strong","","LIVE SITE TERRITORY"));
-  const spatialControls=$("div","msz3d-site-select"),spatialLabel=$("label","","SELECT SITE");spatialLabel.htmlFor="msz3d-site-picker";
-  const spatialPicker=$("select","msz-select");spatialPicker.id="msz3d-site-picker";spatialPicker.dataset.sitePicker="1";spatialControls.append(spatialLabel,spatialPicker);
+  const spatialControls=$("div","msz3d-site-select"),spatialLabel=$("span","msz-site-select-label","SELECT SITE");
+  const pickerWrap=$("div","msz-site-picker-wrap"),spatialPicker=button("Choose a site","msz-site-picker-trigger",()=>{const open=siteMenu.hidden;siteMenu.hidden=!open;spatialPicker.setAttribute("aria-expanded",String(open));});
+  spatialPicker.type="button";spatialPicker.dataset.sitePicker="1";spatialPicker.setAttribute("aria-haspopup","listbox");spatialPicker.setAttribute("aria-expanded","false");
+  const siteMenu=$("div","msz-site-picker-menu");siteMenu.hidden=true;siteMenu.setAttribute("role","listbox");siteMenu.setAttribute("aria-label","Choose an authorised site");
+  const pickerSearch=$("input","msz-site-search");pickerSearch.placeholder="Search locations…";pickerSearch.type="search";pickerSearch.addEventListener("input",renderSiteOptions);
+  const pickerFilters=$("div","msz-site-filter-row");
+  let pickerStatus="all";
+  [["all","ALL"],["active","ACTIVE"],["inactive","INACTIVE"],["archived","ARCHIVED"]].forEach(([v,label],i)=>{const b=button(label,i===0?"is-active":"",()=>{pickerStatus=v;pickerFilters.querySelectorAll("button").forEach(x=>x.classList.toggle("is-active",x===b));renderSiteOptions();});b.type="button";pickerFilters.append(b);});
+  const pickerResults=$("div","msz-site-picker-results");pickerResults.dataset.siteOptions="1";
+  function renderSiteOptions(){const q=pickerSearch.value.trim().toLowerCase();pickerResults.replaceChildren();const matches=sites.filter(s=>(pickerStatus==="all"||String(s.status||"active").toLowerCase()===pickerStatus)&&[s.name,s.address,s.team_name].join(" ").toLowerCase().includes(q));if(!matches.length){pickerResults.append($("p","msz-site-no-results","No locations match this filter."));return;}matches.forEach(site=>{const item=button("","msz-site-option"+(String(site.id)===String(selectedSite)?" is-selected":""),()=>{siteMenu.hidden=true;spatialPicker.setAttribute("aria-expanded","false");selectSite(site.id);});item.type="button";item.setAttribute("role","option");item.setAttribute("aria-selected",String(String(site.id)===String(selectedSite)));item.append($("span","msz-site-option-name",site.name||"Unnamed site"),$("span","msz-site-option-meta",(authorized(site)?"TEAM ACCESS":"DIRECTORY ONLY")+" · "+val(site.status,"active")));pickerResults.append(item);});}
+  function syncSitePicker(){const current=sites.find(s=>String(s.id)===String(selectedSite));spatialPicker.replaceChildren($("span","msz-site-picker-copy",current?current.name:"Choose a site"),$("span","msz-site-picker-caret","▾"));spatialPicker.classList.toggle("has-selection",!!current);renderSiteOptions();}
+  siteMenu.append(pickerSearch,pickerFilters,pickerResults);pickerWrap.append(spatialPicker,siteMenu);spatialControls.append(spatialLabel,pickerWrap);
   const viewSwitch=$("div","msz-view-switch"),planView=button("SITE PLAN","is-active",()=>{planView.classList.add("is-active");twinView.classList.remove("is-active");planPanel.hidden=false;twinPanel.hidden=true;});
   const twinView=button("3D TWIN","",()=>{twinView.classList.add("is-active");planView.classList.remove("is-active");planPanel.hidden=true;twinPanel.hidden=false;refresh3d();});
   viewSwitch.append(planView,twinView);commandTop.append(commandTitle,spatialControls,viewSwitch);
@@ -470,17 +505,7 @@ function render(container){
   const twinPanel=$("div","msz3d-panel");twinPanel.dataset.facility3d="1";twinPanel.hidden=true;
   const twinHint=$("p","msz3d-footnote","Generated from this site's saved zones and operational records. Drag to orbit, scroll to zoom and select a zone to inspect it.");
   command.append(commandTop,planPanel,twinPanel,twinHint);page.append(command);
-  const management=$("details","msz-management-drawer"),summary=$("summary");summary.append(document.createTextNode("Site directory & management"),$("small","","Search, filter, open details and manage authorised sites"));management.append(summary);
- const managementContent=$("div","msz-management-content"),toolbar=$("div","msz-toolbar"),q=$("input","msz-input");
- q.placeholder="Search site name, address or team";q.addEventListener("input",()=>{search=q.value.trim().toLowerCase();drawDirectory();});
- const filter=$("select","msz-select");[["all","All statuses"],["active","Active"],["inactive","Inactive"],["archived","Archived"]].forEach(([v,l])=>filter.append(new Option(l,v)));
- filter.addEventListener("change",()=>{status=filter.value;drawDirectory();});toolbar.append(q,filter);managementContent.append(toolbar);
- const metrics=$("div","msz-metrics");metrics.dataset.siteMetrics="1";managementContent.append(metrics);
- const openSitesPanel=button("Operational overview","msz-btn msz-open-sites-panel",openOverviewCards);managementContent.append(openSitesPanel);
- const directory=$("div","msz-directory");directory.dataset.sites="1";managementContent.append(directory);
- const zonesDrawer=$("details","msz-management-drawer msz-zone-drawer"),zonesSummary=$("summary");zonesSummary.append(document.createTextNode("Operational zones"),$("small","","View, create, edit and inspect zone records"));zonesDrawer.append(zonesSummary);
- const zonesContent=$("div","msz-management-content"),zonesPanel=$("div","msz-zones");zonesPanel.dataset.zones="1";zonesContent.append(zonesPanel);zonesDrawer.append(zonesContent);
- const mapPanel=$("section","msz-map-panel"),mapHead=$("div","msz-map-head"),mapTitle=$("div");mapPanel.hidden=true;mapPanel.dataset.mapPanel="1";
+  const mapPanel=$("section","msz-map-panel"),mapHead=$("div","msz-map-head"),mapTitle=$("div");mapPanel.hidden=true;mapPanel.dataset.mapPanel="1";
  mapTitle.append($("strong","","Site map"),$("p","","Explore this site, its surrounding streets and nearby places."));
  mapHead.append(mapTitle,$("span","msz-map-chip","OpenStreetMap · interactive"),button("Close map ×","msz-btn msz-map-close",()=>{mapPanel.hidden=true;}));
  const mapSearch=$("form","msz-map-search"),mapInput=$("input","msz-input");mapInput.placeholder="Search a city, neighbourhood, landmark or address";mapInput.autocomplete="off";mapInput.dataset.mapSearch="1";
@@ -489,13 +514,12 @@ function render(container){
  const mapNode=$("div","msz-map");mapNode.dataset.mapNode="1";mapNode.setAttribute("role","application");mapNode.setAttribute("aria-label","Interactive map showing organisation sites");
  const mapFooter=$("div","msz-map-footer");mapFooter.append($("p","","Hold Ctrl + drag to move the map, or hold Ctrl + scroll to zoom. Normal page scrolling works without Ctrl."),button("Show all organisation sites","msz-btn",fitAllSitePins));
  mapPanel.append(mapHead,mapSearch,searchResultsNode,mapNoticeNode,mapNode,mapFooter);
- page.append(management,zonesDrawer,mapPanel);host.append(page);
- spatialPicker.addEventListener("change",()=>selectSite(spatialPicker.value));
+ page.append(mapPanel);host.append(page);
+ spatialPicker.addEventListener("click",e=>e.stopPropagation());document.addEventListener("click",e=>{if(!pickerWrap.contains(e.target)){siteMenu.hidden=true;spatialPicker.setAttribute("aria-expanded","false");}},{signal:(()=>{const ac=new AbortController();host._mszPickerAbort=ac;return ac.signal;})()});
  (async()=>{try{
   await load();
   if(!selectedSite){const first=sites.find(site=>authorized(site)&&String(site.status||"active").toLowerCase()==="active");if(first)selectedSite=first.id;}
-  draw();
-  const picker=host.querySelector("[data-site-picker]");if(picker){picker.replaceChildren(new Option("Choose a site…",""));sites.forEach(site=>picker.append(new Option(site.name+(authorized(site)?"":" · directory only"),String(site.id))));picker.value=String(selectedSite??"");}
+  draw();syncSitePicker();
   refresh3d();
  }catch(e){notify(e.message||"Sites & Zones could not load. Check your connection and refresh.","error");}})();
 }
