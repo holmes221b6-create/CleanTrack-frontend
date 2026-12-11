@@ -176,6 +176,19 @@ const css=`
 .msz-management-content .msz-metrics-row{margin:8px 0}
 @media(max-width:900px){.msz-command-head{align-items:flex-start;flex-direction:column}.msz-command-actions{justify-content:flex-start}.msz3d-panel{grid-template-columns:1fr}.msz3d-stage,.msz3d-stage canvas{height:360px;min-height:360px}.msz-command-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.msz-command-head h1{font-size:24px}.msz3d-hero{padding:9px}.msz3d-hero-head{align-items:flex-start;flex-direction:column}.msz3d-panel{padding:6px}.msz3d-stage,.msz3d-stage canvas{height:300px;min-height:300px}.msz-command-stat{padding:9px}.msz-command-stat strong{font-size:18px}}
+/* Modal palette: violet-only, no legacy blue/cyan surfaces */
+.msz-modal-body{color:#f1eaff!important;background:radial-gradient(ellipse at 50% 0%,rgba(122,66,190,.3),transparent 52%),linear-gradient(180deg,#1d1230 0%,#100d20 54%,#090b18 100%)!important}
+.msz-modal-body .msz-site-command,.msz-modal-body .msz-site-plan,.msz-modal-body .msz-zone-block,.msz-modal-body .msz-zone-row,.msz-modal-body .msz-card,.msz-modal-body .msz-panel,.msz-modal-body .msz-stat,.msz-modal-body .msz-metric,.msz-modal-body .msz-section,.msz-modal-body .msz-empty,.msz-modal-body .msz-loading{background-color:#21152f!important;background-image:linear-gradient(145deg,rgba(104,56,145,.36),rgba(24,17,42,.96))!important;border-color:rgba(177,126,229,.5)!important;color:#f0e7ff!important;box-shadow:inset 0 0 24px rgba(141,78,197,.12),0 8px 24px rgba(0,0,0,.22)}
+.msz-modal-body .msz-btn,.msz-modal-body button{border-color:rgba(183,139,235,.52)!important;background:linear-gradient(135deg,#39224f,#21152f)!important;color:#f2eaff!important}
+.msz-modal-body .msz-btn:hover,.msz-modal-body button:hover{border-color:#d3adff!important;background:linear-gradient(135deg,#603786,#38214f)!important;box-shadow:0 0 18px rgba(164,102,222,.28)}
+.msz-modal-body .msz-primary{background:linear-gradient(135deg,#a36ae8,#6938a9)!important;border-color:#d2adff!important;color:#fff!important}
+.msz-modal-body input,.msz-modal-body select,.msz-modal-body textarea{background:#191225!important;border-color:rgba(174,127,225,.56)!important;color:#f4edff!important}
+.msz-modal-body input::placeholder,.msz-modal-body textarea::placeholder{color:#a995bf!important}
+.msz-modal-body .msz-table,.msz-modal-body table{background:#120e20!important;border-color:rgba(174,127,225,.34)!important;color:#f0eaff!important}
+.msz-modal-body .msz-table th,.msz-modal-body table th{background:linear-gradient(90deg,#553071,#302044)!important;color:#eadcff!important;border-color:rgba(174,127,225,.4)!important}
+.msz-modal-body .msz-table td,.msz-modal-body table td{background:rgba(35,24,51,.78)!important;color:#eee6fa!important;border-color:rgba(174,127,225,.25)!important}
+.msz-modal-body .msz-status,.msz-modal-body .msz-chip,.msz-modal-body .msz-badge{background:rgba(110,64,147,.24)!important;border-color:rgba(188,145,232,.55)!important;color:#e8d5ff!important}
+.msz-modal-body [style*="#0c"],.msz-modal-body [style*="#07"],.msz-modal-body [style*="#08"],.msz-modal-body [style*="#1b"],.msz-modal-body [style*="#17"],.msz-modal-body [style*="#2b"],.msz-modal-body [style*="cyan"],.msz-modal-body [style*="teal"]{background-color:#21152f!important;border-color:rgba(177,126,229,.5)!important;color:#f0e7ff!important}
 
 
 `;
