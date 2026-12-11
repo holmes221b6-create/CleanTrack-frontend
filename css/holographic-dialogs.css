@@ -86,3 +86,38 @@ body .msz-site-picker-menu .msz-site-option:hover,body .msz-site-picker-menu .ms
 body .msz-site-picker-menu .msz-site-option-meta{color:#c1addd!important}
 @keyframes mnHoloPickerPulse{0%,100%{opacity:.58;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.55)}}
 @media(prefers-reduced-motion:reduce){body .msz-site-picker-menu:after{animation:none}}
+
+
+/* Explicit app-specific click-open windows discovered in the role/page modules. */
+body :is(.ct-op-queue-modal-panel,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-team-summary-dialog,.ct-op-form-modal-dialog,
+ [class*="ct-team-"][class*="dialog"],[class*="ct-team-"][class*="modal"],
+ .ct-staff-dialog,.ct-staff-stats-dialog,.ct-home-directory-dialog,.ct-ann-dialog,.ct-audit-modal,
+ .paa-ranking-dialog,.sr-panel-dialog,.sr-incident-dialog,.sr-handover-dialog,.ct-rq-dialog,
+ .mw-activity-dialog,.mw-scheduled-dialog,.mw-scheduled-create-dialog,.mp-own-profile-dialog){
+ color:var(--mn-holo-text)!important;background:radial-gradient(ellipse at 50% 0%,rgba(112,61,165,.28),transparent 55%),linear-gradient(145deg,#241638,#130e23 60%,#0c0b19)!important;
+ border:1px solid var(--mn-holo-border)!important;box-shadow:0 0 0 1px rgba(134,83,192,.22),0 0 25px var(--mn-holo-glow),0 24px 75px rgba(0,0,0,.58)!important;
+}
+body :is(.ct-op-queue-modal,.ct-op-maintenance-modal,.ct-op-stats-modal,.ct-op-team-summary-modal,.ct-op-form-modal,
+ [class*="ct-team-"][class*="overlay"],.ct-staff-stats-overlay,.ct-audit-modal-backdrop,
+ .paa-ranking-overlay,.paa-history-overlay,.paa-goals-overlay,.paa-improvement-overlay,.sr-panel-overlay,
+ .sr-incident-overlay,.sr-handover-overlay,.ct-rq-overlay,.mw-summary-overlay,.mw-activity-overlay,
+ .mw-scheduled-overlay,.mw-scheduled-create-overlay,.mp-own-profile-overlay){
+ background:radial-gradient(ellipse at 50% 45%,rgba(103,55,154,.24),transparent 58%),rgba(4,3,12,.82)!important;
+ backdrop-filter:blur(10px) saturate(1.14)!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal,
+ .ct-op-queue-modal-panel,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-team-summary-dialog,.ct-op-form-modal-dialog,
+ [class*="ct-team-"][class*="dialog"],[class*="ct-team-"][class*="modal"],.ct-staff-dialog,.ct-staff-stats-dialog,.ct-home-directory-dialog,.ct-ann-dialog,.ct-audit-modal,
+ .paa-ranking-dialog,.sr-panel-dialog,.sr-incident-dialog,.sr-handover-dialog,.ct-rq-dialog,.mw-activity-dialog,.mw-scheduled-dialog,.mw-scheduled-create-dialog,.mp-own-profile-dialog) header button:last-child{
+ display:inline-grid;place-items:center;min-width:32px;min-height:32px;padding:0 8px!important;
+ color:#f0ddff!important;background:linear-gradient(145deg,#38234f,#21152f)!important;
+ border:1px solid rgba(194,151,245,.68)!important;border-radius:5px!important;
+ box-shadow:0 0 12px rgba(164,100,229,.22),inset 0 0 10px rgba(177,124,235,.08)!important;
+ text-shadow:0 0 10px rgba(199,155,255,.35)!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal,
+ .ct-op-queue-modal-panel,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-team-summary-dialog,.ct-op-form-modal-dialog,
+ [class*="ct-team-"][class*="dialog"],[class*="ct-team-"][class*="modal"],.ct-staff-dialog,.ct-staff-stats-dialog,.ct-home-directory-dialog,.ct-ann-dialog,.ct-audit-modal,
+ .paa-ranking-dialog,.sr-panel-dialog,.sr-incident-dialog,.sr-handover-dialog,.ct-rq-dialog,.mw-activity-dialog,.mw-scheduled-dialog,.mw-scheduled-create-dialog,.mp-own-profile-dialog) header button:last-child:hover{
+ color:#fff!important;background:linear-gradient(145deg,#69418d,#3c2457)!important;border-color:#e0c2ff!important;box-shadow:0 0 19px rgba(177,105,246,.48)!important;
+}
