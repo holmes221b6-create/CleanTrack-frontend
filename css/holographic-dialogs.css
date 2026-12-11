@@ -146,15 +146,17 @@ body .ct-page-guide-overlay{
  backdrop-filter:none!important;
  isolation:isolate;overflow:hidden;
 }
-body .ct-page-guide-overlay:before,
-body .ct-page-guide-overlay:after{
- content:"";position:fixed;top:12vh;bottom:12vh;width:3px;z-index:0;pointer-events:none;
+/* The twin energy rails belong to the guide window itself, not the viewport. */
+body .ct-page-guide-overlay .ct-page-guide:before,
+body .ct-page-guide-overlay .ct-page-guide:after{
+ content:"";position:absolute;top:14%;bottom:14%;width:2px;z-index:3;pointer-events:none;
+ border:0!important;border-radius:3px;transform:none!important;
  background:linear-gradient(180deg,transparent 0%,#8d43d5 18%,#e5c8ff 50%,#8d43d5 82%,transparent 100%);
- box-shadow:0 0 10px rgba(169,91,255,.9),0 0 25px rgba(145,66,225,.58);
+ box-shadow:0 0 9px rgba(169,91,255,.9),0 0 20px rgba(145,66,225,.58);
  opacity:.72;animation:mnGuideRail 3.2s ease-in-out infinite;
 }
-body .ct-page-guide-overlay:before{left:18px}
-body .ct-page-guide-overlay:after{right:18px;animation-delay:-1.6s}
+body .ct-page-guide-overlay .ct-page-guide:before{left:8px;right:auto;top:14%;bottom:14%;width:2px;height:auto;background:linear-gradient(180deg,transparent 0%,#8d43d5 18%,#e5c8ff 50%,#8d43d5 82%,transparent 100%)!important}
+body .ct-page-guide-overlay .ct-page-guide:after{right:8px;left:auto;top:14%;bottom:14%;width:2px;height:auto;animation-delay:-1.6s}
 body .ct-page-guide-overlay .ct-page-guide{
  position:relative;z-index:1;isolation:isolate;
  color:#f3eaff!important;
@@ -187,9 +189,9 @@ body .ct-page-guide-overlay .ct-page-guide-footer button:hover{
  50%{opacity:1;transform:scaleY(1)}
 }
 @media(max-width:760px){
- body .ct-page-guide-overlay:before{left:5px}
- body .ct-page-guide-overlay:after{right:5px}
+ body .ct-page-guide-overlay .ct-page-guide:before{left:5px}
+ body .ct-page-guide-overlay .ct-page-guide:after{right:5px}
 }
 @media(prefers-reduced-motion:reduce){
- body .ct-page-guide-overlay:before,body .ct-page-guide-overlay:after{animation:none;opacity:.8}
+ body .ct-page-guide-overlay .ct-page-guide:before,body .ct-page-guide-overlay .ct-page-guide:after{animation:none;opacity:.8}
 }
