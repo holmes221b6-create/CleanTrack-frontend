@@ -11,7 +11,7 @@
  --mn-holo-accent:#a96aff;
  --mn-holo-glow:rgba(160,91,235,.32);
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal){
  color:var(--mn-holo-text)!important;
  background-color:var(--mn-holo-bg)!important;
  background-image:radial-gradient(ellipse at 50% 0%,rgba(112,61,165,.25),transparent 54%),linear-gradient(145deg,#211431 0%,#130e22 58%,#0c0b19 100%)!important;
@@ -19,52 +19,52 @@ body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overl
  box-shadow:0 0 0 1px rgba(134,83,192,.2),0 0 25px var(--mn-holo-glow),0 24px 75px rgba(0,0,0,.58)!important;
  color-scheme:dark;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(header,.modal-header,.dialog-header,.panel-header,.drawer-header,.modal-titlebar){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(header,.modal-header,.dialog-header,.panel-header,.drawer-header,.modal-titlebar){
  background:linear-gradient(90deg,rgba(86,49,121,.5),rgba(31,20,48,.78) 48%,rgba(77,44,111,.42))!important;
  color:var(--mn-holo-text)!important;
  border-color:var(--mn-holo-border-soft)!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(h1,h2,h3,h4,h5,h6,strong,legend){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(h1,h2,h3,h4,h5,h6,strong,legend){
  color:#f4eaff!important;text-shadow:0 0 13px rgba(190,145,255,.16)!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(p,label,small,.muted,.description,.subtitle,.helper-text){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(p,label,small,.muted,.description,.subtitle,.helper-text){
  color:var(--mn-holo-muted)!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(section,article,.section,.panel-section,.detail-section,.info-card,.stat-card,.metric-card,.table-wrap,.table-container){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(section,article,.section,.panel-section,.detail-section,.info-card,.stat-card,.metric-card,.table-wrap,.table-container){
  background-color:rgba(38,24,55,.82)!important;
  background-image:linear-gradient(145deg,rgba(76,45,105,.28),rgba(22,16,36,.78))!important;
  border-color:var(--mn-holo-border-soft)!important;
  color:var(--mn-holo-text)!important;
  box-shadow:inset 0 0 22px rgba(151,91,211,.07)!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(table,thead,tbody,tr,th,td){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(table,thead,tbody,tr,th,td){
  border-color:var(--mn-holo-border-soft)!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(th,.table thead th,thead th){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(th,.table thead th,thead th){
  background:linear-gradient(90deg,#513067,#342044)!important;color:#f0e3ff!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(td,.table tbody td){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(td,.table tbody td){
  background:rgba(35,23,49,.88)!important;color:#eee5fa!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
  color:#f3eaff!important;background:#171022!important;border:1px solid rgba(179,133,229,.55)!important;box-shadow:inset 0 0 14px rgba(132,77,188,.09)!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) select option{background:#21142f!important;color:#f3eaff!important}
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(button,.btn,.button){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) select option{background:#21142f!important;color:#f3eaff!important}
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(button,.btn,.button){
  color:#f1e7ff!important;border-color:rgba(186,143,237,.58)!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(.btn-primary,.button-primary,.primary,.msz-primary){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(.btn-primary,.button-primary,.primary,.msz-primary){
  color:#fff!important;background:linear-gradient(135deg,#9b61df,#63369b)!important;border-color:#d0a8ff!important;box-shadow:0 0 17px rgba(155,91,224,.24)!important;
 }
 /* Close controls: explicitly neutralise old blue button fills and glyph colours. */
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(.close,.close-btn,.close-button,.modal-close,.dialog-close,.panel-close,.drawer-close,.ct-page-guide-close,.ct-op-close,.ct-team-close,.msz-close,[data-close],[aria-label*="close" i],[title*="close" i]){
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(.close,.close-btn,.close-button,.modal-close,.dialog-close,.panel-close,.drawer-close,.ct-page-guide-close,.ct-op-close,.ct-team-close,.msz-close,[data-close],[aria-label*="close" i],[title*="close" i]){
  display:inline-grid;place-items:center;min-width:32px;min-height:32px;padding:0 8px!important;
  color:#f0ddff!important;background:linear-gradient(145deg,#38234f,#21152f)!important;
  border:1px solid rgba(194,151,245,.68)!important;border-radius:5px!important;
  box-shadow:0 0 12px rgba(164,100,229,.22),inset 0 0 10px rgba(177,124,235,.08)!important;
  text-shadow:0 0 10px rgba(199,155,255,.35)!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(.close,.close-btn,.close-button,.modal-close,.dialog-close,.panel-close,.drawer-close,.ct-page-guide-close,.ct-op-close,.ct-team-close,.msz-close,[data-close],[aria-label*="close" i],[title*="close" i]):hover{
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(.close,.close-btn,.close-button,.modal-close,.dialog-close,.panel-close,.drawer-close,.ct-page-guide-close,.ct-op-close,.ct-team-close,.msz-close,[data-close],[aria-label*="close" i],[title*="close" i]):hover{
  color:#fff!important;background:linear-gradient(145deg,#69418d,#3c2457)!important;border-color:#e0c2ff!important;box-shadow:0 0 19px rgba(177,105,246,.48)!important;
 }
 /* Holographic Select Site pop-up — this is a page popover, not a native select. */
@@ -105,7 +105,7 @@ body :is(.ct-op-queue-modal,.ct-op-maintenance-modal,.ct-op-stats-modal,.ct-op-t
  background:radial-gradient(ellipse at 50% 45%,rgba(103,55,154,.24),transparent 58%),rgba(4,3,12,.82)!important;
  backdrop-filter:blur(10px) saturate(1.14)!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal,
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal,
  .ct-op-queue-modal-panel,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-team-summary-dialog,.ct-op-form-modal-dialog,
  [class*="ct-team-"][class*="dialog"],[class*="ct-team-"][class*="modal"],.ct-staff-dialog,.ct-staff-stats-dialog,.ct-home-directory-dialog,.ct-ann-dialog,.ct-audit-modal,
  .paa-ranking-dialog,.sr-panel-dialog,.sr-incident-dialog,.sr-handover-dialog,.ct-rq-dialog,.mw-activity-dialog,.mw-scheduled-dialog,.mw-scheduled-create-dialog,.mp-own-profile-dialog) header button:last-child{
@@ -115,7 +115,7 @@ body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overl
  box-shadow:0 0 12px rgba(164,100,229,.22),inset 0 0 10px rgba(177,124,235,.08)!important;
  text-shadow:0 0 10px rgba(199,155,255,.35)!important;
 }
-body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal,
+body :is([role="dialog"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal,
  .ct-op-queue-modal-panel,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-team-summary-dialog,.ct-op-form-modal-dialog,
  [class*="ct-team-"][class*="dialog"],[class*="ct-team-"][class*="modal"],.ct-staff-dialog,.ct-staff-stats-dialog,.ct-home-directory-dialog,.ct-ann-dialog,.ct-audit-modal,
  .paa-ranking-dialog,.sr-panel-dialog,.sr-incident-dialog,.sr-handover-dialog,.ct-rq-dialog,.mw-activity-dialog,.mw-scheduled-dialog,.mw-scheduled-create-dialog,.mp-own-profile-dialog) header button:last-child:hover{
@@ -202,7 +202,7 @@ body .ct-page-guide-overlay .ct-page-guide-footer button:hover{
    used by every role and page. This is intentionally scoped to window shells,
    not ordinary page cards or inline content panels. */
 body :is(
- [role="dialog"],[aria-modal="true"],dialog[open],
+ [role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],
  .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
  .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
  .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
@@ -235,7 +235,7 @@ body :is(
  50%{background-position:left 9px top 30%,right 9px top -30%,center,center}
 }
 body :is(
- [role="dialog"],[aria-modal="true"],dialog[open],
+ [role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],
  .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
  .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
  .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
@@ -250,7 +250,7 @@ body :is(
  border-color:rgba(181,132,235,.34)!important;
 }
 body :is(
- [role="dialog"],[aria-modal="true"],dialog[open],
+ [role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],
  .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
  .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
  .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
@@ -265,7 +265,7 @@ body :is(
  border-color:rgba(181,132,235,.3)!important;
 }
 body :is(
- [role="dialog"],[aria-modal="true"],dialog[open],
+ [role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],
  .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
  .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
  .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
@@ -276,7 +276,7 @@ body :is(
  [class*="drawer"]:not([class*="backdrop"]),[class*="Drawer"]
 ) :is(h1,h2,h3,h4,h5,h6,strong,legend){color:#f6edff!important}
 body :is(
- [role="dialog"],[aria-modal="true"],dialog[open],
+ [role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],
  .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
  .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
  .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
@@ -287,7 +287,7 @@ body :is(
  [class*="drawer"]:not([class*="backdrop"]),[class*="Drawer"]
 ) :is(p,label,small,.muted,.description,.subtitle,.helper-text){color:#cbb9df!important}
 body :is(
- [role="dialog"],[aria-modal="true"],dialog[open],
+ [role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],
  .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
  .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
  .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
@@ -300,7 +300,7 @@ body :is(
  color:#f3eaff!important;background:#171022!important;border:1px solid rgba(179,133,229,.58)!important;
 }
 body :is(
- [role="dialog"],[aria-modal="true"],dialog[open],
+ [role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],
  .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
  .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
  .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
@@ -313,7 +313,7 @@ body :is(
  color:#f2e8ff!important;border-color:rgba(186,143,237,.62)!important;
 }
 body :is(
- [role="dialog"],[aria-modal="true"],dialog[open],
+ [role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],
  .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
  .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
  .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
@@ -327,7 +327,7 @@ body :is(
  border:1px solid rgba(194,151,245,.72)!important;box-shadow:0 0 12px rgba(164,100,229,.24)!important;
 }
 @media(prefers-reduced-motion:reduce){
- body :is([role="dialog"],[aria-modal="true"],dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,[class*="modal-"],[class*="dialog"],[class*="Dialog"],[class*="popup"],[class*="Popup"],[class*="popover"],[class*="Popover"],[class*="drawer"],[class*="Drawer"]){animation:none!important}
+ body :is([role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,[class*="modal-"],[class*="dialog"],[class*="Dialog"],[class*="popup"],[class*="Popup"],[class*="popover"],[class*="Popover"],[class*="drawer"],[class*="Drawer"]){animation:none!important}
 }
 
 
@@ -346,7 +346,7 @@ body :is(
  --mn-holo-muted:#c2b4df;
 }
 body :is(
- [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ [role="dialog"]:not(#cleantrack-launch-splash):not(.msz-modal),[aria-modal="true"]:not(#cleantrack-launch-splash):not(.msz-modal),
  dialog[open]:not(.msz-modal),
  .modal:not(.msz-modal):not(.modal-backdrop),
  .modal-content:not(.msz-modal),.modal-dialog,
@@ -368,7 +368,7 @@ body :is(
  animation:mnExactHoloPanel .48s cubic-bezier(.16,.82,.2,1) both;
 }
 body :is(
- [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ [role="dialog"]:not(#cleantrack-launch-splash):not(.msz-modal),[aria-modal="true"]:not(#cleantrack-launch-splash):not(.msz-modal),
  dialog[open]:not(.msz-modal),
  .modal:not(.msz-modal):not(.modal-backdrop),
  .modal-content:not(.msz-modal),.modal-dialog,
@@ -386,7 +386,7 @@ body :is(
  box-shadow:inset 0 0 26px rgba(140,77,255,.08);
 }
 body :is(
- [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ [role="dialog"]:not(#cleantrack-launch-splash):not(.msz-modal),[aria-modal="true"]:not(#cleantrack-launch-splash):not(.msz-modal),
  dialog[open]:not(.msz-modal),
  .modal:not(.msz-modal):not(.modal-backdrop),
  .modal-content:not(.msz-modal),.modal-dialog,
@@ -403,7 +403,7 @@ body :is(
  animation:mnExactHoloScan 7s linear infinite;
 }
 body :is(
- [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ [role="dialog"]:not(#cleantrack-launch-splash):not(.msz-modal),[aria-modal="true"]:not(#cleantrack-launch-splash):not(.msz-modal),
  dialog[open]:not(.msz-modal),
  .modal:not(.msz-modal):not(.modal-backdrop),
  .modal-content:not(.msz-modal),.modal-dialog,
@@ -436,7 +436,7 @@ body :is(
 }
 @keyframes mnExactHoloScan{to{transform:translateY(620%)}}
 body :is(
- [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ [role="dialog"]:not(#cleantrack-launch-splash):not(.msz-modal),[aria-modal="true"]:not(#cleantrack-launch-splash):not(.msz-modal),
  dialog[open]:not(.msz-modal),.modal:not(.msz-modal),.modal-content,.modal-dialog,
  .popup:not(.msz-modal),.popover,.drawer:not(.msz-modal),.drawer-panel,
  .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),.side-panel:not(.msz-modal),.panel-dialog,
@@ -447,7 +447,7 @@ body :is(
  border-bottom:1px solid rgba(171,132,239,.3)!important;
 }
 body :is(
- [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ [role="dialog"]:not(#cleantrack-launch-splash):not(.msz-modal),[aria-modal="true"]:not(#cleantrack-launch-splash):not(.msz-modal),
  dialog[open]:not(.msz-modal),.modal:not(.msz-modal),.modal-content,.modal-dialog,
  .popup:not(.msz-modal),.popover,.drawer:not(.msz-modal),.drawer-panel,
  .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),.side-panel:not(.msz-modal),.panel-dialog,
@@ -458,7 +458,7 @@ body :is(
  border-color:rgba(173,132,239,.3)!important;
 }
 body :is(
- [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ [role="dialog"]:not(#cleantrack-launch-splash):not(.msz-modal),[aria-modal="true"]:not(#cleantrack-launch-splash):not(.msz-modal),
  dialog[open]:not(.msz-modal),.modal:not(.msz-modal),.modal-content,.modal-dialog,
  .popup:not(.msz-modal),.popover,.drawer:not(.msz-modal),.drawer-panel,
  .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),.side-panel:not(.msz-modal),.panel-dialog,
@@ -468,7 +468,7 @@ body :is(
  border:1px solid rgba(165,126,231,.58)!important;
 }
 body :is(
- [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ [role="dialog"]:not(#cleantrack-launch-splash):not(.msz-modal),[aria-modal="true"]:not(#cleantrack-launch-splash):not(.msz-modal),
  dialog[open]:not(.msz-modal),.modal:not(.msz-modal),.modal-content,.modal-dialog,
  .popup:not(.msz-modal),.popover,.drawer:not(.msz-modal),.drawer-panel,
  .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),.side-panel:not(.msz-modal),.panel-dialog,
@@ -478,7 +478,7 @@ body :is(
  border:1px solid rgba(185,147,242,.68)!important;box-shadow:0 0 12px rgba(188,145,255,.18)!important;
 }
 @media(prefers-reduced-motion:reduce){
- body :is([role="dialog"],[aria-modal="true"],dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,.panel-dialog,.ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay):not(.msz-modal),
- body :is([role="dialog"],[aria-modal="true"],dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,.panel-dialog,.ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay):not(.msz-modal)::before,
- body :is([role="dialog"],[aria-modal="true"],dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,.panel-dialog,.ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay):not(.msz-modal)::after{animation:none!important}
+ body :is([role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,.panel-dialog,.ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay):not(.msz-modal),
+ body :is([role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,.panel-dialog,.ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay):not(.msz-modal)::before,
+ body :is([role="dialog"]:not(#cleantrack-launch-splash),[aria-modal="true"]:not(#cleantrack-launch-splash),dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,.panel-dialog,.ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay):not(.msz-modal)::after{animation:none!important}
 }
