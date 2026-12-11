@@ -215,7 +215,7 @@
         '</nav>'+
       '</div>';
     root.querySelectorAll("[data-mw-footer-action]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const action=link.dataset.mwFooterAction;const original=document.querySelector('#app-footer [data-help-action="'+action+'"]');if(original)original.click();}));
-    root.querySelectorAll("[data-mw-page]").forEach(btn=>btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const target=btn.dataset.mwPage;const navigation=window.CleanTrackNavigation||nav;if(!target||!navigation||typeof navigation.setActivePage!=="function")return;navigation.setActivePage(target,{origin:"workspace"});}));
+    root.querySelectorAll("[data-mw-page]").forEach(btn=>btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const target=btn.dataset.mwPage;if(!target)return;if(target==="personnel"){window.dispatchEvent(new CustomEvent("mechnar:open-personnel-from-workspace"));return;}const navigation=window.CleanTrackNavigation||nav;if(navigation&&typeof navigation.setActivePage==="function")navigation.setActivePage(target,{origin:"workspace"});}));
     setupOperationsSummary(root, metrics);
     setupScheduledOperations(root, operations);
     setupActivityHistory(root, activity);
