@@ -599,6 +599,37 @@ function render(container){
 .msz3d-footnote{margin:10px 2px 0;font-size:9px;color:#7895b3}
 @media(max-width:900px){.msz-site-command-top{align-items:flex-start}.msz-blueprint-layout{grid-template-columns:1fr}.msz-territory-left{display:grid;grid-template-columns:1fr 1fr;align-items:center}.msz-territory-right{grid-column:1;grid-template-columns:repeat(4,minmax(0,1fr));display:grid;border:0;border-top:1px solid rgba(103,135,187,.2)}.msz-operations-rail{grid-column:1}.msz-plan-center{grid-row:auto}}
 @media(max-width:600px){.msz-site-command{padding:12px}.msz-site-command-top{gap:10px}.msz3d-site-select{width:100%;align-items:flex-start;flex-direction:column}.msz-site-picker-wrap{width:100%}.msz-territory-left{display:flex}.msz-territory-right{grid-template-columns:repeat(2,minmax(0,1fr))}.msz-zone-grid{grid-template-columns:1fr}.msz-zone-block,.msz-zone-add{min-height:128px}}
+
+/* FINAL MODAL PALETTE AUDIT — every nested content section stays in the violet holographic theme */
+.msz-modal-bg .msz-modal{background:linear-gradient(145deg,#24143a 0%,#17102b 48%,#0c0b1d 100%)!important}
+.msz-modal-bg .msz-modal-head{background:linear-gradient(90deg,#38204f,#211633 48%,#302047)!important;border-color:rgba(190,145,245,.34)!important}
+.msz-modal-bg .msz-modal-body{background:radial-gradient(ellipse at 50% 0%,rgba(123,68,184,.32),transparent 54%),linear-gradient(180deg,#211533 0%,#171027 55%,#0e0c1e 100%)!important;color:#f0e8ff!important}
+.msz-modal-bg .msz-modal-body section,
+.msz-modal-bg .msz-modal-body section:not(.msz-table-wrap){background:linear-gradient(145deg,rgba(54,32,77,.88),rgba(25,17,43,.96))!important;background-color:#21152f!important;border-color:rgba(178,133,226,.38)!important;color:#f0e8ff!important;box-shadow:inset 0 0 28px rgba(147,86,201,.09)!important}
+.msz-modal-bg .msz-modal-body section h3,
+.msz-modal-bg .msz-modal-body h3,
+.msz-modal-bg .msz-modal-body h4{background:transparent!important;background-color:transparent!important;background-image:none!important;color:#f0e5ff!important;text-shadow:0 0 12px rgba(190,143,245,.2)!important}
+.msz-modal-bg .msz-modal-body section p,
+.msz-modal-bg .msz-modal-body p,
+.msz-modal-bg .msz-modal-body label,
+.msz-modal-bg .msz-modal-body span{color:#d8c9ed}
+.msz-modal-bg .msz-modal-body .msz-muted,
+.msz-modal-bg .msz-modal-body .msz-intro{color:#c4b1dc!important}
+.msz-modal-bg .msz-modal-body .msz-kv{background:linear-gradient(110deg,rgba(79,48,111,.55),rgba(28,20,47,.94))!important;border-color:rgba(182,139,231,.42)!important}
+.msz-modal-bg .msz-modal-body .msz-table-wrap{background:transparent!important;background-image:none!important;border-color:rgba(177,132,224,.34)!important}
+.msz-modal-bg .msz-modal-body table,
+.msz-modal-bg .msz-modal-body .msz-table{background:#171027!important;background-color:#171027!important;color:#f0e8ff!important;border-color:rgba(177,132,224,.4)!important}
+.msz-modal-bg .msz-modal-body table th,
+.msz-modal-bg .msz-modal-body .msz-table th{background:linear-gradient(90deg,#57356f,#39244f)!important;background-color:#49305f!important;color:#f0e3ff!important;border-color:rgba(188,145,237,.4)!important}
+.msz-modal-bg .msz-modal-body table td,
+.msz-modal-bg .msz-modal-body .msz-table td{background:rgba(42,29,59,.92)!important;background-color:#2a1d3b!important;color:#eee5fa!important;border-color:rgba(177,132,224,.28)!important}
+.msz-modal-bg .msz-modal-body button,
+.msz-modal-bg .msz-modal-body .msz-btn{background:linear-gradient(135deg,#49305f,#281b3d)!important;background-color:#352249!important;border-color:rgba(190,148,239,.58)!important;color:#f2eaff!important}
+.msz-modal-bg .msz-modal-body input,
+.msz-modal-bg .msz-modal-body select,
+.msz-modal-bg .msz-modal-body textarea{background:#1c1429!important;background-color:#1c1429!important;border-color:rgba(177,132,224,.52)!important;color:#f2eaff!important}
+.msz-modal-bg .msz-modal-body [style*="background"],
+.msz-modal-bg .msz-modal-body [style*="background-color"]{background-color:#241735!important;color:#f0e8ff!important}
 `;
   page.append(style);
  const header=$("header","msz-head msz-command-head"),intro=$("div");
