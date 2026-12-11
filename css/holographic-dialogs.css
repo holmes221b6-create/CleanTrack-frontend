@@ -121,3 +121,75 @@ body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overl
  .paa-ranking-dialog,.sr-panel-dialog,.sr-incident-dialog,.sr-handover-dialog,.ct-rq-dialog,.mw-activity-dialog,.mw-scheduled-dialog,.mw-scheduled-create-dialog,.mp-own-profile-dialog) header button:last-child:hover{
  color:#fff!important;background:linear-gradient(145deg,#69418d,#3c2457)!important;border-color:#e0c2ff!important;box-shadow:0 0 19px rgba(177,105,246,.48)!important;
 }
+
+
+/* Interaction-performance pass: keep the holographic look while avoiding
+   repeated large blur/shadow repaints on full-screen and Teams overlays. */
+html.ct-team-workspace-open,
+html.ct-team-workspace-open body{scroll-behavior:auto!important;overscroll-behavior:none}
+.ct-team-fullscreen-shell,.ct-team-fullscreen-main,.ct-team-fullscreen-pagebody,
+.ct-team-history-panel,.ct-team-supervisor-drawer{overscroll-behavior:contain}
+.ct-team-fullscreen-shell{will-change:auto;transform:translateZ(0)}
+.ct-team-history-overlay{backdrop-filter:none!important;background:rgba(3,4,12,.82)!important}
+.ct-team-supervisor-drawer::backdrop{backdrop-filter:none!important}
+.ct-team-history-panel,.ct-team-supervisor-drawer{box-shadow:0 18px 48px rgba(0,0,0,.48)!important}
+.ct-team-fullscreen-shell :is(button,a){-webkit-tap-highlight-color:transparent}
+.ct-team-fullscreen-shell :is(button,a):focus-visible{outline:2px solid #bd91f4;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+ .ct-team-fullscreen-shell *,.ct-team-history-overlay *,.ct-team-supervisor-drawer *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+
+/* Shadow guide: same holographic dialog language, with animated twin side rails. */
+body .ct-page-guide-overlay{
+ background:radial-gradient(ellipse at 50% 48%,rgba(105,53,151,.17),transparent 58%),rgba(3,2,10,.91)!important;
+ backdrop-filter:none!important;
+ isolation:isolate;overflow:hidden;
+}
+body .ct-page-guide-overlay:before,
+body .ct-page-guide-overlay:after{
+ content:"";position:fixed;top:12vh;bottom:12vh;width:3px;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent 0%,#8d43d5 18%,#e5c8ff 50%,#8d43d5 82%,transparent 100%);
+ box-shadow:0 0 10px rgba(169,91,255,.9),0 0 25px rgba(145,66,225,.58);
+ opacity:.72;animation:mnGuideRail 3.2s ease-in-out infinite;
+}
+body .ct-page-guide-overlay:before{left:18px}
+body .ct-page-guide-overlay:after{right:18px;animation-delay:-1.6s}
+body .ct-page-guide-overlay .ct-page-guide{
+ position:relative;z-index:1;isolation:isolate;
+ color:#f3eaff!important;
+ background:radial-gradient(ellipse at 50% 0%,rgba(112,61,165,.28),transparent 55%),linear-gradient(145deg,#241638,#130e23 60%,#0c0b19)!important;
+ border:1px solid rgba(181,132,235,.62)!important;border-top:2px solid #c69aff!important;
+ box-shadow:0 0 0 1px rgba(134,83,192,.2),0 0 22px rgba(160,91,235,.28),0 18px 52px rgba(0,0,0,.56)!important;
+}
+body .ct-page-guide-overlay .ct-page-guide-section{
+ background:linear-gradient(145deg,rgba(76,45,105,.25),rgba(22,16,36,.76))!important;
+ border-color:rgba(181,132,235,.28)!important;
+}
+body .ct-page-guide-overlay .ct-page-guide-section h3,
+body .ct-page-guide-overlay .ct-page-guide-kicker{color:#d9b8ff!important}
+body .ct-page-guide-overlay .ct-page-guide-section p,
+body .ct-page-guide-overlay .ct-page-guide-description{color:#e8def4!important}
+body .ct-page-guide-overlay .ct-page-guide-close,
+body .ct-page-guide-overlay .ct-page-guide-footer button{
+ color:#f0ddff!important;background:linear-gradient(145deg,#38234f,#21152f)!important;
+ border:1px solid rgba(194,151,245,.68)!important;box-shadow:0 0 10px rgba(164,100,229,.18)!important;
+}
+body .ct-page-guide-overlay .ct-page-guide-footer .ct-page-guide-next{
+ background:linear-gradient(145deg,#7543a1,#45265f)!important;color:#fff!important;border-color:#d0a8ff!important;
+}
+body .ct-page-guide-overlay .ct-page-guide-close:hover,
+body .ct-page-guide-overlay .ct-page-guide-footer button:hover{
+ background:linear-gradient(145deg,#69418d,#3c2457)!important;border-color:#e0c2ff!important;
+}
+@keyframes mnGuideRail{
+ 0%,100%{opacity:.42;transform:scaleY(.86)}
+ 50%{opacity:1;transform:scaleY(1)}
+}
+@media(max-width:760px){
+ body .ct-page-guide-overlay:before{left:5px}
+ body .ct-page-guide-overlay:after{right:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ body .ct-page-guide-overlay:before,body .ct-page-guide-overlay:after{animation:none;opacity:.8}
+}
