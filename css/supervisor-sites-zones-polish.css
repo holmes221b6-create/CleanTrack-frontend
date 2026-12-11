@@ -1,0 +1,32 @@
+/* Supervisor Sites & Zones — restrained visual polish */
+.msz{--msz-line:rgba(145,157,190,.18);--msz-violet:#a99ad4;--msz-cyan:#72c9d4}
+.msz-command-head{padding-bottom:12px;margin-bottom:14px;border-color:var(--msz-line)}
+.msz-command-head h1{letter-spacing:-.045em}
+.msz-command-head .msz-kicker{color:var(--msz-violet)}
+.msz-command-actions .msz-btn,.msz .msz-btn{transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.msz .msz-btn:hover{transform:translateY(-1px);box-shadow:0 7px 20px rgba(0,0,0,.16)}
+.msz .msz-primary{background:linear-gradient(135deg,#7868aa,#62538f);border-color:#8979bb}
+.msz3d-hero{border-color:rgba(143,130,183,.25);background:radial-gradient(ellipse at 50% 0%,rgba(127,111,174,.14),transparent 52%),linear-gradient(145deg,#121b2b,#0b111d 72%);box-shadow:0 18px 48px rgba(0,0,0,.2)}
+.msz3d-stage{border-color:rgba(119,159,181,.24);background:radial-gradient(ellipse at 50% 45%,#1c2b3c 0%,#0d1724 58%,#080e17 100%)}
+.msz3d-mode{border-color:rgba(150,164,190,.25);backdrop-filter:blur(12px)}
+.msz3d-mode button{transition:background .18s,color .18s}
+.msz3d-mode button.is-active{background:rgba(131,116,177,.34);color:#f5f1ff}
+.msz3d-side-head span{color:#b4a6d8}
+.msz3d-metric{border-color:rgba(145,157,190,.17);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.msz3d-zone-row{border-color:rgba(145,157,190,.16);transition:transform .18s,border-color .18s,background .18s}
+.msz3d-zone-row:hover{transform:translateX(2px);border-color:rgba(139,123,190,.55)}
+.msz-site-select select,.msz .msz-input,.msz .msz-select,.msz .msz-textarea{border-color:rgba(145,157,190,.24);background:#111a29}
+.msz-site-select select:focus,.msz .msz-input:focus,.msz .msz-select:focus,.msz .msz-textarea:focus{outline:2px solid rgba(160,145,207,.5);outline-offset:1px}
+.msz-modal-bg{backdrop-filter:blur(8px);background:rgba(3,7,14,.76)}
+.msz-modal{border-color:rgba(145,157,190,.25);background:linear-gradient(155deg,#171b29,#10151f 72%);box-shadow:0 28px 90px rgba(0,0,0,.55)}
+.msz-modal-head{background:rgba(20,24,37,.96);border-color:var(--msz-line)}
+.msz-modal-head h2{letter-spacing:-.02em}
+.msz-modal-body{color:#e8ebf4}
+.msz-kv{border-color:var(--msz-line)}
+.msz-table th{background:rgba(133,119,174,.09);color:#c3badb}
+.msz-table td{border-color:var(--msz-line)}
+.msz-zone-row{border-color:var(--msz-line);border-radius:9px;padding:13px 10px;transition:background .18s,border-color .18s}
+.msz-zone-row:hover{background:rgba(131,116,177,.07);border-color:rgba(145,130,190,.25)}
+.msz-status{border-color:rgba(145,157,190,.25);background:rgba(255,255,255,.035)}
+.msz-ops-dot{box-shadow:0 0 12px currentColor}
+@media(prefers-reduced-motion:reduce){.msz .msz-btn,.msz3d-zone-row,.msz-zone-row{transition:none}.msz .msz-btn:hover,.msz3d-zone-row:hover{transform:none}}
