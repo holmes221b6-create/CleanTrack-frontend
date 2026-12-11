@@ -1814,7 +1814,11 @@
     }
     if (pageId === "personnel" && String(auth.getCurrentUser()?.role || "").toLowerCase() === "supervisor") {
       if (previousPage && previousPage !== "personnel") personnelPreviousPage = previousPage;
-      state.currentPage = pageId;
+      // Personnel opened from Team Pulse is a child of the Supervisor Workspace,
+      // never a request to restore Page Navigation or re-render Workspace.
+      window.__mechnarNavigationOrigin = "workspace";
+      window.__mechnarPageLauncherVisible = false;
+      state.currentPage = "personnel";
       const menuElement = getElement("workspace-navigation");
       if (menuElement && window.CleanTrackNavigation) window.CleanTrackNavigation.renderMenu(menuElement);
       if (window.CleanTrackPreferences) window.CleanTrackPreferences.applyTheme();
