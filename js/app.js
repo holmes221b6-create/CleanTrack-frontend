@@ -1640,6 +1640,22 @@
     }, 0);
   }
 
+  // Team Pulse's Personnel shortcut opens the dedicated Personnel surface
+  // directly. It must not route through the generic page renderer, which can
+  // restore the cached Workspace view while the overlay route is resolving.
+  window.addEventListener("mechnar:open-personnel-from-workspace", function () {
+    const user = auth.getCurrentUser && auth.getCurrentUser();
+    if (!user || String(user.role || "").toLowerCase() !== "supervisor") return;
+    window.__mechnarNavigationOrigin = "workspace";
+    window.__mechnarPageLauncherVisible = false;
+    personnelPreviousPage = "workspace";
+    state.currentPage = "personnel";
+    const menuElement = getElement("workspace-navigation");
+    if (menuElement && window.CleanTrackNavigation) window.CleanTrackNavigation.renderMenu(menuElement);
+    if (window.CleanTrackPreferences) window.CleanTrackPreferences.applyTheme();
+    openPersonnelOverlay();
+  });
+
   let performanceArenaOverlay = null;
   let performanceArenaOpenToken = 0;
   let performanceArenaPreviousPage = null;
