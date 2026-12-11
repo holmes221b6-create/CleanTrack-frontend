@@ -329,3 +329,156 @@ body :is(
 @media(prefers-reduced-motion:reduce){
  body :is([role="dialog"],[aria-modal="true"],dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,[class*="modal-"],[class*="dialog"],[class*="Dialog"],[class*="popup"],[class*="Popup"],[class*="popover"],[class*="Popover"],[class*="drawer"],[class*="Drawer"]){animation:none!important}
 }
+
+
+/* Exact MECHNAR Sites & Zones holographic modal treatment, shared globally.
+   Keep the bespoke msz modal untouched: it already owns this exact treatment.
+   All other recognised dialog shells receive the same backdrop, frame,
+   twin moving side beams, scan field, interior surfaces and control palette. */
+:root{
+ --mn-holo-bg:#08091f;
+ --mn-holo-panel-a:rgba(31,20,61,.985);
+ --mn-holo-panel-b:rgba(13,10,34,.99);
+ --mn-holo-panel-c:rgba(8,9,27,.99);
+ --mn-holo-edge:rgba(180,139,255,.82);
+ --mn-holo-edge-soft:rgba(176,132,255,.27);
+ --mn-holo-text:#f1eaff;
+ --mn-holo-muted:#c2b4df;
+}
+body :is(
+ [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ dialog[open]:not(.msz-modal),
+ .modal:not(.msz-modal):not(.modal-backdrop),
+ .modal-content:not(.msz-modal),.modal-dialog,
+ .popup:not(.msz-modal):not(.popup-backdrop),
+ .popover:not(.msz-modal),
+ .drawer:not(.msz-modal):not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),
+ .side-panel:not(.msz-modal),.panel-dialog,
+ .ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,
+ .ct-settings-overlay
+){
+ position:relative!important;isolation:isolate!important;overflow:hidden;
+ color:var(--mn-holo-text)!important;color-scheme:dark;
+ border:1px solid var(--mn-holo-edge)!important;border-radius:7px!important;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(112,65,184,.28),transparent 48%),
+  linear-gradient(145deg,var(--mn-holo-panel-a),var(--mn-holo-panel-b) 48%,var(--mn-holo-panel-c))!important;
+ box-shadow:0 0 0 1px rgba(130,78,230,.3),0 0 20px rgba(161,91,255,.55),0 0 58px rgba(126,54,220,.38),0 34px 110px rgba(0,0,0,.72)!important;
+ animation:mnExactHoloPanel .48s cubic-bezier(.16,.82,.2,1) both;
+}
+body :is(
+ [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ dialog[open]:not(.msz-modal),
+ .modal:not(.msz-modal):not(.modal-backdrop),
+ .modal-content:not(.msz-modal),.modal-dialog,
+ .popup:not(.msz-modal):not(.popup-backdrop),
+ .popover:not(.msz-modal),
+ .drawer:not(.msz-modal):not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),
+ .side-panel:not(.msz-modal),.panel-dialog,
+ .ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,
+ .ct-settings-overlay
+)::before{
+ content:"";position:absolute;inset:7px;z-index:4;pointer-events:none;
+ border:1px solid var(--mn-holo-edge-soft);
+ clip-path:polygon(0 0,12% 0,12% 1px,88% 1px,88% 0,100% 0,100% 13%,calc(100% - 1px) 13%,calc(100% - 1px) 87%,100% 87%,100% 100%,88% 100%,88% calc(100% - 1px),12% calc(100% - 1px),12% 100%,0 100%,0 87%,1px 87%,1px 13%,0 13%);
+ box-shadow:inset 0 0 26px rgba(140,77,255,.08);
+}
+body :is(
+ [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ dialog[open]:not(.msz-modal),
+ .modal:not(.msz-modal):not(.modal-backdrop),
+ .modal-content:not(.msz-modal),.modal-dialog,
+ .popup:not(.msz-modal):not(.popup-backdrop),
+ .popover:not(.msz-modal),
+ .drawer:not(.msz-modal):not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),
+ .side-panel:not(.msz-modal),.panel-dialog,
+ .ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,
+ .ct-settings-overlay
+)::after{
+ content:"";position:absolute;z-index:3;pointer-events:none;left:0;right:0;top:-35%;height:24%;
+ background:linear-gradient(180deg,transparent,rgba(190,142,255,.16),transparent);
+ animation:mnExactHoloScan 7s linear infinite;
+}
+body :is(
+ [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ dialog[open]:not(.msz-modal),
+ .modal:not(.msz-modal):not(.modal-backdrop),
+ .modal-content:not(.msz-modal),.modal-dialog,
+ .popup:not(.msz-modal):not(.popup-backdrop),
+ .popover:not(.msz-modal),
+ .drawer:not(.msz-modal):not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),
+ .side-panel:not(.msz-modal),.panel-dialog,
+ .ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,
+ .ct-settings-overlay
+){
+ background-image:
+  linear-gradient(180deg,transparent 0%,#a95cff 22%,#e0baff 50%,#a95cff 78%,transparent 100%),
+  linear-gradient(180deg,transparent 0%,#a95cff 22%,#e0baff 50%,#a95cff 78%,transparent 100%),
+  radial-gradient(ellipse at 50% 0%,rgba(112,65,184,.28),transparent 48%),
+  linear-gradient(145deg,var(--mn-holo-panel-a),var(--mn-holo-panel-b) 48%,var(--mn-holo-panel-c))!important;
+ background-size:4px 48%,4px 48%,100% 100%,100% 100%!important;
+ background-repeat:no-repeat!important;
+ background-position:left 0 top -55%,right 0 top 55%,center,center!important;
+ animation:mnExactHoloPanel .48s cubic-bezier(.16,.82,.2,1) both,mnExactHoloRails 3.2s ease-in-out 0.5s infinite!important;
+}
+@keyframes mnExactHoloPanel{
+ 0%{opacity:0;transform:perspective(1200px) translateY(18px) scale(.965);filter:brightness(1.5)}
+ 65%{opacity:1;transform:perspective(1200px) translateY(-2px) scale(1.005);filter:brightness(1.12)}
+ 100%{opacity:1;transform:perspective(1200px) translateY(0) scale(1);filter:brightness(1)}
+}
+@keyframes mnExactHoloRails{
+ 0%,100%{background-position:left 0 top -55%,right 0 top 55%,center,center}
+ 50%{background-position:left 0 top 55%,right 0 top -55%,center,center}
+}
+@keyframes mnExactHoloScan{to{transform:translateY(620%)}}
+body :is(
+ [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ dialog[open]:not(.msz-modal),.modal:not(.msz-modal),.modal-content,.modal-dialog,
+ .popup:not(.msz-modal),.popover,.drawer:not(.msz-modal),.drawer-panel,
+ .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),.side-panel:not(.msz-modal),.panel-dialog,
+ .ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay
+) :is(header,.modal-header,.dialog-header,.panel-header,.drawer-header,.modal-titlebar){
+ position:relative;z-index:5;color:#f1eaff!important;
+ background:linear-gradient(90deg,rgba(92,51,151,.23),rgba(31,20,65,.12) 45%,rgba(92,51,151,.18))!important;
+ border-bottom:1px solid rgba(171,132,239,.3)!important;
+}
+body :is(
+ [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ dialog[open]:not(.msz-modal),.modal:not(.msz-modal),.modal-content,.modal-dialog,
+ .popup:not(.msz-modal),.popover,.drawer:not(.msz-modal),.drawer-panel,
+ .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),.side-panel:not(.msz-modal),.panel-dialog,
+ .ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay
+) :is(section,article,.section,.panel-section,.detail-section,.info-card,.stat-card,.metric-card,.table-wrap,.table-container,.form-section,.field-group){
+ color:#f0eaff!important;
+ background:linear-gradient(145deg,rgba(35,24,68,.86),rgba(9,10,31,.94))!important;
+ border-color:rgba(173,132,239,.3)!important;
+}
+body :is(
+ [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ dialog[open]:not(.msz-modal),.modal:not(.msz-modal),.modal-content,.modal-dialog,
+ .popup:not(.msz-modal),.popover,.drawer:not(.msz-modal),.drawer-panel,
+ .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),.side-panel:not(.msz-modal),.panel-dialog,
+ .ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay
+) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+ color:#f4edff!important;background:linear-gradient(145deg,rgba(35,26,69,.96),rgba(13,14,39,.98))!important;
+ border:1px solid rgba(165,126,231,.58)!important;
+}
+body :is(
+ [role="dialog"]:not(.msz-modal),[aria-modal="true"]:not(.msz-modal),
+ dialog[open]:not(.msz-modal),.modal:not(.msz-modal),.modal-content,.modal-dialog,
+ .popup:not(.msz-modal),.popover,.drawer:not(.msz-modal),.drawer-panel,
+ .overlay-panel:not(.msz-modal),.detail-panel:not(.msz-modal),.side-panel:not(.msz-modal),.panel-dialog,
+ .ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay
+) :is(button,.btn,.button,.close,.close-btn,.close-button,.modal-close,.dialog-close,.panel-close,.drawer-close,[data-close],[aria-label*="close" i],[title*="close" i]){
+ color:#f2eaff!important;background:linear-gradient(135deg,rgba(103,69,153,.42),rgba(41,29,76,.92))!important;
+ border:1px solid rgba(185,147,242,.68)!important;box-shadow:0 0 12px rgba(188,145,255,.18)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body :is([role="dialog"],[aria-modal="true"],dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,.panel-dialog,.ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay):not(.msz-modal),
+ body :is([role="dialog"],[aria-modal="true"],dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,.panel-dialog,.ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay):not(.msz-modal)::before,
+ body :is([role="dialog"],[aria-modal="true"],dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,.panel-dialog,.ct-op-detail-panel,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay):not(.msz-modal)::after{animation:none!important}
+}
