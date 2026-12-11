@@ -1,0 +1,88 @@
+/* MECHNAR holographic dialog system — shared across Admin, Supervisor and Staff.
+   Applies only to click-open dialogs/pop-up windows and their nested surfaces. */
+:root{
+ --mn-holo-bg:#100b1d;
+ --mn-holo-surface:#21142f;
+ --mn-holo-surface-raised:#2c1b40;
+ --mn-holo-border:rgba(181,132,235,.52);
+ --mn-holo-border-soft:rgba(181,132,235,.28);
+ --mn-holo-text:#f2eaff;
+ --mn-holo-muted:#c1afd9;
+ --mn-holo-accent:#a96aff;
+ --mn-holo-glow:rgba(160,91,235,.32);
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal){
+ color:var(--mn-holo-text)!important;
+ background-color:var(--mn-holo-bg)!important;
+ background-image:radial-gradient(ellipse at 50% 0%,rgba(112,61,165,.25),transparent 54%),linear-gradient(145deg,#211431 0%,#130e22 58%,#0c0b19 100%)!important;
+ border-color:var(--mn-holo-border)!important;
+ box-shadow:0 0 0 1px rgba(134,83,192,.2),0 0 25px var(--mn-holo-glow),0 24px 75px rgba(0,0,0,.58)!important;
+ color-scheme:dark;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(header,.modal-header,.dialog-header,.panel-header,.drawer-header,.modal-titlebar){
+ background:linear-gradient(90deg,rgba(86,49,121,.5),rgba(31,20,48,.78) 48%,rgba(77,44,111,.42))!important;
+ color:var(--mn-holo-text)!important;
+ border-color:var(--mn-holo-border-soft)!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(h1,h2,h3,h4,h5,h6,strong,legend){
+ color:#f4eaff!important;text-shadow:0 0 13px rgba(190,145,255,.16)!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(p,label,small,.muted,.description,.subtitle,.helper-text){
+ color:var(--mn-holo-muted)!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(section,article,.section,.panel-section,.detail-section,.info-card,.stat-card,.metric-card,.table-wrap,.table-container){
+ background-color:rgba(38,24,55,.82)!important;
+ background-image:linear-gradient(145deg,rgba(76,45,105,.28),rgba(22,16,36,.78))!important;
+ border-color:var(--mn-holo-border-soft)!important;
+ color:var(--mn-holo-text)!important;
+ box-shadow:inset 0 0 22px rgba(151,91,211,.07)!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(table,thead,tbody,tr,th,td){
+ border-color:var(--mn-holo-border-soft)!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(th,.table thead th,thead th){
+ background:linear-gradient(90deg,#513067,#342044)!important;color:#f0e3ff!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(td,.table tbody td){
+ background:rgba(35,23,49,.88)!important;color:#eee5fa!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+ color:#f3eaff!important;background:#171022!important;border:1px solid rgba(179,133,229,.55)!important;box-shadow:inset 0 0 14px rgba(132,77,188,.09)!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) select option{background:#21142f!important;color:#f3eaff!important}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(button,.btn,.button){
+ color:#f1e7ff!important;border-color:rgba(186,143,237,.58)!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(.btn-primary,.button-primary,.primary,.msz-primary){
+ color:#fff!important;background:linear-gradient(135deg,#9b61df,#63369b)!important;border-color:#d0a8ff!important;box-shadow:0 0 17px rgba(155,91,224,.24)!important;
+}
+/* Close controls: explicitly neutralise old blue button fills and glyph colours. */
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(.close,.close-btn,.close-button,.modal-close,.dialog-close,.panel-close,.drawer-close,.ct-page-guide-close,.ct-op-close,.ct-team-close,.msz-close,[data-close],[aria-label*="close" i],[title*="close" i]){
+ display:inline-grid;place-items:center;min-width:32px;min-height:32px;padding:0 8px!important;
+ color:#f0ddff!important;background:linear-gradient(145deg,#38234f,#21152f)!important;
+ border:1px solid rgba(194,151,245,.68)!important;border-radius:5px!important;
+ box-shadow:0 0 12px rgba(164,100,229,.22),inset 0 0 10px rgba(177,124,235,.08)!important;
+ text-shadow:0 0 10px rgba(199,155,255,.35)!important;
+}
+body :is([role="dialog"],dialog[open],.modal,.modal-content,.modal-dialog,.overlay-panel,.detail-panel,.side-panel,.drawer-panel,.ct-op-detail-panel,.ct-page-guide,.ct-tour-coach,.ct-shadow-welcome-card,.ct-settings-overlay,.msz-modal) :is(.close,.close-btn,.close-button,.modal-close,.dialog-close,.panel-close,.drawer-close,.ct-page-guide-close,.ct-op-close,.ct-team-close,.msz-close,[data-close],[aria-label*="close" i],[title*="close" i]):hover{
+ color:#fff!important;background:linear-gradient(145deg,#69418d,#3c2457)!important;border-color:#e0c2ff!important;box-shadow:0 0 19px rgba(177,105,246,.48)!important;
+}
+/* Holographic Select Site pop-up — this is a page popover, not a native select. */
+body .msz-site-picker-menu{
+ position:absolute!important;isolation:isolate;overflow:hidden!important;
+ background:radial-gradient(ellipse at 50% 0%,rgba(128,74,188,.34),transparent 62%),linear-gradient(150deg,#241438,#130e25 68%,#0b0b1b)!important;
+ border:1px solid rgba(190,145,245,.82)!important;border-radius:7px!important;
+ box-shadow:0 0 0 1px rgba(132,78,194,.28),0 0 18px rgba(166,91,244,.48),0 18px 55px rgba(0,0,0,.62)!important;
+ color:#f1e8ff!important;backdrop-filter:blur(15px) saturate(1.18)!important;
+}
+body .msz-site-picker-menu:before{content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid rgba(188,144,241,.25);background-image:linear-gradient(rgba(180,143,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(180,143,235,.045) 1px,transparent 1px);background-size:28px 28px;z-index:0}
+body .msz-site-picker-menu:after{content:"";position:absolute;top:10%;bottom:10%;left:0;width:3px;pointer-events:none;background:linear-gradient(180deg,transparent,#a95cff 18%,#e3c5ff 50%,#a95cff 82%,transparent);box-shadow:0 0 12px #a95cff,0 0 24px rgba(173,91,255,.85);animation:mnHoloPickerPulse 2.8s ease-in-out infinite}
+body .msz-site-picker-menu>*{position:relative;z-index:1}
+body .msz-site-picker-menu .msz-site-search{background:#1b122a!important;color:#f4eaff!important;border-color:rgba(182,136,232,.58)!important}
+body .msz-site-picker-menu .msz-site-filter-row button{background:rgba(53,34,73,.78)!important;color:#d0bde8!important;border:1px solid rgba(177,132,224,.28)!important}
+body .msz-site-picker-menu .msz-site-filter-row button.is-active{background:linear-gradient(135deg,#68428b,#3d2756)!important;color:#fff!important;border-color:#d0a8ff!important;box-shadow:0 0 13px rgba(168,101,228,.25)!important}
+body .msz-site-picker-menu .msz-site-option{background:linear-gradient(110deg,rgba(69,43,94,.7),rgba(28,19,43,.9))!important;color:#f0e7ff!important;border-color:rgba(173,128,220,.22)!important}
+body .msz-site-picker-menu .msz-site-option:hover,body .msz-site-picker-menu .msz-site-option.is-selected{background:linear-gradient(110deg,rgba(113,70,153,.72),rgba(49,31,70,.96))!important;border-color:#c89aff!important;box-shadow:0 0 14px rgba(160,96,220,.2)!important}
+body .msz-site-picker-menu .msz-site-option-meta{color:#c1addd!important}
+@keyframes mnHoloPickerPulse{0%,100%{opacity:.58;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.55)}}
+@media(prefers-reduced-motion:reduce){body .msz-site-picker-menu:after{animation:none}}
