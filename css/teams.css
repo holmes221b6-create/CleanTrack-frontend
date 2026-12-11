@@ -2146,3 +2146,12 @@ html[data-theme="light"] .ct-team-fullscreen-shell .ct-bi-workspace :is(.ct-bi-s
 .ct-team-report-body .ct-team-performance-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:14px}
 .ct-team-report-body .ct-team-performance-panel{min-width:0}
 @media(max-width:640px){.ct-team-report-overlay{padding:10px}.ct-team-report-panel{width:100%;max-height:92vh;padding:14px}.ct-team-report-panel .ct-team-performance-controls{align-items:stretch;flex-direction:column}.ct-team-report-panel .ct-team-performance-date-fields{display:grid;grid-template-columns:1fr 1fr}.ct-team-report-panel .ct-team-performance-refresh-row,.ct-team-report-panel .ct-team-performance-refresh-row .ct-team-btn{width:100%}.ct-team-report-body .ct-team-performance-grid{grid-template-columns:1fr}}
+
+
+/* Teams page responsiveness: remove costly blur and smooth-scroll work while
+   the dedicated full-screen Teams workspace is active. */
+html.ct-team-workspace-open{scroll-behavior:auto!important}
+.ct-team-history-overlay{backdrop-filter:none!important}
+.ct-team-history-panel{animation:ct-team-modal-in .16s ease-out both;box-shadow:0 18px 48px rgba(0,0,0,.48)}
+.ct-team-fullscreen-shell{scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){.ct-team-history-panel{animation:none!important}}
