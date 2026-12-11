@@ -195,3 +195,137 @@ body .ct-page-guide-overlay .ct-page-guide-footer button:hover{
 @media(prefers-reduced-motion:reduce){
  body .ct-page-guide-overlay .ct-page-guide:before,body .ct-page-guide-overlay .ct-page-guide:after{animation:none;opacity:.8}
 }
+
+
+/* UNIVERSAL MECHNAR CLICK-OPEN WINDOW SKIN
+   Covers native dialogs and custom modal/dialog/popup/drawer implementations
+   used by every role and page. This is intentionally scoped to window shells,
+   not ordinary page cards or inline content panels. */
+body :is(
+ [role="dialog"],[aria-modal="true"],dialog[open],
+ .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
+ .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
+ [class*="modal-"]:not([class*="backdrop"]),[class*="-modal"]:not([class*="backdrop"]),
+ [class*="dialog"]:not([class*="backdrop"]),[class*="Dialog"],
+ [class*="popup"]:not([class*="backdrop"]),[class*="Popup"],
+ [class*="popover"],[class*="Popover"],
+ [class*="drawer"]:not([class*="backdrop"]),[class*="Drawer"]
+){
+ --mn-window-edge:rgba(193,145,244,.78);
+ position:relative;
+ isolation:isolate;
+ color:#f3eaff!important;
+ color-scheme:dark;
+ background-color:#120d1e!important;
+ background-image:
+  linear-gradient(180deg,transparent 0%,rgba(165,91,235,.18) 18%,rgba(231,201,255,.96) 50%,rgba(165,91,235,.18) 82%,transparent 100%),
+  linear-gradient(180deg,transparent 0%,rgba(165,91,235,.18) 18%,rgba(231,201,255,.96) 50%,rgba(165,91,235,.18) 82%,transparent 100%),
+  radial-gradient(ellipse at 50% 0%,rgba(112,61,165,.3),transparent 57%),
+  linear-gradient(145deg,#241638 0%,#130e23 60%,#0c0b19 100%)!important;
+ background-repeat:no-repeat!important;
+ background-size:2px 150%,2px 150%,100% 100%,100% 100%!important;
+ background-position:left 9px top -25%,right 9px top 25%,center,center!important;
+ border:1px solid var(--mn-window-edge)!important;
+ box-shadow:0 0 0 1px rgba(134,83,192,.2),0 0 24px rgba(160,91,235,.28),0 22px 68px rgba(0,0,0,.58)!important;
+ animation:mnUniversalWindowRails 3.4s ease-in-out infinite;
+}
+@keyframes mnUniversalWindowRails{
+ 0%,100%{background-position:left 9px top -30%,right 9px top 30%,center,center}
+ 50%{background-position:left 9px top 30%,right 9px top -30%,center,center}
+}
+body :is(
+ [role="dialog"],[aria-modal="true"],dialog[open],
+ .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
+ .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
+ [class*="modal-"]:not([class*="backdrop"]),[class*="-modal"]:not([class*="backdrop"]),
+ [class*="dialog"]:not([class*="backdrop"]),[class*="Dialog"],
+ [class*="popup"]:not([class*="backdrop"]),[class*="Popup"],
+ [class*="popover"],[class*="Popover"],
+ [class*="drawer"]:not([class*="backdrop"]),[class*="Drawer"]
+) :is(header,.modal-header,.dialog-header,.panel-header,.drawer-header,.modal-titlebar){
+ color:#f4eaff!important;
+ background:linear-gradient(90deg,rgba(86,49,121,.62),rgba(31,20,48,.88) 50%,rgba(77,44,111,.55))!important;
+ border-color:rgba(181,132,235,.34)!important;
+}
+body :is(
+ [role="dialog"],[aria-modal="true"],dialog[open],
+ .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
+ .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
+ [class*="modal-"]:not([class*="backdrop"]),[class*="-modal"]:not([class*="backdrop"]),
+ [class*="dialog"]:not([class*="backdrop"]),[class*="Dialog"],
+ [class*="popup"]:not([class*="backdrop"]),[class*="Popup"],
+ [class*="popover"],[class*="Popover"],
+ [class*="drawer"]:not([class*="backdrop"]),[class*="Drawer"]
+) :is(section,article,.section,.panel-section,.detail-section,.info-card,.stat-card,.metric-card,.table-wrap,.table-container,.form-section,.field-group){
+ color:#f0e7fb!important;
+ background:linear-gradient(145deg,rgba(76,45,105,.34),rgba(22,16,36,.88))!important;
+ border-color:rgba(181,132,235,.3)!important;
+}
+body :is(
+ [role="dialog"],[aria-modal="true"],dialog[open],
+ .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
+ .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
+ [class*="modal-"]:not([class*="backdrop"]),[class*="-modal"]:not([class*="backdrop"]),
+ [class*="dialog"]:not([class*="backdrop"]),[class*="Dialog"],
+ [class*="popup"]:not([class*="backdrop"]),[class*="Popup"],
+ [class*="popover"],[class*="Popover"],
+ [class*="drawer"]:not([class*="backdrop"]),[class*="Drawer"]
+) :is(h1,h2,h3,h4,h5,h6,strong,legend){color:#f6edff!important}
+body :is(
+ [role="dialog"],[aria-modal="true"],dialog[open],
+ .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
+ .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
+ [class*="modal-"]:not([class*="backdrop"]),[class*="-modal"]:not([class*="backdrop"]),
+ [class*="dialog"]:not([class*="backdrop"]),[class*="Dialog"],
+ [class*="popup"]:not([class*="backdrop"]),[class*="Popup"],
+ [class*="popover"],[class*="Popover"],
+ [class*="drawer"]:not([class*="backdrop"]),[class*="Drawer"]
+) :is(p,label,small,.muted,.description,.subtitle,.helper-text){color:#cbb9df!important}
+body :is(
+ [role="dialog"],[aria-modal="true"],dialog[open],
+ .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
+ .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
+ [class*="modal-"]:not([class*="backdrop"]),[class*="-modal"]:not([class*="backdrop"]),
+ [class*="dialog"]:not([class*="backdrop"]),[class*="Dialog"],
+ [class*="popup"]:not([class*="backdrop"]),[class*="Popup"],
+ [class*="popover"],[class*="Popover"],
+ [class*="drawer"]:not([class*="backdrop"]),[class*="Drawer"]
+) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+ color:#f3eaff!important;background:#171022!important;border:1px solid rgba(179,133,229,.58)!important;
+}
+body :is(
+ [role="dialog"],[aria-modal="true"],dialog[open],
+ .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
+ .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
+ [class*="modal-"]:not([class*="backdrop"]),[class*="-modal"]:not([class*="backdrop"]),
+ [class*="dialog"]:not([class*="backdrop"]),[class*="Dialog"],
+ [class*="popup"]:not([class*="backdrop"]),[class*="Popup"],
+ [class*="popover"],[class*="Popover"],
+ [class*="drawer"]:not([class*="backdrop"]),[class*="Drawer"]
+) :is(button,.btn,.button){
+ color:#f2e8ff!important;border-color:rgba(186,143,237,.62)!important;
+}
+body :is(
+ [role="dialog"],[aria-modal="true"],dialog[open],
+ .modal:not(.modal-backdrop),.modal-content,.modal-dialog,
+ .popup:not(.popup-backdrop),.popover,.drawer:not(.drawer-backdrop),.drawer-panel,
+ .overlay-panel,.detail-panel,.side-panel,.panel-dialog,
+ [class*="modal-"]:not([class*="backdrop"]),[class*="-modal"]:not([class*="backdrop"]),
+ [class*="dialog"]:not([class*="backdrop"]),[class*="Dialog"],
+ [class*="popup"]:not([class*="backdrop"]),[class*="Popup"],
+ [class*="popover"],[class*="Popover"],
+ [class*="drawer"]:not([class*="backdrop"]),[class*="Drawer"]
+) :is(.close,.close-btn,.close-button,.modal-close,.dialog-close,.panel-close,.drawer-close,[data-close],[aria-label*="close" i],[title*="close" i]){
+ color:#f0ddff!important;background:linear-gradient(145deg,#38234f,#21152f)!important;
+ border:1px solid rgba(194,151,245,.72)!important;box-shadow:0 0 12px rgba(164,100,229,.24)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ body :is([role="dialog"],[aria-modal="true"],dialog[open],.modal,.modal-content,.modal-dialog,.popup,.popover,.drawer,.drawer-panel,.overlay-panel,.detail-panel,.side-panel,[class*="modal-"],[class*="dialog"],[class*="Dialog"],[class*="popup"],[class*="Popup"],[class*="popover"],[class*="Popover"],[class*="drawer"],[class*="Drawer"]){animation:none!important}
+}
