@@ -55,22 +55,35 @@ const css=`
 .msz-modal-head:before{content:"MECHNAR  /  SUPERVISOR INTERFACE";display:block;position:absolute;left:27px;top:7px;color:rgba(193,164,255,.62);font-size:8px;font-weight:800;letter-spacing:.2em;pointer-events:none}
 .msz-modal-head h2{font-size:clamp(15px,1.4vw,19px);font-weight:750;letter-spacing:.035em;color:#f1eaff;text-shadow:0 0 16px rgba(190,145,255,.42);margin:5px 0 0;line-height:1.3}
 .msz-modal-head h2:before{content:"";display:inline-block;width:5px;height:17px;margin-right:11px;vertical-align:-3px;background:linear-gradient(180deg,#e5caff,#8d4df1);box-shadow:0 0 12px #b16cff}
-.msz-modal-body{position:relative;z-index:1;min-height:0;overflow:auto;padding:clamp(17px,2.4vw,28px);color:#ece8f8;scrollbar-color:rgba(169,123,239,.55) rgba(13,10,31,.5);scrollbar-width:thin}
-.msz-modal-body .msz-intro,.msz-modal-body .msz-muted{color:#b7accf}
-.msz-modal-body .msz-kv{border-color:rgba(165,128,220,.2)}
-.msz-modal-body .msz-kv span:first-child{color:#a99bc5}
-.msz-modal-body .msz-kv span:last-child{color:#f0eaff}
-.msz-modal-body .msz-table th{background:rgba(139,89,209,.15);color:#d6c4f4}
-.msz-modal-body .msz-table td{border-color:rgba(165,128,220,.2);color:#e9e2f5}
-.msz-modal-body .msz-btn{border-color:rgba(174,139,226,.42);background:rgba(103,69,153,.18);color:#eee5ff;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
-.msz-modal-body .msz-btn:hover{transform:translateY(-1px);border-color:#c49aff;background:rgba(129,82,192,.32);box-shadow:0 0 16px rgba(155,93,235,.2)}
-.msz-modal-body .msz-primary{background:linear-gradient(135deg,#8955d5,#6337a6);border-color:#bd91ff;color:#fff}
-.msz-close{position:relative;z-index:2;display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid rgba(188,151,246,.45);border-radius:5px;background:rgba(104,64,157,.2);color:#e8d9ff;font-size:23px;line-height:1;cursor:pointer;transition:background .18s,box-shadow .18s,transform .18s}
-.msz-close:hover{background:rgba(151,88,226,.4);box-shadow:0 0 18px rgba(178,111,255,.42);transform:rotate(90deg)}
+.msz-modal-body{position:relative;isolation:isolate;min-height:0;overflow:auto;padding:clamp(19px,2.6vw,31px);color:#f0eaff;background:radial-gradient(ellipse at 50% 0%,rgba(112,65,184,.28),transparent 48%),linear-gradient(180deg,rgba(24,15,51,.98),rgba(9,10,31,.99));scrollbar-color:rgba(169,123,239,.55) rgba(13,10,31,.5);scrollbar-width:thin}
+.msz-modal-body:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.25;background-image:linear-gradient(rgba(178,144,245,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(178,144,245,.12) 1px,transparent 1px),radial-gradient(ellipse at 50% 30%,rgba(132,75,221,.16),transparent 70%);background-size:42px 42px,42px 42px,auto}
+.msz-modal-body:after{content:"";position:absolute;z-index:0;pointer-events:none;left:0;right:0;top:-35%;height:24%;opacity:.28;background:linear-gradient(180deg,transparent,rgba(190,142,255,.13),transparent);animation:mszHoloScan 7s linear infinite}
+.msz-modal-body>*{position:relative;z-index:1}
+.msz-modal-body .msz-intro,.msz-modal-body .msz-muted{color:#c2b4df}
+.msz-modal-body .msz-kv{border:1px solid rgba(173,132,239,.34);background:linear-gradient(110deg,rgba(89,57,139,.24),rgba(20,17,48,.72));box-shadow:inset 0 0 22px rgba(150,99,224,.07),0 5px 18px rgba(0,0,0,.15)}
+.msz-modal-body .msz-kv span:first-child{color:#b6a5d5}
+.msz-modal-body .msz-kv span:last-child{color:#fff5ff;text-shadow:0 0 12px rgba(188,145,255,.18)}
+.msz-modal-body .msz-table{border-color:rgba(173,132,239,.3);background:rgba(9,10,32,.68)}
+.msz-modal-body .msz-table th{background:linear-gradient(90deg,rgba(116,69,178,.4),rgba(62,42,105,.32));color:#eadcff;border-color:rgba(173,132,239,.3);text-transform:uppercase;letter-spacing:.1em}
+.msz-modal-body .msz-table td{border-color:rgba(165,128,220,.22);color:#eee7fa}
+.msz-modal-body .msz-table tbody tr{background:rgba(30,22,59,.42);transition:background .18s}
+.msz-modal-body .msz-table tbody tr:hover{background:rgba(111,67,170,.24)}
+.msz-modal-body .msz-form{gap:14px}
+.msz-modal-body .msz-field{color:#cbbbe5}
+.msz-modal-body input:not([type=checkbox]):not([type=radio]),.msz-modal-body select,.msz-modal-body textarea{background:linear-gradient(145deg,rgba(35,26,69,.96),rgba(13,14,39,.98));border:1px solid rgba(165,126,231,.42);color:#f4edff;box-shadow:inset 0 0 16px rgba(131,82,194,.08)}
+.msz-modal-body input:focus,.msz-modal-body select:focus,.msz-modal-body textarea:focus{outline:1px solid rgba(203,166,255,.8);border-color:#bd91ff;box-shadow:0 0 0 3px rgba(149,91,222,.16),0 0 18px rgba(156,91,232,.15)}
+.msz-modal-body .msz-btn{border-color:rgba(185,147,242,.5);background:linear-gradient(135deg,rgba(103,69,153,.42),rgba(41,29,76,.72));color:#f2eaff;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.msz-modal-body .msz-btn:hover{transform:translateY(-1px);border-color:#d0adff;background:linear-gradient(135deg,rgba(143,88,211,.55),rgba(69,43,113,.8));box-shadow:0 0 18px rgba(155,93,235,.28)}
+.msz-modal-body .msz-primary{background:linear-gradient(135deg,#9a62e9,#6134a5);border-color:#d1adff;color:#fff;box-shadow:0 0 18px rgba(143,82,220,.24)}
+.msz-modal-body .msz-empty{color:#c5b5df}
+.msz-holo-side{position:absolute;z-index:1;top:13%;bottom:13%;width:5px;pointer-events:none;border-radius:8px;background:linear-gradient(180deg,transparent 0%,#a95cff 13%,#e0baff 50%,#a95cff 87%,transparent 100%);box-shadow:0 0 8px #a95cff,0 0 20px rgba(173,91,255,.95),0 0 42px rgba(139,57,235,.7);opacity:.88;animation:mszHoloSidePulse 2.8s ease-in-out infinite}
+.msz-holo-side-left{left:0}.msz-holo-side-right{right:0;animation-delay:1.4s}
+@keyframes mszHoloSidePulse{0%,100%{opacity:.55;filter:brightness(.85);transform:scaleY(.96)}50%{opacity:1;filter:brightness(1.5);transform:scaleY(1)}}
+@keyframes mszHoloScan{0%{transform:translateY(0)}100%{transform:translateY(620%)}}
 @keyframes mszHoloBackdrop{from{opacity:0}to{opacity:1}}
 @keyframes mszHoloPanel{0%{opacity:0;transform:perspective(1200px) translateY(18px) scale(.965);filter:brightness(1.5)}65%{opacity:1;transform:perspective(1200px) translateY(-2px) scale(1.005);filter:brightness(1.12)}100%{opacity:1;transform:perspective(1200px) translateY(0) scale(1);filter:brightness(1)}}
-@media(max-width:650px){.msz-modal-bg{padding:9px}.msz-modal{width:100%;max-height:92vh}.msz-modal-head{min-height:60px;padding:18px 15px 12px}.msz-modal-head:before{left:15px;font-size:7px}.msz-modal-body{padding:15px}.msz-modal:before{inset:4px}}
-@media(prefers-reduced-motion:reduce){.msz-modal-bg,.msz-modal{animation:none}.msz-close,.msz-modal-body .msz-btn{transition:none}}
+@media(max-width:650px){.msz-modal-bg{padding:9px}.msz-modal{width:100%;max-height:92vh}.msz-modal-head{min-height:60px;padding:18px 15px 12px}.msz-modal-head:before{left:15px;font-size:7px}.msz-modal-body{padding:15px}.msz-modal:before{inset:4px}.msz-holo-side{width:3px;top:17%;bottom:17%}}
+@media(prefers-reduced-motion:reduce){.msz-modal-bg,.msz-modal,.msz-holo-side,.msz-modal-body:after{animation:none}.msz-close,.msz-modal-body .msz-btn{transition:none}}
 .msz-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.msz-field{display:grid;gap:6px;font-size:11px;color:var(--muted,#999)}.msz-field.full{grid-column:1/-1}.msz-field input,.msz-field select,.msz-field textarea{width:100%}.msz-form-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
 .msz-qr{width:220px;height:220px;background:#fff;margin:12px auto;padding:10px;display:grid;place-items:center}.msz-qr canvas,.msz-qr img{max-width:100%;max-height:100%}
 .msz-event{padding:10px 0;border-bottom:1px solid var(--border,#333)}.msz-event strong{font-size:12px}.msz-event small,.msz-event p{display:block;color:var(--muted,#999);font-size:11px;margin:5px 0;overflow-wrap:anywhere}
@@ -176,7 +189,7 @@ function showOtherZones(site,otherZones){modal("Other zones · "+site.name,(body
 
 function siteOps(site){const ids=new Set(siteZones(site).map(z=>String(z.id)));return operations.filter(o=>String(o.location_id)===String(site.id)||ids.has(String(o.zone_id)));}
 function authorized(site){return site?.supervisor_authorized===true;}
-function modal(title,build){const returnFocus=document.activeElement,bg=$("div","msz-modal-bg"),box=$("section","msz-modal"),head=$("header","msz-modal-head"),body=$("div","msz-modal-body");bg.dataset.mszHolo="true";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label",title);box.tabIndex=-1;const close=()=>{if(!bg.isConnected)return;bg.remove();document.removeEventListener("keydown",esc);if(returnFocus&&typeof returnFocus.focus==="function")returnFocus.focus({preventScroll:true});};const esc=e=>{if(e.key==="Escape"&&document.querySelector(".msz-modal-bg:last-of-type")===bg){e.preventDefault();close();}};head.append($("h2","",title),button("×","msz-close",close));box.append(head,body);bg.append(box);bg.addEventListener("click",e=>{if(e.target===bg)close();});document.addEventListener("keydown",esc);document.body.append(bg);build(body,bg);requestAnimationFrame(()=>box.focus({preventScroll:true}));return bg;}
+function modal(title,build){const returnFocus=document.activeElement,bg=$("div","msz-modal-bg"),box=$("section","msz-modal"),head=$("header","msz-modal-head"),body=$("div","msz-modal-body");bg.dataset.mszHolo="true";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label",title);box.tabIndex=-1;const close=()=>{if(!bg.isConnected)return;bg.remove();document.removeEventListener("keydown",esc);if(returnFocus&&typeof returnFocus.focus==="function")returnFocus.focus({preventScroll:true});};const esc=e=>{if(e.key==="Escape"&&document.querySelector(".msz-modal-bg:last-of-type")===bg){e.preventDefault();close();}};head.append($("h2","",title),button("×","msz-close",close));const sideL=$("span","msz-holo-side msz-holo-side-left"),sideR=$("span","msz-holo-side msz-holo-side-right");sideL.setAttribute("aria-hidden","true");sideR.setAttribute("aria-hidden","true");box.append(sideL,sideR,head,body);bg.append(box);bg.addEventListener("click",e=>{if(e.target===bg)close();});document.addEventListener("keydown",esc);document.body.append(bg);build(body,bg);requestAnimationFrame(()=>box.focus({preventScroll:true}));return bg;}
 async function load(){const [a,b,c]=await Promise.all([API.get("locations"),API.get("zones"),API.get("operations").catch(()=>({operations:[]}))]);sites=rows(a,"locations");zones=rows(b,"zones");operations=rows(c,"operations");if(selectedSite&&!sites.some(s=>String(s.id)===String(selectedSite)))selectedSite=null;}
 function openMetricPanel(label,items,kind){
  modal(label,(body)=>{
