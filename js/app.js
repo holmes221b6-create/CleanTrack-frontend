@@ -313,8 +313,10 @@
       event.stopPropagation();
       // Bypass Page Navigation completely. Open the shared Settings overlay
       // directly; this is the same renderer used for Admin, Supervisor and Staff.
+      // Keep the launcher mounted underneath the Settings screen. Removing the
+      // utility dock here can trigger the launcher exit animation without
+      // mounting Settings in some role-specific launcher states.
       window.__mechnarPageLauncherVisible = false;
-      utilities.remove();
       openSettingsOverlay(state.currentPage).catch(function (error) {
         console.error("MECHNAR Settings failed to open:", error);
       });
@@ -1412,7 +1414,18 @@
   }
 
   async function openSettingsOverlay(previousPage){
-    if(settingsOverlay)return;
+    // A stale detached overlay reference must never block the Settings screen.
+    if(settingsOverlay && settingsOverlay.isConnected){
+      settingsOverlay.focus();
+      return;
+    }
+    if(settingsOverlay && !settingsOverlay.isConnected) settingsOverlay=null;
+    const existingOverlay=document.getElementById("mechnar-settings-overlay");
+    if(existingOverlay){
+      settingsOverlay=existingOverlay;
+      existingOverlay.focus();
+      return;
+    }
     settingsPreviousPage=previousPage&&previousPage!=="settings"?previousPage:"workspace";
     const token=++settingsOpenToken;
     if(!document.getElementById("mn-settings-overlay-style")){
