@@ -308,17 +308,12 @@
     settingsUtility.textContent = "⚙";
     settingsUtility.setAttribute("aria-label", "Settings");
     settingsUtility.title = "Settings";
-    settingsUtility.addEventListener("click", function () {
-      if (navigation.setActivePage("settings")) {
-        window.__mechnarPageLauncherVisible = false;
-        utilities.remove();
-        shell.classList.remove("ct-page-launcher-mode");
-        sidebar.style.removeProperty("display");
-        if (toolbar) toolbar.style.removeProperty("display");
-        shell.classList.remove("ct-sidebar-collapsed");
-        const launcherButton = document.getElementById("ct-page-launcher-button");
-        if (launcherButton) launcherButton.hidden = false;
-      }
+    settingsUtility.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      // Use the existing Settings route, which mounts the original full-screen
+      // Settings overlay and leaves the All Pages launcher underneath it.
+      renderPageContent("settings");
     });
 
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
