@@ -311,12 +311,33 @@
     settingsUtility.addEventListener("click", function (event) {
       event.preventDefault();
       event.stopPropagation();
-      // Use the exact same role-authorized Settings route as every other role.
-      // The navigation event invokes renderPageContent("settings"), which
-      // mounts the shared Settings interface through the normal page lifecycle.
-      if (!navigation.setActivePage("settings")) {
-        console.error("MECHNAR Settings route is not available for this account.");
+
+      // Settings is a utility overlay, not a Page Navigation destination.
+      // Open it directly so the launcher route cannot remain underneath it
+      // or be re-rendered by the navigation event lifecycle.
+      const activeUser = auth.getCurrentUser && auth.getCurrentUser();
+      if (!activeUser) return;
+
+      const launcherScreen = pageContent.querySelector(".ct-page-launcher");
+      if (launcherScreen && typeof launcherScreen._cleanupEnterpriseNetwork === "function") {
+        launcherScreen._cleanupEnterpriseNetwork();
       }
+      utilities.remove();
+      window.__mechnarPageLauncherVisible = false;
+      shell.classList.remove("ct-page-launcher-mode");
+      shell.classList.add("ct-single-page-mode");
+      sidebar.style.setProperty("display", "none", "important");
+      if (toolbar) toolbar.style.removeProperty("display");
+      main.style.setProperty("display", "block", "important");
+      main.style.setProperty("width", "100%", "important");
+      pageContent.style.removeProperty("display");
+      pageContent.style.removeProperty("width");
+      const launcherButton = document.getElementById("ct-page-launcher-button");
+      if (launcherButton) launcherButton.remove();
+
+      const previousPage = navigation.getActivePage && navigation.getActivePage();
+      state.currentPage = "settings";
+      openSettingsOverlay(previousPage || "workspace");
     });
 
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
