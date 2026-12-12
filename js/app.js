@@ -311,11 +311,11 @@
     settingsUtility.addEventListener("click", function (event) {
       event.preventDefault();
       event.stopPropagation();
-      // Settings is an overlay, not a selectable Page Navigation route.
-      // Open the existing Settings renderer directly from the utility control.
+      // Bypass Page Navigation completely. Open the shared Settings overlay
+      // directly; this is the same renderer used for Admin, Supervisor and Staff.
       window.__mechnarPageLauncherVisible = false;
       utilities.remove();
-      renderPage("settings").catch(function (error) {
+      openSettingsOverlay(state.currentPage).catch(function (error) {
         console.error("MECHNAR Settings failed to open:", error);
       });
     });
