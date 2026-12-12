@@ -308,21 +308,47 @@
     settingsUtility.textContent = "⚙";
     settingsUtility.setAttribute("aria-label", "Settings");
     settingsUtility.title = "Settings";
-    settingsUtility.addEventListener("click", function () {
-      // Restore the proven shared Settings route used before the recent
-      // launcher-overlay rewrites. This renders the same Settings page for
-      // Admin, Supervisor and Staff through renderPageContent("settings").
-      if (navigation.setActivePage("settings")) {
-        window.__mechnarPageLauncherVisible = false;
-        utilities.remove();
-        shell.classList.remove("ct-page-launcher-mode");
-        shell.classList.remove("ct-single-page-mode");
-        sidebar.style.removeProperty("display");
-        if (toolbar) toolbar.style.removeProperty("display");
-        shell.classList.remove("ct-sidebar-collapsed");
-        const launcherButton = document.getElementById("ct-page-launcher-button");
-        if (launcherButton) launcherButton.hidden = false;
+    settingsUtility.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      // Settings is the account-wide control centre, never a Page Navigation
+      // destination. Tear down the launcher before mounting the shared
+      // Account / Preferences / Appearance / Guide / Legal Settings interface.
+      const activeUser = auth.getCurrentUser && auth.getCurrentUser();
+      if (!activeUser) return;
+
+      const previousPage = navigation.getActivePage && navigation.getActivePage();
+      const launcherScreen = pageContent.querySelector(".ct-page-launcher");
+      if (launcherScreen && typeof launcherScreen._cleanupEnterpriseNetwork === "function") {
+        launcherScreen._cleanupEnterpriseNetwork();
       }
+      pageContent.replaceChildren();
+      utilities.remove();
+      document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
+      window.__mechnarPageLauncherVisible = false;
+
+      shell.classList.remove("ct-page-launcher-mode");
+      shell.classList.add("ct-single-page-mode");
+      sidebar.style.setProperty("display", "none", "important");
+      if (toolbar) toolbar.style.setProperty("display", "none", "important");
+      main.style.setProperty("display", "block", "important");
+      main.style.setProperty("width", "100%", "important");
+      pageContent.style.removeProperty("display");
+      pageContent.style.removeProperty("width");
+
+      const launcherButton = document.getElementById("ct-page-launcher-button");
+      if (launcherButton) launcherButton.remove();
+      const pageTitle = getElement("page-title");
+      if (pageTitle) pageTitle.textContent = "Settings";
+      state.currentPage = "settings";
+
+      openSettingsOverlay(previousPage && previousPage !== "settings" ? previousPage : "workspace")
+        .catch(function (error) {
+          console.error("MECHNAR Settings failed to open:", error);
+          const settingsContent = document.getElementById("mechnar-settings-content");
+          if (settingsContent) settingsContent.textContent = "Settings could not load. Please refresh and try again.";
+        });
     });
 
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
