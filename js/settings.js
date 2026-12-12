@@ -181,6 +181,7 @@ function paintSoundSwitch(enabled){soundSwitch.setAttribute("aria-checked",enabl
 paintSoundSwitch(localRead("cleantrack.shadow.sound")!=="off");soundRow.append(soundCopy,soundSwitch);guidePrefs.appendChild(soundRow);
 
 setup.append(guidePrefs,btn("Start guided setup","ct-settings-button ct-settings-button-primary",()=>{if(window.CleanTrackSetupGuide&&typeof window.CleanTrackSetupGuide.open==="function")window.CleanTrackSetupGuide.open(p.setup);else alert("The guided setup is unavailable. Refresh CleanTrack and try again.");}));
+p.setup.appendChild(setup);
 
 // HELP
 const help=card("Help and support","Available published help resources.","?");[["Help Center","center"],["User/Admin guide","guide"],["Contact support","contact"],["Report a problem","problem"],["Feedback","feedback"]].forEach(([label,id])=>help.appendChild(btn(label,"ct-settings-button",()=>{const target=document.querySelector('[data-help-action="'+id+'"]');if(target)target.click();else alert("No support destination is configured yet. No message was sent.")})));p.help.appendChild(help);
