@@ -308,17 +308,16 @@
     settingsUtility.textContent = "⚙";
     settingsUtility.setAttribute("aria-label", "Settings");
     settingsUtility.title = "Settings";
-    settingsUtility.addEventListener("click", function () {
-      if (navigation.setActivePage("settings")) {
-        window.__mechnarPageLauncherVisible = false;
-        utilities.remove();
-        shell.classList.remove("ct-page-launcher-mode");
-        sidebar.style.removeProperty("display");
-        if (toolbar) toolbar.style.removeProperty("display");
-        shell.classList.remove("ct-sidebar-collapsed");
-        const launcherButton = document.getElementById("ct-page-launcher-button");
-        if (launcherButton) launcherButton.hidden = false;
-      }
+    settingsUtility.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      // Settings is an overlay, not a selectable Page Navigation route.
+      // Open the existing Settings renderer directly from the utility control.
+      window.__mechnarPageLauncherVisible = false;
+      utilities.remove();
+      renderPage("settings").catch(function (error) {
+        console.error("MECHNAR Settings failed to open:", error);
+      });
     });
 
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
