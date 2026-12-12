@@ -311,15 +311,12 @@
     settingsUtility.addEventListener("click", function (event) {
       event.preventDefault();
       event.stopPropagation();
-      // Bypass Page Navigation completely. Open the shared Settings overlay
-      // directly; this is the same renderer used for Admin, Supervisor and Staff.
-      // Keep the launcher mounted underneath the Settings screen. Removing the
-      // utility dock here can trigger the launcher exit animation without
-      // mounting Settings in some role-specific launcher states.
-      window.__mechnarPageLauncherVisible = false;
-      openSettingsOverlay(state.currentPage).catch(function (error) {
-        console.error("MECHNAR Settings failed to open:", error);
-      });
+      // Use the exact same role-authorized Settings route as every other role.
+      // The navigation event invokes renderPageContent("settings"), which
+      // mounts the shared Settings interface through the normal page lifecycle.
+      if (!navigation.setActivePage("settings")) {
+        console.error("MECHNAR Settings route is not available for this account.");
+      }
     });
 
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
@@ -1414,18 +1411,15 @@
   }
 
   async function openSettingsOverlay(previousPage){
-    // A stale detached overlay reference must never block the Settings screen.
+    // Reuse only a live Settings overlay. Remove detached/stale remnants before
+    // creating a fresh screen so a leftover purple border cannot block opening.
     if(settingsOverlay && settingsOverlay.isConnected){
       settingsOverlay.focus();
       return;
     }
     if(settingsOverlay && !settingsOverlay.isConnected) settingsOverlay=null;
-    const existingOverlay=document.getElementById("mechnar-settings-overlay");
-    if(existingOverlay){
-      settingsOverlay=existingOverlay;
-      existingOverlay.focus();
-      return;
-    }
+    const staleOverlay=document.getElementById("mechnar-settings-overlay");
+    if(staleOverlay) staleOverlay.remove();
     settingsPreviousPage=previousPage&&previousPage!=="settings"?previousPage:"workspace";
     const token=++settingsOpenToken;
     if(!document.getElementById("mn-settings-overlay-style")){
@@ -1736,7 +1730,7 @@
       const menuElement=getElement("workspace-navigation");
       if(menuElement&&window.CleanTrackNavigation)window.CleanTrackNavigation.renderMenu(menuElement);
       if(window.CleanTrackPreferences)window.CleanTrackPreferences.applyTheme();
-      if(!settingsOverlay)await openSettingsOverlay(previousPage);
+      if(!settingsOverlay || !settingsOverlay.isConnected) await openSettingsOverlay(previousPage);
       return;
     }
     if(settingsOverlay){
