@@ -308,48 +308,63 @@
     settingsUtility.textContent = "⚙";
     settingsUtility.setAttribute("aria-label", "Settings");
     settingsUtility.title = "Settings";
-    settingsUtility.addEventListener("click", function (event) {
+    settingsUtility.onclick = async function (event) {
       event.preventDefault();
       event.stopPropagation();
+      event.stopImmediatePropagation();
 
+      // Always build a fresh, visible Settings layer. Keep the launcher intact
+      // underneath so the close control can return to it.
       const activeUser = auth.getCurrentUser && auth.getCurrentUser();
-      if (!activeUser) return;
+      if (!activeUser) {
+        console.error("MECHNAR Settings: no active authenticated user.");
+        return;
+      }
 
-      // Reset any orphaned overlay reference before every launch. A connected
-      // but empty/stale overlay must never swallow the Settings click.
       settingsOpenToken++;
       if (settingsOverlay) settingsOverlay.remove();
       settingsOverlay = null;
-      const staleOverlay = document.getElementById("mechnar-settings-overlay");
-      if (staleOverlay) staleOverlay.remove();
+      document.getElementById("mechnar-settings-overlay")?.remove();
 
       window.__mechnarPageLauncherVisible = false;
       utilities.remove();
 
       const previousPage = navigation.getActivePage && navigation.getActivePage();
-      Promise.resolve().then(function () {
-        return openSettingsOverlay(previousPage && previousPage !== "settings" ? previousPage : "workspace");
-      }).then(function () {
+      try {
+        await openSettingsOverlay(previousPage && previousPage !== "settings" ? previousPage : "workspace");
         const overlay = document.getElementById("mechnar-settings-overlay");
         const content = document.getElementById("mechnar-settings-content");
-        if (!overlay || !content) throw new Error("Settings overlay did not mount.");
+        if (!overlay || !content) throw new Error("Settings interface was not created.");
+
+        // Force the overlay above workspace/canvas stacking contexts and give
+        // it an opaque surface; the launcher animation must not show through.
+        overlay.style.setProperty("position", "fixed", "important");
+        overlay.style.setProperty("inset", "0", "important");
+        overlay.style.setProperty("z-index", "2147483647", "important");
         overlay.style.setProperty("display", "flex", "important");
+        overlay.style.setProperty("flex-direction", "column", "important");
         overlay.style.setProperty("visibility", "visible", "important");
         overlay.style.setProperty("opacity", "1", "important");
-      }).catch(function (error) {
-        console.error("MECHNAR Settings failed to open:", error);
-        const existing = document.getElementById("mechnar-settings-overlay");
-        if (existing) existing.remove();
+        overlay.style.setProperty("background", "#09080d", "important");
+        overlay.style.setProperty("color", "#f4f1fa", "important");
+        overlay.style.setProperty("width", "100vw", "important");
+        overlay.style.setProperty("height", "100dvh", "important");
+        overlay.style.setProperty("pointer-events", "auto", "important");
+        overlay.focus();
+      } catch (error) {
+        console.error("MECHNAR Settings launch failed:", error);
+        const overlay = document.getElementById("mechnar-settings-overlay");
+        if (overlay) overlay.remove();
         const fallback = document.createElement("section");
         fallback.id = "mechnar-settings-overlay";
         fallback.setAttribute("role", "dialog");
         fallback.setAttribute("aria-label", "Settings");
-        fallback.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;background:#101018;color:#f4f1fa;padding:12px;box-sizing:border-box";
-        fallback.innerHTML = '<header style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #51485e;padding:8px 0"><strong>MECHNAR · Settings</strong><button type="button" aria-label="Close Settings" style="margin-left:auto" >×</button></header><p>Settings could not finish loading. Refresh the app and try again.</p>';
-        fallback.querySelector("button").addEventListener("click", function () { fallback.remove(); });
+        fallback.style.cssText = "position:fixed!important;inset:0!important;z-index:2147483647!important;display:flex!important;flex-direction:column!important;background:#09080d!important;color:#f4f1fa!important;padding:16px!important;box-sizing:border-box!important";
+        fallback.innerHTML = '<header style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #51485e;padding:8px 0"><strong>MECHNAR · Settings</strong><button type="button" aria-label="Close Settings" style="margin-left:auto">×</button></header><main style="padding:20px 4px">Settings could not finish loading. The error has been recorded in the browser console.</main>';
+        fallback.querySelector("button").addEventListener("click", function () { fallback.remove(); showPageLauncher(activeUser); });
         document.body.appendChild(fallback);
-      });
-    });
+      }
+    };
 
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
       const pageId = sourceItem.dataset.page;
