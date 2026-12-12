@@ -312,43 +312,16 @@
       event.preventDefault();
       event.stopPropagation();
 
-      // Settings is the account-wide control centre, never a Page Navigation
-      // destination. Tear down the launcher before mounting the shared
-      // Account / Preferences / Appearance / Guide / Legal Settings interface.
-      const activeUser = auth.getCurrentUser && auth.getCurrentUser();
-      if (!activeUser) return;
-
-      const previousPage = navigation.getActivePage && navigation.getActivePage();
-      const launcherScreen = pageContent.querySelector(".ct-page-launcher");
-      if (launcherScreen && typeof launcherScreen._cleanupEnterpriseNetwork === "function") {
-        launcherScreen._cleanupEnterpriseNetwork();
-      }
-      pageContent.replaceChildren();
-      utilities.remove();
-      document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
+      // Mount the established full-screen Settings overlay directly.
+      // Do not change the workspace shell or clear the page-content root:
+      // the overlay is appended to <body> and covers Page Navigation itself.
       window.__mechnarPageLauncherVisible = false;
-
-      shell.classList.remove("ct-page-launcher-mode");
-      shell.classList.add("ct-single-page-mode");
-      sidebar.style.setProperty("display", "none", "important");
-      if (toolbar) toolbar.style.setProperty("display", "none", "important");
-      main.style.setProperty("display", "block", "important");
-      main.style.setProperty("width", "100%", "important");
-      pageContent.style.removeProperty("display");
-      pageContent.style.removeProperty("width");
-
-      const launcherButton = document.getElementById("ct-page-launcher-button");
-      if (launcherButton) launcherButton.remove();
-      const pageTitle = getElement("page-title");
-      if (pageTitle) pageTitle.textContent = "Settings";
-      state.currentPage = "settings";
-
-      openSettingsOverlay(previousPage && previousPage !== "settings" ? previousPage : "workspace")
-        .catch(function (error) {
-          console.error("MECHNAR Settings failed to open:", error);
-          const settingsContent = document.getElementById("mechnar-settings-content");
-          if (settingsContent) settingsContent.textContent = "Settings could not load. Please refresh and try again.";
-        });
+      utilities.remove();
+      openSettingsOverlay(state.currentPage || "workspace").catch(function (error) {
+        console.error("MECHNAR Settings failed to open:", error);
+        const settingsContent = document.getElementById("mechnar-settings-content");
+        if (settingsContent) settingsContent.textContent = "Settings could not load. Please refresh and try again.";
+      });
     });
 
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
