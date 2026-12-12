@@ -312,15 +312,42 @@
       event.preventDefault();
       event.stopPropagation();
 
-      // Mount the established full-screen Settings overlay directly.
-      // Do not change the workspace shell or clear the page-content root:
-      // the overlay is appended to <body> and covers Page Navigation itself.
+      const activeUser = auth.getCurrentUser && auth.getCurrentUser();
+      if (!activeUser) return;
+
+      // Reset any orphaned overlay reference before every launch. A connected
+      // but empty/stale overlay must never swallow the Settings click.
+      settingsOpenToken++;
+      if (settingsOverlay) settingsOverlay.remove();
+      settingsOverlay = null;
+      const staleOverlay = document.getElementById("mechnar-settings-overlay");
+      if (staleOverlay) staleOverlay.remove();
+
       window.__mechnarPageLauncherVisible = false;
       utilities.remove();
-      openSettingsOverlay(state.currentPage || "workspace").catch(function (error) {
+
+      const previousPage = navigation.getActivePage && navigation.getActivePage();
+      Promise.resolve().then(function () {
+        return openSettingsOverlay(previousPage && previousPage !== "settings" ? previousPage : "workspace");
+      }).then(function () {
+        const overlay = document.getElementById("mechnar-settings-overlay");
+        const content = document.getElementById("mechnar-settings-content");
+        if (!overlay || !content) throw new Error("Settings overlay did not mount.");
+        overlay.style.setProperty("display", "flex", "important");
+        overlay.style.setProperty("visibility", "visible", "important");
+        overlay.style.setProperty("opacity", "1", "important");
+      }).catch(function (error) {
         console.error("MECHNAR Settings failed to open:", error);
-        const settingsContent = document.getElementById("mechnar-settings-content");
-        if (settingsContent) settingsContent.textContent = "Settings could not load. Please refresh and try again.";
+        const existing = document.getElementById("mechnar-settings-overlay");
+        if (existing) existing.remove();
+        const fallback = document.createElement("section");
+        fallback.id = "mechnar-settings-overlay";
+        fallback.setAttribute("role", "dialog");
+        fallback.setAttribute("aria-label", "Settings");
+        fallback.style.cssText = "position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;background:#101018;color:#f4f1fa;padding:12px;box-sizing:border-box";
+        fallback.innerHTML = '<header style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #51485e;padding:8px 0"><strong>MECHNAR · Settings</strong><button type="button" aria-label="Close Settings" style="margin-left:auto" >×</button></header><p>Settings could not finish loading. Refresh the app and try again.</p>';
+        fallback.querySelector("button").addEventListener("click", function () { fallback.remove(); });
+        document.body.appendChild(fallback);
       });
     });
 
