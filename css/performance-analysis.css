@@ -90,3 +90,82 @@
 .paa-goals-content .paa-section{border:0!important;padding:0!important;background:transparent!important}
 .paa-goals-content .paa-section-head{align-items:flex-start!important;flex-wrap:wrap!important}
 @media(max-width:650px){.paa-goals-overlay{padding:8px!important}.paa-goals-dialog{width:100%!important;height:94dvh!important;max-height:94dvh!important}.paa-goals-content{padding:14px!important}.paa-goals-launch .paa-section-head{align-items:flex-start;flex-direction:column}}
+
+
+/* MECHNAR Performance Analysis — unified black/violet theme used by Reports. */
+#workspace-view #page-content .pa-analysis{
+ color:#eee7fa!important;
+ --ct-border:#59416f;--border:#59416f;--ct-card:#171121;--card-bg:#171121;
+ --ct-input:#100c18;--text:#eee7fa;--ct-text:#eee7fa;--ct-muted:#ad9bbf;
+ background:transparent!important;
+}
+#workspace-view #page-content .pa-analysis :is(.paa-heading,.paa-filters,.paa-section){
+ color:#eee7fa!important;border:1px solid #59416f!important;
+ background:linear-gradient(145deg,#1b1529f2,#0c0913f5)!important;
+ box-shadow:inset 0 0 24px #a77bdb0c,0 8px 25px #0005!important;
+}
+#workspace-view #page-content .pa-analysis .paa-heading p,
+#workspace-view #page-content .pa-analysis .paa-section-head p{color:#c7a5e8!important}
+#workspace-view #page-content .pa-analysis .paa-heading h2,
+#workspace-view #page-content .pa-analysis .paa-section h3,
+#workspace-view #page-content .pa-analysis .paa-section h4{color:#f2eaff!important}
+#workspace-view #page-content .pa-analysis :is(.paa-heading span,.paa-note,.paa-period){color:#ad9bbf!important}
+#workspace-view #page-content .pa-analysis .paa-filters label{color:#c7a5e8!important}
+#workspace-view #page-content .pa-analysis .paa-filters :is(input,select),
+#workspace-view #page-content .pa-analysis .paa-header-actions select{
+ color:#f0eafa!important;background:#100c18!important;border:1px solid #765b98!important;
+ color-scheme:dark!important;
+}
+#workspace-view #page-content .pa-analysis :is(.paa-filters input,.paa-filters select,.paa-header-actions select):focus{
+ outline:1px solid #b58ae8!important;border-color:#b58ae8!important;box-shadow:0 0 0 2px #9b70d433!important;
+}
+#workspace-view #page-content .pa-analysis :is(.paa-filters button,.paa-actions button,.paa-refresh,.paa-ranking-launch button,.paa-improvement-launch button,.paa-export-top){
+ color:#fff!important;background:linear-gradient(110deg,#493264,#76509c)!important;border:1px solid #b58ae8!important;
+ box-shadow:0 0 18px #8e69d42b!important;
+}
+#workspace-view #page-content .pa-analysis :is(.paa-filters button,.paa-actions button,.paa-refresh,.paa-ranking-launch button,.paa-improvement-launch button,.paa-export-top):hover{
+ background:linear-gradient(110deg,#5a3d78,#8962ad)!important;border-color:#d4b5fa!important;
+}
+#workspace-view #page-content .pa-analysis .pa-metric{
+ color:#eee7fa!important;background:linear-gradient(145deg,#211831f2,#100c18f5)!important;border:1px solid #59416f!important;
+ box-shadow:inset 0 0 20px #a77bdb0b!important;
+}
+#workspace-view #page-content .pa-analysis .pa-metric span,
+#workspace-view #page-content .pa-analysis .pa-metric small{color:#ad9bbf!important}
+#workspace-view #page-content .pa-analysis .pa-metric strong{color:#f2eaff!important}
+#workspace-view #page-content .pa-analysis .pa-analysis-table-wrap{border:1px solid #59416f!important;border-radius:8px;background:#0c0913!important}
+#workspace-view #page-content .pa-analysis .pa-analysis-table th{
+ color:#d8c4ef!important;background:#211831!important;border-color:#49345c!important;
+}
+#workspace-view #page-content .pa-analysis .pa-analysis-table td{color:#e4d9f0!important;border-color:#49345c!important}
+#workspace-view #page-content .pa-analysis .pa-empty{color:#ad9bbf!important}
+#workspace-view #page-content .pa-analysis :is(.paa-improvement,.paa-notice,.paa-goals article){
+ color:#eee7fa!important;background:linear-gradient(145deg,#211831,#100c18)!important;border-color:#59416f!important;border-left-color:#b58ae8!important;
+}
+#workspace-view #page-content .pa-analysis :is(.paa-improvement h4,.paa-goals h4){color:#f2eaff!important}
+#workspace-view #page-content .pa-analysis :is(.paa-improvement p,.paa-notice p,.paa-goals p,.paa-improvement small,.paa-notice small,.paa-goals small){color:#c0b1d0!important}
+#workspace-view #page-content .pa-analysis :is(.paa-priority,.paa-goals article>span){color:#c7a5e8!important}
+#workspace-view #page-content .pa-analysis .paa-status{color:#c0b1d0!important}
+#workspace-view #page-content .pa-analysis .paa-status.is-error{color:#ffb6c7!important}
+#workspace-view #page-content .pa-analysis .paa-status.is-success{color:#d8c0ff!important}
+#workspace-view #page-content .paa-ranking-dialog,
+#workspace-view #page-content .paa-ranking-dialog>header,
+#workspace-view #page-content .paa-improvement-dialog,
+#workspace-view #page-content .paa-history-dialog,
+#workspace-view #page-content .paa-goals-dialog{
+ color:#eee7fa!important;background:linear-gradient(145deg,#1b1529,#0c0913)!important;border:1px solid #765b98!important;
+}
+#workspace-view #page-content :is(.paa-ranking-dialog>header,.paa-ranking-dialog>header p){border-color:#59416f!important}
+#workspace-view #page-content .paa-ranking-dialog>header p{color:#c7a5e8!important}
+#workspace-view #page-content .paa-ranking-close{
+ color:#eee7fa!important;background:#211831!important;border-color:#765b98!important;
+}
+#workspace-view #page-content .pa-analysis :is(button,select,input):focus-visible{
+ outline:1px solid #b58ae8!important;outline-offset:2px!important;
+}
+#workspace-view #page-content .pa-analysis ::selection{background:#76509c;color:#fff}
+@media(prefers-reduced-motion:no-preference){
+ #workspace-view #page-content .pa-analysis :is(.paa-heading,.paa-section,.paa-filters){
+  box-shadow:inset 0 0 24px #a77bdb0c,0 8px 25px #0005, inset 1px 0 0 #b58ae822,inset -1px 0 0 #b58ae822!important;
+ }
+}
