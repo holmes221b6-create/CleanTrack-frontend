@@ -554,3 +554,39 @@ html[data-theme="light"] body #page-content .ct-sup-format-help{color:#777080}
 #page-content .mn-tactical-reports .ct-reports-alert{background:#142640!important;border-color:#31577e!important;color:#dce7f5!important}
 #page-content .mn-tactical-reports .ct-reports-alert.error{background:#321f2b!important;border-color:#8a455e!important;color:#ffd8e0!important}
 #page-content .mn-tactical-reports .ct-reports-alert.success{background:#142f32!important;border-color:#386b65!important;color:#b8f3df!important}
+
+
+/* Restore the original centred title position after removing the old brand strip.
+   Keep the title in the centre column; the live status stays on the right. */
+#page-content .mn-tactical-scene .mn-tactical-top{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(320px,2fr) minmax(0,1fr)!important;
+  align-items:center!important;
+}
+#page-content .mn-tactical-scene .mn-tactical-title{
+  grid-column:2!important;
+  grid-row:1!important;
+  justify-self:center!important;
+  width:100%!important;
+  text-align:center!important;
+}
+#page-content .mn-tactical-scene .mn-tactical-status{
+  grid-column:3!important;
+  grid-row:1!important;
+  justify-self:end!important;
+}
+@media(max-width:760px){
+  #page-content .mn-tactical-scene .mn-tactical-top{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #page-content .mn-tactical-scene .mn-tactical-title{
+    grid-column:1!important;
+    grid-row:1!important;
+    text-align:center!important;
+  }
+  #page-content .mn-tactical-scene .mn-tactical-status{
+    grid-column:1!important;
+    grid-row:2!important;
+    justify-self:center!important;
+  }
+}
