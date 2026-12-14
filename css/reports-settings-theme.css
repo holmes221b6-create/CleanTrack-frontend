@@ -274,3 +274,34 @@ html body #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-kpi,.ct-
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-muted,.ct-reports-history-meta),
 html body #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-muted,.ct-reports-history-meta){color:#c0afcf!important}
 /* Keep the moving scan, orbital rings, grid, particles, radar sweep and edge-flow animation untouched. */
+
+
+/* Final Reports controls polish: violet-only format selector and report-name field. */
+html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field,
+html body #page-content .ct-reports.mn-tactical-reports .mn-report-format-field{
+ background:linear-gradient(145deg,#2a1d3d,#1c1435)!important;
+ border:1px solid #654987!important;border-radius:9px!important;
+ padding:10px 12px!important;box-shadow:inset 0 0 18px rgba(167,123,210,.08)!important;
+}
+html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field>span,
+html body #page-content .ct-reports.mn-tactical-reports .mn-report-format-field>span{color:#d9c5ef!important}
+html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field select,
+html body #page-content .ct-reports.mn-tactical-reports .mn-report-format-field .ct-reports-input{
+ color:#f4ecff!important;background-color:#21172f!important;
+ border:1px solid #795a9e!important;accent-color:#a77bd2!important;
+ color-scheme:dark!important;box-shadow:inset 0 0 14px rgba(167,123,210,.07)!important;
+}
+html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field select option,
+html body #page-content .ct-reports.mn-tactical-reports .mn-report-format-field option{
+ color:#f4ecff!important;background:#21172f!important;
+}
+html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field select:focus,
+html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field .ct-reports-input:focus{
+ outline:2px solid #a77bd2!important;border-color:#b28ad9!important;
+}
+html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-name-field input,
+html body #page-content .ct-reports.mn-tactical-reports .mn-report-name-field input{
+ color:#f4ecff!important;background:#100b1e!important;border:1px solid #654987!important;
+}
+html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-name-field input::placeholder,
+html body #page-content .ct-reports.mn-tactical-reports .mn-report-name-field input::placeholder{color:#a995bc!important}
