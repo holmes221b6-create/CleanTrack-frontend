@@ -1807,10 +1807,22 @@
     if (pageId === "performance" && String(auth.getCurrentUser()?.role || "").toLowerCase() === "supervisor") {
       if (previousPage && previousPage !== "performance") performanceArenaPreviousPage = previousPage;
       state.currentPage = pageId;
+      window.__mechnarPageLauncherVisible = false;
+      // The launcher is rendered inside #page-content. This full-screen page
+      // owns that route, so remove the launcher DOM before mounting the Arena;
+      // otherwise a stale Page Navigation screen can remain underneath it.
+      const pageContent = getElement("page-content");
+      if (pageContent) {
+        pageContent.replaceChildren();
+        pageContent.style.removeProperty("display");
+        pageContent.style.removeProperty("width");
+      }
+      const launcherButton = document.getElementById("ct-page-launcher-button");
+      if (launcherButton) launcherButton.remove();
       const menuElement = getElement("workspace-navigation");
       if (menuElement && window.CleanTrackNavigation) window.CleanTrackNavigation.renderMenu(menuElement);
       if (window.CleanTrackPreferences) window.CleanTrackPreferences.applyTheme();
-      openPerformanceArenaOverlay();
+      await openPerformanceArenaOverlay();
       return;
     }
     if (pageId !== "performance" && performanceArenaOverlay) {
