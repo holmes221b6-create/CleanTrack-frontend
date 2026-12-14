@@ -580,3 +580,72 @@ html[data-theme="light"] .ct-team-channel{color-scheme:dark}
 @media(prefers-reduced-motion:reduce){
  .ct-team-channel .ct-tc-rail-button{transition:none}
 }
+
+
+/* Desktop viewport fit: keep the whole HUD on-screen; scroll only the
+   announcement list when its content exceeds the available stage. */
+@media(min-width:681px){
+ .ct-team-channel{
+   height:calc(100vh - 76px)!important;
+   height:calc(100dvh - 76px)!important;
+   min-height:0!important;
+   max-height:calc(100dvh - 76px)!important;
+   overflow:hidden!important;
+ }
+ .ct-team-channel>.ct-tc-hud{
+   height:100%!important;
+   min-height:0!important;
+   max-height:100%!important;
+   box-sizing:border-box;
+   grid-template-rows:auto auto minmax(0,1fr)!important;
+   padding:10px clamp(12px,1.6vw,24px) 12px!important;
+   overflow:hidden;
+ }
+ .ct-team-channel .ct-tc-hud-topbar{
+   min-height:66px!important;
+   padding:4px 8px 8px 4px!important;
+ }
+ .ct-team-channel .ct-tc-status{margin-top:6px!important;max-height:48px;overflow:auto}
+ .ct-team-channel .ct-tc-command-rail{margin-top:12px!important;gap:8px;padding:9px 6px}
+ .ct-team-channel .ct-tc-rail-button{width:39px;height:39px;min-height:39px}
+ .ct-team-channel .ct-tc-hud-stage{
+   min-height:0!important;height:100%;align-self:stretch!important;
+   display:flex;flex-direction:column;overflow:hidden;
+   padding-top:8px!important;
+ }
+ .ct-team-channel .ct-tc-hud-telemetry{flex:0 0 auto;margin-bottom:6px}
+ .ct-team-channel .ct-tc-summary{flex:0 0 auto;margin-bottom:8px}
+ .ct-team-channel .ct-tc-summary-card{min-height:52px!important;padding:6px 11px!important}
+ .ct-team-channel .ct-tc-workspace{
+   flex:1 1 auto;min-height:0!important;height:100%;
+   grid-template-columns:minmax(0,1fr) minmax(210px,250px)!important;
+   overflow:hidden;align-items:stretch!important;
+ }
+ .ct-team-channel .ct-tc-main{
+   display:flex;flex-direction:column;min-height:0!important;height:100%;
+   padding:11px 13px!important;overflow:hidden;
+ }
+ .ct-team-channel .ct-tc-feed-head{flex:0 0 auto;margin-bottom:7px}
+ .ct-team-channel .ct-tc-feed{
+   flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+   scrollbar-width:thin;scrollbar-color:rgba(157,112,202,.55) transparent;
+   padding-right:5px;
+ }
+ .ct-team-channel .ct-tc-side{
+   min-height:0;height:100%;overflow-y:auto;align-content:start;
+   scrollbar-width:thin;scrollbar-color:rgba(157,112,202,.45) transparent;
+ }
+ .ct-team-channel .ct-tc-side-panel{padding:10px!important}
+}
+@media(min-width:681px) and (max-height:760px){
+ .ct-team-channel .ct-tc-hud-topbar{min-height:56px!important}
+ .ct-team-channel .ct-tc-header h1{font-size:1.25rem!important}
+ .ct-team-channel .ct-tc-subtitle{display:none}
+ .ct-team-channel .ct-tc-summary-card{min-height:44px!important}
+ .ct-team-channel .ct-tc-main{padding:8px 10px!important}
+ .ct-team-channel .ct-tc-side-panel{padding:8px!important}
+}
+@media(max-width:680px){
+ .ct-team-channel{height:auto!important;max-height:none!important;min-height:calc(100dvh - 76px)!important;overflow:visible!important}
+ .ct-team-channel>.ct-tc-hud{height:auto!important;min-height:calc(100dvh - 76px)!important;overflow:visible!important}
+}
