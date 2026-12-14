@@ -459,3 +459,98 @@ html[data-theme="light"] body #page-content .ct-sup-format-help{color:#777080}
 @media(max-width:1000px){.mn-tactical-main{grid-template-columns:1fr!important}.mn-tactical-console{max-width:none}.mn-tactical-globe{left:58%;top:42%;opacity:.45}}
 @media(max-width:650px){.mn-tactical-scene{padding:15px!important}.mn-report-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mn-tactical-left{padding:14px 8px!important}.mn-tactical-globe{min-width:460px;min-height:460px}}
 @media(prefers-reduced-motion:reduce){.mn-tactical-globe,.mn-tactical-globe:before,.mn-tactical-globe:after,.mn-tactical-orbit,.mn-tactical-particles,.mn-globe-node{animation:none!important}}
+
+
+/* Reports surfaces now use the same Settings palette: deep navy surfaces,
+   restrained violet selection/highlight, cool grey-violet text. */
+#page-content .ct-reports.mn-tactical-reports{
+ color:#e8eef8!important;
+ --mn-r-bg:#09172a;--mn-r-panel:#0d1c32;--mn-r-raised:#142640;
+ --mn-r-hover:#172d49;--mn-r-border:#203d5e;--mn-r-border-hi:#31577e;
+ --mn-r-violet:#8e69d4;--mn-r-text:#e8eef8;--mn-r-muted:#9aadc6;
+}
+#page-content .mn-tactical-scene{
+ background:linear-gradient(90deg,#080f1ce8 0%,#09172ac7 38%,#09172a66 62%,#080f1cdd 100%)!important;
+}
+#page-content .mn-tactical-backdrop{
+ background:radial-gradient(ellipse at 52% 46%,#8e69d41c 0%,transparent 38%),linear-gradient(180deg,#08132620,transparent 42%,#070e1abd 100%)!important;
+}
+#page-content .mn-tactical-globe{
+ background:radial-gradient(circle at 35% 31%,#d9c6fa26 0%,#8e69d420 9%,transparent 27%),radial-gradient(circle at 40% 38%,#25476cb8 0%,#142640ee 35%,#0d1c32f5 66%,#080f1c 75%)!important;
+ box-shadow:inset -70px -20px 120px #020812,inset 18px 5px 65px #d4b4ff12,0 0 70px #8e69d41c,0 0 190px #4779aa12!important;
+}
+#page-content .mn-globe-latitudes,#page-content .mn-globe-longitudes,
+#page-content .mn-globe-core{border-color:#8e69d44a!important;box-shadow:0 0 24px #8e69d414!important}
+#page-content .mn-tactical-orbit{border-color:#8e69d44d!important;box-shadow:0 0 24px #8e69d41c,inset 0 0 25px #8e69d411!important}
+#page-content .mn-tactical-orbit.mn-orbit-b{border-color:#4779aa35!important}
+#page-content .mn-tactical-crosshair{border-color:#8e69d42b!important}
+#page-content .mn-tactical-grid{background-image:linear-gradient(#7895b51b 1px,transparent 1px),linear-gradient(90deg,#7895b51b 1px,transparent 1px)!important}
+#page-content .mn-tactical-top{border-bottom-color:#203d5e!important}
+#page-content .mn-tactical-title h1{color:#edf3fc!important;text-shadow:0 0 24px #8e69d43b!important}
+#page-content .mn-tactical-overline,#page-content .mn-tactical-sectionline,
+#page-content .mn-tactical-sectionline>span{color:#b9a2e9!important}
+#page-content .mn-tactical-status{color:#aebed2!important}
+#page-content .mn-tactical-left{background:linear-gradient(90deg,#09172ae8,#0d1c32c9 70%,transparent)!important;border-left-color:#203d5e!important}
+#page-content .mn-report-module{
+ background:linear-gradient(145deg,#142640f2,#0d1c32f2)!important;
+ border-color:#203d5e!important;color:#e8eef8!important;
+ box-shadow:inset 0 0 24px #8e69d40a,0 8px 25px #0005!important;
+}
+#page-content .mn-report-module:before{background:#8e69d4!important}
+#page-content .mn-report-module-index,#page-content .mn-report-module-arrow{color:#b9a2e9!important}
+#page-content .mn-report-module-copy small{color:#9aadc6!important}
+#page-content .mn-report-module:hover,
+#page-content .mn-report-module.is-selected{
+ border-color:#8e69d4!important;background:linear-gradient(135deg,#203b5b,#142640)!important;
+ box-shadow:0 0 0 1px #8e69d455,0 0 30px #8e69d42b,inset 0 0 25px #8e69d414!important;
+}
+#page-content .mn-report-period-preset{background:#0d1c32!important;border-color:#203d5e!important;color:#aebed2!important}
+#page-content .mn-report-period-preset:hover,
+#page-content .mn-report-period-preset.is-active{background:#142640!important;border-color:#8e69d4!important;color:#f2f6fc!important;box-shadow:0 0 0 1px #8e69d433!important}
+#page-content .mn-report-custom,#page-content .mn-report-scope{
+ background:#0d1c32eF!important;border-color:#203d5e!important;color:#e8eef8!important;
+}
+#page-content .mn-report-scope summary{color:#dce7f5!important}
+#page-content .mn-report-scope summary small{color:#9aadc6!important}
+#page-content .mn-report-custom .ct-reports-input,
+#page-content .mn-report-scope-grid .ct-reports-input,
+#page-content .mn-console-fields .ct-reports-input{
+ background:#09172a!important;border-color:#294768!important;color:#edf3fc!important;
+}
+#page-content .mn-report-custom .ct-reports-input:focus,
+#page-content .mn-report-scope-grid .ct-reports-input:focus,
+#page-content .mn-console-fields .ct-reports-input:focus{outline:2px solid #8e69d4!important}
+#page-content .mn-tactical-console{
+ background:linear-gradient(155deg,#142640f2,#0d1c32f5 78%)!important;
+ border-color:#294768!important;box-shadow:0 0 35px #8e69d41c,inset 0 0 55px #8e69d40d!important;
+}
+#page-content .mn-console-top{border-bottom-color:#203d5e!important;color:#dce7f5!important}
+#page-content .mn-console-readout small{color:#879bb5!important}
+#page-content .mn-console-readout strong{color:#e8eef8!important}
+#page-content .mn-console-radar{border-color:#4779aa!important;background-color:#0d1c32!important}
+#page-content .mn-console-radar:before{border-color:#8e69d44d!important}
+#page-content .mn-console-foot{border-top-color:#203d5e!important;color:#879bb5!important}
+#page-content .mn-report-actions .ct-reports-btn{
+ background:#142640!important;border-color:#31577e!important;color:#edf3fc!important;
+}
+#page-content .mn-report-actions .ct-reports-btn:hover{background:#1a3859!important}
+#page-content .mn-report-actions .ct-reports-btn.primary,
+#page-content .mn-report-actions .mn-initiate-report{
+ background:linear-gradient(110deg,#244f7b,#5c4b83)!important;border-color:#8e69d4!important;color:#fff!important;
+ box-shadow:0 0 22px #8e69d42b!important;
+}
+#page-content .mn-tactical-preview,#page-content .mn-tactical-archive{
+ background:linear-gradient(145deg,#0d1c32,#09172a)!important;border-color:#203d5e!important;color:#e8eef8!important;
+}
+#page-content .mn-tactical-reports .ct-reports-table-wrap{border-color:#203d5e!important;background:#09172a!important}
+#page-content .mn-tactical-reports .ct-reports-table th{background:#142640!important;color:#dce7f5!important}
+#page-content .mn-tactical-reports .ct-reports-table td{color:#dce7f5!important;border-color:#203d5e!important}
+#page-content .mn-tactical-reports .ct-reports-kpi,
+#page-content .mn-tactical-reports .ct-sup-summary-item{background:#0d1c32!important;border-color:#203d5e!important}
+#page-content .mn-tactical-reports .ct-reports-kpi strong,
+#page-content .mn-tactical-reports .ct-sup-summary-item strong{color:#edf3fc!important}
+#page-content .mn-tactical-reports .ct-reports-muted,
+#page-content .mn-tactical-reports .ct-reports-history-meta{color:#9aadc6!important}
+#page-content .mn-tactical-reports .ct-reports-alert{background:#142640!important;border-color:#31577e!important;color:#dce7f5!important}
+#page-content .mn-tactical-reports .ct-reports-alert.error{background:#321f2b!important;border-color:#8a455e!important;color:#ffd8e0!important}
+#page-content .mn-tactical-reports .ct-reports-alert.success{background:#142f32!important;border-color:#386b65!important;color:#b8f3df!important}
