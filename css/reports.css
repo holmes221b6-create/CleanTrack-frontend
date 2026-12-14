@@ -590,3 +590,69 @@ html[data-theme="light"] body #page-content .ct-sup-format-help{color:#777080}
     justify-self:center!important;
   }
 }
+
+
+/* Optional scope filters — enforce the Settings/Team Channel purple palette
+   on every control in the expanded Refine Scope area. */
+#page-content .mn-tactical-reports .mn-report-scope,
+#page-content .mn-tactical-reports .mn-report-scope[open]{
+  color:#eee7fa!important;
+  background:linear-gradient(145deg,#1b1529f2,#0c0a14f5)!important;
+  border-color:#765b98!important;
+  box-shadow:inset 0 0 24px #a77bdb12,0 0 22px #8e69d414!important;
+}
+#page-content .mn-tactical-reports .mn-report-scope summary,
+#page-content .mn-tactical-reports .mn-report-scope summary b,
+#page-content .mn-tactical-reports .mn-report-scope summary strong{
+  color:#eee7fa!important;
+}
+#page-content .mn-tactical-reports .mn-report-scope summary small,
+#page-content .mn-tactical-reports .mn-report-scope .ct-reports-field>span,
+#page-content .mn-tactical-reports .mn-report-scope label{
+  color:#b9a2d4!important;
+}
+#page-content .mn-tactical-reports .mn-report-scope-toggle{
+  color:#c7a5f2!important;
+  border-color:#765b98!important;
+  background:#211831!important;
+}
+#page-content .mn-tactical-reports .mn-report-scope-grid,
+#page-content .mn-tactical-reports .mn-report-scope-grid .ct-reports-field{
+  background:transparent!important;
+  border-color:#765b98!important;
+}
+#page-content .mn-tactical-reports .mn-report-scope-grid input,
+#page-content .mn-tactical-reports .mn-report-scope-grid select,
+#page-content .mn-tactical-reports .mn-report-scope-grid textarea,
+#page-content .mn-tactical-reports .mn-report-scope-grid .ct-reports-input{
+  color:#f0eafa!important;
+  caret-color:#c49af2!important;
+  background:linear-gradient(145deg,#171121,#0d0a16)!important;
+  border:1px solid #765b98!important;
+  box-shadow:inset 0 1px 8px #0008!important;
+  color-scheme:dark;
+}
+#page-content .mn-tactical-reports .mn-report-scope-grid input::placeholder,
+#page-content .mn-tactical-reports .mn-report-scope-grid textarea::placeholder{
+  color:#9989ad!important;
+}
+#page-content .mn-tactical-reports .mn-report-scope-grid input:focus,
+#page-content .mn-tactical-reports .mn-report-scope-grid select:focus,
+#page-content .mn-tactical-reports .mn-report-scope-grid textarea:focus,
+#page-content .mn-tactical-reports .mn-report-scope-grid .ct-reports-input:focus{
+  outline:1px solid #b58ae8!important;
+  border-color:#b58ae8!important;
+  box-shadow:0 0 0 2px #9b70d433,0 0 18px #9b70d422!important;
+}
+#page-content .mn-tactical-reports .mn-report-scope-grid select option{
+  color:#eee7fa!important;
+  background:#171121!important;
+}
+#page-content .mn-tactical-reports .mn-report-scope-grid select option:checked{
+  color:#fff!important;
+  background:#493264!important;
+}
+#page-content .mn-tactical-reports .mn-report-scope-grid input[type="checkbox"],
+#page-content .mn-tactical-reports .mn-report-scope-grid input[type="radio"]{
+  accent-color:#a77bdb!important;
+}
