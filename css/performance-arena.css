@@ -616,3 +616,77 @@
 #workspace-view #page-content>.pa-root :is(button,input,select):focus-visible{
  outline:1px solid #c49af2!important;outline-offset:2px!important;box-shadow:0 0 0 3px #9b70d433!important;
 }
+
+
+/* Complete purple skin — including the visual-type picker and every nested control. */
+#workspace-view #page-content>.pa-root{
+ --pa-bg:#0b0911!important;
+ --pa-panel:#171121!important;
+ --pa-line:#59416f!important;
+ --pa-text:#eee7fa!important;
+ --pa-muted:#ad9bbf!important;
+ --pa-accent:#b58ae8!important;
+ color:#eee7fa!important;
+ background:#0b0911!important;
+}
+#workspace-view #page-content>.pa-root .pa-visual-palette{
+ background:linear-gradient(145deg,#171121,#100c18)!important;
+ border:1px solid #59416f!important;
+ border-radius:8px!important;
+ padding:8px!important;
+ gap:7px!important;
+}
+#workspace-view #page-content>.pa-root .pa-visual-icon{
+ color:#eee7fa!important;
+ background:linear-gradient(145deg,#211831,#15101e)!important;
+ border:1px solid #59416f!important;
+ border-radius:7px!important;
+ box-shadow:inset 0 1px 0 #ffffff08!important;
+ transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease!important;
+}
+#workspace-view #page-content>.pa-root .pa-visual-icon:hover,
+#workspace-view #page-content>.pa-root .pa-visual-icon:focus-visible,
+#workspace-view #page-content>.pa-root .pa-visual-icon[aria-pressed="true"],
+#workspace-view #page-content>.pa-root .pa-visual-icon.active{
+ color:#fff!important;
+ background:linear-gradient(145deg,#493264,#302141)!important;
+ border-color:#c49af2!important;
+ box-shadow:0 0 0 1px #9b70d433,inset 0 1px 0 #ffffff12!important;
+}
+#workspace-view #page-content>.pa-root .pa-visual-icon:hover{transform:translateY(-1px)!important}
+#workspace-view #page-content>.pa-root .pa-visual-glyph{
+ color:#c49af2!important;
+ text-shadow:0 0 12px #9b70d455!important;
+}
+#workspace-view #page-content>.pa-root .pa-visual-label{color:#cbbbd9!important}
+#workspace-view #page-content>.pa-root .pa-visual-icon:hover .pa-visual-glyph,
+#workspace-view #page-content>.pa-root .pa-visual-icon:focus-visible .pa-visual-glyph{color:#fff!important}
+#workspace-view #page-content>.pa-root :is(.pa-data-empty-icon,.pa-data-source-summary,.pa-data-connection,.pa-field-well,.pa-context,.pa-dialog,.pa-overlay){
+ color:#eee7fa!important;
+ background-color:#171121!important;
+ border-color:#59416f!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-field-well,.pa-data-source-summary,.pa-data-connection,.pa-format-category,.pa-field-item){
+ box-shadow:inset 0 1px 0 #ffffff06!important;
+}
+#workspace-view #page-content>.pa-root :is(input,select,textarea,.pa-control){
+ color:#eee7fa!important;background:#100c18!important;border-color:#765b98!important;
+ caret-color:#c49af2!important;color-scheme:dark!important;
+}
+#workspace-view #page-content>.pa-root :is(input,select,textarea,.pa-control)::placeholder{color:#8e7c9f!important;opacity:1!important}
+#workspace-view #page-content>.pa-root :is(button,.pa-btn,.pa-icon,.pa-build-btn,.pa-view-mode-btn,.pa-dock-toggle){
+ accent-color:#b58ae8!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-main-tab,.pa-sheet-wrap>button:first-child,.pa-sheet-close,.pa-dock-tabs button){
+ color:#bdaacb!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-main-tab.active,.pa-sheet-wrap>button.active,.pa-dock-tabs button.active){
+ color:#fff!important;border-color:#c49af2!important;background-color:#493264!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-divider,.pa-visual-head,.pa-stage-head,.pa-dialog-head){border-color:#59416f!important}
+#workspace-view #page-content>.pa-root :is(.pa-dialog,.pa-context){background:#171121!important;border:1px solid #765b98!important}
+#workspace-view #page-content>.pa-root .pa-dialog-head,
+#workspace-view #page-content>.pa-root .pa-dialog-body{color:#eee7fa!important}
+#workspace-view #page-content>.pa-root :is(button,a,[role="button"]):focus-visible{
+ outline:2px solid #c49af2!important;outline-offset:2px!important;
+}
