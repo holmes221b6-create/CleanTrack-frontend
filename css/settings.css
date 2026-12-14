@@ -1099,45 +1099,48 @@ html body #workspace-view .ct-workspace-toolbar:has(+ #page-content .ct-settings
 }
 
  
-/* Paired violet side-light: a restrained horizontal shimmer, never a top-to-bottom sweep. */
-#page-content .ct-settings-card,
-#page-content .ct-settings-nav,
-#page-content .ct-settings-overview-item{
+
+/* Paired violet side-light — animated horizontally along both panel edges. */
+#workspace-view #page-content :is(
+  .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
+  .ct-settings-panel:not([hidden]),.ct-settings-nav-item
+){
   position:relative!important;
-  isolation:isolate;
-  overflow:hidden;
+  isolation:isolate!important;
+  overflow:hidden!important;
 }
-#page-content .ct-settings-card,
-#page-content .ct-settings-nav,
-#page-content .ct-settings-overview-item::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  border-radius:inherit;
+#workspace-view #page-content :is(
+  .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
+  .ct-settings-panel:not([hidden]),.ct-settings-nav-item
+)::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  pointer-events:none!important;
+  border-radius:inherit!important;
   background:
-    radial-gradient(ellipse 17% 88% at 0% 50%,rgb(190 145 255 / 19%),transparent 100%),
-    radial-gradient(ellipse 17% 88% at 100% 50%,rgb(190 145 255 / 19%),transparent 100%);
-  background-size:115% 100%,115% 100%;
-  background-position:0% 50%,100% 50%;
-  background-repeat:no-repeat;
-  opacity:.58;
-  animation:mn-purple-side-flow 7.5s ease-in-out infinite alternate;
+    linear-gradient(90deg,transparent 0%,rgb(176 125 255 / 0%) 8%,rgb(176 125 255 / 17%) 50%,rgb(176 125 255 / 0%) 92%,transparent 100%) left center / 42% 100% no-repeat,
+    linear-gradient(270deg,transparent 0%,rgb(176 125 255 / 0%) 8%,rgb(176 125 255 / 17%) 50%,rgb(176 125 255 / 0%) 92%,transparent 100%) right center / 42% 100% no-repeat!important;
+  opacity:.7!important;
+  animation:mn-settings-side-glow 6s ease-in-out infinite alternate!important;
 }
-#page-content .ct-settings-card,
-#page-content .ct-settings-nav,
-#page-content .ct-settings-overview-item > *{
+#workspace-view #page-content :is(
+  .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
+  .ct-settings-panel:not([hidden]),.ct-settings-nav-item
+) > *{
   position:relative;
   z-index:1;
 }
-@keyframes mn-purple-side-flow{
-  0%{opacity:.34;background-position:0% 50%,100% 50%;filter:brightness(.88)}
-  50%{opacity:.68;filter:brightness(1.12)}
-  100%{opacity:.42;background-position:5% 50%,95% 50%;filter:brightness(.96)}
+@keyframes mn-settings-side-glow{
+  0%{background-position:left center,right center;opacity:.32;filter:brightness(.88)}
+  50%{opacity:.9;filter:brightness(1.18)}
+  100%{background-position:4% center,96% center;opacity:.48;filter:brightness(1)}
 }
 @media(prefers-reduced-motion:reduce){
-  #page-content .ct-settings-card,
-#page-content .ct-settings-nav,
-#page-content .ct-settings-overview-item::after{animation:none!important;opacity:.42!important}
+  #workspace-view #page-content :is(
+    .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
+    .ct-settings-panel:not([hidden]),.ct-settings-nav-item
+  )::after{animation:none!important;opacity:.4!important}
 }
