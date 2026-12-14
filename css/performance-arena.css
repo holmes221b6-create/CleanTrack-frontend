@@ -550,3 +550,69 @@
  #workspace-view #page-content>.pa-root>.pa-ribbon{height:62px!important;min-height:62px!important;max-height:62px!important}
  #workspace-view #page-content>.pa-root>.pa-bottom{height:30px!important;min-height:30px!important;max-height:30px!important}
 }
+
+
+/* Exact desktop viewport fill + unified MECHNAR violet palette. */
+@media(min-width:1051px){
+ #workspace-view .workspace-main:has(#page-content>.pa-root){
+  display:flex!important;flex-direction:column!important;min-height:0!important;
+  height:calc(100dvh - 88px)!important;max-height:calc(100dvh - 88px)!important;
+  overflow:hidden!important;
+ }
+ #workspace-view #page-content:has(>.pa-root){
+  flex:1 1 0!important;width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;overflow:hidden!important;
+  box-sizing:border-box!important;margin:0!important;padding:0!important;
+ }
+ #workspace-view #page-content>.pa-root{
+  box-sizing:border-box!important;width:100%!important;height:100%!important;
+  min-height:0!important;max-height:100%!important;margin:0!important;
+  grid-template-rows:48px 36px 72px minmax(0,1fr) 34px!important;
+  padding:5px 10px 4px!important;gap:0!important;
+ }
+}
+@media(max-height:760px) and (min-width:1051px){
+ #workspace-view .workspace-main:has(#page-content>.pa-root){
+  height:calc(100dvh - 72px)!important;max-height:calc(100dvh - 72px)!important;
+ }
+ #workspace-view #page-content>.pa-root{
+  grid-template-rows:42px 32px 62px minmax(0,1fr) 30px!important;
+  padding-top:3px!important;padding-bottom:2px!important;
+ }
+}
+#workspace-view #page-content>.pa-root{
+ color:#eee7fa!important;background:#0b0911!important;
+ --pa-bg:#0b0911;--pa-panel:#171121;--pa-line:#59416f;--pa-text:#eee7fa;
+ --pa-muted:#ad9bbf;--pa-accent:#b58ae8;
+}
+#workspace-view #page-content>.pa-root :is(.pa-top,.pa-main-tabs,.pa-ribbon,.pa-stage,.pa-stage-head,.pa-canvas,.pa-visual,.pa-visual-head,.pa-dock-pane,.pa-dock-pane-head,.pa-bottom,.pa-dock-toggle,.pa-btn,.pa-icon,.pa-control,.pa-field-item,.pa-format-category){
+ border-color:#59416f!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-top,.pa-main-tabs,.pa-ribbon,.pa-stage,.pa-stage-head,.pa-dock-pane,.pa-dock-pane-head,.pa-bottom){
+ background:linear-gradient(145deg,#1b1529,#100c18)!important;color:#eee7fa!important;
+}
+#workspace-view #page-content>.pa-root .pa-canvas{
+ background-color:#0d0a13!important;
+ background-image:linear-gradient(to right,#76509c30 1px,transparent 1px),linear-gradient(to bottom,#76509c30 1px,transparent 1px)!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-arena-title,.pa-ribbon-label,.pa-title,.pa-dock-pane-head strong,.pa-visual-head,.pa-stage-head){
+ color:#f2eaff!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-arena-description,.pa-team-name,.pa-ribbon-title,.pa-field small,.pa-pane-note,.pa-data-count,.pa-bottom){
+ color:#bdaacb!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-btn,.pa-icon,.pa-dock-toggle,.pa-ribbon-action,.pa-view-mode-btn,.pa-build-btn){
+ color:#eee7fa!important;background:#211831!important;border-color:#765b98!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-btn,.pa-icon,.pa-dock-toggle,.pa-ribbon-action,.pa-view-mode-btn,.pa-build-btn):is(:hover,.active,[aria-pressed=true]){
+ color:#fff!important;background:#493264!important;border-color:#c49af2!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-control,.pa-field-well select){
+ color:#eee7fa!important;background:#100c18!important;border-color:#765b98!important;color-scheme:dark!important;
+}
+#workspace-view #page-content>.pa-root :is(.pa-field-item,.pa-format-category,.pa-visual){
+ color:#eee7fa!important;background:linear-gradient(145deg,#211831,#120d1b)!important;
+}
+#workspace-view #page-content>.pa-root :is(button,input,select):focus-visible{
+ outline:1px solid #c49af2!important;outline-offset:2px!important;box-shadow:0 0 0 3px #9b70d433!important;
+}
