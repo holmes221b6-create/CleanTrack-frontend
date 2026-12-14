@@ -1,0 +1,89 @@
+/* Supervisor Team Channel — exact Settings surface language.
+   Loaded after every page/theme stylesheet so later shared rules cannot repaint it.
+   Scope is restricted to the Supervisor Team Channel. */
+#page-content .ct-team-channel{
+  --tc-bg:var(--bg);
+  --tc-panel:var(--bg-elevated);
+  --tc-card:var(--surface);
+  --tc-line:var(--border);
+  --tc-text:var(--text);
+  --tc-muted:var(--text-secondary);
+  --tc-accent:var(--primary);
+  color:var(--text)!important;
+}
+#page-content .ct-team-channel .ct-tc-header{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  margin:0 0 16px;padding:0 2px;border:0;border-radius:0;
+  background:transparent!important;box-shadow:none!important;
+}
+#page-content .ct-team-channel .ct-tc-header h1{color:var(--text)!important;font-size:1.55rem;line-height:1.2;letter-spacing:normal}
+#page-content .ct-team-channel .ct-tc-eyebrow,
+#page-content .ct-team-channel .ct-tc-overline{color:var(--primary)!important}
+#page-content .ct-team-channel .ct-tc-subtitle,
+#page-content .ct-team-channel .ct-tc-muted,
+#page-content .ct-team-channel .ct-tc-team-meta,
+#page-content .ct-team-channel .ct-tc-date,
+#page-content .ct-team-channel .ct-tc-card-meta,
+#page-content .ct-team-channel .ct-tc-summary-card span,
+#page-content .ct-team-channel .ct-tc-receipt-state,
+#page-content .ct-team-channel .ct-tc-receipt-summary{color:var(--text-secondary)!important}
+#page-content .ct-team-channel .ct-tc-teambar,
+#page-content .ct-team-channel .ct-tc-summary-card,
+#page-content .ct-team-channel .ct-tc-card,
+#page-content .ct-team-channel .ct-tc-empty,
+#page-content .ct-team-channel .ct-tc-side-panel{
+  color:var(--text)!important;background:var(--bg-elevated)!important;
+  border:1px solid var(--border)!important;border-radius:15px!important;
+  box-shadow:var(--shadow-sm)!important;
+}
+#page-content .ct-team-channel .ct-tc-team-icon,
+#page-content .ct-team-channel .ct-tc-empty-mark,
+#page-content .ct-team-channel .ct-tc-tag,
+#page-content .ct-team-channel .ct-tc-attachment,
+#page-content .ct-team-channel .ct-tc-pinned-item,
+#page-content .ct-team-channel .ct-tc-compose-options,
+#page-content .ct-team-channel .ct-tc-record-panel{
+  color:var(--text)!important;background:var(--surface)!important;border:1px solid var(--border)!important;
+}
+#page-content .ct-team-channel .ct-tc-tag.is-pinned{color:var(--primary)!important;background:var(--surface-hover)!important;border-color:var(--border-strong)!important}
+#page-content .ct-team-channel .ct-tc-tag.is-ack{color:var(--success)!important;border-color:var(--success)!important}
+#page-content .ct-team-channel .ct-tc-button,
+#page-content .ct-team-channel .ct-tc-icon-button{
+  min-height:40px;padding:9px 14px;border:1px solid var(--border-strong)!important;
+  border-radius:9px!important;background:var(--surface)!important;color:var(--text)!important;
+  box-shadow:none!important;font:inherit;font-weight:650;
+}
+#page-content .ct-team-channel .ct-tc-button:hover,
+#page-content .ct-team-channel .ct-tc-icon-button:hover{background:var(--surface-hover)!important;border-color:var(--border-strong)!important;filter:brightness(1.04)}
+#page-content .ct-team-channel .ct-tc-button.ct-tc-primary,
+#page-content .ct-team-channel .ct-tc-button.ct-tc-button-primary{
+  background:var(--primary)!important;border-color:var(--primary)!important;color:var(--primary-contrast,#fff)!important;
+}
+#page-content .ct-team-channel .ct-tc-control{
+  min-height:42px;padding:9px 11px;border:1px solid var(--border-strong)!important;
+  border-radius:9px!important;background:var(--surface)!important;color:var(--text)!important;
+  font:inherit;box-shadow:none!important;
+}
+#page-content .ct-team-channel .ct-tc-control:focus{outline:2px solid var(--primary)!important;outline-offset:1px;box-shadow:none!important}
+#page-content .ct-team-channel .ct-tc-control::placeholder{color:var(--text-muted)!important}
+#page-content .ct-team-channel .ct-tc-dialog{
+  color:var(--text)!important;background:var(--bg-elevated)!important;
+  border:1px solid var(--border)!important;box-shadow:var(--shadow-md)!important;
+}
+#page-content .ct-team-channel .ct-tc-dialog-head,
+#page-content .ct-team-channel .ct-tc-card-meta,
+#page-content .ct-team-channel .ct-tc-receipt-row{border-color:var(--border)!important}
+#page-content .ct-team-channel .ct-tc-status{color:var(--text)!important;background:var(--surface)!important;border-color:var(--border)!important}
+#page-content .ct-team-channel .ct-tc-status.is-success{color:var(--success)!important;border-color:var(--success)!important}
+#page-content .ct-team-channel .ct-tc-status.is-error{color:var(--danger)!important;border-color:var(--danger)!important}
+#page-content .ct-team-channel button:focus-visible,
+#page-content .ct-team-channel a:focus-visible,
+#page-content .ct-team-channel input:focus-visible,
+#page-content .ct-team-channel select:focus-visible,
+#page-content .ct-team-channel textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+html[data-theme="light"] #page-content .ct-team-channel .ct-tc-teambar,
+html[data-theme="light"] #page-content .ct-team-channel .ct-tc-summary-card,
+html[data-theme="light"] #page-content .ct-team-channel .ct-tc-card,
+html[data-theme="light"] #page-content .ct-team-channel .ct-tc-empty,
+html[data-theme="light"] #page-content .ct-team-channel .ct-tc-side-panel{background:var(--bg-elevated)!important;color:var(--text)!important}
+@media(prefers-reduced-motion:reduce){#page-content .ct-team-channel *{transition:none!important;scroll-behavior:auto!important}}
