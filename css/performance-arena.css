@@ -344,3 +344,147 @@
 #mechnar-performance-arena-overlay .pa-root .pa-dock-pane{flex:1 1 285px!important;min-width:210px!important;max-width:310px!important}
 @media(max-width:1100px){#mechnar-performance-arena-overlay .pa-root>.pa-workspace{grid-template-columns:minmax(0,1fr) minmax(0,70vw)!important}#mechnar-performance-arena-overlay .pa-root .pa-dock-pane{flex-basis:230px!important;min-width:190px!important}}
 @media(max-width:850px){#mechnar-performance-arena-overlay .pa-root>.pa-workspace{grid-template-columns:minmax(0,1fr)!important}#mechnar-performance-arena-overlay .pa-root>.pa-workspace>.pa-dock{width:100%!important;max-width:100%!important}}
+
+
+/* Performance Arena — restore the original Power BI-style report-builder hierarchy.
+   The page remains inside the MECHNAR workspace, with the report canvas as the
+   primary surface and three independently open authoring panes on the right. */
+#page-content:has(>.pa-root){width:100%!important;max-width:none!important;margin:0!important}
+.pa-root{
+ --pa-bg:#0b0911!important;--pa-panel:#171121!important;--pa-line:#59416f!important;
+ --pa-text:#eee7fa!important;--pa-muted:#ad9bbf!important;--pa-accent:#a77bdb!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ min-height:calc(100vh - 190px)!important;
+ grid-template-rows:auto auto auto minmax(520px,1fr) auto!important;
+ color:#eee7fa!important;
+}
+.pa-root .pa-top{
+ min-height:68px;padding:8px 4px 11px!important;
+ border-bottom:1px solid #49345c!important;
+}
+.pa-root .pa-arena-title{font-size:23px!important;color:#f2eaff!important}
+.pa-root .pa-arena-description{font-size:10px!important;color:#ad9bbf!important}
+.pa-root .pa-team-name{color:#c7a5e8!important}
+.pa-root .pa-top-actions{gap:7px!important}
+.pa-root .pa-top-actions .pa-btn,
+.pa-root .pa-top-actions .pa-icon{
+ color:#eee7fa!important;background:#211831!important;border:1px solid #765b98!important;
+}
+.pa-root .pa-top-actions .pa-btn:hover,
+.pa-root .pa-top-actions .pa-icon:hover{background:#302141!important;border-color:#b58ae8!important}
+.pa-root .pa-main-tabs{background:#120d1b!important;border-color:#59416f!important}
+.pa-root .pa-main-tab{color:#ad9bbf!important}
+.pa-root .pa-main-tab.active{color:#f2eaff!important;border-bottom-color:#b58ae8!important;background:#49326455!important}
+.pa-root .pa-ribbon{min-height:92px!important;padding:7px 10px 8px!important;background:linear-gradient(180deg,#171121,#100c18)!important;border-color:#59416f!important}
+.pa-root .pa-ribbon-title{color:#c7a5e8!important;margin-bottom:4px!important}
+.pa-root .pa-ribbon-action{min-width:70px!important;min-height:58px!important}
+.pa-root .pa-ribbon-action:hover{background:#49326455!important;border-color:#765b98!important}
+.pa-root .pa-ribbon-icon{color:#c7a5e8!important;background:#49326466!important}
+.pa-root .pa-ribbon-label{color:#eee7fa!important}
+.pa-root .pa-workspace{
+ display:grid!important;grid-template-columns:minmax(340px,1fr) minmax(690px,760px)!important;
+ gap:10px!important;padding-top:10px!important;min-height:calc(100vh - 365px)!important;
+ height:auto!important;align-items:stretch!important;
+}
+.pa-root .pa-stage{
+ min-width:0!important;min-height:540px!important;height:100%!important;
+ background:#171121!important;border:1px solid #59416f!important;border-radius:8px!important;
+}
+.pa-root .pa-stage-head{min-height:42px!important;background:#171121!important;border-color:#49345c!important}
+.pa-root .pa-view-mode-btn{color:#c0b1d0!important;background:#211831!important;border-color:#59416f!important}
+.pa-root .pa-view-mode-btn.active,
+.pa-root .pa-view-mode-btn:hover{color:#fff!important;background:#493264!important;border-color:#b58ae8!important}
+.pa-root .pa-canvas{
+ min-height:490px!important;height:100%!important;padding:16px!important;
+ background-color:#0d0a13!important;
+ background-image:linear-gradient(to right,#59416f35 1px,transparent 1px),linear-gradient(to bottom,#59416f35 1px,transparent 1px)!important;
+ background-size:22px 22px!important;
+}
+.pa-root .pa-visual{
+ background:linear-gradient(145deg,#211831,#120d1b)!important;
+ border:1px solid #59416f!important;border-radius:7px!important;
+ color:#eee7fa!important;
+}
+.pa-root .pa-visual-head{border-color:#49345c!important;background:#171121!important}
+.pa-root .pa-title{color:#f2eaff!important}
+.pa-root .pa-dock{
+ display:flex!important;flex-direction:row!important;align-items:stretch!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ gap:7px!important;padding:0!important;overflow:visible!important;
+ background:transparent!important;border:0!important;
+}
+.pa-root .pa-dock-tabs{
+ flex:0 0 58px!important;width:58px!important;display:flex!important;
+ flex-direction:column!important;gap:6px!important;padding:0!important;
+ border:0!important;background:transparent!important;
+}
+.pa-root .pa-dock-toggle{
+ min-height:58px!important;padding:7px 3px!important;
+ color:#c0b1d0!important;background:#171121!important;
+ border:1px solid #59416f!important;border-radius:7px!important;
+ font-size:9px!important;
+}
+.pa-root .pa-dock-toggle.active,
+.pa-root .pa-dock-toggle:hover{
+ color:#fff!important;background:#493264!important;border-color:#b58ae8!important;
+}
+.pa-root .pa-dock-pane{
+ display:none!important;flex:1 1 0!important;min-width:0!important;max-width:none!important;
+ width:auto!important;height:100%!important;min-height:540px!important;margin:0!important;
+ flex-direction:column!important;overflow:hidden!important;
+ background:linear-gradient(180deg,#171121,#100c18)!important;
+ border:1px solid #59416f!important;border-radius:8px!important;
+}
+.pa-root .pa-dock-pane.is-open{display:flex!important}
+.pa-root .pa-dock-pane-head{
+ min-height:43px!important;padding:7px 10px!important;
+ color:#f2eaff!important;background:#211831!important;border-bottom:1px solid #59416f!important;
+}
+.pa-root .pa-dock-pane-head strong{color:#f2eaff!important;font-size:11px!important}
+.pa-root .pa-dock-pane-close{color:#eee7fa!important;background:#302141!important;border-color:#765b98!important}
+.pa-root .pa-dock-pane .pa-dock-body{
+ flex:1 1 auto!important;min-height:0!important;max-height:none!important;
+ padding:10px!important;gap:9px!important;overflow:auto!important;
+ color:#eee7fa!important;
+}
+.pa-root .pa-field small,
+.pa-root .pa-pane-note,
+.pa-root .pa-data-count{color:#ad9bbf!important}
+.pa-root .pa-control,
+.pa-root .pa-field .pa-control,
+.pa-root .pa-field-well select{
+ color:#eee7fa!important;background:#100c18!important;border:1px solid #765b98!important;
+ color-scheme:dark!important;
+}
+.pa-root .pa-field-item,
+.pa-root .pa-format-category{color:#eee7fa!important;background:#211831!important;border-color:#59416f!important}
+.pa-root .pa-field-item:hover,
+.pa-root .pa-format-category:hover{border-color:#b58ae8!important;background:#302141!important}
+.pa-root .pa-bottom{
+ min-height:44px!important;margin-top:8px!important;padding:5px 9px!important;
+ color:#ad9bbf!important;background:#171121!important;border:1px solid #59416f!important;border-radius:7px!important;
+}
+.pa-root .pa-build-btn,
+.pa-root .pa-bottom .pa-btn{color:#fff!important;background:#493264!important;border:1px solid #b58ae8!important}
+.pa-root .pa-legend:nth-of-type(2){--pa-slice:#b58ae8!important}
+.pa-root .pa-legend:nth-of-type(3){--pa-slice:#9270bd!important}
+.pa-root .pa-legend:nth-of-type(4){--pa-slice:#76509c!important}
+.pa-root .pa-legend:nth-of-type(5){--pa-slice:#c7a5e8!important}
+.pa-root .pa-legend:nth-of-type(6){--pa-slice:#59416f!important}
+@media(max-width:1450px){
+ .pa-root .pa-workspace{grid-template-columns:minmax(280px,1fr) minmax(620px,700px)!important}
+ .pa-root .pa-dock-tabs{flex-basis:52px!important;width:52px!important}
+}
+@media(max-width:1120px){
+ .pa-root .pa-workspace{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(460px,1fr) auto!important}
+ .pa-root .pa-dock{max-width:100%!important;overflow-x:auto!important;padding-bottom:5px!important}
+ .pa-root .pa-dock-pane{flex:1 0 205px!important;min-width:205px!important;min-height:390px!important}
+ .pa-root .pa-stage{min-height:460px!important}
+}
+@media(max-width:700px){
+ .pa-root .pa-top{align-items:flex-start!important;flex-direction:column!important}
+ .pa-root .pa-workspace{grid-template-rows:auto minmax(420px,1fr)!important}
+ .pa-root .pa-dock{order:-1!important}
+ .pa-root .pa-dock-tabs{flex-basis:46px!important;width:46px!important}
+ .pa-root .pa-dock-pane{flex-basis:190px!important;min-width:190px!important}
+}
