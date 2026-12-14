@@ -200,7 +200,18 @@ function aboutPanel(b){b.append($("h3","","MECHNAR Performance Arena"),$("p","",
 function support(){openModal("Performance Arena support",supportPanel)}function guide(){openModal("Performance Arena guide",guidePanel)}function about(){openModal("About Performance Arena",aboutPanel)}
 function screenshot(){let text=canvas.innerText;let blob=new Blob([text],{type:"text/plain"}),u=URL.createObjectURL(blob),a=$("a","");a.href=u;a.download="performance-arena-canvas.txt";a.click();URL.revokeObjectURL(u);say("Canvas text exported. Image screenshot can be taken with your system screenshot tool.")}
 function addVisualDefault(){renderDock("visuals")}function applyTransforms(){}
-function closeArena(){let target=document.querySelector('[data-page="meetings"],[data-page-id="meetings"],#meetings');if(target)target.click();else if(typeof window.renderPage==="function")window.renderPage("meetings");else say("Use the Meetings item in the Supervisor sidebar to leave Performance Arena.")}
+function closeArena(){
+ // Close this route without redirecting to an unrelated page such as Meetings.
+ // Pages opened from the launcher return to Page Navigation; pages opened
+ // from the Supervisor Workspace return to Workspace.
+ const origin=window.__mechnarNavigationOrigin;
+ if(origin==="workspace"&&window.CleanTrackNavigation?.setActivePage){
+   window.__mechnarPageLauncherVisible=false;
+   window.CleanTrackNavigation.setActivePage("workspace",{fromHistory:true,origin:"workspace"});
+   return;
+ }
+ window.dispatchEvent(new CustomEvent("mechnar:show-page-launcher"));
+}
 refresh.onclick=()=>{if(!loaded&&!imported)openSourcePanel();else load()};close.onclick=closeArena;share.onclick=()=>openModal("Share report",b=>{b.append($("p","","Generate a report first, then share it with an authorised team member through the existing report-sharing workflow."),btn("Open report generation",()=>{root.querySelector(".pa-overlay")?.remove();openReport()}))});publish.onclick=()=>openModal("Publish report",b=>{b.append($("p","","Publish is a presentation/export workflow. Choose a report format and generate a server-backed report to make it available for sharing."),btn("Generate report",()=>{root.querySelector(".pa-overlay")?.remove();openReport()}))});file.onchange=async()=>{let f=file.files[0];if(!f)return;try{if(f.size>10*1024*1024)throw Error("Maximum import size is 10 MB");let text=await f.text(),lines=text.split(/\r?\n/).filter(Boolean),parse=line=>{let a=[],v="",q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&q&&line[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===","&&!q){a.push(v);v=""}else v+=c}a.push(v);return a};let data=lines.map(parse);headers=data.shift().map(x=>x.trim());sourceName=f.name;sourceRecordCount=Math.max(0,data.length);rows=data.map(a=>Object.fromEntries(headers.map((h,i)=>[h,a[i]??""])));rawRows=rows.map(x=>({...x}));loaded=imported=true;opts=null;paint();renderDock("data");renderDock("filters");say(f.name+" · "+rows.length+" rows imported locally")}catch(e){say(e.message,true)}file.value=""};
 [staff,location,zone,state,optype].forEach(s=>s.onchange=()=>say("Filter changed · select Apply filters"));canvas.ondragover=e=>e.preventDefault();saveWorkspace();function saveWorkspace(){let build=btn("＋ Build",addSheet);build.className="pa-build-btn";bottom.insertBefore(build,sheetsEl);let b=btn("Save workspace",()=>{try{localStorage.setItem(storageKey(),JSON.stringify({sheets,active}));say("Workspace saved on this device")}catch(e){say("Could not save workspace",true)}});bottom.append(b)}window.addEventListener("keydown",e=>{if(e.key==="Escape"){if(root.querySelector(".pa-overlay"))root.querySelector(".pa-overlay").remove();else if(presentation)setPresentation(false)}});loadRibbon();["visuals","filters","data"].forEach(k=>{setDockOpen(k,true);renderDock(k)});paint()
 }
