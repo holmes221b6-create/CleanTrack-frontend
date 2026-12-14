@@ -355,10 +355,7 @@ render=function(container){
 };
 
 window.CleanTrackReports=Object.freeze({render});
-})();
 
-/* MECHNAR immersive tactical reporting environment.
-   Reuses the existing role-scoped controls and API workflows; presentation only. */
 const renderCommandCentre=render;
 render=function(container){
  renderCommandCentre(container);
@@ -415,3 +412,6 @@ render=function(container){
  const refresh=archive?.querySelector("button");
  if(refresh)refresh.textContent="↻";
 };
+
+window.CleanTrackReports=Object.freeze({render});
+})();
