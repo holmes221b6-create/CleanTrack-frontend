@@ -119,3 +119,39 @@ html body #workspace-view #page-content section.ct-team-channel textarea:focus-v
  html body #workspace-view #page-content section.ct-team-channel .ct-tc-header{align-items:flex-start!important;flex-direction:column!important}
 }
 @media(prefers-reduced-motion:reduce){html body #workspace-view #page-content section.ct-team-channel *{transition:none!important;scroll-behavior:auto!important}}
+
+ 
+/* Paired violet side-light: a restrained horizontal shimmer, never a top-to-bottom sweep. */
+html body #workspace-view #page-content section.ct-team-channel :is(.ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty){
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden;
+}
+html body #workspace-view #page-content section.ct-team-channel :is(.ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty)::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:
+    radial-gradient(ellipse 17% 88% at 0% 50%,rgb(190 145 255 / 19%),transparent 100%),
+    radial-gradient(ellipse 17% 88% at 100% 50%,rgb(190 145 255 / 19%),transparent 100%);
+  background-size:115% 100%,115% 100%;
+  background-position:0% 50%,100% 50%;
+  background-repeat:no-repeat;
+  opacity:.58;
+  animation:mn-purple-side-flow 7.5s ease-in-out infinite alternate;
+}
+html body #workspace-view #page-content section.ct-team-channel :is(.ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty) > *{
+  position:relative;
+  z-index:1;
+}
+@keyframes mn-purple-side-flow{
+  0%{opacity:.34;background-position:0% 50%,100% 50%;filter:brightness(.88)}
+  50%{opacity:.68;filter:brightness(1.12)}
+  100%{opacity:.42;background-position:5% 50%,95% 50%;filter:brightness(.96)}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #workspace-view #page-content section.ct-team-channel :is(.ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty)::after{animation:none!important;opacity:.42!important}
+}
