@@ -65,3 +65,138 @@ html[data-theme="light"] .ct-team-channel .ct-tc-control{background:#fff;color:#
 
 /* Team Channel media viewer and seven-day announcement archive */
 .ct-tc-media-content{display:grid;gap:10px;min-width:0}.ct-tc-media-stage{display:grid;place-items:center;min-height:190px;max-height:340px;overflow:hidden;border:1px solid var(--tc-line);border-radius:10px;background:var(--tc-card)}.ct-tc-media-image,.ct-tc-media-player{display:block;width:100%;max-height:320px;object-fit:contain;background:#09090d}.ct-tc-media-caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tc-muted);font-size:.7rem}.ct-tc-media-controls{display:flex;align-items:center;justify-content:center;gap:14px}.ct-tc-media-counter{color:var(--tc-muted);font-size:.7rem;font-variant-numeric:tabular-nums}.ct-tc-media-empty,.ct-tc-media-loading{display:grid;place-items:center;min-height:150px;padding:16px;text-align:center;color:var(--tc-muted);font-size:.76rem;line-height:1.5}.ct-tc-history-dialog{width:min(760px,calc(100% - 28px))}.ct-tc-history-list{display:grid;gap:10px;max-height:min(68vh,680px);overflow:auto;padding:16px 18px 20px;scrollbar-width:thin}.ct-tc-history-item{padding:14px;border:1px solid var(--tc-line);border-radius:10px;background:var(--tc-card);animation:ctTcHistoryIn .22s ease both}.ct-tc-history-meta,.ct-tc-history-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ct-tc-history-meta{margin-bottom:9px}.ct-tc-history-expiry{font-size:.66rem;color:var(--tc-muted)}.ct-tc-history-item h3{margin:0 0 6px;font-size:.9rem}.ct-tc-history-item .ct-tc-message{font-size:.78rem}.ct-tc-history-footer{margin-top:12px;padding-top:10px;border-top:1px solid var(--tc-line)}.ct-tc-history-footer .ct-tc-button{min-height:32px;padding:6px 10px;font-size:.68rem}@keyframes ctTcHistoryIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@media(max-width:560px){.ct-tc-media-stage{min-height:150px}.ct-tc-history-footer{align-items:flex-start;flex-direction:column}}@media(prefers-reduced-motion:reduce){.ct-tc-history-item{animation:none}}
+
+
+/* Settings visual language trial — Supervisor Team Channel only.
+   Preserve the existing full-page layout and all channel interactions. */
+html:not([data-theme="light"]) body #page-content .ct-team-channel{
+  color:#e9e7ef;
+  --tc-bg:#0c1017;--tc-panel:#10141c;--tc-card:#15141e;
+  --tc-line:#292c36;--tc-text:#e9e7ef;--tc-muted:#9290a0;
+  --tc-accent:#a99ad8;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-header{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+  gap:18px;margin:0 0 18px;
+  padding:clamp(22px,3.2vw,36px);
+  border:1px solid #2c2938;border-radius:18px;
+  background:radial-gradient(ellipse at 92% 0%,rgb(118 101 164 / 16%),transparent 42%),linear-gradient(135deg,#14131e,#0f1219 72%);
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-header:after{
+  content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-76px;bottom:-120px;
+  border:1px solid rgb(118 101 164 / 22%);border-radius:50%;
+  box-shadow:0 0 0 22px rgb(118 101 164 / 4%),0 0 0 46px rgb(118 101 164 / 3%);
+  pointer-events:none;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-header h1,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-card-title,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-side-heading,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-feed-head h2{
+  color:#eeebf7!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-header h1{
+  font-size:clamp(25px,3vw,35px);font-weight:750;letter-spacing:-.04em;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-subtitle,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-muted,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-team-meta{
+  color:#9290a0!important;font-size:13px;line-height:1.65;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-eyebrow,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-overline{
+  color:#a69acb!important;font-size:10px;letter-spacing:.16em;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-teambar,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-summary-card,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-card,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-side-panel,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-empty{
+  color:#e9e7ef!important;border:1px solid #292c36!important;border-radius:14px;
+  background:linear-gradient(145deg,#11141c,#0d1017)!important;
+  box-shadow:none!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-teambar{
+  background:radial-gradient(ellipse at 100% 0%,rgb(118 101 164 / 9%),transparent 45%),#10141c!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-team-icon,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-empty-mark{
+  color:#b3a6db!important;background:#1a1725!important;border-color:#383246!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-summary-card strong{
+  color:#eeeaf7;font-weight:750;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-summary-card span,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-date,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-card-meta,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-receipt-state,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-receipt-summary{
+  color:#9290a0!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-button,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-icon-button{
+  color:#dcd8e7!important;background:#191722!important;border-color:#383246!important;
+  border-radius:8px;box-shadow:none!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-button:hover,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-icon-button:hover{
+  color:#f0ebfc!important;background:#211d2c!important;border-color:#655785!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-primary{
+  color:#c6f5e4!important;background:#183a34!important;border-color:#326b58!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-primary:hover{
+  color:#d8fff0!important;background:#1a403a!important;border-color:#64d8b0!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-control{
+  color:#e9e7ef!important;background:#0c1017!important;border-color:#343341!important;
+  border-radius:9px;caret-color:#b3a6db;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-control::placeholder{color:#777485}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-control:focus{
+  outline:2px solid #7668a5;outline-offset:1px;box-shadow:none;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-tag,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-attachment,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-pinned-item,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-compose-options,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-record-panel{
+  color:#c7bedf!important;background:#191722!important;border-color:#383246!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-tag.is-pinned{
+  color:#d5c8f0!important;background:#211d2c!important;border-color:#655785!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-tag.is-ack{
+  color:#9fe0c8!important;border-color:#326b58!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-dialog{
+  color:#e9e7ef!important;background:#10141c!important;border-color:#383246!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-dialog-head,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-card-meta,
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-receipt-row{
+  border-color:#292c36!important;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-status{
+  color:#e9e7ef;background:#191722;border-color:#383246;
+}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-status.is-success{color:#9fe0c8;border-color:#326b58}
+html:not([data-theme="light"]) body #page-content .ct-team-channel .ct-tc-status.is-error{color:#ff9eac;border-color:#65404a}
+html:not([data-theme="light"]) body #page-content .ct-team-channel button:focus-visible,
+html:not([data-theme="light"]) body #page-content .ct-team-channel a:focus-visible,
+html:not([data-theme="light"]) body #page-content .ct-team-channel input:focus-visible,
+html:not([data-theme="light"]) body #page-content .ct-team-channel select:focus-visible,
+html:not([data-theme="light"]) body #page-content .ct-team-channel textarea:focus-visible{
+  outline:2px solid #a99ad8;outline-offset:2px;
+}
+html[data-theme="light"] body #page-content .ct-team-channel .ct-tc-header{
+  border:1px solid #d8e0eb;border-radius:16px;
+  background:linear-gradient(135deg,#fff,#edf2f7);
+}
+html[data-theme="light"] body #page-content .ct-team-channel .ct-tc-header h1{color:#172536!important}
+html[data-theme="light"] body #page-content .ct-team-channel .ct-tc-card,
+html[data-theme="light"] body #page-content .ct-team-channel .ct-tc-side-panel,
+html[data-theme="light"] body #page-content .ct-team-channel .ct-tc-summary-card,
+html[data-theme="light"] body #page-content .ct-team-channel .ct-tc-teambar{
+  color:#24212b;background:#fff;border-color:#e5e1eb;
+}
