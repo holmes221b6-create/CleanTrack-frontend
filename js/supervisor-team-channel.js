@@ -94,6 +94,10 @@
     }
 
     const page = $("section", "ct-team-channel");
+    const scene = $("div", "ct-tc-scene");
+    scene.setAttribute("aria-hidden", "true");
+    scene.innerHTML = '<div class="ct-tc-scene-grid"></div><div class="ct-tc-holo"><i class="ct-tc-holo-ring ct-tc-holo-ring-a"></i><i class="ct-tc-holo-ring ct-tc-holo-ring-b"></i><i class="ct-tc-holo-ring ct-tc-holo-ring-c"></i><i class="ct-tc-holo-core"></i><i class="ct-tc-holo-sweep"></i></div><div class="ct-tc-scene-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ct-tc-scene-corner ct-tc-scene-corner-tl"></div><div class="ct-tc-scene-corner ct-tc-scene-corner-tr"></div><div class="ct-tc-scene-corner ct-tc-scene-corner-bl"></div><div class="ct-tc-scene-corner ct-tc-scene-corner-br"></div><div class="ct-tc-scene-readout ct-tc-scene-readout-left">SECURE CHANNEL <b>● ONLINE</b><small>TEAM NETWORK / 07</small></div><div class="ct-tc-scene-readout ct-tc-scene-readout-right">LIVE FEED <b>● SYNCED</b><small>SUPERVISOR NODE</small></div>';
+    page.appendChild(scene);
     const header = $("header", "ct-tc-header");
     const intro = $("div", "ct-tc-intro");
     intro.append($("p", "ct-tc-eyebrow", "SUPERVISOR · TEAM COMMUNICATION"),
