@@ -356,3 +356,62 @@ render=function(container){
 
 window.CleanTrackReports=Object.freeze({render});
 })();
+
+/* MECHNAR immersive tactical reporting environment.
+   Reuses the existing role-scoped controls and API workflows; presentation only. */
+const renderCommandCentre=render;
+render=function(container){
+ renderCommandCentre(container);
+ const root=container.querySelector(".ct-reports");
+ if(!root||root.dataset.tacticalCentre==="1")return;
+ root.dataset.tacticalCentre="1";
+ const supervisor=root.classList.contains("ct-sup-reports");
+ const builder=root.querySelector(supervisor?".ct-sup-builder":".ct-reports-panel");
+ if(!builder)return;
+ const modules=root.querySelector(".mn-report-modules");
+ const period=root.querySelector(".mn-report-period");
+ const scope=root.querySelector(".mn-report-scope");
+ const grid=builder.querySelector(supervisor?".ct-sup-report-grid":".ct-reports-grid");
+ const fields=[...(grid?.querySelectorAll(".ct-reports-field")||[])];
+ const labelOf=f=>(f.querySelector("span")?.textContent||"").trim().toLowerCase();
+ const nameField=fields.find(f=>labelOf(f)==="report name");
+ const formatField=fields.find(f=>/file format|export format/.test(labelOf(f)));
+ const actions=builder.querySelector(".ct-reports-actions");
+ const hint=builder.querySelector(".ct-sup-report-hint");
+ const header=root.querySelector(supervisor?".ct-sup-reports-head":".ct-reports-hero");
+ const steps=root.querySelector(".ct-sup-report-steps,.ct-reports-steps");
+ const builderHead=builder.querySelector(".ct-sup-section-head,.ct-reports-panel-head");
+ if(header)header.hidden=true;
+ if(steps)steps.hidden=true;
+ if(builderHead)builderHead.hidden=true;
+ if(hint)hint.hidden=true;
+ const scene=document.createElement("div");scene.className="mn-tactical-scene";
+ scene.innerHTML='<div class="mn-tactical-backdrop" aria-hidden="true"><div class="mn-tactical-grid"></div><div class="mn-tactical-scan"></div><div class="mn-tactical-orbit mn-orbit-a"></div><div class="mn-tactical-orbit mn-orbit-b"></div><div class="mn-tactical-crosshair"></div><div class="mn-tactical-particles"></div></div><header class="mn-tactical-top"><div class="mn-tactical-brand"><span class="mn-tactical-mark">M</span><span><b>MECHNAR</b><small>INTELLIGENCE SYSTEMS</small></span></div><div class="mn-tactical-title"><span class="mn-tactical-overline">OPERATIONS INTELLIGENCE / REPORTING NODE</span><h1>'+(supervisor?'TEAM INTELLIGENCE':'ORGANISATION INTELLIGENCE')+'</h1><p>REPORT CONSTRUCTION ENVIRONMENT</p></div><div class="mn-tactical-status"><i></i><span>REPORTING NODE ONLINE</span><small>SECURE DATA CHANNEL</small></div></header><div class="mn-tactical-main"><div class="mn-tactical-left"><div class="mn-tactical-sectionline"><span>01</span><b>SELECT INTELLIGENCE DOMAIN</b><i></i></div><div class="mn-tactical-domain-slot"></div><div class="mn-tactical-sectionline mn-period-line"><span>02</span><b>DEFINE OPERATION WINDOW</b><i></i></div><div class="mn-tactical-period-slot"></div><div class="mn-tactical-refine-slot"></div></div><aside class="mn-tactical-console"><div class="mn-console-top"><span>REPORT CONSOLE</span><span class="mn-console-live"><i></i> LIVE</span></div><div class="mn-console-visual"><div class="mn-console-radar"><span class="mn-radar-sweep"></span><i></i><b></b></div><div class="mn-console-readout"><small>DATA LINK</small><strong>ESTABLISHED</strong><small>ACCESS PROFILE</small><strong>'+(supervisor?'TEAM / RESTRICTED':'ADMIN / GLOBAL')+'</strong><small>OUTPUT ENGINE</small><strong>READY</strong></div></div><div class="mn-console-fields"></div><div class="mn-console-actions"></div><div class="mn-console-foot"><span>MECHNAR REPORT ENGINE</span><span>ENCRYPTED SESSION</span></div></aside></div><div class="mn-tactical-lower"><div class="mn-tactical-preview-slot"></div><div class="mn-tactical-archive-slot"></div></div>';
+ root.classList.add("mn-tactical-reports");
+ root.prepend(scene);
+ const put=(slot,node)=>{const target=scene.querySelector(slot);if(target&&node)target.append(node);};
+ put(".mn-tactical-domain-slot",modules);
+ put(".mn-tactical-period-slot",period);
+ put(".mn-tactical-refine-slot",scope);
+ put(".mn-console-fields",nameField);
+ put(".mn-console-fields",formatField);
+ put(".mn-console-actions",actions);
+ const preview=root.querySelector(".ct-sup-report-view-overlay")||[...root.querySelectorAll(".ct-reports-panel")].find(p=>p!==builder&&!p.classList.contains("ct-sup-history"));
+ const archive=root.querySelector(".ct-sup-history")||[...root.querySelectorAll(".ct-reports-panel")].filter(p=>p!==builder).at(-1);
+ if(preview){preview.classList.add("mn-tactical-preview");put(".mn-tactical-preview-slot",preview);}
+ if(archive){archive.classList.add("mn-tactical-archive");put(".mn-tactical-archive-slot",archive);}
+ if(grid){grid.hidden=true;grid.setAttribute("aria-hidden","true");}
+ if(scope){scope.open=false;}
+ const domainButtons=scene.querySelectorAll(".mn-report-module");
+ domainButtons.forEach((b,i)=>{b.setAttribute("aria-label","Select "+(b.querySelector("strong")?.textContent||"report domain"));b.style.setProperty("--domain-index",i);});
+ const status=root.querySelector(".ct-reports-alert");
+ if(status){status.classList.add("mn-tactical-alert");scene.querySelector(".mn-console-actions")?.append(status);}
+ const titleInput=nameField?.querySelector("input");
+ if(titleInput&&!titleInput.value)titleInput.value=(supervisor?"Team":"Organisation")+" report · "+new Date().toLocaleDateString();
+ const gen=actions?.querySelector("button:last-child");
+ if(gen){gen.textContent="INITIATE REPORT";gen.classList.add("mn-initiate-report");}
+ const prev=actions?.querySelector("button:first-child");
+ if(prev)prev.textContent="RUN PREVIEW";
+ const refresh=archive?.querySelector("button");
+ if(refresh)refresh.textContent="↻";
+};
