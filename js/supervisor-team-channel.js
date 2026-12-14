@@ -94,10 +94,6 @@
     }
 
     const page = $("section", "ct-team-channel");
-    const scene = $("div", "ct-tc-scene");
-    scene.setAttribute("aria-hidden", "true");
-    scene.innerHTML = '<div class="ct-tc-scene-grid"></div><div class="ct-tc-holo"><i class="ct-tc-holo-ring ct-tc-holo-ring-a"></i><i class="ct-tc-holo-ring ct-tc-holo-ring-b"></i><i class="ct-tc-holo-ring ct-tc-holo-ring-c"></i><i class="ct-tc-holo-core"></i><i class="ct-tc-holo-sweep"></i></div><div class="ct-tc-scene-particles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ct-tc-scene-corner ct-tc-scene-corner-tl"></div><div class="ct-tc-scene-corner ct-tc-scene-corner-tr"></div><div class="ct-tc-scene-corner ct-tc-scene-corner-bl"></div><div class="ct-tc-scene-corner ct-tc-scene-corner-br"></div><div class="ct-tc-scene-readout ct-tc-scene-readout-left">SECURE CHANNEL <b>● ONLINE</b><small>TEAM NETWORK / 07</small></div><div class="ct-tc-scene-readout ct-tc-scene-readout-right">LIVE FEED <b>● SYNCED</b><small>SUPERVISOR NODE</small></div>';
-    page.appendChild(scene);
     const header = $("header", "ct-tc-header");
     const intro = $("div", "ct-tc-intro");
     intro.append($("p", "ct-tc-eyebrow", "SUPERVISOR · TEAM COMMUNICATION"),
@@ -108,11 +104,13 @@
     const newPost = button("+ New announcement", "ct-tc-button ct-tc-primary", () => openComposer());
     const refresh = button("↻ Refresh", "ct-tc-button ct-tc-secondary", () => load());
     headerActions.append(historyButton, newPost, refresh);
-    header.append(intro);
+    header.append(intro, headerActions);
+    page.appendChild(header);
 
     const status = $("div", "ct-tc-status");
     status.hidden = true;
     status.setAttribute("role", "status");
+    page.appendChild(status);
 
     const teamBar = $("section", "ct-tc-teambar");
     const teamIdentity = $("div", "ct-tc-team-identity");
@@ -122,6 +120,7 @@
       $("strong", "ct-tc-team-name", "Loading team…"));
     const teamMeta = $("div", "ct-tc-team-meta");
     teamBar.append(teamIdentity, teamMeta);
+    page.appendChild(teamBar);
 
     const summary = $("div", "ct-tc-summary");
     const summaryValues = [
@@ -137,6 +136,7 @@
       summary.appendChild(card);
       summaryNodes[key] = number;
     });
+    page.appendChild(summary);
 
     const workspace = $("div", "ct-tc-workspace");
     const main = $("main", "ct-tc-main");
@@ -161,37 +161,7 @@
     mediaPanel.appendChild(mediaContent);
     side.append(pinnedPanel, mediaPanel);
     workspace.append(main, side);
-
-    /* Game-style HUD composition: real page controls are placed in a
-       compact left command rail; live content remains in the centre/right. */
-    const shell = $("div", "ct-tc-hud");
-    const topbar = $("div", "ct-tc-hud-topbar");
-    topbar.append(header, teamBar);
-    const commandRail = $("nav", "ct-tc-command-rail");
-    commandRail.setAttribute("aria-label", "Team Channel controls");
-    const railLabel = $("span", "ct-tc-rail-label", "CHANNEL");
-    const feedJump = button("⌂", "ct-tc-rail-button", () => main.scrollIntoView({behavior:"smooth",block:"start"}));
-    feedJump.title = "Team updates"; feedJump.setAttribute("aria-label","Team updates");
-    const pinnedJump = button("▤", "ct-tc-rail-button", () => pinnedPanel.scrollIntoView({behavior:"smooth",block:"center"}));
-    pinnedJump.title = "Pinned instructions"; pinnedJump.setAttribute("aria-label","Pinned instructions");
-    const mediaJump = button("▧", "ct-tc-rail-button", () => mediaPanel.scrollIntoView({behavior:"smooth",block:"center"}));
-    mediaJump.title = "Announcement media"; mediaJump.setAttribute("aria-label","Announcement media");
-    [historyButton,newPost,refresh].forEach((control,index)=>{
-      control.classList.add("ct-tc-rail-action");
-      control.classList.remove("ct-tc-button");
-      control.setAttribute("aria-label", control.textContent.trim());
-      control.title = control.textContent.trim();
-    });
-    historyButton.textContent = "◷";
-    newPost.textContent = "+";
-    refresh.textContent = "↻";
-    commandRail.append(railLabel,feedJump,pinnedJump,mediaJump,$("span","ct-tc-rail-divider"),newPost,historyButton,refresh);
-    const stage = $("div", "ct-tc-hud-stage");
-    const telemetry = $("div", "ct-tc-hud-telemetry");
-    telemetry.append($("span","", "TEAM CHANNEL / SUPERVISOR NODE"), $("span","ct-tc-live-indicator","● LIVE"));
-    stage.append(telemetry, summary, workspace);
-    shell.append(topbar, status, commandRail, stage);
-    page.appendChild(shell);
+    page.appendChild(workspace);
     container.appendChild(page);
 
     const state = { items: [], teams: [], teamIds: new Set(), team: null, loading: false, mediaUrls: [] };
