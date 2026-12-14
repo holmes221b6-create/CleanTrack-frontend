@@ -65,3 +65,150 @@ html[data-theme="light"] .ct-team-channel .ct-tc-control{background:#fff;color:#
 
 /* Team Channel media viewer and seven-day announcement archive */
 .ct-tc-media-content{display:grid;gap:10px;min-width:0}.ct-tc-media-stage{display:grid;place-items:center;min-height:190px;max-height:340px;overflow:hidden;border:1px solid var(--tc-line);border-radius:10px;background:var(--tc-card)}.ct-tc-media-image,.ct-tc-media-player{display:block;width:100%;max-height:320px;object-fit:contain;background:#09090d}.ct-tc-media-caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tc-muted);font-size:.7rem}.ct-tc-media-controls{display:flex;align-items:center;justify-content:center;gap:14px}.ct-tc-media-counter{color:var(--tc-muted);font-size:.7rem;font-variant-numeric:tabular-nums}.ct-tc-media-empty,.ct-tc-media-loading{display:grid;place-items:center;min-height:150px;padding:16px;text-align:center;color:var(--tc-muted);font-size:.76rem;line-height:1.5}.ct-tc-history-dialog{width:min(760px,calc(100% - 28px))}.ct-tc-history-list{display:grid;gap:10px;max-height:min(68vh,680px);overflow:auto;padding:16px 18px 20px;scrollbar-width:thin}.ct-tc-history-item{padding:14px;border:1px solid var(--tc-line);border-radius:10px;background:var(--tc-card);animation:ctTcHistoryIn .22s ease both}.ct-tc-history-meta,.ct-tc-history-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ct-tc-history-meta{margin-bottom:9px}.ct-tc-history-expiry{font-size:.66rem;color:var(--tc-muted)}.ct-tc-history-item h3{margin:0 0 6px;font-size:.9rem}.ct-tc-history-item .ct-tc-message{font-size:.78rem}.ct-tc-history-footer{margin-top:12px;padding-top:10px;border-top:1px solid var(--tc-line)}.ct-tc-history-footer .ct-tc-button{min-height:32px;padding:6px 10px;font-size:.68rem}@keyframes ctTcHistoryIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@media(max-width:560px){.ct-tc-media-stage{min-height:150px}.ct-tc-history-footer{align-items:flex-start;flex-direction:column}}@media(prefers-reduced-motion:reduce){.ct-tc-history-item{animation:none}}
+
+
+/* ==========================================================
+   MECHNAR / NITE-inspired Team Channel page skin (pilot only)
+   Scoped to the Supervisor Team Channel. Existing page logic,
+   data, actions and responsive layout remain untouched.
+   ========================================================== */
+.ct-team-channel{
+  --tc-bg:rgba(8,7,16,.72);
+  --tc-panel:rgba(12,10,22,.82);
+  --tc-card:rgba(17,13,29,.76);
+  --tc-line:rgba(160,133,205,.28);
+  --tc-text:#eeeaf7;
+  --tc-muted:#aaa2b9;
+  --tc-accent:#a77bdf;
+  position:relative;
+  isolation:isolate;
+  min-height:calc(100vh - 76px);
+  padding:clamp(18px,2.2vw,34px) clamp(12px,1.8vw,28px) 42px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 51% 42%,rgba(75,39,117,.22),transparent 37%),
+    radial-gradient(ellipse at 88% 78%,rgba(90,35,126,.16),transparent 32%),
+    linear-gradient(135deg,#08070e 0%,#0d0a16 48%,#090811 100%);
+  border:1px solid rgba(145,112,187,.15);
+  box-shadow:inset 0 0 90px rgba(0,0,0,.55),0 18px 55px rgba(0,0,0,.18);
+}
+.ct-team-channel:before{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  pointer-events:none;
+  opacity:.42;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 27px,rgba(174,145,218,.055) 28px 29px,transparent 30px 56px),
+    repeating-linear-gradient(-45deg,transparent 0 27px,rgba(174,145,218,.045) 28px 29px,transparent 30px 56px),
+    radial-gradient(ellipse at 50% 48%,transparent 0 31%,rgba(7,5,13,.42) 70%);
+  background-size:56px 56px,56px 56px,100% 100%;
+  animation:ctNiteLatticeDrift 46s linear infinite;
+}
+.ct-team-channel:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  width:min(58vw,720px);
+  aspect-ratio:1;
+  top:48%;
+  left:52%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  opacity:.62;
+  background:
+    radial-gradient(circle,rgba(135,80,197,.12) 0 18%,transparent 18.5% 29%,rgba(155,119,204,.15) 29.2% 29.5%,transparent 30% 42%,rgba(140,102,190,.2) 42.2% 42.5%,transparent 43% 57%,rgba(159,123,204,.12) 57.2% 57.5%,transparent 58%),
+    conic-gradient(from 0deg,transparent 0 12%,rgba(150,85,221,.0) 14%,rgba(155,94,227,.28) 16%,transparent 19% 46%,rgba(119,65,184,.22) 49%,transparent 52% 78%,rgba(171,112,237,.2) 81%,transparent 84%);
+  filter:drop-shadow(0 0 22px rgba(119,63,176,.18));
+  animation:ctNiteOrbitalTurn 78s linear infinite;
+}
+.ct-team-channel>*{position:relative;z-index:1}
+.ct-team-channel .ct-tc-header{
+  padding:4px 2px 18px;
+  border-bottom:1px solid rgba(169,137,211,.2);
+  text-shadow:0 1px 16px rgba(0,0,0,.7);
+}
+.ct-team-channel .ct-tc-eyebrow,
+.ct-team-channel .ct-tc-overline{color:#b69adf;letter-spacing:.19em}
+.ct-team-channel .ct-tc-header h1{color:#f3effb;text-shadow:0 0 24px rgba(152,104,212,.18)}
+.ct-team-channel .ct-tc-teambar,
+.ct-team-channel .ct-tc-summary-card,
+.ct-team-channel .ct-tc-card,
+.ct-team-channel .ct-tc-empty,
+.ct-team-channel .ct-tc-side-panel{
+  background:linear-gradient(145deg,rgba(23,17,36,.82),rgba(9,8,17,.88));
+  border-color:rgba(157,126,196,.3);
+  box-shadow:inset 0 1px 0 rgba(221,204,255,.055),0 12px 32px rgba(0,0,0,.24);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+}
+.ct-team-channel .ct-tc-teambar{
+  position:relative;
+  overflow:hidden;
+  border-radius:3px 13px 3px 13px;
+}
+.ct-team-channel .ct-tc-teambar:after,
+.ct-team-channel .ct-tc-summary-card:after{
+  content:"";
+  position:absolute;
+  top:0;left:-65%;
+  width:42%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(194,157,255,.8),transparent);
+  animation:ctNiteEdgeSweep 9s ease-in-out infinite;
+  pointer-events:none;
+}
+.ct-team-channel .ct-tc-summary-card{position:relative;overflow:hidden;border-radius:3px 10px 3px 10px}
+.ct-team-channel .ct-tc-summary-card strong{color:#e5d5ff;text-shadow:0 0 18px rgba(165,117,225,.24)}
+.ct-team-channel .ct-tc-team-icon,
+.ct-team-channel .ct-tc-empty-mark{
+  border-radius:8px;
+  background:linear-gradient(145deg,#34234e,#171020);
+  border-color:rgba(180,143,231,.52);
+  color:#d7c0fa;
+  box-shadow:0 0 22px rgba(130,76,190,.2),inset 0 0 14px rgba(177,130,235,.12);
+}
+.ct-team-channel .ct-tc-card{border-radius:3px 12px 3px 12px}
+.ct-team-channel .ct-tc-card:hover{border-color:rgba(190,151,239,.58);transform:translateY(-2px);box-shadow:0 16px 38px rgba(0,0,0,.32),0 0 22px rgba(112,65,163,.12)}
+.ct-team-channel .ct-tc-card.is-pinned{border-left:2px solid #bd91f1}
+.ct-team-channel .ct-tc-tag{border-radius:3px;background:rgba(9,7,16,.42);border-color:rgba(164,133,202,.25)}
+.ct-team-channel .ct-tc-tag.is-pinned{background:rgba(88,53,125,.28);border-color:rgba(182,139,231,.55);color:#d8c3f6}
+.ct-team-channel .ct-tc-control,
+.ct-team-channel .ct-tc-pinned-item,
+.ct-team-channel .ct-tc-compose-options,
+.ct-team-channel .ct-tc-record-panel{
+  background:rgba(8,7,15,.78);
+  border-color:rgba(151,119,190,.32);
+}
+.ct-team-channel .ct-tc-button,
+.ct-team-channel .ct-tc-icon-button{
+  border-radius:3px 8px 3px 8px;
+  background:linear-gradient(145deg,rgba(37,27,53,.92),rgba(14,11,22,.96));
+  border-color:rgba(166,132,207,.36);
+}
+.ct-team-channel .ct-tc-primary{
+  background:linear-gradient(115deg,#65418d,#39234f);
+  border-color:#9d78c8;
+  box-shadow:0 0 18px rgba(139,85,193,.2),inset 0 1px 0 rgba(235,216,255,.13);
+}
+.ct-team-channel .ct-tc-button:hover,
+.ct-team-channel .ct-tc-icon-button:hover{border-color:#c19aee;box-shadow:0 0 17px rgba(150,99,208,.2)}
+.ct-team-channel .ct-tc-dialog{
+  background:linear-gradient(145deg,rgba(20,14,31,.98),rgba(7,7,13,.99));
+  border-color:rgba(174,139,220,.5);
+}
+@keyframes ctNiteOrbitalTurn{to{rotate:360deg}}
+@keyframes ctNiteLatticeDrift{to{background-position:56px 56px,-56px 56px,0 0}}
+@keyframes ctNiteEdgeSweep{0%,18%{left:-65%;opacity:0}32%{opacity:.8}65%,100%{left:125%;opacity:0}}
+@media(max-width:780px){
+  .ct-team-channel{padding:18px 12px 30px}
+  .ct-team-channel:after{width:105vw;left:65%;opacity:.38}
+}
+@media(prefers-reduced-motion:reduce){
+  .ct-team-channel:before,.ct-team-channel:after,
+  .ct-team-channel .ct-tc-teambar:after,
+  .ct-team-channel .ct-tc-summary-card:after{animation:none!important}
+  .ct-team-channel .ct-tc-card{transition:none!important}
+}
+html[data-theme="light"] .ct-team-channel{color-scheme:dark}
