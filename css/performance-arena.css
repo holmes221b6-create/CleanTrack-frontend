@@ -488,3 +488,65 @@
  .pa-root .pa-dock-tabs{flex-basis:46px!important;width:46px!important}
  .pa-root .pa-dock-pane{flex-basis:190px!important;min-width:190px!important}
 }
+
+
+/* Single-viewport Power BI workspace: no page-level vertical scrolling. */
+#workspace-view #page-content:has(>.pa-root){
+ height:calc(100dvh - 132px)!important;min-height:0!important;max-height:calc(100dvh - 132px)!important;
+ overflow:hidden!important;padding-bottom:0!important;
+}
+#workspace-view #page-content>.pa-root{
+ height:100%!important;min-height:0!important;max-height:100%!important;
+ grid-template-rows:48px 36px 72px minmax(0,1fr) 34px!important;
+ gap:0!important;padding:5px 10px 4px!important;overflow:hidden!important;
+}
+#workspace-view #page-content>.pa-root>.pa-top{height:48px!important;min-height:48px!important;max-height:48px!important;padding:2px 4px!important;overflow:hidden!important}
+#workspace-view #page-content>.pa-root>.pa-main-tabs{height:36px!important;min-height:36px!important;max-height:36px!important;overflow:hidden!important}
+#workspace-view #page-content>.pa-root>.pa-ribbon{height:72px!important;min-height:72px!important;max-height:72px!important;padding:4px 8px!important;overflow:hidden!important}
+#workspace-view #page-content>.pa-root>.pa-workspace{
+ height:100%!important;min-height:0!important;max-height:100%!important;
+ grid-template-columns:minmax(0,1fr) minmax(620px,54%)!important;
+ grid-template-rows:minmax(0,1fr)!important;gap:8px!important;padding-top:7px!important;
+ overflow:hidden!important;
+}
+#workspace-view #page-content>.pa-root .pa-stage{
+ height:100%!important;min-height:0!important;max-height:100%!important;
+ display:flex!important;flex-direction:column!important;overflow:hidden!important;
+}
+#workspace-view #page-content>.pa-root .pa-stage-head{flex:0 0 38px!important;min-height:38px!important}
+#workspace-view #page-content>.pa-root .pa-canvas{
+ flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:100%!important;
+ overflow:hidden!important;padding:10px!important;
+}
+#workspace-view #page-content>.pa-root .pa-dock{
+ height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;
+}
+#workspace-view #page-content>.pa-root .pa-dock-pane{
+ height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;
+}
+#workspace-view #page-content>.pa-root .pa-dock-pane .pa-dock-body{
+ min-height:0!important;max-height:none!important;overflow:auto!important;
+}
+#workspace-view #page-content>.pa-root>.pa-bottom{height:34px!important;min-height:34px!important;max-height:34px!important;margin-top:5px!important;overflow:hidden!important}
+@media(max-width:1250px){
+ #workspace-view #page-content>.pa-root>.pa-workspace{grid-template-columns:minmax(0,1fr) minmax(520px,58%)!important}
+ #workspace-view #page-content>.pa-root .pa-dock-tabs{flex-basis:46px!important;width:46px!important}
+ #workspace-view #page-content>.pa-root .pa-dock-toggle{min-height:48px!important;font-size:8px!important}
+}
+@media(max-width:1050px){
+ #workspace-view #page-content:has(>.pa-root){height:auto!important;max-height:none!important;overflow:visible!important}
+ #workspace-view #page-content>.pa-root{height:auto!important;max-height:none!important;min-height:0!important;grid-template-rows:auto auto auto auto auto!important;overflow:visible!important}
+ #workspace-view #page-content>.pa-root>.pa-workspace{height:auto!important;max-height:none!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(420px,55vh) auto!important;overflow:visible!important}
+ #workspace-view #page-content>.pa-root .pa-stage{min-height:420px!important}
+ #workspace-view #page-content>.pa-root .pa-canvas{min-height:340px!important;overflow:auto!important}
+ #workspace-view #page-content>.pa-root .pa-dock{height:auto!important;max-height:none!important;overflow-x:auto!important}
+ #workspace-view #page-content>.pa-root .pa-dock-pane{height:390px!important;min-height:390px!important;max-height:390px!important;flex:1 0 205px!important}
+}
+@media(max-height:760px) and (min-width:1051px){
+ #workspace-view #page-content:has(>.pa-root){height:calc(100dvh - 112px)!important;max-height:calc(100dvh - 112px)!important}
+ #workspace-view #page-content>.pa-root{grid-template-rows:42px 32px 62px minmax(0,1fr) 30px!important}
+ #workspace-view #page-content>.pa-root>.pa-top{height:42px!important;min-height:42px!important;max-height:42px!important}
+ #workspace-view #page-content>.pa-root>.pa-main-tabs{height:32px!important;min-height:32px!important;max-height:32px!important}
+ #workspace-view #page-content>.pa-root>.pa-ribbon{height:62px!important;min-height:62px!important;max-height:62px!important}
+ #workspace-view #page-content>.pa-root>.pa-bottom{height:30px!important;min-height:30px!important;max-height:30px!important}
+}
