@@ -261,5 +261,98 @@ async function renderSupervisor(container){
  }catch(e){notify(e.message||"Supervisor report data could not be loaded.",true);historyList.replaceChildren($("p","ct-reports-muted","Report history is unavailable until your team data loads."));}
 }
 
+
+/* MECHNAR Report Command Centre presentation layer. Keeps the existing role-specific
+   report APIs, payloads, preview validation, downloads and sharing workflows intact. */
+const renderOriginal=render;
+render=function(container){
+ renderOriginal(container);
+ const root=container.querySelector(".ct-reports");
+ if(!root||root.dataset.commandDeck==="1")return;
+ root.dataset.commandDeck="1";
+ const supervisor=root.classList.contains("ct-sup-reports");
+ const builder=root.querySelector(supervisor?".ct-sup-builder":".ct-reports-panel");
+ if(!builder)return;
+ const grid=builder.querySelector(supervisor?".ct-sup-report-grid":".ct-reports-grid");
+ if(!grid)return;
+ const fields=[...grid.querySelectorAll(".ct-reports-field")];
+ const labelOf=f=>(f.querySelector("span")?.textContent||"").trim().toLowerCase();
+ const typeField=fields.find(f=>/^(report type|data to include)$/.test(labelOf(f)));
+ const typeSelect=typeField?.querySelector("select");
+ const dateFields=fields.filter(f=>f.querySelector('input[type="date"]'));
+ const nameField=fields.find(f=>labelOf(f)==="report name");
+ const formatField=fields.find(f=>/file format|export format/.test(labelOf(f)));
+ const heading=builder.querySelector(".ct-sup-section-head,.ct-reports-panel-head");
+ const modules=document.createElement("section");modules.className="mn-report-modules mn-purple-flow-surface";
+ const moduleHead=document.createElement("div");moduleHead.className="mn-report-section-head";
+ moduleHead.innerHTML='<div><span class="mn-report-kicker">01 / DATA INTELLIGENCE</span><h2>Select a report domain</h2><p>Choose the operational dataset you want MECHNAR to assemble.</p></div><span class="mn-report-live"><i></i> DATA SOURCES READY</span>';
+ modules.append(moduleHead);
+ const tiles=document.createElement("div");tiles.className="mn-report-module-grid";
+ const descriptions={
+ operations:["Operational flow","Assignments, priorities, deadlines and completion state."],
+ logs:["Change history","Recorded status transitions, review notes and activity."],
+ staff:["People directory","Personnel records, account status and team membership."],
+ personnel:["People intelligence","Team personnel, skills, qualifications and workload."],
+ teams:["Team structure","Team membership, status and linked locations."],
+ locations:["Site intelligence","Locations, assigned teams and site activity."],
+ zones:["Zone activity","Zones within assigned locations and operational activity."],
+ performance:["Performance signals","Workload-adjusted completion and punctuality measures."],
+ approvals:["Review outcomes","Approvals, rejections and submission timelines."],
+ reviews:["Quality & reviews","Review outcomes, feedback, attempts and resubmissions."]
+ };
+ if(typeSelect){
+  [...typeSelect.options].forEach((opt,index)=>{
+   if(!opt.value)return;
+   const card=document.createElement("button");card.type="button";card.className="mn-report-module";card.dataset.value=opt.value;
+   const meta=descriptions[opt.value]||["Report dataset","Generate a structured report from permitted records."];
+   card.innerHTML='<span class="mn-report-module-index">'+String(index+1).padStart(2,"0")+'</span><span class="mn-report-module-copy"><strong></strong><small></small></span><span class="mn-report-module-arrow">↗</span>';
+   card.querySelector("strong").textContent=opt.textContent;card.querySelector("small").textContent=meta[1];
+   card.addEventListener("click",()=>{typeSelect.value=opt.value;typeSelect.dispatchEvent(new Event("change",{bubbles:true}));tiles.querySelectorAll(".mn-report-module").forEach(x=>x.classList.toggle("is-selected",x===card));});
+   tiles.append(card);
+  });
+  typeField.hidden=true;
+  const selected=tiles.querySelector('[data-value="'+CSS.escape(typeSelect.value)+'"]');selected?.classList.add("is-selected");
+ }
+ modules.append(tiles);
+ if(heading)heading.after(modules);else builder.prepend(modules);
+ const period=document.createElement("section");period.className="mn-report-period mn-purple-flow-surface";
+ period.innerHTML='<div class="mn-report-section-head"><div><span class="mn-report-kicker">02 / REPORTING WINDOW</span><h2>Set the reporting period</h2><p>Use a focused preset or define an exact date range.</p></div></div><div class="mn-report-presets"></div><div class="mn-report-custom" hidden></div>';
+ const presets=period.querySelector(".mn-report-presets"),custom=period.querySelector(".mn-report-custom");
+ const dateInputs=dateFields.map(f=>f.querySelector('input[type="date"]')).filter(Boolean);
+ const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const setRange=(days,mode)=>{
+  const end=new Date();let start=new Date(end);
+  if(mode==="month"){start=new Date(end.getFullYear(),end.getMonth(),1);}
+  else if(mode==="last"){start=new Date(end.getFullYear(),end.getMonth()-1,1);end.setDate(0);}
+  else start.setDate(start.getDate()-(days-1));
+  if(dateInputs.length>=2){dateInputs[0].value=fmt(start);dateInputs[1].value=fmt(end);dateInputs.forEach(x=>x.dispatchEvent(new Event("change",{bubbles:true})));}
+ };
+ [["24 HOURS",1,"day"],["7 DAYS",7,"week"],["30 DAYS",30,"month30"],["THIS MONTH",0,"month"],["LAST MONTH",0,"last"]].forEach(([label,days,mode])=>{
+  const b=document.createElement("button");b.type="button";b.className="mn-report-period-preset";b.textContent=label;
+  b.addEventListener("click",()=>{setRange(days,mode);presets.querySelectorAll("button").forEach(x=>x.classList.toggle("is-active",x===b));});presets.append(b);
+ });
+ const customBtn=document.createElement("button");customBtn.type="button";customBtn.className="mn-report-period-preset mn-report-custom-toggle";customBtn.textContent="CUSTOM RANGE +";
+ customBtn.addEventListener("click",()=>{custom.hidden=!custom.hidden;customBtn.classList.toggle("is-active",!custom.hidden);});
+ presets.append(customBtn);
+ dateFields.forEach(f=>{f.hidden=true;custom.append(f);});
+ custom.hidden=true;
+ if(grid.firstChild)grid.before(period);else builder.append(period);
+ const scopeFields=fields.filter(f=>f!==typeField&&f!==nameField&&f!==formatField&&!dateFields.includes(f));
+ if(scopeFields.length){
+  const scope=document.createElement("details");scope.className="mn-report-scope";
+  const summary=document.createElement("summary");summary.innerHTML='<span><b>03 / REFINE SCOPE</b><small>Optional filters · narrow the records included</small></span><span class="mn-report-scope-toggle">＋</span>';
+  const body=document.createElement("div");body.className="mn-report-scope-grid";
+  scope.append(summary,body);scopeFields.forEach(f=>body.append(f));grid.after(scope);
+ }
+ if(nameField){nameField.classList.add("mn-report-name-field");}
+ if(formatField){formatField.classList.add("mn-report-format-field");}
+ const actions=builder.querySelector(".ct-reports-actions");
+ if(actions){actions.classList.add("mn-report-actions");const primary=[...actions.querySelectorAll("button")].find(b=>/generate/i.test(b.textContent));if(primary)primary.classList.add("mn-report-generate");}
+ const alert=root.querySelector(".ct-reports-alert");
+ if(alert)alert.classList.add("mn-report-status");
+ root.querySelectorAll(".ct-reports-panel").forEach(p=>{if(p!==builder)p.classList.add("mn-purple-flow-surface");});
+ root.querySelectorAll(".ct-sup-preview,.ct-sup-history").forEach(p=>p.classList.add("mn-purple-flow-surface"));
+};
+
 window.CleanTrackReports=Object.freeze({render});
 })();
