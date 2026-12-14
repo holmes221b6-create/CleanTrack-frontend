@@ -59,3 +59,112 @@
 @media(max-width:1000px){#page-content .mn-report-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-content .mn-report-scope-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#page-content .mn-report-module-grid,#page-content .mn-report-scope-grid{grid-template-columns:1fr}#page-content .mn-report-modules,#page-content .mn-report-period{padding:15px}#page-content .mn-report-section-head{display:grid}#page-content .mn-report-live{white-space:normal}#page-content .mn-report-custom .ct-reports-field{min-width:100%}}
 @media(prefers-reduced-motion:reduce){#page-content .ct-reports-hero:after,#page-content .mn-report-live i{animation:none!important}#page-content .mn-report-module{transition:none!important}}
+
+
+/* REPORTS 001 — immersive tactical reporting environment.
+   Role-aware visual language: Admin = command intelligence; Supervisor = field operations. */
+#page-content .ct-reports{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:calc(100vh - 120px);padding:22px clamp(12px,2vw,30px) 42px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(106,65,157,.20),transparent 42%),
+    radial-gradient(ellipse at 92% 46%,rgba(75,49,118,.13),transparent 35%),
+    linear-gradient(180deg,#090910 0%,#0b0a13 54%,#08080e 100%);
+  border:1px solid rgba(148,116,190,.17);border-radius:18px;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 24px 80px rgba(0,0,0,.28);
+}
+#page-content .ct-reports:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.72;
+  background:
+    linear-gradient(rgba(160,127,205,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(160,127,205,.055) 1px,transparent 1px),
+    radial-gradient(circle at 50% 42%,transparent 0 20%,rgba(159,116,211,.08) 20.15%,transparent 20.4% 31%,rgba(159,116,211,.055) 31.15%,transparent 31.4%),
+    repeating-linear-gradient(115deg,transparent 0 110px,rgba(177,135,236,.035) 111px,transparent 113px);
+  background-size:38px 38px,38px 38px,100% 100%,100% 100%;
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.8) 60%,transparent 100%);
+  animation:mnTacticalGridDrift 38s linear infinite;
+}
+#page-content .ct-reports:after{
+  content:"";position:absolute;inset:-40% -15%;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,rgba(161,113,222,.025) 47%,rgba(185,146,245,.12) 50%,rgba(161,113,222,.025) 53%,transparent 100%);
+  transform:translateY(-45%);animation:mnTacticalScan 12s linear infinite;
+}
+#page-content .ct-reports-hero,#page-content .ct-sup-reports-head{
+  position:relative;z-index:1;border:1px solid rgba(157,124,201,.35)!important;
+  border-radius:13px!important;background:
+    linear-gradient(110deg,rgba(24,20,35,.97),rgba(13,13,23,.93) 58%,rgba(33,23,48,.91))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.05),0 14px 42px rgba(0,0,0,.24);
+}
+#page-content .ct-reports-hero{padding:24px 28px!important}
+#page-content .ct-reports-hero:after{background:linear-gradient(90deg,transparent,rgba(184,143,245,.12),transparent);animation:mnTacticalSweep 8s ease-in-out infinite}
+#page-content .ct-reports-hero h2,#page-content .ct-sup-reports-intro h1{
+  text-transform:uppercase;letter-spacing:.11em;font-size:clamp(1.45rem,2.6vw,2.1rem);
+  text-shadow:0 0 26px rgba(164,119,222,.23)
+}
+#page-content .ct-reports-hero p:last-child{max-width:620px;font-size:.78rem;line-height:1.5}
+#page-content .ct-reports-eyebrow{letter-spacing:.22em;color:#c1a0f1!important}
+#page-content .ct-reports-hero-mark{background:linear-gradient(145deg,#30203f,#15111e)!important;border-color:#725493!important;color:#d4b4ff!important;box-shadow:0 0 30px rgba(153,103,211,.18),inset 0 0 18px rgba(164,115,223,.12)}
+#page-content .ct-reports-panel,#page-content .ct-sup-builder,#page-content .ct-sup-preview,#page-content .ct-sup-history{
+  position:relative;z-index:1;overflow:hidden;
+  background:linear-gradient(145deg,rgba(23,21,32,.96),rgba(12,12,20,.96))!important;
+  border:1px solid rgba(128,103,159,.34)!important;border-radius:12px!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 16px 42px rgba(0,0,0,.22);
+}
+#page-content .ct-reports-panel:before,#page-content .ct-sup-builder:before,#page-content .ct-sup-history:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,transparent,#a77be0 24%,#6e4b9b 70%,transparent);
+  opacity:.72;pointer-events:none
+}
+#page-content .ct-reports-step,#page-content .ct-sup-step{
+  border-radius:7px!important;text-transform:uppercase;letter-spacing:.08em;font-size:.64rem!important;
+  background:rgba(17,15,25,.9)!important;border-color:#393047!important
+}
+#page-content .ct-reports-step.is-current,#page-content .ct-sup-step.active{
+  background:linear-gradient(110deg,#39294c,#211a2d)!important;border-color:#a17acb!important;
+  box-shadow:0 0 22px rgba(149,101,205,.16),inset 0 0 16px rgba(157,112,211,.09)
+}
+#page-content .ct-reports-field>span{font-size:.68rem!important;text-transform:uppercase;letter-spacing:.09em;color:#c6b6db!important}
+#page-content .ct-reports-input{
+  background:rgba(8,8,15,.88)!important;border-color:#40344f!important;border-radius:6px!important;
+  min-height:38px!important;font-size:.78rem!important
+}
+#page-content .ct-reports-input:focus{border-color:#a17acb!important;box-shadow:0 0 0 2px rgba(151,108,199,.13)!important}
+#page-content .ct-reports-btn{border-radius:6px!important;text-transform:uppercase;letter-spacing:.06em;font-size:.66rem!important}
+#page-content .ct-reports-btn.primary,#page-content .mn-report-generate{
+  background:linear-gradient(110deg,#76509d,#4c3269)!important;border-color:#b28ad9!important;
+  box-shadow:0 0 24px rgba(147,99,195,.2),inset 0 1px rgba(255,255,255,.13)
+}
+#page-content .ct-reports-kpi,#page-content .ct-sup-summary-item{
+  background:linear-gradient(145deg,rgba(31,25,43,.95),rgba(14,14,22,.96))!important;
+  border-color:#514064!important;border-radius:8px!important
+}
+#page-content .ct-reports-kpi strong,#page-content .ct-sup-summary-item strong{color:#f3eaff!important;text-shadow:0 0 16px rgba(171,130,224,.17)}
+#page-content .ct-reports-table-wrap{background:rgba(8,8,14,.88)!important;border-color:#3d334b!important}
+#page-content .ct-reports-table th{background:#282035!important;color:#d9c4f1!important;text-transform:uppercase;letter-spacing:.07em;font-size:.65rem}
+#page-content .ct-reports-table td{font-size:.73rem}
+#page-content .ct-reports-history-item,#page-content .ct-sup-history-row{border-color:rgba(135,109,164,.25)!important}
+#page-content .ct-reports-muted{color:#9990a8!important}
+
+/* Admin command-intelligence palette: strategic overview and organisation-wide reporting. */
+#page-content .ct-reports:not(.ct-sup-reports) .ct-reports-hero{border-left:3px solid #a27bce!important}
+#page-content .ct-reports:not(.ct-sup-reports) .ct-reports-panel-head h3{letter-spacing:.04em;text-transform:uppercase}
+#page-content .ct-reports:not(.ct-sup-reports) .ct-reports-history-item{padding:14px 4px}
+
+/* Supervisor field-operations palette: tighter, team-centred and more tactical. */
+#page-content .ct-sup-reports{background:
+  radial-gradient(ellipse at 85% 12%,rgba(91,66,135,.19),transparent 34%),
+  radial-gradient(ellipse at 12% 82%,rgba(89,52,119,.13),transparent 32%),
+  linear-gradient(180deg,#090a11,#0b0b12 58%,#08090f)!important}
+#page-content .ct-sup-reports-head{padding:20px 23px;border-left:3px solid #9272bd!important}
+#page-content .ct-sup-team-badge{background:rgba(13,12,20,.88)!important;border-color:#58456e!important}
+#page-content .ct-sup-report-grid{gap:11px 13px}
+#page-content .ct-sup-report-hint{border-left-color:#9b77c4!important;color:#9288a2!important}
+#page-content .ct-sup-history-row{padding:14px 3px}
+#page-content .ct-sup-share-dialog{background:#12111b!important;border-color:#72558f!important}
+#page-content .ct-sup-share-head,#page-content .ct-sup-share-actions{border-color:#3c304a!important}
+
+@keyframes mnTacticalGridDrift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:76px 38px,-38px 76px,0 0,120px 0}}
+@keyframes mnTacticalScan{0%{transform:translateY(-55%);opacity:0}12%{opacity:.75}88%{opacity:.75}100%{transform:translateY(55%);opacity:0}}
+@keyframes mnTacticalSweep{0%,100%{opacity:.18;transform:translateX(-18%)}50%{opacity:.85;transform:translateX(18%)}}
+@media(max-width:760px){#page-content .ct-reports{padding:12px 8px 28px}#page-content .ct-reports-hero{padding:18px!important}}
+@media(prefers-reduced-motion:reduce){#page-content .ct-reports:before,#page-content .ct-reports:after,#page-content .ct-reports-hero:after{animation:none!important}}
