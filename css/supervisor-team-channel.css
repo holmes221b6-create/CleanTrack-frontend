@@ -444,3 +444,139 @@ html[data-theme="light"] .ct-team-channel{color-scheme:dark}
 @media(prefers-reduced-motion:reduce){
  .ct-team-channel>.ct-tc-scene:before{animation:none!important}
 }
+
+
+/* ==========================================================
+   Team Channel HUD composition — page becomes a game-like menu
+   while preserving all announcement controls and data actions.
+   ========================================================== */
+.ct-team-channel{padding:0!important;min-height:calc(100vh - 76px);overflow:hidden}
+.ct-team-channel>.ct-tc-scene{
+  position:absolute!important;inset:0!important;z-index:0!important;
+  background:#080610 url("../assets/mechnar-nite-environment.svg") center center/cover no-repeat!important;
+}
+.ct-team-channel>.ct-tc-scene:before{opacity:.12!important}
+.ct-team-channel>.ct-tc-scene:after{background:radial-gradient(ellipse at 50% 48%,rgba(4,2,10,.03) 0 30%,rgba(4,2,10,.24) 75%,rgba(2,1,6,.55) 100%)!important}
+.ct-team-channel>.ct-tc-hud{
+  position:relative;z-index:2;min-height:calc(100vh - 76px);
+  display:grid;grid-template-columns:66px minmax(0,1fr);
+  grid-template-rows:auto auto minmax(0,1fr);
+  grid-template-areas:"top top" "status status" "rail stage";
+  gap:0 14px;padding:18px clamp(12px,2vw,28px) 24px;
+}
+.ct-team-channel .ct-tc-hud-topbar{
+  grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:22px;
+  min-height:88px;padding:8px 8px 14px 4px;
+  border-bottom:1px solid rgba(176,139,220,.34);
+  background:linear-gradient(90deg,rgba(5,4,10,.66),rgba(8,5,16,.28),rgba(5,4,10,.58));
+}
+.ct-team-channel .ct-tc-header{display:flex;align-items:center;min-width:220px;margin:0;padding:0;border:0}
+.ct-team-channel .ct-tc-intro{padding-left:15px}
+.ct-team-channel .ct-tc-intro:before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:2px;background:#b98bf0;box-shadow:0 0 13px #a45be9}
+.ct-team-channel .ct-tc-eyebrow{font-size:.59rem;letter-spacing:.22em;color:#b99be0}
+.ct-team-channel .ct-tc-header h1{font-size:clamp(1.35rem,2vw,1.8rem);letter-spacing:.06em;text-transform:uppercase}
+.ct-team-channel .ct-tc-subtitle{font-size:.72rem;margin-top:4px;max-width:460px}
+.ct-team-channel .ct-tc-teambar{
+  display:flex;align-items:center;justify-content:flex-end;gap:18px;
+  min-width:240px;margin:0;padding:7px 12px;
+  border:1px solid rgba(175,139,220,.34);border-radius:2px 10px 2px 10px;
+  background:linear-gradient(110deg,rgba(22,14,35,.82),rgba(7,5,13,.66));
+}
+.ct-team-channel .ct-tc-team-icon{width:39px;height:39px;border-radius:50%;font-size:1.05rem}
+.ct-team-channel .ct-tc-team-name{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.ct-team-channel .ct-tc-team-meta{font-size:.65rem}
+.ct-team-channel .ct-tc-status{grid-area:status;margin:10px 0 0;border-radius:2px 8px 2px 8px;background:rgba(19,8,20,.84)}
+.ct-team-channel .ct-tc-command-rail{
+  grid-area:rail;align-self:start;position:sticky;top:14px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:12px 7px;margin-top:22px;
+  border:1px solid rgba(177,137,224,.32);border-radius:3px 13px 3px 13px;
+  background:linear-gradient(180deg,rgba(9,6,17,.88),rgba(17,10,27,.74));
+  box-shadow:0 12px 34px rgba(0,0,0,.35),inset 0 0 20px rgba(155,94,218,.07);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.ct-team-channel .ct-tc-rail-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.53rem;letter-spacing:.22em;color:#a991c8;margin:2px 0 5px}
+.ct-team-channel .ct-tc-rail-button{
+  display:grid;place-items:center;width:43px;height:43px;min-height:43px;padding:0;
+  border:1px solid rgba(174,135,219,.34);border-radius:3px 9px 3px 9px;
+  background:linear-gradient(145deg,rgba(47,29,68,.82),rgba(10,7,17,.94));
+  color:#d9c4f5;font-size:1.1rem;cursor:pointer;
+  box-shadow:inset 0 0 12px rgba(164,110,223,.09),0 4px 13px rgba(0,0,0,.2);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.ct-team-channel .ct-tc-rail-button:hover{transform:translateY(-2px);border-color:#d3afff;box-shadow:0 0 17px rgba(160,103,223,.28)}
+.ct-team-channel .ct-tc-rail-action{font-size:1.25rem;color:#eee2ff}
+.ct-team-channel .ct-tc-rail-divider{width:24px;height:1px;background:rgba(177,137,224,.34);margin:3px 0}
+.ct-team-channel .ct-tc-hud-stage{
+  grid-area:stage;min-width:0;align-self:start;position:relative;padding:15px 0 0;
+}
+.ct-team-channel .ct-tc-hud-telemetry{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:0 0 10px;padding:0 3px;
+  color:rgba(206,187,230,.68);font:600 .56rem/1.4 system-ui,sans-serif;letter-spacing:.2em;
+}
+.ct-team-channel .ct-tc-live-indicator{color:#c4a0f1;letter-spacing:.14em;text-shadow:0 0 10px rgba(180,123,244,.7)}
+.ct-team-channel .ct-tc-summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 12px;
+}
+.ct-team-channel .ct-tc-summary-card{
+  min-height:64px;padding:9px 13px;gap:8px;
+  border-radius:2px 9px 2px 9px;
+  background:linear-gradient(105deg,rgba(10,7,17,.73),rgba(24,13,37,.68))!important;
+  border-color:rgba(180,139,225,.38);
+}
+.ct-team-channel .ct-tc-summary-card strong{font-size:1.38rem;color:#e4d1ff}
+.ct-team-channel .ct-tc-summary-card span{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em}
+.ct-team-channel .ct-tc-workspace{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,270px);gap:12px;align-items:start;
+}
+.ct-team-channel .ct-tc-main{
+  min-width:0;min-height:410px;padding:15px;
+  border:1px solid rgba(177,136,223,.42);border-radius:3px 13px 3px 13px;
+  background:linear-gradient(145deg,rgba(7,5,13,.63),rgba(10,7,17,.68))!important;
+  box-shadow:inset 0 0 30px rgba(150,91,211,.07),0 16px 44px rgba(0,0,0,.25);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.ct-team-channel .ct-tc-feed-head{padding-bottom:10px;border-bottom:1px solid rgba(171,131,215,.25)}
+.ct-team-channel .ct-tc-feed-head h2{font-size:.83rem;letter-spacing:.15em;text-transform:uppercase}
+.ct-team-channel .ct-tc-feed-head .ct-tc-muted{font-size:.67rem}
+.ct-team-channel .ct-tc-feed{gap:9px}
+.ct-team-channel .ct-tc-card{
+  padding:13px 15px;border-radius:2px 10px 2px 10px;
+  background:linear-gradient(135deg,rgba(22,13,34,.87),rgba(7,6,13,.88))!important;
+  border-color:rgba(168,128,211,.31);
+}
+.ct-team-channel .ct-tc-card-title{font-size:.91rem}
+.ct-team-channel .ct-tc-message{font-size:.78rem}
+.ct-team-channel .ct-tc-side{gap:10px}
+.ct-team-channel .ct-tc-side-panel{
+  padding:12px;border-radius:2px 10px 2px 10px;
+  background:linear-gradient(145deg,rgba(17,10,27,.85),rgba(7,6,13,.88))!important;
+  border-color:rgba(174,133,218,.35);
+}
+.ct-team-channel .ct-tc-side-heading{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#d8c1f5}
+.ct-team-channel .ct-tc-side-panel>.ct-tc-muted{font-size:.67rem}
+.ct-team-channel .ct-tc-pinned-item{background:rgba(7,5,13,.7);border-radius:2px 7px 2px 7px}
+@media(max-width:900px){
+ .ct-team-channel>.ct-tc-hud{grid-template-columns:54px minmax(0,1fr);gap:0 10px;padding:14px 10px 20px}
+ .ct-team-channel .ct-tc-hud-topbar{gap:10px}
+ .ct-team-channel .ct-tc-teambar{min-width:190px}
+ .ct-team-channel .ct-tc-workspace{grid-template-columns:minmax(0,1fr) 220px}
+}
+@media(max-width:680px){
+ .ct-team-channel>.ct-tc-hud{grid-template-columns:1fr;grid-template-areas:"top" "status" "rail" "stage";gap:8px}
+ .ct-team-channel .ct-tc-hud-topbar{align-items:flex-start;flex-direction:column;padding-bottom:10px}
+ .ct-team-channel .ct-tc-teambar{width:100%;justify-content:flex-start}
+ .ct-team-channel .ct-tc-command-rail{position:relative;top:auto;flex-direction:row;justify-content:center;margin:8px 0 0;padding:8px}
+ .ct-team-channel .ct-tc-rail-label{writing-mode:initial;transform:none;margin:0 5px 0 0}
+ .ct-team-channel .ct-tc-rail-button{width:38px;height:38px;min-height:38px}
+ .ct-team-channel .ct-tc-workspace{grid-template-columns:1fr}
+ .ct-team-channel .ct-tc-summary-card{min-height:58px}
+}
+@media(max-width:420px){
+ .ct-team-channel .ct-tc-summary{grid-template-columns:1fr}
+ .ct-team-channel .ct-tc-side{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .ct-team-channel .ct-tc-rail-button{transition:none}
+}
