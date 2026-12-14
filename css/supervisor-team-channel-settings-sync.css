@@ -1,89 +1,123 @@
-/* Supervisor Team Channel — exact Settings surface language.
-   Loaded after every page/theme stylesheet so later shared rules cannot repaint it.
-   Scope is restricted to the Supervisor Team Channel. */
-#page-content .ct-team-channel{
-  --tc-bg:var(--bg);
-  --tc-panel:var(--bg-elevated);
-  --tc-card:var(--surface);
-  --tc-line:var(--border);
-  --tc-text:var(--text);
-  --tc-muted:var(--text-secondary);
-  --tc-accent:var(--primary);
-  color:var(--text)!important;
+/* Exact Settings-page visual system applied to Supervisor Team Channel only.
+   Deliberately mirrors settings.css surfaces, borders, typography and purple active accents. */
+#page-content section.ct-team-channel{
+  width:min(100%,1480px)!important;padding:0 0 22px!important;min-width:0;
+  color:#e8eef8!important;
 }
-#page-content .ct-team-channel .ct-tc-header{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
-  margin:0 0 16px;padding:0 2px;border:0;border-radius:0;
-  background:transparent!important;box-shadow:none!important;
+#page-content section.ct-team-channel .ct-tc-header{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:16px!important;margin:0 0 10px!important;padding:0 0 9px!important;
+  border:0!important;border-bottom:1px solid rgba(125,145,176,.19)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
 }
-#page-content .ct-team-channel .ct-tc-header h1{color:var(--text)!important;font-size:1.55rem;line-height:1.2;letter-spacing:normal}
-#page-content .ct-team-channel .ct-tc-eyebrow,
-#page-content .ct-team-channel .ct-tc-overline{color:var(--primary)!important}
-#page-content .ct-team-channel .ct-tc-subtitle,
-#page-content .ct-team-channel .ct-tc-muted,
-#page-content .ct-team-channel .ct-tc-team-meta,
-#page-content .ct-team-channel .ct-tc-date,
-#page-content .ct-team-channel .ct-tc-card-meta,
-#page-content .ct-team-channel .ct-tc-summary-card span,
-#page-content .ct-team-channel .ct-tc-receipt-state,
-#page-content .ct-team-channel .ct-tc-receipt-summary{color:var(--text-secondary)!important}
-#page-content .ct-team-channel .ct-tc-teambar,
-#page-content .ct-team-channel .ct-tc-summary-card,
-#page-content .ct-team-channel .ct-tc-card,
-#page-content .ct-team-channel .ct-tc-empty,
-#page-content .ct-team-channel .ct-tc-side-panel{
-  color:var(--text)!important;background:var(--bg-elevated)!important;
-  border:1px solid var(--border)!important;border-radius:15px!important;
-  box-shadow:var(--shadow-sm)!important;
+#page-content section.ct-team-channel .ct-tc-header h1{
+  margin:0!important;color:#e8eef8!important;font-size:22px!important;
+  line-height:1.15!important;font-weight:720!important;letter-spacing:-.025em!important;
 }
-#page-content .ct-team-channel .ct-tc-team-icon,
-#page-content .ct-team-channel .ct-tc-empty-mark,
-#page-content .ct-team-channel .ct-tc-tag,
-#page-content .ct-team-channel .ct-tc-attachment,
-#page-content .ct-team-channel .ct-tc-pinned-item,
-#page-content .ct-team-channel .ct-tc-compose-options,
-#page-content .ct-team-channel .ct-tc-record-panel{
-  color:var(--text)!important;background:var(--surface)!important;border:1px solid var(--border)!important;
+#page-content section.ct-team-channel .ct-tc-eyebrow,
+#page-content section.ct-team-channel .ct-tc-overline{color:#b9a2e9!important;font-size:10px!important;letter-spacing:.13em!important}
+#page-content section.ct-team-channel .ct-tc-subtitle,
+#page-content section.ct-team-channel .ct-tc-muted,
+#page-content section.ct-team-channel .ct-tc-team-meta,
+#page-content section.ct-team-channel .ct-tc-date,
+#page-content section.ct-team-channel .ct-tc-card-meta,
+#page-content section.ct-team-channel .ct-tc-receipt-state,
+#page-content section.ct-team-channel .ct-tc-receipt-summary{color:#9aadc6!important}
+#page-content section.ct-team-channel .ct-tc-teambar,
+#page-content section.ct-team-channel .ct-tc-summary-card,
+#page-content section.ct-team-channel .ct-tc-card,
+#page-content section.ct-team-channel .ct-tc-empty,
+#page-content section.ct-team-channel .ct-tc-side-panel{
+  color:#e8eef8!important;background:#0d1829!important;
+  border:1px solid rgba(125,145,176,.2)!important;border-radius:9px!important;
+  box-shadow:none!important;
 }
-#page-content .ct-team-channel .ct-tc-tag.is-pinned{color:var(--primary)!important;background:var(--surface-hover)!important;border-color:var(--border-strong)!important}
-#page-content .ct-team-channel .ct-tc-tag.is-ack{color:var(--success)!important;border-color:var(--success)!important}
-#page-content .ct-team-channel .ct-tc-button,
-#page-content .ct-team-channel .ct-tc-icon-button{
-  min-height:40px;padding:9px 14px;border:1px solid var(--border-strong)!important;
-  border-radius:9px!important;background:var(--surface)!important;color:var(--text)!important;
-  box-shadow:none!important;font:inherit;font-weight:650;
+#page-content section.ct-team-channel .ct-tc-teambar{background:#0c1728!important}
+#page-content section.ct-team-channel .ct-tc-summary-card{padding:14px 16px!important}
+#page-content section.ct-team-channel .ct-tc-summary-card strong,
+#page-content section.ct-team-channel .ct-tc-card-title,
+#page-content section.ct-team-channel .ct-tc-side-heading,
+#page-content section.ct-team-channel .ct-tc-feed-head h2{color:#e8eef8!important}
+#page-content section.ct-team-channel .ct-tc-summary-card span{color:#9aadc6!important}
+#page-content section.ct-team-channel .ct-tc-team-icon,
+#page-content section.ct-team-channel .ct-tc-empty-mark{
+  color:#b9a2e9!important;background:#142640!important;border:1px solid #294768!important;border-radius:7px!important;
 }
-#page-content .ct-team-channel .ct-tc-button:hover,
-#page-content .ct-team-channel .ct-tc-icon-button:hover{background:var(--surface-hover)!important;border-color:var(--border-strong)!important;filter:brightness(1.04)}
-#page-content .ct-team-channel .ct-tc-button.ct-tc-primary,
-#page-content .ct-team-channel .ct-tc-button.ct-tc-button-primary{
-  background:var(--primary)!important;border-color:var(--primary)!important;color:var(--primary-contrast,#fff)!important;
+#page-content section.ct-team-channel .ct-tc-button,
+#page-content section.ct-team-channel .ct-tc-icon-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:36px!important;padding:8px 13px!important;
+  border:1px solid #31577e!important;border-radius:8px!important;
+  background:#142b46!important;color:#e8eef8!important;
+  font:inherit;font-size:11.5px!important;font-weight:680!important;
+  box-shadow:none!important;transition:background .15s,border-color .15s,color .15s;
 }
-#page-content .ct-team-channel .ct-tc-control{
-  min-height:42px;padding:9px 11px;border:1px solid var(--border-strong)!important;
-  border-radius:9px!important;background:var(--surface)!important;color:var(--text)!important;
-  font:inherit;box-shadow:none!important;
+#page-content section.ct-team-channel .ct-tc-button:hover,
+#page-content section.ct-team-channel .ct-tc-icon-button:hover{
+  background:#1a3859!important;border-color:#4776a3!important;color:#fff!important;
 }
-#page-content .ct-team-channel .ct-tc-control:focus{outline:2px solid var(--primary)!important;outline-offset:1px;box-shadow:none!important}
-#page-content .ct-team-channel .ct-tc-control::placeholder{color:var(--text-muted)!important}
-#page-content .ct-team-channel .ct-tc-dialog{
-  color:var(--text)!important;background:var(--bg-elevated)!important;
-  border:1px solid var(--border)!important;box-shadow:var(--shadow-md)!important;
+#page-content section.ct-team-channel .ct-tc-button.ct-tc-primary,
+#page-content section.ct-team-channel .ct-tc-button.ct-tc-button-primary,
+#page-content section.ct-team-channel .ct-tc-primary{
+  background:#244f7b!important;border-color:#35658f!important;color:#fff!important;
 }
-#page-content .ct-team-channel .ct-tc-dialog-head,
-#page-content .ct-team-channel .ct-tc-card-meta,
-#page-content .ct-team-channel .ct-tc-receipt-row{border-color:var(--border)!important}
-#page-content .ct-team-channel .ct-tc-status{color:var(--text)!important;background:var(--surface)!important;border-color:var(--border)!important}
-#page-content .ct-team-channel .ct-tc-status.is-success{color:var(--success)!important;border-color:var(--success)!important}
-#page-content .ct-team-channel .ct-tc-status.is-error{color:var(--danger)!important;border-color:var(--danger)!important}
-#page-content .ct-team-channel button:focus-visible,
-#page-content .ct-team-channel a:focus-visible,
-#page-content .ct-team-channel input:focus-visible,
-#page-content .ct-team-channel select:focus-visible,
-#page-content .ct-team-channel textarea:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-html[data-theme="light"] #page-content .ct-team-channel .ct-tc-teambar,
-html[data-theme="light"] #page-content .ct-team-channel .ct-tc-summary-card,
-html[data-theme="light"] #page-content .ct-team-channel .ct-tc-card,
-html[data-theme="light"] #page-content .ct-team-channel .ct-tc-empty,
-html[data-theme="light"] #page-content .ct-team-channel .ct-tc-side-panel{background:var(--bg-elevated)!important;color:var(--text)!important}
-@media(prefers-reduced-motion:reduce){#page-content .ct-team-channel *{transition:none!important;scroll-behavior:auto!important}}
+#page-content section.ct-team-channel .ct-tc-button.ct-tc-primary:hover,
+#page-content section.ct-team-channel .ct-tc-button.ct-tc-button-primary:hover,
+#page-content section.ct-team-channel .ct-tc-primary:hover{background:#2d6192!important}
+#page-content section.ct-team-channel .ct-tc-control{
+  width:100%;min-height:41px!important;padding:9px 11px!important;
+  border:1px solid #294768!important;border-radius:8px!important;
+  background:#09172a!important;color:#edf3fc!important;font:inherit;font-size:12px!important;
+  box-shadow:none!important;caret-color:#b9a2e9;
+}
+#page-content section.ct-team-channel .ct-tc-control::placeholder{color:#879bb5!important}
+#page-content section.ct-team-channel .ct-tc-control:focus{
+  outline:2px solid #4779aa!important;outline-offset:1px!important;box-shadow:none!important;
+}
+#page-content section.ct-team-channel .ct-tc-tag,
+#page-content section.ct-team-channel .ct-tc-attachment,
+#page-content section.ct-team-channel .ct-tc-pinned-item,
+#page-content section.ct-team-channel .ct-tc-compose-options,
+#page-content section.ct-team-channel .ct-tc-record-panel{
+  color:#dce7f5!important;background:#09172a!important;border:1px solid #294768!important;border-radius:8px!important;
+}
+#page-content section.ct-team-channel .ct-tc-tag.is-pinned{
+  color:#d8c6fa!important;background:#142640!important;border-color:#8e69d4!important;
+}
+#page-content section.ct-team-channel .ct-tc-tag.is-ack{color:#a9dec7!important;border-color:#47745f!important}
+#page-content section.ct-team-channel .ct-tc-pinned-item:hover{background:#142640!important;border-color:#4776a3!important}
+#page-content section.ct-team-channel .ct-tc-dialog{
+  color:#e8eef8!important;background:#0d1829!important;border:1px solid #294768!important;
+  border-radius:11px!important;box-shadow:0 16px 40px rgb(0 0 0 / 35%)!important;
+}
+#page-content section.ct-team-channel .ct-tc-dialog-head,
+#page-content section.ct-team-channel .ct-tc-card-meta,
+#page-content section.ct-team-channel .ct-tc-receipt-row{border-color:rgba(125,145,176,.2)!important}
+#page-content section.ct-team-channel .ct-tc-status{
+  color:#b9c9dc!important;background:#09172a!important;border:1px solid #294768!important;
+}
+#page-content section.ct-team-channel .ct-tc-status.is-success{color:#9bd9b7!important;border-color:#47745f!important}
+#page-content section.ct-team-channel .ct-tc-status.is-error{color:#f0aab2!important;border-color:#75414a!important}
+#page-content section.ct-team-channel button:focus-visible,
+#page-content section.ct-team-channel a:focus-visible,
+#page-content section.ct-team-channel input:focus-visible,
+#page-content section.ct-team-channel select:focus-visible,
+#page-content section.ct-team-channel textarea:focus-visible{outline:2px solid #8e69d4!important;outline-offset:2px!important}
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-teambar,
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-summary-card,
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-card,
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-empty,
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-side-panel{
+  color:#1d2a3b!important;background:#fff!important;border-color:#d8e1eb!important;
+}
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-header h1,
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-card-title,
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-side-heading,
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-feed-head h2{color:#1d2a3b!important}
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-subtitle,
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-muted,
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-team-meta{color:#586a7d!important}
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-control{background:#fff!important;color:#1d2a3b!important;border-color:#bac9d8!important}
+html[data-theme="light"] #page-content section.ct-team-channel .ct-tc-button{background:#fff!important;color:#1d2a3b!important;border-color:#bac9d8!important}
+@media(max-width:900px){#page-content section.ct-team-channel .ct-tc-header{align-items:flex-start!important;flex-direction:column!important}}
+@media(prefers-reduced-motion:reduce){#page-content section.ct-team-channel *{transition:none!important;scroll-behavior:auto!important}}
