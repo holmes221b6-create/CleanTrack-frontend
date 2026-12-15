@@ -8,46 +8,46 @@ const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 function style(){
  if(document.getElementById("mn-supervisor-insights-style"))return;
  const s=document.createElement("style");s.id="mn-supervisor-insights-style";s.textContent=`
- .mn-insights{box-sizing:border-box;width:100%;max-width:1480px;margin:0 auto;padding:8px 8px 44px;color:var(--text,#f1edf8);min-height:0;overflow:visible}
- .mn-insights-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px;flex-wrap:wrap}
- .mn-insights-kicker{font-size:10px;letter-spacing:.19em;font-weight:800;color:var(--primary,#ad82ef);margin:0 0 7px}
- .mn-insights-head h1{font-size:clamp(25px,3vw,34px);margin:0}
- .mn-insights-sub{max-width:760px;color:var(--text-secondary,#aaa5b8);line-height:1.6;margin:8px 0 0}
- .mn-insights-controls{display:flex;gap:8px;align-items:center}
+ .mn-insights{box-sizing:border-box;width:100%;max-width:1600px;height:calc(100dvh - 176px);min-height:520px;max-height:900px;margin:0 auto;padding:8px 10px;display:grid;grid-template-rows:auto auto minmax(0,1.1fr) minmax(0,.9fr) auto;gap:10px;overflow:hidden;color:#eee7fa}
+ .mn-insights-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0;flex-wrap:nowrap;min-width:0}
+ .mn-insights-kicker{font-size:9px;letter-spacing:.2em;font-weight:800;color:#c49af2;margin:0 0 3px}
+ .mn-insights-head h1{font-size:clamp(21px,2vw,27px);margin:0}
+ .mn-insights-sub{max-width:620px;color:#bdaacb;line-height:1.35;margin:3px 0 0;font-size:11px}
+ .mn-insights-controls{display:flex;gap:6px;align-items:center;flex:0 0 auto}
  .mn-insights-controls select,.mn-insights-controls button{min-height:38px;padding:8px 12px;border:1px solid var(--border,#393342);border-radius:9px;background:var(--surface,#17151f);color:inherit;font:inherit}
- .mn-insights-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 16px}
- .mn-insights-kpi{border:1px solid var(--border,#383241);border-radius:13px;padding:17px 18px;background:var(--surface,#17151f);min-width:0}
+ .mn-insights-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0;min-height:0}
+ .mn-insights-kpi{border:1px solid #59416f;border-radius:10px;padding:10px 14px;background:#171121;min-width:0;display:flex;flex-direction:column;justify-content:center}
  .mn-insights-kpi span{display:block;color:var(--text-secondary,#aaa5b8);font-size:12px}
- .mn-insights-kpi strong{display:block;font-size:clamp(22px,2.5vw,30px);margin-top:9px;font-weight:750}
+ .mn-insights-kpi strong{display:block;font-size:clamp(20px,2vw,27px);margin-top:3px;font-weight:750}
  .mn-insights-kpi small{display:block;margin-top:4px;color:var(--text-secondary,#aaa5b8);font-size:11px}
- .mn-insights-panels{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:14px}
- .mn-insights-panel{min-width:0;border:1px solid var(--border,#383241);border-radius:14px;background:var(--surface,#17151f);padding:18px}
- .mn-insights-panel h2{font-size:15px;margin:0 0 4px}
- .mn-insights-muted{font-size:12px;color:var(--text-secondary,#aaa5b8);margin:0 0 14px;line-height:1.5}
- .mn-insights-chart{width:100%;height:auto;display:block;overflow:visible}
- .mn-insights-donut-wrap{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:12px 0}
- .mn-insights-donut{width:176px;height:176px;border-radius:50%;position:relative;display:grid;place-items:center;background:conic-gradient(#b58ae8 0deg,#b58ae8 0deg,#49345c 0deg 360deg)}
+ .mn-insights-panels{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr);gap:10px;min-height:0;overflow:hidden}
+ .mn-insights-panel{min-width:0;min-height:0;border:1px solid #59416f;border-radius:11px;background:#171121;padding:12px;overflow:auto}
+ .mn-insights-panel h2{font-size:13px;margin:0 0 3px}
+ .mn-insights-muted{font-size:10px;color:#bdaacb;margin:0 0 7px;line-height:1.35}
+ .mn-insights-chart{width:100%;height:clamp(120px,18vh,190px);display:block;overflow:visible}
+ .mn-insights-donut-wrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:nowrap;padding:4px 0}
+ .mn-insights-donut{width:clamp(112px,13vh,148px);height:clamp(112px,13vh,148px);flex:0 0 auto;border-radius:50%;position:relative;display:grid;place-items:center;background:conic-gradient(#b58ae8 0deg,#b58ae8 0deg,#49345c 0deg 360deg)}
  .mn-insights-donut:after{content:"";position:absolute;inset:20px;border-radius:50%;background:var(--surface,#17151f)}
  .mn-insights-donut-center{position:relative;z-index:1;text-align:center}
  .mn-insights-donut-center strong{display:block;font-size:27px}
  .mn-insights-donut-center span{font-size:11px;color:var(--text-secondary,#aaa5b8)}
- .mn-insights-legend{display:grid;gap:10px;min-width:120px}
+ .mn-insights-legend{display:grid;gap:8px;min-width:110px}
  .mn-insights-legend div{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary,#aaa5b8)}
  .mn-insights-dot{width:9px;height:9px;border-radius:3px;display:inline-block;flex:0 0 9px}
  .mn-insights-table{width:100%;border-collapse:collapse;font-size:12px}
- .mn-insights-table th,.mn-insights-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border,#383241);white-space:nowrap}
+ .mn-insights-table th,.mn-insights-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border,#383241);white-space:nowrap}
  .mn-insights-table th{color:var(--text-secondary,#aaa5b8);font-weight:600}
  .mn-insights-table td:last-child,.mn-insights-table th:last-child{text-align:right}
  .mn-insights-bar{height:5px;border-radius:9px;background:var(--border,#383241);overflow:hidden;margin-top:5px;min-width:70px}
  .mn-insights-bar i{display:block;height:100%;background:#b58ae8;border-radius:9px}
- .mn-insights-heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
- .mn-insights-heat-cell{border:1px solid var(--border,#383241);border-radius:9px;padding:11px;background:var(--bg-elevated,#201c29)}
+ .mn-insights-heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+ .mn-insights-heat-cell{border:1px solid var(--border,#383241);border-radius:8px;padding:8px;background:var(--bg-elevated,#201c29)}
  .mn-insights-heat-cell strong{display:block;font-size:12px;margin-bottom:5px}
  .mn-insights-heat-cell span{font-size:11px;color:var(--text-secondary,#aaa5b8)}
  .mn-insights-status{padding:24px 18px;border:1px solid var(--border,#383241);border-radius:12px;color:var(--text-secondary,#aaa5b8);line-height:1.6;background:var(--surface,#17151f)}
  .mn-insights-error{color:#e7a1a1}
- @media(max-width:900px){.mn-insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mn-insights-panels{grid-template-columns:1fr}}
- @media(max-width:520px){.mn-insights{padding-left:2px;padding-right:2px}.mn-insights-grid{gap:8px}.mn-insights-kpi{padding:13px}.mn-insights-panel{padding:14px}.mn-insights-donut{width:145px;height:145px}}
+ .mn-insights-lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;min-height:0;overflow:hidden}.mn-insights-lower>.mn-insights-panel{margin:0!important}.mn-insights-foot{font-size:9px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:900px){.mn-insights{height:auto;max-height:none;min-height:0;display:block;overflow:visible}.mn-insights-head{flex-wrap:wrap}.mn-insights-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}.mn-insights-panels,.mn-insights-lower{grid-template-columns:1fr;overflow:visible}.mn-insights-panel{margin:0 0 10px!important}.mn-insights-chart{height:180px}.mn-insights-foot{white-space:normal}}
+ .mn-insights-periods{display:flex;gap:4px;align-items:center}.mn-insights-periods button{min-height:30px;padding:5px 10px;font-size:10px}.mn-insights-periods button[aria-pressed="true"]{background:#493264!important;border-color:#c49af2!important;color:#fff!important}@media(max-width:520px){.mn-insights{padding-left:2px;padding-right:2px}.mn-insights-grid{gap:7px}.mn-insights-kpi{padding:9px}.mn-insights-panel{padding:11px}.mn-insights-donut{width:112px;height:112px}}
 
  /* MECHNAR unified violet skin — applied to every Insights surface and control. */
  .mn-insights{
@@ -118,6 +118,14 @@ function style(){
    border-color:#765b98!important;box-shadow:0 12px 28px #00000028,0 0 18px #9b70d414!important;
   }
  }
+
+ .mn-insights .mn-insights-data-note{padding:7px 10px;margin:0;font-size:10px}.mn-insights .mn-insights-data-note span{font-size:10px}
+ .mn-insights .mn-insights-kpi span{font-size:10px}.mn-insights .mn-insights-kpi small{font-size:9px}
+ .mn-insights .mn-insights-heat-cell strong{font-size:10px}.mn-insights .mn-insights-heat-cell span{font-size:9px}
+ .mn-insights .mn-insights-status{padding:12px;font-size:11px}
+ .mn-insights .mn-insights-periods button{min-height:30px;padding:5px 10px;border:1px solid #59416f;border-radius:6px;background:#171121;color:#cdbbe0;cursor:pointer}
+ .mn-insights .mn-insights-periods button[aria-pressed="true"]{background:#493264!important;border-color:#c49af2!important;color:#fff!important}
+ @media(max-height:760px) and (min-width:901px){.mn-insights{height:calc(100dvh - 150px);min-height:480px;gap:7px}.mn-insights-kpi{padding:7px 11px}.mn-insights-chart{height:clamp(105px,15vh,145px)}.mn-insights-donut{width:clamp(100px,11vh,125px);height:clamp(100px,11vh,125px)}.mn-insights-table th,.mn-insights-table td{padding:4px 7px}}
  `;document.head.appendChild(s);
 }
 function svgLine(rows){
@@ -143,9 +151,7 @@ async function render(container){
  const page=$("section","mn-insights");
  const head=$("header","mn-insights-head"),intro=$("div","");
  intro.append($("p","mn-insights-kicker","TEAM INTELLIGENCE"),$("h1","","Insights"),$("p","mn-insights-sub","A data-backed view of your assigned team’s work, compliance and operational pressure points."));
- const controls=$("div","mn-insights-controls"),range=$("select","");
- [["7","7 days"],["30","30 days"],["90","90 days"]].forEach(([v,l])=>{const o=$("option","",l);o.value=v;range.appendChild(o);});range.value="30";
- const refresh=$("button","","Refresh");refresh.type="button";controls.append(range,refresh);head.append(intro,controls);page.appendChild(head);
+ const controls=$("div","mn-insights-controls"),range=$("input","");range.type="hidden";range.value="30";const rangeButtons=$("div","mn-insights-periods");[["7","7D"],["30","30D"],["90","90D"]].forEach(([v,l])=>{const b=$("button","",l);b.type="button";b.setAttribute("aria-pressed",String(v==="30"));b.addEventListener("click",()=>{range.value=v;rangeButtons.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));load();});rangeButtons.appendChild(b);});const refresh=$("button","","↻");refresh.type="button";refresh.title="Refresh insights";refresh.setAttribute("aria-label","Refresh insights");controls.append(rangeButtons,refresh);head.append(intro,controls);page.appendChild(head);
  const status=$("div","mn-insights-status","Loading your team's verified records…");page.appendChild(status);container.appendChild(page);
  let request=0;
  async function load(){
@@ -159,9 +165,7 @@ async function render(container){
    [[ "Team members",fmt(summary.staff_count),"Active staff in your assigned team" ],["Tasks recorded",fmt(summary.total_tasks),range.value+" day period"],["Team compliance",pct(summary.compliance_pct),"Completed ÷ recorded work"],["Average completion",summary.avg_duration==null?"—":fmt(summary.avg_duration)+" min","Completed operations only"]].forEach(([label,value,note])=>{const card=$("div","mn-insights-kpi");card.append($("span","",label),$("strong","",value),$("small","",note));kpis.appendChild(card);});
    const panels=$("div","mn-insights-panels");
    const trendPanel=$("section","mn-insights-panel");trendPanel.append($("h2","","Compliance Over Time"),$("p","mn-insights-muted","Team completion rate across the selected period."));
-   const period=$("select","");[["daily","Daily"],["weekly","Weekly"],["monthly","Monthly"]].forEach(([v,l])=>{const o=$("option","",l);o.value=v;period.appendChild(o);});
-   const chart=$("div","");chart.innerHTML=svgLine(groupTrend(trend,"daily"));period.addEventListener("change",()=>{chart.innerHTML=svgLine(groupTrend(trend,period.value));});
-   trendPanel.append(period,chart);
+   const period=$("div","mn-insights-periods");let activePeriod="daily";const chart=$("div","");chart.innerHTML=svgLine(groupTrend(trend,activePeriod));[["daily","D"],["weekly","W"],["monthly","M"]].forEach(([v,l])=>{const b=$("button","",l);b.type="button";b.title=({daily:"Daily",weekly:"Weekly",monthly:"Monthly"})[v];b.setAttribute("aria-pressed",String(v===activePeriod));b.addEventListener("click",()=>{activePeriod=v;period.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));chart.innerHTML=svgLine(groupTrend(trend,activePeriod));});period.appendChild(b);});const trendTitle=$("div","");trendTitle.style.cssText="display:flex;justify-content:flex-end;align-items:center";trendTitle.append(period);trendPanel.append(trendTitle,chart);
    const donutPanel=$("section","mn-insights-panel");donutPanel.append($("h2","","Team Work Distribution"),$("p","mn-insights-muted","Completed, missed and other recorded operations."));
    const pending=Math.max(0,Number(summary.total_tasks||0)-Number(summary.completed||0)-Number(summary.missed||0));
    const total=Number(summary.total_tasks)||0,done=Number(summary.completed)||0,missed=Number(summary.missed)||0;
@@ -173,16 +177,15 @@ async function render(container){
    panels.append(trendPanel,donutPanel);
    const dataNote=$("div","mn-insights-data-note");
    if(total===0){dataNote.append($("strong","","No operations found in this reporting period"),$("span","","There are no operations assigned to your team within the selected dates. Try 90 days, or check that operations are assigned to your team, its locations or zones. MECHNAR will not generate placeholder figures."));}
-   const staffPanel=$("section","mn-insights-panel");staffPanel.style.marginTop="14px";staffPanel.append($("h2","","Staff Performance Ranking"),$("p","mn-insights-muted","Ranked using recorded completion rate. Staff without completed work remain unranked."));
+   const staffPanel=$("section","mn-insights-panel");staffPanel.append($("h2","","Staff Performance Ranking"),$("p","mn-insights-muted","Ranked using recorded completion rate. Staff without completed work remain unranked."));
    const table=$("table","mn-insights-table"),thead=$("thead",""),tr=$("tr","");["Staff","Completed / Total","Compliance"].forEach(x=>tr.appendChild($("th","",x)));thead.appendChild(tr);table.appendChild(thead);
    const tbody=$("tbody","");staff.forEach(person=>{const row=$("tr","");row.append($("td","",person.name||"Staff"),$("td","",fmt(person.completed)+" / "+fmt(person.total_tasks)),$("td","",pct(person.compliance_pct)));tbody.appendChild(row);});if(!staff.length){const row=$("tr","");const cell=$("td","","No staff performance records are available for this period.");cell.colSpan=3;row.appendChild(cell);tbody.appendChild(row);}table.appendChild(tbody);staffPanel.appendChild(table);
-   const heat=$("section","mn-insights-panel");heat.style.marginTop="14px";heat.append($("h2","","Zone Miss Heatmap"),$("p","mn-insights-muted","Zones within your assigned team's locations, ordered by missed operations."));
+   const heat=$("section","mn-insights-panel");heat.append($("h2","","Zone Miss Heatmap"),$("p","mn-insights-muted","Zones within your assigned team's locations, ordered by missed operations."));
    const heatGrid=$("div","mn-insights-heat");zones.forEach(z=>{const n=Number(z.missed_count)||0;const severity=n===0?"Low":n<=2?"Medium":n<=5?"High":"Critical";const cell=$("div","mn-insights-heat-cell");cell.append($("strong","",z.name||"Zone"),$("span","",(z.location_name||"Location")+" · "+severity+" · "+n+" missed"));heatGrid.appendChild(cell);});if(!zones.length)heatGrid.appendChild($("div","mn-insights-status","No zone-level task records are available for your assigned team."));heat.appendChild(heatGrid);
-   const foot=$("p","mn-insights-muted","Data scope: "+(Array.isArray(data.teams)&&data.teams.length?data.teams.join(", "):"your assigned team")+" · "+range.value+" days. Metrics reflect recorded operations only.");
-   page.replaceChildren(head,kpis,...(total===0?[dataNote]:[]),panels,staffPanel,heat,foot);
+   const lower=$("div","mn-insights-lower");lower.append(staffPanel,heat);const foot=$("p","mn-insights-muted mn-insights-foot","DATA SCOPE · "+(Array.isArray(data.teams)&&data.teams.length?data.teams.join(", "):"your assigned team")+" · "+range.value+" DAYS · VERIFIED OPERATION RECORDS");page.replaceChildren(head,kpis,...(total===0?[dataNote]:[]),panels,lower,foot);
   }catch(error){if(token!==request)return;status.className="mn-insights-status mn-insights-error";status.replaceChildren($("strong","","Insights could not be loaded"),$("span","",(error?.message||"The server could not return your team records.")+((error?.status===401||error?.status===403)?" Check that you are signed in with an active Supervisor account assigned to one active team.":" Check the backend terminal for the matching request error.")));const retry=$("button","mn-insights-retry","Try again");retry.type="button";retry.addEventListener("click",load);status.appendChild(retry);}
  }
- range.addEventListener("change",load);refresh.addEventListener("click",load);await load();
+ refresh.addEventListener("click",load);await load();
 }
 window.MechnarSupervisorInsights=Object.freeze({render});
 })();
