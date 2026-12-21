@@ -166,3 +166,98 @@ main,.page-shell,.page-container{
 #workspace-view #page-content .pa-root :is(.pa-scan-line,.scan-line){
  background:linear-gradient(180deg,transparent,rgba(49,87,125,.28),transparent)!important;
 }
+
+
+/* MECHNAR page system: match the Settings workspace across every app page.
+   Deliberately scoped to authenticated workspace pages; auth and launch screens are excluded. */
+html body #workspace-view,
+html body #workspace-view .workspace-main,
+html body #workspace-view #page-content{
+  --mn-page-bg:#030914;
+  --mn-page-surface:#10233D;
+  --mn-page-surface-raised:#10233D;
+  --mn-page-control:#081426;
+  --mn-page-active:#183452;
+  --mn-page-border:#244361;
+  --mn-page-text:#E1E9F3;
+  --mn-page-muted:#91A4BA;
+  background-color:#030914!important;
+  color:#E1E9F3!important;
+}
+html body #workspace-view #page-content :is(
+  .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,
+  .stat-card,.kpi-card,.dashboard-card,.chart-card,.table-wrap,.table-container,
+  .modal-content,.dialog-content,.drawer-content,.settings-card,.ct-settings-card,
+  .ct-settings-nav,.ct-settings-panel:not([hidden]),.ct-settings-overview-item,
+  .report-card,.report-panel,.meeting-card,.channel-card,.insight-card,
+  .performance-card,.analytics-card,.form-card,.filter-panel,.visual-panel
+){
+  background-color:#10233D!important;
+  border-color:#244361!important;
+  color:#E1E9F3!important;
+}
+html body #workspace-view #page-content :is(
+  input,select,textarea,.form-control,.search-input,.filter-control
+){
+  background-color:#081426!important;
+  border-color:#244361!important;
+  color:#E1E9F3!important;
+}
+html body #workspace-view #page-content :is(
+  button,.button,.btn,[role="button"],.nav-item,.tab,.chip,.badge
+){
+  border-color:#244361!important;
+}
+html body #workspace-view #page-content :is(
+  button.active,button[aria-selected="true"],button[aria-pressed="true"],
+  .active>.nav-item,.nav-item.active,.tab.active,.selected
+){
+  background-color:#183452!important;
+  border-color:#31577D!important;
+  color:#F0F5FB!important;
+}
+html body #workspace-view #page-content :is(
+  h1,h2,h3,h4,h5,h6,.section-title,.page-title,.card-title
+){color:#E1E9F3!important}
+html body #workspace-view #page-content :is(
+  .muted,.subtitle,.helper-text,.field-hint,.description
+){color:#91A4BA!important}
+
+/* Recolour animated page accents without disabling their existing keyframes,
+   timing, direction, or movement. Login and Tap to Begin are outside this scope. */
+html body #workspace-view #page-content [class*="glow"],
+html body #workspace-view #page-content [class*="flow"],
+html body #workspace-view #page-content [class*="scan"],
+html body #workspace-view #page-content [class*="pulse"],
+html body #workspace-view #page-content [class*="orbit"],
+html body #workspace-view #page-content [class*="nebula"]{
+  --glow-color:#31577D!important;
+  --accent-glow:rgba(49,87,125,.42)!important;
+  --animation-color:#31577D!important;
+  border-color:rgba(49,87,125,.48)!important;
+}
+html body #workspace-view #page-content [class*="glow"]::before,
+html body #workspace-view #page-content [class*="glow"]::after,
+html body #workspace-view #page-content [class*="flow"]::before,
+html body #workspace-view #page-content [class*="flow"]::after,
+html body #workspace-view #page-content [class*="scan"]::before,
+html body #workspace-view #page-content [class*="scan"]::after,
+html body #workspace-view #page-content [class*="pulse"]::before,
+html body #workspace-view #page-content [class*="pulse"]::after,
+html body #workspace-view #page-content [class*="orbit"]::before,
+html body #workspace-view #page-content [class*="orbit"]::after,
+html body #workspace-view #page-content [class*="nebula"]::before,
+html body #workspace-view #page-content [class*="nebula"]::after{
+  filter:hue-rotate(-48deg) saturate(.78)!important;
+}
+
+/* Settings page edge animation: preserve its side-to-side motion, use navy light. */
+#workspace-view #page-content .ct-settings-page :is(
+ .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
+ .ct-settings-panel:not([hidden]),.ct-settings-nav-item
+)::after{
+ background:
+  linear-gradient(90deg,rgba(49,87,125,.42) 0,rgba(49,87,125,.18) 5px,rgba(49,87,125,0) 30px) left center/42px 100% no-repeat,
+  linear-gradient(270deg,rgba(49,87,125,.42) 0,rgba(49,87,125,.18) 5px,rgba(49,87,125,0) 30px) right center/42px 100% no-repeat!important;
+ box-shadow:inset 1px 0 0 rgba(79,131,178,.3),inset -1px 0 0 rgba(79,131,178,.3)!important;
+}
