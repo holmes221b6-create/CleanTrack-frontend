@@ -1,0 +1,157 @@
+/*
+ * MECHNAR unified deep-navy appearance.
+ * Loaded last intentionally: one consistent dark-blue identity across every role,
+ * page, modal, dashboard, auth screen and animated surface.
+ */
+:root,html,html[data-theme],html[data-theme="default"],html[data-theme="light"],html[data-theme="black"]{
+ color-scheme:dark!important;
+ --bg:#030914!important;--bg-elevated:#071326!important;--surface:#08172b!important;
+ --surface-hover:#0d2039!important;--surface-raised:#10233d!important;
+ --border:#142d4b!important;--border-strong:#1d4168!important;
+ --text:#e6effb!important;--text-secondary:#9db2ce!important;--text-muted:#7188a7!important;
+ --primary:#174875!important;--primary-hover:#205b8d!important;--primary-contrast:#f3f8ff!important;
+ --accent:#3975ad!important;--success:#328c91!important;--warning:#bd9559!important;
+ --danger:#bd6472!important;--info:#4c83b5!important;
+ --ct-bg:#030914!important;--ct-page:#030914!important;--ct-surface:#08172b!important;
+ --ct-panel:#09192e!important;--ct-panel-raised:#10233d!important;--ct-border:#142d4b!important;
+ --ct-text:#e6effb!important;--ct-muted:#8299b7!important;--ct-blue:#174875!important;
+ --ct-blue-hover:#205b8d!important;--ct-focus:#3975ad!important;--ct-accent:#3975ad!important;
+ --focus-ring:0 0 0 3px rgb(54 119 178 / 24%)!important;
+ --shadow-sm:0 5px 18px rgb(0 0 0 / 28%)!important;
+ --shadow-md:0 16px 40px rgb(0 0 0 / 42%)!important;
+}
+html,html body,html body #app,html body #main-content,html body #auth-view,
+html body #login-view,html body #register-view,html body #organization-view,
+html body #workspace-view,html body #page-content,html body .app-shell,
+html body .workspace-layout,html body .workspace-main,html body .page-content,
+html body .main-content,html body .auth-layout,html body .auth-intro,
+html body .auth-panel,html body .auth-card,html body #app-footer,
+html body .app-footer{
+ background-color:#030914!important;background-image:none!important;color:#e6effb!important;
+}
+html body{background-image:radial-gradient(ellipse at 70% -15%,rgb(21 68 119 / 14%),transparent 52%)!important}
+html body .app-header,html body .ct-workspace-toolbar,html body #workspace-header,
+html body .workspace-header,html body .topbar,html body #workspace-view .ct-workspace-toolbar{
+ background:#050e1d!important;border-color:#142d4b!important;color:#e6effb!important;
+}
+html body #workspace-navigation,html body .workspace-sidebar,html body .sidebar,
+html body .app-sidebar,html body #workspace-view .ct-sidebar{
+ background:#040b17!important;border-color:#142d4b!important;color:#dce9fa!important;
+}
+html body #page-content :is(.panel,.section,.surface,.workspace-card,.report-card,
+.report-history,.form-section,.settings-section,.table-wrap,.table-container,
+.modal-content,.mt-panel,.mt-section,.analytics-panel,.report-builder,
+.report-history-panel,.card,.stat-card,.metric-card,.dashboard-card,.form-card,
+.content-card,.mn-insights-panel,.mn-insights-kpi,.mn-tactical-console,
+.mn-tactical-preview,.mn-tactical-archive){
+ background-color:#08172b!important;background-image:none!important;
+ border-color:#173453!important;color:#e6effb!important;
+}
+html body #page-content h1,html body #page-content h2,html body #page-content h3,
+html body #page-content h4,html body #page-content h5,html body #page-content h6,
+html body #page-content .page-header [class*="eyebrow"],
+html body #page-content .page-header [class*="kicker"],
+html body #page-content [class*="kicker"],html body #page-content [class*="eyebrow"],
+html body #page-content .mn-insights-kicker{
+ color:#e2edf9!important;-webkit-text-fill-color:#e2edf9!important;
+}
+html body #page-content p,html body #page-content small,html body #page-content label,
+html body #page-content .muted,html body #page-content .text-muted,
+html body #page-content .hint,html body #page-content .description,
+html body #page-content .mn-insights-muted{
+ color:#91a8c5!important;
+}
+html body input:not([type="checkbox"]):not([type="radio"]),html body textarea,
+html body select,html body .form-control,html body #page-content input,
+html body #page-content select,html body #page-content textarea{
+ background:#061326!important;color:#e6effb!important;border-color:#1c3a5b!important;
+}
+html body select option{background:#08172b!important;color:#e6effb!important}
+html body input::placeholder,html body textarea::placeholder{color:#6e86a6!important;opacity:1!important}
+html body button,html body .btn,html body .button,html body .ct-button,
+html body #page-content button,html body .app-modal button{
+ color:#c8d9ee!important;background:#0b1b31!important;border-color:#1b3a5d!important;
+}
+html body button:hover,html body .btn:hover,html body .button:hover,
+html body #page-content button:hover{
+ color:#f0f6ff!important;background:#102744!important;border-color:#2a5681!important;
+}
+html body .button-primary,html body .btn-primary,html body button.primary,
+html body .ct-button--primary,html body #page-content .button-primary,
+html body #page-content .btn-primary,html body #page-content button.primary{
+ color:#f4f8ff!important;background:#12365c!important;border-color:#285580!important;
+}
+html body button:focus-visible,html body a:focus-visible,html body input:focus-visible,
+html body select:focus-visible,html body textarea:focus-visible{
+ outline:2px solid #3975ad!important;outline-offset:2px!important;
+}
+html body table,html body #page-content table{background:#061326!important;color:#dce9f8!important}
+html body thead,html body th,html body #page-content thead,
+html body #page-content table th{background:#0c2039!important;color:#b9cce4!important;border-color:#193655!important}
+html body tbody tr,html body #page-content tbody tr{background:#061326!important}
+html body tbody tr:nth-child(even),html body #page-content tbody tr:nth-child(even){background:#091a30!important}
+html body hr,html body .divider{border-color:#173453!important;background-color:#173453!important}
+html body ::selection{background:#245783!important;color:#fff!important}
+
+/* All former violet / purple accents become restrained steel-blue. */
+html body #page-content [style*="purple"],html body #page-content [style*="violet"]{
+ color:#8db5dc!important;border-color:#244b72!important;
+}
+html body #page-content .active,html body #page-content [aria-pressed="true"],
+html body #page-content [aria-selected="true"],
+html body #page-content .is-active,html body #page-content .selected{
+ border-color:#3975ad!important;color:#eaf4ff!important;
+}
+html body #page-content .mn-insights-periods button[aria-pressed="true"]{
+ background:#12365c!important;border-color:#3975ad!important;color:#fff!important;
+}
+html body #page-content .mn-insights-kpi strong{color:#e6effb!important}
+html body #page-content .mn-insights-panel h2{color:#dce9f8!important}
+
+/* Preserve the existing animated edge-flow motion; only recolour its light. */
+#workspace-view #page-content :is(
+ .ct-settings-page .ct-settings-card,.ct-settings-page .ct-settings-nav,
+ .ct-settings-page .ct-settings-overview-item,.ct-settings-page .ct-settings-panel:not([hidden]),
+ .ct-settings-page .ct-settings-nav-item,section.ct-team-channel .ct-tc-teambar,
+ section.ct-team-channel .ct-tc-summary-card,section.ct-team-channel .ct-tc-card,
+ section.ct-team-channel .ct-tc-side-panel,section.ct-team-channel .ct-tc-empty,
+ .mn-meetings-page .mn-meeting-create,.mn-meetings-page .mn-meeting-card,
+ .mn-meetings-page .mn-live-meeting,.mn-meetings-page .mn-meeting-confirmation,
+ .mn-purple-flow-surface,.mn-tactical-console,.mn-tactical-preview,
+ .mn-tactical-archive,.mn-report-scope,.mn-report-custom
+)::after{
+ background:
+ linear-gradient(90deg,rgba(79,151,218,.42) 0,rgba(55,119,184,.19) 6px,rgba(55,119,184,0) 34px) left center/44px 100% no-repeat,
+ linear-gradient(270deg,rgba(79,151,218,.42) 0,rgba(55,119,184,.19) 6px,rgba(55,119,184,0) 34px) right center/44px 100% no-repeat!important;
+ box-shadow:inset 1px 0 0 rgba(111,174,228,.32),inset -1px 0 0 rgba(111,174,228,.32)!important;
+ animation:mechnar-purple-edge-flow 2.8s ease-in-out infinite alternate!important;
+}
+@keyframes mechnar-purple-edge-flow{
+ 0%{opacity:.42;filter:brightness(.84);background-size:22px 100%,22px 100%}
+ 100%{opacity:1;filter:brightness(1.48);background-size:60px 100%,60px 100%}
+}
+@media(prefers-reduced-motion:reduce){
+ #workspace-view #page-content :is(.ct-settings-page .ct-settings-card,
+ .ct-settings-page .ct-settings-nav,.ct-settings-page .ct-settings-overview-item,
+ .ct-settings-page .ct-settings-panel:not([hidden]),.ct-settings-page .ct-settings-nav-item,
+ section.ct-team-channel .ct-tc-teambar,section.ct-team-channel .ct-tc-summary-card,
+ section.ct-team-channel .ct-tc-card,section.ct-team-channel .ct-tc-side-panel,
+ section.ct-team-channel .ct-tc-empty,.mn-meetings-page .mn-meeting-create,
+ .mn-meetings-page .mn-meeting-card,.mn-meetings-page .mn-live-meeting,
+ .mn-meetings-page .mn-meeting-confirmation,.mn-purple-flow-surface,
+ .mn-tactical-console,.mn-tactical-preview,.mn-tactical-archive,
+ .mn-report-scope,.mn-report-custom)::after{animation:none!important;opacity:.65!important}
+}
+
+/* Login, launch splash, navigation and overlays use the same navy family. */
+html body #auth-view :is(.auth-layout,.auth-intro,.auth-panel,.auth-card,.status-panel),
+html body #cleantrack-launch-splash,html body .modal-content,html body .app-modal,
+html body [role="dialog"],html body .dropdown-menu,html body .popover{
+ background-color:#08172b!important;background-image:none!important;
+ color:#e6effb!important;border-color:#173453!important;
+}
+#cleantrack-launch-splash .ct-splash-rings{border-color:#477ba9!important}
+#cleantrack-launch-splash .ct-splash-rings:before{border-color:#315d87!important}
+#cleantrack-launch-splash .ct-splash-rings:after{border-color:#6c9bc6!important}
+#cleantrack-launch-splash .ct-splash-core{background:#b7d9f6!important;box-shadow:0 0 12px #3975ad!important}
+#cleantrack-launch-splash .ct-splash-logo{filter:drop-shadow(0 0 16px rgba(57,117,173,.32))!important}
