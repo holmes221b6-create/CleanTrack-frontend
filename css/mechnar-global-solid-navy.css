@@ -1,0 +1,112 @@
+/*
+ MECHNAR GLOBAL SOLID NAVY — final application-wide skin.
+ This is deliberately a single dark palette, not a collection of lighter blue themes.
+ Layout, sizing, charts, data, interactions and animation timing remain in their
+ component stylesheets. This file is loaded last to prevent page CSS reintroducing
+ purple, cyan, pale blue or light-mode surfaces.
+*/
+:root{
+ --bg:#030914!important;--bg-elevated:#081426!important;--surface:#081426!important;
+ --surface-hover:#0b1b30!important;--surface-raised:#081426!important;
+ --border:#172b43!important;--border-strong:#203954!important;
+ --text:#e1e9f3!important;--text-secondary:#91a4ba!important;
+ --primary:#183452!important;--primary-hover:#214568!important;
+ --primary-contrast:#e8f0fa!important;--accent:#31577d!important;
+ --ct-bg:#030914!important;--ct-page:#030914!important;--ct-surface:#081426!important;
+ --ct-panel:#081426!important;--ct-panel-raised:#081426!important;
+ --mn-navy-1:#030914!important;--mn-navy-2:#081426!important;--mn-navy-3:#081426!important;
+ --mn-navy-4:#0b1b30!important;--mn-accent:#31577d!important;
+ color-scheme:dark;
+}
+html,body,#app,#root,#workspace-view,#workspace-shell,#workspace-main,
+.workspace-main,.workspace-content,#page-content,.app-shell,.app-main,
+main,.page-shell,.page-container{
+ background-color:#030914!important;color:#e1e9f3!important;
+}
+#page-content :is(section,article,aside,nav,header,footer,.panel,.card,.surface,
+ .workspace-card,.content-card,.dashboard-card,.stat-card,.metric-card,.kpi-card,
+ .form-card,.table-wrap,.table-container,.modal-content,.dialog-content,
+ .settings-section,.section-card,.chart-card,.chart-panel,.widget,.tile,
+ .ct-ann-card,.ct-op-card,.ct-rq-card,.ct-tc-card,.ct-tc-side-panel,
+ .ct-sup-builder,.ct-sup-preview,.ct-sup-history,.ct-sup-summary-item,
+ .pa-pane,.pa-canvas,.pa-ribbon,.pa-tabs,.pa-visual-palette,
+ .mn-insights-panel,.mn-insights-kpi,.mn-meeting-card,.mn-meeting-create,
+ .mn-live-meeting,.mn-meeting-confirmation){
+ background-color:#081426!important;background-image:none!important;
+ border-color:#172b43!important;color:#e1e9f3!important;
+ box-shadow:none!important;
+}
+#page-content :is(input:not([type=checkbox]):not([type=radio]),select,textarea,
+ .form-control,.ct-control,.ct-reports-input,.ct-tc-control,.ct-op-input,
+ .ct-rq-input,.mn-meeting-field input,.mn-meeting-field select,
+ .mn-meeting-field textarea){
+ background-color:#081426!important;background-image:none!important;
+ color:#e1e9f3!important;border-color:#203954!important;
+ caret-color:#91a4ba!important;color-scheme:dark!important;
+}
+#page-content select option{background:#081426!important;color:#e1e9f3!important}
+#page-content :is(input,textarea)::placeholder{color:#7389a2!important}
+#page-content :is(input,select,textarea):focus{
+ border-color:#31577d!important;outline-color:#31577d!important;
+ box-shadow:0 0 0 2px rgba(49,87,125,.16)!important;
+}
+#page-content :is(button,.btn,.button,[role=button],.ct-button,.ct-reports-btn,
+ .ct-tc-button,.ct-op-button,.ct-rq-tab,.mn-meeting-btn,.pa-visual-icon,
+ .pa-visual-glyph){
+ background-color:#081426!important;background-image:none!important;
+ color:#d7e2ef!important;border-color:#203954!important;box-shadow:none!important;
+}
+#page-content :is(button,.btn,.button,[role=button]):hover{
+ background-color:#0b1b30!important;color:#f0f5fb!important;border-color:#31577d!important;
+}
+#page-content :is(.active,.is-active,.selected,[aria-selected=true],[aria-pressed=true],
+ .is-current,.is-selected,.current,.active-tab){
+ background-color:#0b1b30!important;background-image:none!important;
+ color:#eaf1f9!important;border-color:#31577d!important;
+}
+#page-content :is(h1,h2,h3,h4,h5,h6,.page-title,.section-title,.card-title){
+ color:#e1e9f3!important;text-shadow:none!important;
+}
+#page-content :is(p,small,label,.muted,.text-muted,.description,.helper-text,
+ .ct-ann-muted,.ct-op-muted,.ct-rq-muted,.ct-rq-description){
+ color:#91a4ba!important;
+}
+#page-content :is(a,.link){color:#9bb3ce!important}
+#page-content :is(a,.link):hover{color:#d5e2f1!important}
+#page-content :is(hr,.divider,.separator){border-color:#172b43!important}
+#page-content :is(table,thead,tbody,tr,th,td){
+ border-color:#172b43!important;
+}
+#page-content :is(th){background-color:#0b1b30!important;color:#d7e2ef!important}
+#page-content :is(td){background-color:#081426!important;color:#d7e2ef!important}
+#page-content tr:hover td{background-color:#0b1b30!important}
+#page-content :is(.badge,.chip,.tag,.pill,.status-pill,.filter-chip){
+ background-color:#0b1b30!important;color:#b7c8da!important;border-color:#203954!important;
+}
+#page-content :is(.progress,.progress-track,.meter-track){
+ background-color:#0b1b30!important;border-color:#172b43!important;
+}
+#page-content :is(.progress-bar,.meter-fill){background-color:#31577d!important}
+#page-content :is(input[type=checkbox],input[type=radio],input[type=range]){
+ accent-color:#31577d!important;
+}
+/* Replace coloured decorative glow with subdued navy; preserve motion declarations. */
+#page-content :is(.mn-purple-flow-surface,.mn-navy-flow-surface,
+ .mn-purple-edge-flow,.mn-navy-edge-flow,.mn-tactical-grid,
+ .mn-tactical-scan,.mn-tactical-orbit,.mn-tactical-globe,
+ .mn-console-radar,.pa-root,.pa-stage,.pa-canvas)::before,
+#page-content :is(.mn-purple-flow-surface,.mn-navy-flow-surface,
+ .mn-purple-edge-flow,.mn-navy-edge-flow,.mn-tactical-grid,
+ .mn-tactical-scan,.mn-tactical-orbit,.mn-tactical-globe,
+ .mn-console-radar,.pa-root,.pa-stage,.pa-canvas)::after{
+ border-color:rgba(49,87,125,.34)!important;
+ box-shadow:0 0 18px rgba(24,52,82,.14)!important;
+}
+#page-content :is(.mn-tactical-scan,.pa-scan-line,.scan-line){
+ background:linear-gradient(180deg,transparent,rgba(49,87,125,.28),transparent)!important;
+}
+#page-content :is(.mn-tactical-grid,.pa-grid){
+ background-image:linear-gradient(rgba(49,87,125,.045) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(49,87,125,.045) 1px,transparent 1px)!important;
+}
+/* Preserve semantic success/warning/error colours and all chart data-series colours. */
