@@ -1,0 +1,252 @@
+/*
+ * MECHNAR page-level navy correction.
+ * Presentation only: existing markup, data, workflows and animation timing remain intact.
+ * This file is loaded after legacy page skins and the unified base theme.
+ */
+:root{
+ --mn-navy-0:#020711;--mn-navy-1:#050e1c;--mn-navy-2:#08172b;
+ --mn-navy-3:#0b1d34;--mn-navy-4:#102844;--mn-steel:#173b60;
+ --mn-blue:#285b88;--mn-blue-light:#6c9bc6;--mn-ink:#e6effb;--mn-muted:#9db2ce;
+}
+
+/* REPORTS — replace the former violet command-centre palette. */
+html body #workspace-view #page-content .ct-reports,
+html body #page-content .ct-reports{
+ color:var(--mn-ink)!important;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(35,91,143,.18),transparent 42%),
+  radial-gradient(ellipse at 92% 46%,rgba(24,65,108,.13),transparent 35%),
+  linear-gradient(180deg,#050e1c 0%,#071326 54%,#030914 100%)!important;
+ border-color:rgba(70,117,163,.24)!important;
+}
+html body #page-content .ct-reports:before{
+ background:
+  linear-gradient(rgba(91,139,184,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(91,139,184,.055) 1px,transparent 1px),
+  radial-gradient(circle at 50% 42%,transparent 0 20%,rgba(75,132,188,.08) 20.15%,transparent 20.4% 31%,rgba(75,132,188,.055) 31.15%,transparent 31.4%),
+  repeating-linear-gradient(115deg,transparent 0 110px,rgba(83,139,194,.035) 111px,transparent 113px)!important;
+ /* Keep mnTacticalGridDrift animation unchanged. */
+}
+html body #page-content .ct-reports:after{
+ background:linear-gradient(180deg,transparent 0%,rgba(48,104,157,.025) 47%,rgba(75,137,194,.12) 50%,rgba(48,104,157,.025) 53%,transparent 100%)!important;
+ /* Keep mnTacticalScan animation unchanged. */
+}
+html body #page-content .ct-reports-hero,
+html body #page-content .ct-sup-reports-head{
+ color:var(--mn-ink)!important;
+ background:linear-gradient(110deg,rgba(8,25,45,.98),rgba(5,15,29,.96) 58%,rgba(12,34,57,.94))!important;
+ border-color:rgba(67,117,164,.42)!important;
+}
+html body #page-content .ct-reports-hero:after{
+ background:linear-gradient(90deg,transparent,rgba(93,151,204,.15),transparent)!important;
+ /* Keep mnTacticalSweep animation unchanged. */
+}
+html body #page-content .ct-reports-hero h2,
+html body #page-content .ct-sup-reports-intro h1{
+ color:#edf5ff!important;text-shadow:0 0 26px rgba(75,132,188,.2)!important;
+}
+html body #page-content .ct-reports-eyebrow,
+html body #page-content .mn-report-kicker{
+ color:#8fb7dc!important;
+}
+html body #page-content .ct-reports-hero-mark{
+ background:linear-gradient(145deg,#102b49,#07172a)!important;
+ border-color:#315b83!important;color:#c8e0f7!important;
+ box-shadow:0 0 28px rgba(44,101,153,.18),inset 0 0 18px rgba(64,124,178,.1)!important;
+}
+html body #page-content .ct-reports-panel,
+html body #page-content .ct-sup-builder,
+html body #page-content .ct-sup-preview,
+html body #page-content .ct-sup-history{
+ background:linear-gradient(145deg,rgba(8,24,43,.98),rgba(5,15,29,.98))!important;
+ border-color:rgba(54,99,143,.42)!important;
+}
+html body #page-content .ct-reports-panel:before,
+html body #page-content .ct-sup-builder:before,
+html body #page-content .ct-sup-history:before{
+ background:linear-gradient(180deg,transparent,#4f83b2 24%,#244e76 70%,transparent)!important;
+ /* Preserve the existing static accent rail and its opacity. */
+}
+html body #page-content .ct-reports-step,
+html body #page-content .ct-sup-step{
+ background:rgba(5,18,34,.94)!important;border-color:#1d3b5a!important;color:#9db2ce!important;
+}
+html body #page-content .ct-reports-step.is-current,
+html body #page-content .ct-sup-step.active{
+ background:linear-gradient(110deg,#123252,#0a1e35)!important;
+ border-color:#3973a5!important;box-shadow:0 0 20px rgba(42,99,151,.18),inset 0 0 14px rgba(54,112,166,.08)!important;
+ color:#edf5ff!important;
+}
+html body #page-content .ct-reports-field>span{color:#c3d5e9!important}
+html body #page-content .ct-reports-input{
+ background:rgba(3,13,26,.94)!important;border-color:#244463!important;color:#edf5ff!important;
+}
+html body #page-content .ct-reports-input:focus{
+ border-color:#4d83b2!important;box-shadow:0 0 0 2px rgba(64,126,181,.16)!important;outline-color:#4d83b2!important;
+}
+html body #page-content .ct-reports-btn{
+ background:#0d2038!important;border-color:#294b6c!important;color:#dce9f8!important;
+}
+html body #page-content .ct-reports-btn.primary,
+html body #page-content .mn-report-generate{
+ background:linear-gradient(110deg,#1b4a72,#123454)!important;border-color:#477da9!important;
+ color:#f4f9ff!important;box-shadow:0 0 22px rgba(40,96,148,.2),inset 0 1px rgba(255,255,255,.1)!important;
+}
+html body #page-content .ct-reports-kpi,
+html body #page-content .ct-sup-summary-item{
+ background:linear-gradient(145deg,rgba(11,31,53,.98),rgba(5,17,32,.98))!important;
+ border-color:#244563!important;
+}
+html body #page-content .ct-reports-kpi strong,
+html body #page-content .ct-sup-summary-item strong{
+ color:#eaf3ff!important;text-shadow:0 0 14px rgba(83,137,188,.15)!important;
+}
+html body #page-content .ct-reports-table-wrap{background:rgba(3,13,26,.94)!important;border-color:#1c3b5a!important}
+html body #page-content .ct-reports-table th{background:#102944!important;color:#cbdff3!important}
+html body #page-content .ct-reports-table td{color:#d6e3f2!important;border-color:#1b3550!important}
+html body #page-content .ct-reports-history-item,
+html body #page-content .ct-sup-history-row{border-color:rgba(60,103,145,.3)!important}
+html body #page-content .ct-reports-muted{color:#91a8c5!important}
+html body #page-content .ct-reports:not(.ct-sup-reports) .ct-reports-hero{border-left-color:#4a7eaa!important}
+html body #page-content .ct-sup-reports{
+ background:
+  radial-gradient(ellipse at 85% 12%,rgba(35,83,130,.18),transparent 34%),
+  radial-gradient(ellipse at 12% 82%,rgba(23,62,100,.13),transparent 32%),
+  linear-gradient(180deg,#050e1c,#071326 58%,#030914)!important;
+}
+html body #page-content .ct-sup-reports-head{border-left-color:#477ca8!important}
+html body #page-content .ct-sup-team-badge{background:rgba(4,16,30,.94)!important;border-color:#2b4d6e!important}
+html body #page-content .ct-sup-report-hint{border-left-color:#4c80ac!important;color:#91a8c5!important}
+html body #page-content .ct-sup-share-dialog{background:#08172b!important;border-color:#315778!important}
+html body #page-content .ct-sup-share-head,
+html body #page-content .ct-sup-share-actions{border-color:#1e3b58!important}
+
+/* TEAM CHANNEL — deep navy surfaces and steel-blue controls. */
+html body #workspace-view #page-content section.ct-team-channel{
+ --tc-bg:#030914!important;--tc-panel:#08172b!important;--tc-card:#0b1d34!important;
+ --tc-line:#193a5b!important;--tc-text:#e6effb!important;--tc-muted:#9db2ce!important;
+ --tc-accent:#3975ad!important;
+ color:#e6effb!important;background:transparent!important;border-color:#173453!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-eyebrow,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-overline{color:#8fb7dc!important}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-teambar{
+ background:linear-gradient(110deg,#0d2540,#08172b)!important;border-color:#244765!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-summary-card,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-card,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-side-panel,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-empty{
+ background:radial-gradient(ellipse at 100% 0%,rgba(42,91,137,.09),transparent 45%),#08172b!important;
+ border-color:#193b5c!important;color:#e6effb!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-team-icon,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-empty-mark{
+ color:#c8e0f7!important;background:#102944!important;border-color:#315b83!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-button,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-icon-button{
+ background:linear-gradient(180deg,#102944,#0a1b30)!important;border-color:#315676!important;color:#dceafa!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-button:hover,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-icon-button:hover{
+ background:linear-gradient(180deg,#173b5d,#102944)!important;border-color:#4a7eaa!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-primary{
+ background:linear-gradient(180deg,#1b4b73,#123454)!important;border-color:#477da9!important;color:#fff!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-control{
+ background:#061326!important;border-color:#244463!important;color:#e6effb!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-control::placeholder{color:#7f98b6!important}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-control:focus{
+ outline:2px solid #4b82b1!important;box-shadow:0 0 0 3px rgba(57,117,173,.15)!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-tag,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-attachment,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-pinned-item,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-compose-options,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-record-panel{
+ color:#dceafa!important;background:#0d2139!important;border-color:#294a6b!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-tag.is-pinned{
+ color:#e4f1ff!important;background:#123252!important;border-color:#477da9!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-dialog{
+ color:#e6effb!important;background:#08172b!important;border-color:#315778!important;
+}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-dialog-head,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-card-meta,
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-receipt-row{border-color:#244563!important}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-status{
+ color:#dceafa!important;background:#0d2139!important;border-color:#294a6b!important;
+}
+html body #workspace-view #page-content section.ct-team-channel :is(.ct-tc-summary-card span,.ct-tc-card-meta){color:#9db2ce!important}
+html body #workspace-view #page-content section.ct-team-channel :is(button,a,input,select,textarea):focus-visible{
+ outline:2px solid #4b82b1!important;outline-offset:2px!important;
+}
+
+/* Preserve Team Channel's side-to-side moving edge light; recolour only the light. */
+html body #workspace-view #page-content section.ct-team-channel :is(.ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty)::after{
+ background:
+  linear-gradient(90deg,rgba(95,160,215,.46) 0,rgba(64,126,181,.2) 5px,rgba(64,126,181,0) 30px) left center/42px 100% no-repeat,
+  linear-gradient(270deg,rgba(95,160,215,.46) 0,rgba(64,126,181,.2) 5px,rgba(64,126,181,0) 30px) right center/42px 100% no-repeat!important;
+ box-shadow:inset 1px 0 0 rgba(111,174,228,.3),inset -1px 0 0 rgba(111,174,228,.3)!important;
+ /* Existing mn-visible-edge-flow animation is intentionally not changed. */
+}
+
+/* MEETINGS — replace violet page, form, action and status styling. */
+html body #workspace-view #page-content .mn-meetings-page{
+ color:#e6effb!important;background:linear-gradient(180deg,#050e1c,#071326 54%,#030914)!important;
+ border-color:#193a5b!important;
+}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-header{border-color:#1d3b5a!important}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-eyebrow{color:#8fb7dc!important}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-header h1,
+html body #workspace-view #page-content .mn-meetings-page h2,
+html body #workspace-view #page-content .mn-meetings-page h3{color:#e6effb!important}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-header p,
+html body #workspace-view #page-content .mn-meetings-page .mn-live-heading p{color:#9db2ce!important}
+html body #workspace-view #page-content .mn-meetings-page :is(.mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation){
+ background:linear-gradient(145deg,#0b1d34,#061326)!important;border-color:#1d3d5e!important;
+ color:#e6effb!important;
+}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-field,
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-field span{color:#c3d5e9!important}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-field :is(input,select,textarea){
+ background:#061326!important;border-color:#244463!important;color:#e6effb!important;
+}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-field textarea::placeholder{color:#7f98b6!important}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-field :is(input,select,textarea):focus{
+ outline:2px solid #4b82b1!important;border-color:#4b82b1!important;
+}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-btn{
+ background:#0d2139!important;border-color:#315676!important;color:#dceafa!important;
+}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-btn.mn-primary{
+ background:linear-gradient(180deg,#1b4b73,#123454)!important;border-color:#477da9!important;color:#fff!important;
+}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-btn:hover:not(:disabled){
+ background:linear-gradient(180deg,#173b5d,#102944)!important;border-color:#4a7eaa!important;
+}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-status{
+ color:#dceafa!important;background:#102944!important;border-color:#315b83!important;
+}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-empty{
+ color:#9db2ce!important;background:#0b1d34!important;border-color:#315676!important;
+}
+html body #workspace-view #page-content .mn-meetings-page .mn-meeting-confirmation-mark{
+ color:#c8e0f7!important;background:#102944!important;border-color:#315b83!important;
+}
+html body #workspace-view #page-content .mn-meetings-page textarea:focus-visible{
+ outline:2px solid #4b82b1!important;outline-offset:2px!important;
+}
+
+/* Keep the existing Meetings side-flow animation and edge positions; change only its colour. */
+html body #workspace-view #page-content .mn-meetings-page :is(.mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation)::after{
+ background:
+  linear-gradient(90deg,rgba(95,160,215,.46) 0,rgba(64,126,181,.2) 5px,rgba(64,126,181,0) 30px) left center/42px 100% no-repeat,
+  linear-gradient(270deg,rgba(95,160,215,.46) 0,rgba(64,126,181,.2) 5px,rgba(64,126,181,0) 30px) right center/42px 100% no-repeat!important;
+ box-shadow:inset 1px 0 0 rgba(111,174,228,.3),inset -1px 0 0 rgba(111,174,228,.3)!important;
+ /* Existing mn-visible-edge-flow animation is intentionally not changed. */
+}
