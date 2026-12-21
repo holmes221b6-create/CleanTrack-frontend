@@ -1024,3 +1024,77 @@ html body #app-modal #modal-title .ct-shadow-panel-tap-target.is-tongue-out {
  #workspace-view .ct-workspace-toolbar>.ct-global-search{min-width:64px!important}
  #workspace-view .ct-workspace-toolbar>.ct-toolbar-actions{gap:4px!important}
 }
+
+
+/* Header alignment correction: reserve real space for every control. */
+#workspace-view .ct-workspace-toolbar{
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+ gap:10px!important;padding:8px 14px!important;min-height:62px!important;
+ box-sizing:border-box!important;overflow:visible!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-back-close-group{
+ display:flex!important;align-items:center!important;gap:8px!important;
+ flex:0 0 auto!important;width:auto!important;min-width:max-content!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-back-close-group .ct-workspace-back{
+ display:inline-flex!important;width:auto!important;min-width:92px!important;
+ height:40px!important;min-height:40px!important;margin:0!important;
+ align-items:center!important;justify-content:center!important;gap:8px!important;
+ padding:0 14px!important;white-space:nowrap!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-page-launcher-trigger{
+ display:inline-flex!important;flex:0 0 42px!important;width:42px!important;
+ min-width:42px!important;height:40px!important;min-height:40px!important;
+ align-items:center!important;justify-content:center!important;gap:0!important;
+ padding:0!important;white-space:nowrap!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-page-launcher-trigger span{display:none!important}
+#workspace-view .ct-workspace-toolbar>.ct-page-launcher-trigger svg{
+ display:block!important;width:19px!important;height:19px!important;flex:0 0 19px!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-global-search{
+ position:relative!important;display:flex!important;align-items:center!important;
+ flex:1 1 420px!important;width:auto!important;min-width:180px!important;max-width:none!important;
+ height:42px!important;min-height:42px!important;margin:0!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-global-search .ct-global-search-icon{
+ position:absolute!important;left:13px!important;top:50%!important;transform:translateY(-50%)!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:18px!important;height:18px!important;pointer-events:none!important;z-index:2!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-global-search input{
+ display:block!important;width:100%!important;height:42px!important;min-height:42px!important;
+ min-width:0!important;box-sizing:border-box!important;padding:0 14px 0 40px!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-toolbar-actions{
+ display:flex!important;flex:0 0 auto!important;flex-shrink:0!important;
+ align-items:center!important;justify-content:flex-end!important;gap:8px!important;
+ width:auto!important;min-width:max-content!important;margin:0 0 0 auto!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-toolbar-actions>*{
+ display:inline-flex!important;position:relative!important;flex:0 0 40px!important;
+ width:40px!important;min-width:40px!important;max-width:40px!important;
+ height:40px!important;min-height:40px!important;max-height:40px!important;
+ box-sizing:border-box!important;align-items:center!important;justify-content:center!important;
+ padding:0!important;margin:0!important;overflow:visible!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-toolbar-actions>button svg{
+ display:block!important;width:19px!important;height:19px!important;
+ max-width:19px!important;max-height:19px!important;flex:0 0 19px!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-toolbar-actions .ct-profile-avatar{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:28px!important;height:28px!important;min-width:28px!important;
+}
+@media(max-width:760px){
+ #workspace-view .ct-workspace-toolbar{gap:6px!important;padding-inline:8px!important}
+ #workspace-view .ct-workspace-toolbar>.ct-back-close-group .ct-workspace-back{
+  min-width:40px!important;width:40px!important;padding:0!important}
+ #workspace-view .ct-workspace-toolbar>.ct-back-close-group .ct-workspace-back span{display:none!important}
+ #workspace-view .ct-workspace-toolbar>.ct-global-search{min-width:80px!important}
+ #workspace-view .ct-workspace-toolbar>.ct-toolbar-actions{gap:4px!important}
+ #workspace-view .ct-workspace-toolbar>.ct-toolbar-actions>*{
+  flex-basis:34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;
+  height:36px!important;min-height:36px!important}
+}
