@@ -1,117 +1,21 @@
-/* MECHNAR shared authenticated-workspace theme.
-   This deliberately mirrors Settings: the original charcoal surfaces, neutral
-   borders/text, green action colour, and paired violet horizontal edge-flow.
-   Auth, registration, launch and splash screens are outside #workspace-view. */
-#workspace-view{
-  --bg:#0b1020;
-  --bg-elevated:#10182a;
-  --surface:#141e31;
-  --surface-hover:#1b2940;
-  --surface-raised:#202d44;
-  --border:#29374d;
-  --border-strong:#3a4c66;
-  --text:#edf3fc;
-  --text-secondary:#a9b8cc;
-  --text-muted:#7e90aa;
-  --primary:#64d8b0;
-  --primary-hover:#86e6c4;
-  --primary-contrast:#06281e;
-  --accent:#8ca8ff;
-  --success:#62d6a8;
-  --warning:#f4c56a;
-  --danger:#ff7f91;
-  --info:#79c8ff;
-  color:var(--text);
-  background:var(--bg);
-  color-scheme:dark;
-}
-#workspace-view .workspace-main,
-#workspace-view #page-content{
-  color:var(--text);
-  background:var(--bg);
-}
-/* Common page surfaces use the same tokens as Settings without changing layout. */
-#workspace-view #page-content :is(
- .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,.stat-card,
- .kpi-card,.dashboard-card,.chart-card,.table-wrap,.table-container,
- .modal-content,.dialog-content,.drawer-content,.settings-card,
- .report-card,.report-panel,.meeting-card,.channel-card,.insight-card,
- .performance-card,.analytics-card,.form-card,.filter-panel,.visual-panel,
- .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item
-){
- background-color:var(--bg-elevated);
- border-color:var(--border);
- color:var(--text);
-}
-#workspace-view #page-content :is(input,select,textarea,.form-control,.search-input,.filter-control){
- background-color:var(--surface);
- border-color:var(--border-strong);
- color:var(--text);
-}
-#workspace-view #page-content :is(button,.button,.btn,[role="button"],.nav-item,.tab,.chip,.badge){
- border-color:var(--border-strong);
-}
-#workspace-view #page-content :is(button.active,button[aria-selected="true"],button[aria-pressed="true"],.nav-item.active,.tab.active,.selected){
- background-color:var(--surface-hover);
- border-color:var(--primary);
- color:var(--text);
-}
-#workspace-view #page-content :is(h1,h2,h3,h4,h5,h6,.section-title,.page-title,.card-title){color:var(--text)}
-#workspace-view #page-content :is(.muted,.subtitle,.helper-text,.field-hint,.description){color:var(--text-secondary)}
-#workspace-view #page-content :is(input[type="checkbox"],input[type="radio"]){accent-color:var(--primary)}
-/* Settings' paired violet edge-light, reused on the equivalent surfaces in every page. */
-#workspace-view #page-content :is(
- .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
- .ct-settings-panel:not([hidden]),.ct-settings-nav-item,
- .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,.stat-card,
- .kpi-card,.dashboard-card,.chart-card,.report-card,.report-panel,.meeting-card,
- .channel-card,.insight-card,.performance-card,.analytics-card,.form-card,
- .filter-panel,.visual-panel
-){
- position:relative;
- isolation:isolate;
-}
-#workspace-view #page-content :is(
- .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
- .ct-settings-panel:not([hidden]),.ct-settings-nav-item,
- .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,.stat-card,
- .kpi-card,.dashboard-card,.chart-card,.report-card,.report-panel,.meeting-card,
- .channel-card,.insight-card,.performance-card,.analytics-card,.form-card,
- .filter-panel,.visual-panel
-)::after{
- content:"";
- position:absolute;
- inset:0;
- z-index:0;
- display:block;
- pointer-events:none;
- border-radius:inherit;
- background:
-  linear-gradient(90deg,rgba(190,137,255,.42) 0,rgba(164,111,255,.18) 5px,rgba(164,111,255,0) 30px) left center/42px 100% no-repeat,
-  linear-gradient(270deg,rgba(190,137,255,.42) 0,rgba(164,111,255,.18) 5px,rgba(164,111,255,0) 30px) right center/42px 100% no-repeat;
- box-shadow:inset 1px 0 0 rgba(202,163,255,.3),inset -1px 0 0 rgba(202,163,255,.3);
- opacity:.92;
- animation:mn-visible-edge-flow 2.8s ease-in-out infinite alternate;
-}
-#workspace-view #page-content :is(
- .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
- .ct-settings-panel:not([hidden]),.ct-settings-nav-item,
- .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,.stat-card,
- .kpi-card,.dashboard-card,.chart-card,.report-card,.report-panel,.meeting-card,
- .channel-card,.insight-card,.performance-card,.analytics-card,.form-card,
- .filter-panel,.visual-panel
-) > *{position:relative;z-index:1}
-@keyframes mn-visible-edge-flow{
- 0%{opacity:.42;filter:brightness(.82);background-size:22px 100%,22px 100%}
- 100%{opacity:1;filter:brightness(1.45);background-size:58px 100%,58px 100%}
-}
-@media(prefers-reduced-motion:reduce){
- #workspace-view #page-content :is(
-  .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
-  .ct-settings-panel:not([hidden]),.ct-settings-nav-item,
-  .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,.stat-card,
-  .kpi-card,.dashboard-card,.chart-card,.report-card,.report-panel,.meeting-card,
-  .channel-card,.insight-card,.performance-card,.analytics-card,.form-card,
-  .filter-panel,.visual-panel
- )::after{animation:none;opacity:.65}
-}
+/* Shared Settings appearance for every authenticated MECHNAR page. Exact default palette from team-theme-sync.css. */
+html[data-theme="default"] body #workspace-view,
+html[data-theme="default"] body #workspace-view .workspace-main,
+html[data-theme="default"] body #workspace-view #page-content,
+html[data-theme="default"] body .ct-team-fullscreen-shell{
+--bg:#0f1016!important;--bg-elevated:#151821!important;--surface:#151821!important;--surface-hover:#222432!important;--surface-raised:#1b1d28!important;--border:#30303d!important;--border-strong:#454253!important;--text:#eeebf7!important;--text-secondary:#c0bacd!important;--text-muted:#aaa4b8!important;--primary:#a69acb!important;--primary-hover:#c0b1e8!important;--primary-contrast:#100d17!important;--accent:#a69acb!important;--ct-bg:#0f1016!important;--ct-page:#0f1016!important;--ct-surface:#151821!important;--ct-panel:#151821!important;--ct-panel-raised:#1b1d28!important;--ct-border:#30303d!important;--ct-text:#eeebf7!important;--ct-muted:#aaa4b8!important;--mn-page:#0f1016!important;--mn-shell:#11131b!important;--mn-surface:#151821!important;--mn-surface-raised:#1b1d28!important;--mn-surface-hover:#222432!important;--mn-text:#eeebf7!important;--mn-muted:#aaa4b8!important;--mn-border:#30303d!important;--mn-accent:#a69acb!important;--mn-accent-soft:#292338!important;--mn-field:#10121a!important;background:#0f1016!important;color:#eeebf7!important;color-scheme:dark!important}
+html[data-theme="default"] body #workspace-view :is(#page-content,.workspace-main,.workspace-content,.page-content,.page-shell,.page-container,.ct-workspace-shell,.ct-workspace-main,.ct-team-fullscreen-shell,.ct-team-fullscreen-main,.ct-team-fullscreen-pagebody,.ct-team-fullscreen-content,[class*="-page-root"],[class*="-workspace-root"]),
+html[data-theme="default"] body .ct-team-fullscreen-shell{background:#0f1016!important;background-image:none!important;color:#eeebf7!important}
+html[data-theme="default"] body #workspace-view :is(.card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card,.table-wrap,.table-container,.table-wrapper,.data-table-container,.ct-card,.ct-panel,.ct-widget,.ct-settings-card,.ct-settings-nav,.ct-settings-panel,.ct-home-card,.ct-home-panel,.ct-dash-panel,.ct-dash-kpi,.ct-team-card,.ct-org-card,.ct-org-panel,.ct-location-card,.ct-zone-card,.ct-operation-card,.ct-report-card,.ct-analytics-card,.ct-create-form,.ct-details-panel,.ct-ann-card,.ct-op-card,.ct-rq-card,.ct-tc-card,.ct-tc-side-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,.ct-sup-summary-item,.mn-meeting-card,.mn-meeting-create,.mn-live-meeting,.mn-meeting-confirmation,.pa-pane,.pa-canvas,.pa-ribbon,.pa-tabs,.pa-visual-palette,.mn-insights-panel,.mn-insights-kpi,[class*="-card"],[class*="-panel"],[class*="-widget"],[class*="-section"]),
+html[data-theme="default"] body .ct-team-fullscreen-shell :is(.ct-team-fullscreen-main,.ct-team-fullscreen-pagebody,.ct-team-fullscreen-content,.ct-team-panel,.ct-team-section,.ct-team-card,.ct-team-table-wrap,.ct-team-directory,.ct-team-performance-panel,.ct-bi-topbar,.ct-bi-ribbon,.ct-bi-visual-card,.ct-bi-kpi,.ct-bi-dock,.ct-bi-pane,.ct-bi-gallery-item,.ct-bi-pagebar,.ct-bi-transform-panel,.ct-bi-filter-rail){background:#151821!important;background-image:none!important;color:#eeebf7!important;border-color:#30303d!important;box-shadow:0 14px 38px rgba(0,0,0,.24)!important}
+html[data-theme="default"] body #workspace-view :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea),html[data-theme="default"] body .ct-team-fullscreen-shell :is(input,select,textarea){background:#10121a!important;color:#eeebf7!important;border-color:#454253!important;color-scheme:dark!important}
+html[data-theme="default"] body #workspace-view :is(h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary){color:#eeebf7!important}
+html[data-theme="default"] body #workspace-view :is(.muted,.text-muted,.ct-muted,.subtitle,.description,.helper-text,.field-hint,.help-text){color:#aaa4b8!important}
+html[data-theme="default"] body #workspace-view :is(button:not(.button-primary):not(.btn-primary):not(.ct-button--primary):not(.ct-settings-button-primary),.button-secondary,.btn-secondary,.nav-item,.tab,.chip,.badge){background-color:#1b1d28!important;color:#eeebf7!important;border-color:#30303d!important}
+html[data-theme="default"] body #workspace-view :is(.active,[aria-selected="true"],[aria-pressed="true"],.is-active,.selected){background-color:#292338!important;color:#eeebf7!important;border-color:#514566!important}
+html[data-theme="default"] body #workspace-view :is(.button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,.ct-org-button-primary,.ct-team-primary){background:#765b9d!important;color:#fff!important;border-color:#765b9d!important}
+/* Settings' paired violet edge-light animation on page cards/panels. */
+html[data-theme="default"] body #workspace-view #page-content :is(.ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-settings-panel:not([hidden]),.ct-settings-nav-item,.card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card,.ct-card,.ct-panel,.ct-widget,.ct-home-card,.ct-home-panel,.ct-dash-panel,.ct-dash-kpi,.ct-team-card,.ct-org-card,.ct-org-panel,.ct-location-card,.ct-zone-card,.ct-operation-card,.ct-report-card,.ct-analytics-card,.ct-create-form,.ct-details-panel,.ct-ann-card,.ct-op-card,.ct-rq-card,.ct-tc-card,.ct-tc-side-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,.ct-sup-summary-item,.mn-meeting-card,.mn-meeting-create,.mn-live-meeting,.mn-meeting-confirmation,.pa-pane,.pa-canvas,.pa-ribbon,.pa-tabs,.pa-visual-palette,.mn-insights-panel,.mn-insights-kpi){position:relative!important;isolation:isolate!important}
+html[data-theme="default"] body #workspace-view #page-content :is(.ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-settings-panel:not([hidden]),.ct-settings-nav-item,.card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card,.ct-card,.ct-panel,.ct-widget,.ct-home-card,.ct-home-panel,.ct-dash-panel,.ct-dash-kpi,.ct-team-card,.ct-org-card,.ct-org-panel,.ct-location-card,.ct-zone-card,.ct-operation-card,.ct-report-card,.ct-analytics-card,.ct-create-form,.ct-details-panel,.ct-ann-card,.ct-op-card,.ct-rq-card,.ct-tc-card,.ct-tc-side-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,.ct-sup-summary-item,.mn-meeting-card,.mn-meeting-create,.mn-live-meeting,.mn-meeting-confirmation,.pa-pane,.pa-canvas,.pa-ribbon,.pa-tabs,.pa-visual-palette,.mn-insights-panel,.mn-insights-kpi)::after{content:""!important;position:absolute!important;inset:0!important;z-index:2!important;display:block!important;pointer-events:none!important;border-radius:inherit!important;background:linear-gradient(90deg,rgba(190,137,255,.42) 0,rgba(164,111,255,.18) 5px,rgba(164,111,255,0) 30px) left center/42px 100% no-repeat,linear-gradient(270deg,rgba(190,137,255,.42) 0,rgba(164,111,255,.18) 5px,rgba(164,111,255,0) 30px) right center/42px 100% no-repeat!important;box-shadow:inset 1px 0 0 rgba(202,163,255,.3),inset -1px 0 0 rgba(202,163,255,.3)!important;opacity:.92!important;animation:mn-visible-edge-flow 2.8s ease-in-out infinite alternate!important}
+@keyframes mn-visible-edge-flow{0%{opacity:.42;filter:brightness(.82);background-size:22px 100%,22px 100%}100%{opacity:1;filter:brightness(1.45);background-size:58px 100%,58px 100%}}
+@media(prefers-reduced-motion:reduce){html[data-theme="default"] body #workspace-view #page-content :is(.ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-settings-panel:not([hidden]),.ct-settings-nav-item,.card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card,.ct-card,.ct-panel,.ct-widget,.ct-home-card,.ct-home-panel,.ct-dash-panel,.ct-dash-kpi,.ct-team-card,.ct-org-card,.ct-org-panel,.ct-location-card,.ct-zone-card,.ct-operation-card,.ct-report-card,.ct-analytics-card,.ct-create-form,.ct-details-panel,.ct-ann-card,.ct-op-card,.ct-rq-card,.ct-tc-card,.ct-tc-side-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,.ct-sup-summary-item,.mn-meeting-card,.mn-meeting-create,.mn-live-meeting,.mn-meeting-confirmation,.pa-pane,.pa-canvas,.pa-ribbon,.pa-tabs,.pa-visual-palette,.mn-insights-panel,.mn-insights-kpi)::after{animation:none!important;opacity:.65!important}}
