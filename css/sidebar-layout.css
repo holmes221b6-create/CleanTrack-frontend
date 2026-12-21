@@ -984,3 +984,43 @@ html body #app-modal #modal-title .ct-shadow-panel-tap-target.is-tongue-out {
     animation: ctShadowAwaken 900ms linear both !important;
   }
 }
+
+
+/* MECHNAR toolbar: keep navigation, search and actions on one clean header row. */
+#workspace-view .ct-workspace-toolbar{
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  gap:9px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  overflow:visible!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-back-close-group{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  flex:0 0 auto!important;min-width:max-content!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-page-launcher-trigger{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;white-space:nowrap!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-global-search{
+  display:flex!important;align-items:center!important;position:relative!important;
+  flex:1 1 320px!important;width:auto!important;min-width:150px!important;max-width:none!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-global-search input{
+  width:100%!important;min-width:0!important;box-sizing:border-box!important;
+}
+#workspace-view .ct-workspace-toolbar>.ct-toolbar-actions{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:flex-end!important;gap:8px!important;min-width:max-content!important;
+  margin-left:0!important;white-space:nowrap!important;
+}
+#workspace-view .ct-workspace-toolbar .ct-toolbar-actions>*,
+#workspace-view .ct-workspace-toolbar>.ct-back-close-group>*{flex:0 0 auto!important}
+@media(max-width:760px){
+ #workspace-view .ct-workspace-toolbar{gap:6px!important;padding-inline:8px!important}
+ #workspace-view .ct-workspace-toolbar>.ct-global-search{flex:1 1 120px!important;min-width:90px!important}
+ #workspace-view .ct-workspace-toolbar>.ct-toolbar-actions{gap:5px!important}
+}
+@media(max-width:520px){
+ #workspace-view .ct-workspace-toolbar>.ct-page-launcher-trigger span:last-child{display:none!important}
+ #workspace-view .ct-workspace-toolbar>.ct-global-search{min-width:64px!important}
+ #workspace-view .ct-workspace-toolbar>.ct-toolbar-actions{gap:4px!important}
+}
