@@ -17,7 +17,7 @@ html[data-theme="default"] {
   --primary: #244f7b;
   --primary-hover: #2d6192;
   --primary-contrast: #f5f8ff;
-  --accent: #8e69d4;
+  --accent: #285b88;
   --success: #3b9b83;
   --warning: #d3a354;
   --danger: #d66c79;
@@ -106,7 +106,7 @@ html[data-theme="default"] #page-content .report-history-panel {
 #page-content .page-header [class*="kicker"],
 #page-content .mt-page-header [class*="eyebrow"],
 #page-content .mt-page-header [class*="kicker"] {
-  color: #c5a8ff !important;
+  color: #8fb7dc !important;
 }
 html[data-theme="default"] #page-content h1,
 html[data-theme="default"] #page-content h2,
@@ -201,6 +201,6 @@ html[data-theme="default"] body #page-content .mt-page > h1,
 html[data-theme="default"] body #page-content .mt-page-content > h1,
 html[data-theme="default"] body #page-content .page-view > h1,
 html[data-theme="default"] body #page-content .page-content-inner > h1 {
-  color: #c5a8ff !important;
-  -webkit-text-fill-color: #c5a8ff !important;
+  color: #8fb7dc !important;
+  -webkit-text-fill-color: #8fb7dc !important;
 }
