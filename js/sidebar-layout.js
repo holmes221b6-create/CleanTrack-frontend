@@ -76,10 +76,6 @@ if (identity) {
     window.addEventListener("cleantrack:session-restored", updateBackButton);
     window.addEventListener("cleantrack:logout", updateBackButton);
 
-    const toolbarSpacer = document.createElement("span");
-    toolbarSpacer.className = "ct-toolbar-leading-space";
-    toolbarSpacer.setAttribute("aria-hidden", "true");
-
     const searchWrap = document.createElement("div");
     searchWrap.className = "ct-global-search";
     searchWrap.innerHTML = `
@@ -87,7 +83,6 @@ if (identity) {
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
       </span>
       <input id="ct-global-search-input" type="search" placeholder="Search pages, tasks, people…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ct-global-search-results" aria-label="Search across CleanTrack">
-      <kbd class="ct-global-search-shortcut" aria-hidden="true">Ctrl K</kbd>
       <div id="ct-global-search-results" class="ct-global-search-results" role="listbox" hidden></div>
     `;
 
@@ -136,7 +131,7 @@ if (identity) {
       window.dispatchEvent(new CustomEvent("mechnar:show-page-launcher"));
     });
 
-    toolbar.append(backCloseGroup, launcherButton, toolbarSpacer, searchWrap, actions);
+    toolbar.append(backCloseGroup, launcherButton, searchWrap, actions);
     actions.append(toggle, notificationsButton, feedbackButton, assistantButton, profileButton);
 
     function getUser() {
