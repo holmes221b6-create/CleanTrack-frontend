@@ -1,6 +1,6 @@
-/* MECHNAR shared purple-flow skin.
-   Future pages: add .mn-purple-flow-surface to each panel/surface that should
-   receive the paired violet edge animation. Keep page-specific layout/styles separate. */
+/* MECHNAR shared navy-flow skin.
+   Future pages: add .mn-navy-flow-surface to each panel/surface that should
+   receive the paired navy edge animation. Keep page-specific layout/styles separate. */
 #workspace-view #page-content :is(
   .ct-settings-page .ct-settings-card,
   .ct-settings-page .ct-settings-nav,
@@ -16,7 +16,7 @@
   .mn-meetings-page .mn-meeting-card,
   .mn-meetings-page .mn-live-meeting,
   .mn-meetings-page .mn-meeting-confirmation,
-  .mn-purple-flow-surface
+  .mn-navy-flow-surface
 ){
   position:relative!important;
   isolation:isolate!important;
@@ -37,7 +37,7 @@
   .mn-meetings-page .mn-meeting-card,
   .mn-meetings-page .mn-live-meeting,
   .mn-meetings-page .mn-meeting-confirmation,
-  .mn-purple-flow-surface
+  .mn-navy-flow-surface
 )::after{
   content:""!important;
   position:absolute!important;
@@ -47,13 +47,13 @@
   pointer-events:none!important;
   border-radius:inherit!important;
   background:
-    linear-gradient(90deg,rgba(190,137,255,.46) 0,rgba(164,111,255,.2) 6px,rgba(164,111,255,0) 34px) left center/44px 100% no-repeat,
-    linear-gradient(270deg,rgba(190,137,255,.46) 0,rgba(164,111,255,.2) 6px,rgba(164,111,255,0) 34px) right center/44px 100% no-repeat!important;
-  box-shadow:inset 1px 0 0 rgba(202,163,255,.34),inset -1px 0 0 rgba(202,163,255,.34)!important;
+    linear-gradient(90deg,rgba(95,160,215,.46) 0,rgba(64,126,181,.2) 6px,rgba(64,126,181,0) 34px) left center/44px 100% no-repeat,
+    linear-gradient(270deg,rgba(95,160,215,.46) 0,rgba(64,126,181,.2) 6px,rgba(64,126,181,0) 34px) right center/44px 100% no-repeat!important;
+  box-shadow:inset 1px 0 0 rgba(111,174,228,.34),inset -1px 0 0 rgba(111,174,228,.34)!important;
   opacity:.88!important;
-  animation:mechnar-purple-edge-flow 2.8s ease-in-out infinite alternate!important;
+  animation:mechnar-navy-edge-flow 2.8s ease-in-out infinite alternate!important;
 }
-@keyframes mechnar-purple-edge-flow{
+@keyframes mechnar-navy-edge-flow{
   0%{opacity:.42;filter:brightness(.84);background-size:22px 100%,22px 100%}
   100%{opacity:1;filter:brightness(1.48);background-size:60px 100%,60px 100%}
 }
@@ -73,11 +73,11 @@
     .mn-meetings-page .mn-meeting-card,
     .mn-meetings-page .mn-live-meeting,
     .mn-meetings-page .mn-meeting-confirmation,
-    .mn-purple-flow-surface
+    .mn-navy-flow-surface
   )::after{animation:none!important;opacity:.65!important}
 }
 
-/* Extend the Settings paired violet edge-flow to the tactical Reports surfaces. */
+/* Extend the Settings paired navy edge-flow to the tactical Reports surfaces. */
 #workspace-view #page-content :is(
  .mn-tactical-console,.mn-tactical-preview,.mn-tactical-archive,
  .mn-report-scope,.mn-report-custom
@@ -88,8 +88,8 @@
 )::after{
  content:""!important;position:absolute!important;inset:0!important;z-index:2!important;
  display:block!important;pointer-events:none!important;border-radius:inherit!important;
- background:linear-gradient(90deg,rgba(190,137,255,.46),rgba(164,111,255,0) 34px) left center/44px 100% no-repeat,
- linear-gradient(270deg,rgba(190,137,255,.46),rgba(164,111,255,0) 34px) right center/44px 100% no-repeat!important;
- box-shadow:inset 1px 0 0 rgba(202,163,255,.34),inset -1px 0 0 rgba(202,163,255,.34)!important;
- opacity:.88!important;animation:mechnar-purple-edge-flow 2.8s ease-in-out infinite alternate!important;
+ background:linear-gradient(90deg,rgba(95,160,215,.46),rgba(64,126,181,0) 34px) left center/44px 100% no-repeat,
+ linear-gradient(270deg,rgba(95,160,215,.46),rgba(64,126,181,0) 34px) right center/44px 100% no-repeat!important;
+ box-shadow:inset 1px 0 0 rgba(111,174,228,.34),inset -1px 0 0 rgba(111,174,228,.34)!important;
+ opacity:.88!important;animation:mechnar-navy-edge-flow 2.8s ease-in-out infinite alternate!important;
 }
