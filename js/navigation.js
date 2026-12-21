@@ -52,7 +52,6 @@
       { id: "team-channel", label: "Team Channel", icon: "▤" },
       { id: "meetings", label: "Meetings", icon: "◉" },
       { id: "insights", label: "Insights", icon: "◫" },
-      { id: "performance", label: "Performance Arena", icon: "▥" },
       { id: "performance-analysis", label: "Performance Analysis", icon: "◫" },
       { id: "reports", label: "Reports", icon: "▧" },
       { id: "settings", label: "Settings", icon: "⚙" }
@@ -248,7 +247,7 @@
       { id: "workspace", label: "Workspace", icon: "⌂", pages: ["home", "dashboard", "workspace", "my-desk"] },
       { id: "people-places", label: "People & Places", icon: "▦", pages: ["staff", "personnel", "invitations", "teams", "locations", "zones", "sites"] },
       { id: "operations", label: "Operations", icon: "☷", pages: ["operations", "inventory", "my-tasks", "my-history", "incident-reports", "reviews", "incidents", "inspections", "handovers"] },
-      { id: "insights-admin", label: "Insights & Admin", icon: "▥", pages: ["analytics", "insights", "performance", "performance-analysis", "reports", "team-pulse", "announcements", "team-channel", "audit", "meetings", "org-settings", "billing"] }
+      { id: "insights-admin", label: "Insights & Admin", icon: "▥", pages: ["analytics", "insights", "performance-analysis", "reports", "team-pulse", "announcements", "team-channel", "audit", "meetings", "org-settings", "billing"] }
     ];
 
     const menuIds = new Set(menu.map(item => item.id));
