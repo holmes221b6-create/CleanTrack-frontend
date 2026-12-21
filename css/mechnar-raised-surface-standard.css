@@ -1,0 +1,61 @@
+/*
+ * MECHNAR raised-surface standard.
+ * Use one consistent raised navy surface for the majority of UI components.
+ * Keep the page canvas near-black for depth; retain all existing animation layers.
+ */
+:root{
+ --bg:#030914!important;--bg-elevated:#10233d!important;--surface:#10233d!important;
+ --surface-hover:#15304e!important;--surface-raised:#10233d!important;
+ --ct-bg:#030914!important;--ct-page:#030914!important;--ct-surface:#10233d!important;
+ --ct-panel:#10233d!important;--ct-panel-raised:#10233d!important;
+ --mn-navy-2:#10233d!important;--mn-navy-3:#10233d!important;
+}
+html body #page-content :is(
+ .panel,.section,.surface,.workspace-card,.report-card,.report-history,
+ .form-section,.settings-section,.table-wrap,.table-container,.modal-content,
+ .mt-panel,.mt-section,.analytics-panel,.report-builder,.report-history-panel,
+ .card,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,
+ .mn-insights-panel,.mn-insights-kpi,.pa-root,.pa-pane,.pa-canvas,.pa-ribbon,
+ .pa-tabs,.pa-visual-palette,.ct-reports-panel,.ct-sup-builder,.ct-sup-preview,
+ .ct-sup-history,.ct-reports-kpi,.ct-sup-summary-item,
+ .ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty,
+ .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation
+){
+ background-color:#10233d!important;
+ background-image:none!important;
+ border-color:#244361!important;
+ color:#e6effb!important;
+}
+html body #page-content :is(
+ .ct-reports-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,
+ .ct-reports-kpi,.ct-sup-summary-item
+){background:#10233d!important}
+html body #workspace-view #page-content section.ct-team-channel :is(
+ .ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty
+){background:#10233d!important}
+html body #workspace-view #page-content .mn-meetings-page :is(
+ .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation
+){background:#10233d!important}
+html body #page-content :is(input:not([type=checkbox]):not([type=radio]),select,textarea,
+ .form-control,.ct-reports-input,.ct-tc-control,.mn-meeting-field input,
+ .mn-meeting-field select,.mn-meeting-field textarea){
+ background:#10233d!important;color:#e6effb!important;border-color:#2a4968!important;
+}
+html body #page-content :is(button,.btn,.button,.ct-reports-btn,.ct-tc-button,
+ .ct-tc-icon-button,.mn-meeting-btn,.pa-visual-icon,.pa-visual-glyph){
+ background:#10233d!important;color:#dceafa!important;border-color:#2a4968!important;
+}
+html body #page-content :is(.button-primary,.btn-primary,.ct-reports-btn.primary,
+ .mn-report-generate,.ct-tc-primary,.mn-meeting-btn.mn-primary){
+ background:#173b5d!important;color:#f4f9ff!important;border-color:#477da9!important;
+}
+html body #page-content :is(button,.btn,.button):hover{
+ background:#15304e!important;border-color:#477da9!important;color:#fff!important;
+}
+html body #page-content :is(.ct-reports-step.is-current,.ct-sup-step.active,
+ .ct-tc-tag.is-pinned,.mn-meeting-status,.mn-meeting-confirmation-mark,
+ .pa-visual-icon.active,.pa-visual-glyph.active,
+ [aria-pressed=true],[aria-selected=true]){
+ background:#173b5d!important;color:#f1f7ff!important;border-color:#477da9!important;
+}
+/* Leave pseudo-element edge flows, scan lines, grid drift and sweep animations intact. */
