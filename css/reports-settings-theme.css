@@ -13,30 +13,30 @@
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-globe{
  background:radial-gradient(circle at 35% 31%,rgba(216,198,250,.17),transparent 28%),radial-gradient(circle at 40% 38%,rgba(142,105,212,.30),#0d1c32 42%,#090910 76%)!important;
- box-shadow:inset -70px -20px 120px #020208,inset 18px 5px 65px rgba(212,180,255,.10),0 0 70px rgba(142,105,212,.16),0 0 190px rgba(142,105,212,.09)!important;
+ box-shadow:inset -70px -20px 120px #020208,inset 18px 5px 65px rgba(111,174,228,.10),0 0 70px rgba(142,105,212,.16),0 0 190px rgba(142,105,212,.09)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-globe:before{
- background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(190,137,255,.20) 20px,rgba(190,137,255,.20) 21px,transparent 22px 40px)!important;
+ background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(95,160,215,.20) 20px,rgba(95,160,215,.20) 21px,transparent 22px 40px)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-globe:after{
- background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(164,111,255,.18) 31px,rgba(164,111,255,.18) 32px,transparent 33px 62px)!important;
+ background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(64,126,181,.18) 31px,rgba(64,126,181,.18) 32px,transparent 33px 62px)!important;
 }
 #page-content .ct-reports.mn-tactical-reports :is(.mn-globe-latitudes,.mn-globe-longitudes,.mn-globe-core){
- border-color:rgba(190,137,255,.34)!important;
+ border-color:rgba(95,160,215,.34)!important;
  box-shadow:0 0 22px rgba(142,105,212,.14)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-orbit{
- border-color:rgba(190,137,255,.40)!important;
+ border-color:rgba(95,160,215,.40)!important;
  box-shadow:0 0 24px rgba(142,105,212,.16),inset 0 0 25px rgba(142,105,212,.08)!important;
 }
-#page-content .ct-reports.mn-tactical-reports .mn-tactical-orbit.mn-orbit-b{border-color:rgba(190,137,255,.24)!important}
-#page-content .ct-reports.mn-tactical-reports .mn-tactical-crosshair{border-color:rgba(190,137,255,.24)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-tactical-orbit.mn-orbit-b{border-color:rgba(95,160,215,.24)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-tactical-crosshair{border-color:rgba(95,160,215,.24)!important}
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-grid{
  background-image:linear-gradient(rgba(142,105,212,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(142,105,212,.11) 1px,transparent 1px)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-scan{
- background:linear-gradient(180deg,transparent,rgba(190,137,255,.62) 24%,rgba(142,105,212,.42) 70%,transparent)!important;
- box-shadow:0 0 22px rgba(190,137,255,.5)!important;
+ background:linear-gradient(180deg,transparent,rgba(95,160,215,.62) 24%,rgba(142,105,212,.42) 70%,transparent)!important;
+ box-shadow:0 0 22px rgba(95,160,215,.5)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-top{border-bottom-color:#203d5e!important}
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-title h1{color:#e8eef8!important;text-shadow:0 0 22px rgba(142,105,212,.22)!important}
@@ -60,7 +60,7 @@
 }
 #page-content .ct-reports.mn-tactical-reports .mn-report-module.is-selected{
  background:#172d49!important;border-color:#31577e!important;color:#f2f6fc!important;
- box-shadow:inset 3px 0 #8e69d4,0 0 22px rgba(142,105,212,.16)!important;
+ box-shadow:inset 3px 0 #285b88,0 0 22px rgba(142,105,212,.16)!important;
 }
 #page-content .ct-reports.mn-tactical-reports :is(.mn-report-module-index,.mn-report-module-arrow){color:#b9a2e9!important}
 #page-content .ct-reports.mn-tactical-reports .mn-report-module-copy small{color:#9aadc6!important}
@@ -77,18 +77,18 @@
  background:#09172a!important;border-color:#294768!important;color:#edf3fc!important;
 }
 #page-content .ct-reports.mn-tactical-reports :is(.mn-report-custom .ct-reports-input,.mn-report-scope-grid .ct-reports-input,.mn-console-fields .ct-reports-input):focus{
- outline:2px solid #8e69d4!important;
+ outline:2px solid #285b88!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-console-top{border-bottom-color:#203d5e!important;color:#e8eef8!important}
 #page-content .ct-reports.mn-tactical-reports .mn-console-readout small,
 #page-content .ct-reports.mn-tactical-reports .mn-console-foot{color:#9aadc6!important}
 #page-content .ct-reports.mn-tactical-reports .mn-console-readout strong{color:#e8eef8!important}
 #page-content .ct-reports.mn-tactical-reports .mn-console-radar{
- border-color:#8e69d4!important;background:radial-gradient(circle,#203b5b 0%,#0d1c32 70%)!important;
+ border-color:#285b88!important;background:radial-gradient(circle,#203b5b 0%,#0d1c32 70%)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-console-radar:before{border-color:rgba(142,105,212,.46)!important}
 #page-content .ct-reports.mn-tactical-reports .mn-console-radar:after{
- background:conic-gradient(from 0deg,transparent 0 68%,rgba(142,105,212,0) 72%,rgba(190,137,255,.52) 98%,transparent)!important;
+ background:conic-gradient(from 0deg,transparent 0 68%,rgba(142,105,212,0) 72%,rgba(95,160,215,.52) 98%,transparent)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-console-foot{border-top-color:#203d5e!important}
 #page-content .ct-reports.mn-tactical-reports .mn-report-actions .ct-reports-btn{
@@ -96,7 +96,7 @@
 }
 #page-content .ct-reports.mn-tactical-reports .mn-report-actions .ct-reports-btn:hover{background:#172d49!important}
 #page-content .ct-reports.mn-tactical-reports .mn-report-actions :is(.ct-reports-btn.primary,.mn-initiate-report){
- background:linear-gradient(110deg,#203b5b,#49366f)!important;border-color:#8e69d4!important;color:#fff!important;
+ background:linear-gradient(110deg,#203b5b,#49366f)!important;border-color:#285b88!important;color:#fff!important;
  box-shadow:0 0 22px rgba(142,105,212,.18)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .ct-reports-table-wrap{background:#0d1c32!important;border-color:#203d5e!important}
@@ -107,77 +107,77 @@
 #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-muted,.ct-reports-history-meta){color:#9aadc6!important}
 #page-content .ct-reports.mn-tactical-reports .ct-reports-alert{background:#142640!important;border-color:#31577e!important;color:#dce7f5!important}
 
-/* Do not alter the tactical animations or Settings-matched animated violet edges. */
+/* Do not alter the tactical animations or Settings-matched animated navy edges. */
 
 
 /* FINAL PALETTE OVERRIDE — match MECHNAR's purple-black Settings / Team Channel / Meetings skin.
    Intentionally zero blue/cyan surfaces. Tactical motion and effects are not changed. */
 #page-content .ct-reports.mn-tactical-reports,
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-scene{
- color:#eee7f8!important;background:#090611!important;
+ color:#e6effb!important;background:#090611!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-scene{
- background:radial-gradient(ellipse at 52% 43%,#281a3d 0%,#17102d 38%,#090611 82%)!important;
+ background:radial-gradient(ellipse at 52% 43%,#281a3d 0%,#08172b 38%,#090611 82%)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-backdrop{
- background:radial-gradient(ellipse at 52% 46%,rgba(167,123,210,.13),transparent 42%),linear-gradient(180deg,rgba(9,6,17,.05),rgba(9,6,17,.32))!important;
+ background:radial-gradient(ellipse at 52% 46%,rgba(75,132,188,.13),transparent 42%),linear-gradient(180deg,rgba(9,6,17,.05),rgba(9,6,17,.32))!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-globe{
- background:radial-gradient(circle at 35% 31%,rgba(224,202,255,.18),transparent 28%),radial-gradient(circle at 40% 38%,rgba(125,83,164,.42),#1c1435 43%,#090611 77%)!important;
- box-shadow:inset -70px -20px 120px #020108,inset 18px 5px 65px rgba(212,180,255,.12),0 0 70px rgba(167,123,210,.2),0 0 190px rgba(139,98,191,.12)!important;
+ background:radial-gradient(circle at 35% 31%,rgba(156,201,241,.18),transparent 28%),radial-gradient(circle at 40% 38%,rgba(48,104,157,.42),#10233d 43%,#090611 77%)!important;
+ box-shadow:inset -70px -20px 120px #020108,inset 18px 5px 65px rgba(111,174,228,.12),0 0 70px rgba(75,132,188,.2),0 0 190px rgba(48,104,157,.12)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-globe:before{
- background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(190,137,255,.20) 20px,rgba(190,137,255,.20) 21px,transparent 22px 40px)!important;
+ background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(95,160,215,.20) 20px,rgba(95,160,215,.20) 21px,transparent 22px 40px)!important;
 }
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-globe:after{
- background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(164,111,255,.19) 31px,rgba(164,111,255,.19) 32px,transparent 33px 62px)!important;
+ background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(64,126,181,.19) 31px,rgba(64,126,181,.19) 32px,transparent 33px 62px)!important;
 }
-#page-content .ct-reports.mn-tactical-reports :is(.mn-globe-latitudes,.mn-globe-longitudes,.mn-globe-core){border-color:rgba(190,137,255,.34)!important;box-shadow:0 0 22px rgba(167,123,219,.14)!important}
-#page-content .ct-reports.mn-tactical-reports .mn-tactical-orbit{border-color:rgba(190,137,255,.40)!important;box-shadow:0 0 24px rgba(167,123,219,.16),inset 0 0 25px rgba(167,123,219,.08)!important}
-#page-content .ct-reports.mn-tactical-reports .mn-tactical-orbit.mn-orbit-b{border-color:rgba(190,137,255,.25)!important}
-#page-content .ct-reports.mn-tactical-reports .mn-tactical-crosshair{border-color:rgba(190,137,255,.24)!important}
-#page-content .ct-reports.mn-tactical-reports .mn-tactical-grid{background-image:linear-gradient(rgba(167,123,210,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(167,123,210,.12) 1px,transparent 1px)!important}
-#page-content .ct-reports.mn-tactical-reports .mn-tactical-scan{background:linear-gradient(180deg,transparent,rgba(190,137,255,.64) 24%,rgba(142,91,190,.45) 70%,transparent)!important;box-shadow:0 0 22px rgba(190,137,255,.5)!important}
-#page-content .ct-reports.mn-tactical-reports .mn-tactical-top{border-bottom-color:#49365f!important}
-#page-content .ct-reports.mn-tactical-reports .mn-tactical-title h1{color:#f3ecfb!important;text-shadow:0 0 22px rgba(167,123,210,.24)!important}
-#page-content .ct-reports.mn-tactical-reports :is(.mn-tactical-overline,.mn-tactical-sectionline,.mn-tactical-sectionline>span){color:#c4a8e5!important}
+#page-content .ct-reports.mn-tactical-reports :is(.mn-globe-latitudes,.mn-globe-longitudes,.mn-globe-core){border-color:rgba(95,160,215,.34)!important;box-shadow:0 0 22px rgba(167,123,219,.14)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-tactical-orbit{border-color:rgba(95,160,215,.40)!important;box-shadow:0 0 24px rgba(167,123,219,.16),inset 0 0 25px rgba(167,123,219,.08)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-tactical-orbit.mn-orbit-b{border-color:rgba(95,160,215,.25)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-tactical-crosshair{border-color:rgba(95,160,215,.24)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-tactical-grid{background-image:linear-gradient(rgba(75,132,188,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(75,132,188,.12) 1px,transparent 1px)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-tactical-scan{background:linear-gradient(180deg,transparent,rgba(95,160,215,.64) 24%,rgba(48,104,157,.45) 70%,transparent)!important;box-shadow:0 0 22px rgba(95,160,215,.5)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-tactical-top{border-bottom-color:#173b5d!important}
+#page-content .ct-reports.mn-tactical-reports .mn-tactical-title h1{color:#e6effb!important;text-shadow:0 0 22px rgba(75,132,188,.24)!important}
+#page-content .ct-reports.mn-tactical-reports :is(.mn-tactical-overline,.mn-tactical-sectionline,.mn-tactical-sectionline>span){color:#8fb7dc!important}
 #page-content .ct-reports.mn-tactical-reports .mn-tactical-status{color:#b5a8c8!important}
-#page-content .ct-reports.mn-tactical-reports .mn-tactical-left{background:linear-gradient(90deg,rgba(23,16,45,.96),rgba(28,20,53,.88) 70%,transparent)!important;border-left-color:#49365f!important}
+#page-content .ct-reports.mn-tactical-reports .mn-tactical-left{background:linear-gradient(90deg,rgba(23,16,45,.96),rgba(28,20,53,.88) 70%,transparent)!important;border-left-color:#173b5d!important}
 #page-content .ct-reports.mn-tactical-reports :is(.mn-report-modules,.mn-report-period,.mn-tactical-console,.mn-tactical-preview,.mn-tactical-archive,.mn-report-scope,.mn-report-custom){
- background:linear-gradient(145deg,#1c1435,#17102d)!important;border-color:#49365f!important;color:#eee7f8!important;
+ background:linear-gradient(145deg,#10233d,#08172b)!important;border-color:#173b5d!important;color:#e6effb!important;
 }
-#page-content .ct-reports.mn-tactical-reports .mn-report-module{background:linear-gradient(135deg,#251b40,#1c1435)!important;border-color:#49365f!important;color:#eee7f8!important}
-#page-content .ct-reports.mn-tactical-reports .mn-report-module:hover{background:#30204a!important;border-color:#795a9e!important;color:#fff!important}
-#page-content .ct-reports.mn-tactical-reports .mn-report-module.is-selected{background:linear-gradient(135deg,#392653,#251b40)!important;border-color:#a77bd2!important;color:#fff!important;box-shadow:inset 3px 0 #b58be8,0 0 24px rgba(167,123,210,.2)!important}
-#page-content .ct-reports.mn-tactical-reports :is(.mn-report-module-index,.mn-report-module-arrow){color:#c4a8e5!important}
+#page-content .ct-reports.mn-tactical-reports .mn-report-module{background:linear-gradient(135deg,#10233d,#10233d)!important;border-color:#173b5d!important;color:#e6effb!important}
+#page-content .ct-reports.mn-tactical-reports .mn-report-module:hover{background:#30204a!important;border-color:#31506e!important;color:#fff!important}
+#page-content .ct-reports.mn-tactical-reports .mn-report-module.is-selected{background:linear-gradient(135deg,#173b5d,#10233d)!important;border-color:#4f83b2!important;color:#fff!important;box-shadow:inset 3px 0 #b58be8,0 0 24px rgba(75,132,188,.2)!important}
+#page-content .ct-reports.mn-tactical-reports :is(.mn-report-module-index,.mn-report-module-arrow){color:#8fb7dc!important}
 #page-content .ct-reports.mn-tactical-reports .mn-report-module-copy small,
 #page-content .ct-reports.mn-tactical-reports .mn-report-section-head p{color:#b5a8c8!important}
-#page-content .ct-reports.mn-tactical-reports .mn-report-section-head h2{color:#f3ecfb!important}
-#page-content .ct-reports.mn-tactical-reports .mn-report-period-preset{background:#1c1435!important;border-color:#49365f!important;color:#cfc1e0!important}
+#page-content .ct-reports.mn-tactical-reports .mn-report-section-head h2{color:#e6effb!important}
+#page-content .ct-reports.mn-tactical-reports .mn-report-period-preset{background:#10233d!important;border-color:#173b5d!important;color:#cfc1e0!important}
 #page-content .ct-reports.mn-tactical-reports .mn-report-period-preset:hover,
-#page-content .ct-reports.mn-tactical-reports .mn-report-period-preset.is-active{background:#30204a!important;border-color:#a77bd2!important;color:#fff!important}
-#page-content .ct-reports.mn-tactical-reports :is(.mn-report-custom .ct-reports-input,.mn-report-scope-grid .ct-reports-input,.mn-console-fields .ct-reports-input){background:#100b1e!important;border-color:#59416f!important;color:#f3ecfb!important}
-#page-content .ct-reports.mn-tactical-reports :is(.mn-report-custom .ct-reports-input,.mn-report-scope-grid .ct-reports-input,.mn-console-fields .ct-reports-input):focus{outline:2px solid #a77bd2!important}
-#page-content .ct-reports.mn-tactical-reports .mn-console-top{border-bottom-color:#49365f!important;color:#eee7f8!important}
+#page-content .ct-reports.mn-tactical-reports .mn-report-period-preset.is-active{background:#30204a!important;border-color:#4f83b2!important;color:#fff!important}
+#page-content .ct-reports.mn-tactical-reports :is(.mn-report-custom .ct-reports-input,.mn-report-scope-grid .ct-reports-input,.mn-console-fields .ct-reports-input){background:#08172b!important;border-color:#244361!important;color:#e6effb!important}
+#page-content .ct-reports.mn-tactical-reports :is(.mn-report-custom .ct-reports-input,.mn-report-scope-grid .ct-reports-input,.mn-console-fields .ct-reports-input):focus{outline:2px solid #4f83b2!important}
+#page-content .ct-reports.mn-tactical-reports .mn-console-top{border-bottom-color:#173b5d!important;color:#e6effb!important}
 #page-content .ct-reports.mn-tactical-reports .mn-console-readout small,
 #page-content .ct-reports.mn-tactical-reports .mn-console-foot{color:#b5a8c8!important}
-#page-content .ct-reports.mn-tactical-reports .mn-console-readout strong{color:#f3ecfb!important}
-#page-content .ct-reports.mn-tactical-reports .mn-console-radar{border-color:#a77bd2!important;background:radial-gradient(circle,#392653 0%,#17102d 72%)!important}
-#page-content .ct-reports.mn-tactical-reports .mn-console-radar:before{border-color:rgba(190,137,255,.48)!important}
-#page-content .ct-reports.mn-tactical-reports .mn-console-radar:after{background:conic-gradient(from 0deg,transparent 0 68%,rgba(167,123,210,0) 72%,rgba(190,137,255,.56) 98%,transparent)!important}
-#page-content .ct-reports.mn-tactical-reports .mn-console-foot{border-top-color:#49365f!important}
-#page-content .ct-reports.mn-tactical-reports .mn-report-actions .ct-reports-btn{background:#251b40!important;border-color:#654987!important;color:#f3ecfb!important}
+#page-content .ct-reports.mn-tactical-reports .mn-console-readout strong{color:#e6effb!important}
+#page-content .ct-reports.mn-tactical-reports .mn-console-radar{border-color:#4f83b2!important;background:radial-gradient(circle,#173b5d 0%,#08172b 72%)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-console-radar:before{border-color:rgba(95,160,215,.48)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-console-radar:after{background:conic-gradient(from 0deg,transparent 0 68%,rgba(75,132,188,0) 72%,rgba(95,160,215,.56) 98%,transparent)!important}
+#page-content .ct-reports.mn-tactical-reports .mn-console-foot{border-top-color:#173b5d!important}
+#page-content .ct-reports.mn-tactical-reports .mn-report-actions .ct-reports-btn{background:#10233d!important;border-color:#31506e!important;color:#e6effb!important}
 #page-content .ct-reports.mn-tactical-reports .mn-report-actions .ct-reports-btn:hover{background:#30204a!important}
-#page-content .ct-reports.mn-tactical-reports .mn-report-actions :is(.ct-reports-btn.primary,.mn-initiate-report){background:linear-gradient(110deg,#654987,#49305f)!important;border-color:#a77bd2!important;color:#fff!important;box-shadow:0 0 22px rgba(167,123,210,.2)!important}
-#page-content .ct-reports.mn-tactical-reports .ct-reports-table-wrap{background:#17102d!important;border-color:#49365f!important}
-#page-content .ct-reports.mn-tactical-reports .ct-reports-table th{background:#251b40!important;color:#eee7f8!important}
-#page-content .ct-reports.mn-tactical-reports .ct-reports-table td{background:#1c1435!important;color:#e5dcef!important;border-color:#49365f!important}
-#page-content .ct-reports.mn-tactical-reports :is(.ct-reports-kpi,.ct-sup-summary-item){background:#1c1435!important;border-color:#49365f!important}
-#page-content .ct-reports.mn-tactical-reports :is(.ct-reports-kpi strong,.ct-sup-summary-item strong){color:#f3ecfb!important}
+#page-content .ct-reports.mn-tactical-reports .mn-report-actions :is(.ct-reports-btn.primary,.mn-initiate-report){background:linear-gradient(110deg,#31506e,#173b5d)!important;border-color:#4f83b2!important;color:#fff!important;box-shadow:0 0 22px rgba(75,132,188,.2)!important}
+#page-content .ct-reports.mn-tactical-reports .ct-reports-table-wrap{background:#08172b!important;border-color:#173b5d!important}
+#page-content .ct-reports.mn-tactical-reports .ct-reports-table th{background:#10233d!important;color:#e6effb!important}
+#page-content .ct-reports.mn-tactical-reports .ct-reports-table td{background:#10233d!important;color:#dceafa!important;border-color:#173b5d!important}
+#page-content .ct-reports.mn-tactical-reports :is(.ct-reports-kpi,.ct-sup-summary-item){background:#10233d!important;border-color:#173b5d!important}
+#page-content .ct-reports.mn-tactical-reports :is(.ct-reports-kpi strong,.ct-sup-summary-item strong){color:#e6effb!important}
 #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-muted,.ct-reports-history-meta){color:#b5a8c8!important}
-#page-content .ct-reports.mn-tactical-reports .ct-reports-alert{background:#251b40!important;border-color:#654987!important;color:#e5dcef!important}
+#page-content .ct-reports.mn-tactical-reports .ct-reports-alert{background:#10233d!important;border-color:#31506e!important;color:#dceafa!important}
 #page-content .ct-reports.mn-tactical-reports .ct-reports-alert.error{background:#321b2b!important;border-color:#8a455e!important;color:#ffd8e0!important}
-#page-content .ct-reports.mn-tactical-reports .ct-reports-alert.success{background:#20202a!important;border-color:#72558b!important;color:#e6d8f5!important}
+#page-content .ct-reports.mn-tactical-reports .ct-reports-alert.success{background:#20202a!important;border-color:#31506e!important;color:#e6d8f5!important}
 
 
 /* HARD OVERRIDE for both Admin and Supervisor tactical Reports roots.
@@ -185,92 +185,92 @@
 html body #workspace-view #page-content section.ct-reports.mn-tactical-reports,
 html body #page-content section.ct-reports.mn-tactical-reports,
 body #page-content .ct-reports.mn-tactical-reports{
- color:#f0e9fa!important;
+ color:#e6effb!important;
  background:transparent!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-tactical-scene,
 html body #page-content .ct-reports.mn-tactical-reports .mn-tactical-scene{
  background:radial-gradient(ellipse at 52% 40%,rgba(105,65,143,.25) 0%,rgba(34,21,53,.7) 38%,#090611 82%)!important;
- color:#f0e9fa!important;
+ color:#e6effb!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-tactical-backdrop,
 html body #page-content .ct-reports.mn-tactical-reports .mn-tactical-backdrop{
- background:radial-gradient(ellipse at 52% 46%,rgba(167,123,210,.16),transparent 43%),linear-gradient(180deg,rgba(9,6,17,.02),rgba(9,6,17,.30))!important;
+ background:radial-gradient(ellipse at 52% 46%,rgba(75,132,188,.16),transparent 43%),linear-gradient(180deg,rgba(9,6,17,.02),rgba(9,6,17,.30))!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-tactical-globe,
 html body #page-content .ct-reports.mn-tactical-reports .mn-tactical-globe{
- background:radial-gradient(circle at 35% 31%,rgba(224,202,255,.18),transparent 28%),radial-gradient(circle at 40% 38%,rgba(125,83,164,.48),#1c1435 43%,#090611 77%)!important;
- box-shadow:inset -70px -20px 120px #020108,inset 18px 5px 65px rgba(212,180,255,.12),0 0 70px rgba(167,123,210,.22),0 0 190px rgba(139,98,191,.14)!important;
+ background:radial-gradient(circle at 35% 31%,rgba(156,201,241,.18),transparent 28%),radial-gradient(circle at 40% 38%,rgba(48,104,157,.48),#10233d 43%,#090611 77%)!important;
+ box-shadow:inset -70px -20px 120px #020108,inset 18px 5px 65px rgba(111,174,228,.12),0 0 70px rgba(75,132,188,.22),0 0 190px rgba(48,104,157,.14)!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports :is(.mn-tactical-console,.mn-tactical-preview,.mn-tactical-archive,.mn-report-modules,.mn-report-period,.mn-report-scope,.mn-report-custom),
 html body #page-content .ct-reports.mn-tactical-reports :is(.mn-tactical-console,.mn-tactical-preview,.mn-tactical-archive,.mn-report-modules,.mn-report-period,.mn-report-scope,.mn-report-custom){
  background:linear-gradient(145deg,rgba(35,24,52,.98),rgba(19,12,31,.99))!important;
- border-color:#59416f!important;
- color:#f0e9fa!important;
+ border-color:#244361!important;
+ color:#e6effb!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-tactical-console,
 html body #page-content .ct-reports.mn-tactical-reports .mn-tactical-console{
- box-shadow:inset 0 0 48px rgba(167,123,210,.12),0 16px 40px rgba(0,0,0,.42)!important;
+ box-shadow:inset 0 0 48px rgba(75,132,188,.12),0 16px 40px rgba(0,0,0,.42)!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-module,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-module{
- background:linear-gradient(135deg,#2a1d3d,#1c1435)!important;
- border-color:#59416f!important;color:#f0e9fa!important;
+ background:linear-gradient(135deg,#10233d,#10233d)!important;
+ border-color:#244361!important;color:#e6effb!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-module:hover,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-module:hover{
- background:#38254e!important;border-color:#8a69ad!important;
+ background:#173b5d!important;border-color:#8a69ad!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-module.is-selected,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-module.is-selected{
- background:linear-gradient(135deg,#49305f,#2a1d3d)!important;border-color:#b28ad9!important;
- color:#fff!important;box-shadow:inset 3px 0 #c49bea,0 0 24px rgba(167,123,210,.24)!important;
+ background:linear-gradient(135deg,#173b5d,#10233d)!important;border-color:#6c9bc6!important;
+ color:#fff!important;box-shadow:inset 3px 0 #6c9bc6,0 0 24px rgba(75,132,188,.24)!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-period-preset,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-period-preset{
- background:#21172f!important;border-color:#59416f!important;color:#d8c7e9!important;
+ background:#10233d!important;border-color:#244361!important;color:#d8c7e9!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-period-preset:hover,
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-period-preset.is-active,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-period-preset:hover,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-period-preset.is-active{
- background:#38254e!important;border-color:#a77bd2!important;color:#fff!important;
+ background:#173b5d!important;border-color:#4f83b2!important;color:#fff!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports :is(.mn-console-top,.mn-console-foot),
 html body #page-content .ct-reports.mn-tactical-reports :is(.mn-console-top,.mn-console-foot){
- border-color:#59416f!important;color:#e8dcf5!important;
+ border-color:#244361!important;color:#e8dcf5!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-console-readout strong,
-html body #page-content .ct-reports.mn-tactical-reports .mn-console-readout strong{color:#f5edff!important}
+html body #page-content .ct-reports.mn-tactical-reports .mn-console-readout strong{color:#e6effb!important}
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-console-readout small,
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-console-foot,
 html body #page-content .ct-reports.mn-tactical-reports .mn-console-readout small,
 html body #page-content .ct-reports.mn-tactical-reports .mn-console-foot{color:#c0afcf!important}
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-console-radar,
 html body #page-content .ct-reports.mn-tactical-reports .mn-console-radar{
- background:radial-gradient(circle,#49305f 0%,#21172f 72%)!important;border-color:#b28ad9!important;
+ background:radial-gradient(circle,#173b5d 0%,#10233d 72%)!important;border-color:#6c9bc6!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-actions .ct-reports-btn,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-actions .ct-reports-btn{
- background:#2a1d3d!important;border-color:#654987!important;color:#f5edff!important;
+ background:#10233d!important;border-color:#31506e!important;color:#e6effb!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-actions .mn-initiate-report,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-actions .mn-initiate-report{
- background:linear-gradient(110deg,#76509d,#4c3269)!important;border-color:#b28ad9!important;color:#fff!important;
- box-shadow:0 0 24px rgba(167,123,210,.24)!important;
+ background:linear-gradient(110deg,#285b88,#4c3269)!important;border-color:#6c9bc6!important;color:#fff!important;
+ box-shadow:0 0 24px rgba(75,132,188,.24)!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-tactical-title h1,
-html body #page-content .ct-reports.mn-tactical-reports .mn-tactical-title h1{color:#f5edff!important}
+html body #page-content .ct-reports.mn-tactical-reports .mn-tactical-title h1{color:#e6effb!important}
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports :is(.mn-tactical-overline,.mn-tactical-sectionline,.mn-tactical-sectionline>span,.mn-report-kicker),
-html body #page-content .ct-reports.mn-tactical-reports :is(.mn-tactical-overline,.mn-tactical-sectionline,.mn-tactical-sectionline>span,.mn-report-kicker){color:#c4a8e5!important}
+html body #page-content .ct-reports.mn-tactical-reports :is(.mn-tactical-overline,.mn-tactical-sectionline,.mn-tactical-sectionline>span,.mn-report-kicker){color:#8fb7dc!important}
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .ct-reports-table-wrap,
-html body #page-content .ct-reports.mn-tactical-reports .ct-reports-table-wrap{background:#1c1435!important;border-color:#59416f!important}
+html body #page-content .ct-reports.mn-tactical-reports .ct-reports-table-wrap{background:#10233d!important;border-color:#244361!important}
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .ct-reports-table th,
-html body #page-content .ct-reports.mn-tactical-reports .ct-reports-table th{background:#2a1d3d!important;color:#f0e9fa!important}
+html body #page-content .ct-reports.mn-tactical-reports .ct-reports-table th{background:#10233d!important;color:#e6effb!important}
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .ct-reports-table td,
-html body #page-content .ct-reports.mn-tactical-reports .ct-reports-table td{background:#1c1435!important;color:#e8dcf5!important;border-color:#59416f!important}
+html body #page-content .ct-reports.mn-tactical-reports .ct-reports-table td{background:#10233d!important;color:#e8dcf5!important;border-color:#244361!important}
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-kpi,.ct-sup-summary-item),
-html body #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-kpi,.ct-sup-summary-item){background:#21172f!important;border-color:#59416f!important}
+html body #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-kpi,.ct-sup-summary-item){background:#10233d!important;border-color:#244361!important}
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-muted,.ct-reports-history-meta),
 html body #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-muted,.ct-reports-history-meta){color:#c0afcf!important}
 /* Keep the moving scan, orbital rings, grid, particles, radar sweep and edge-flow animation untouched. */
@@ -279,29 +279,29 @@ html body #page-content .ct-reports.mn-tactical-reports :is(.ct-reports-muted,.c
 /* Final Reports controls polish: violet-only format selector and report-name field. */
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-format-field{
- background:linear-gradient(145deg,#2a1d3d,#1c1435)!important;
- border:1px solid #654987!important;border-radius:9px!important;
- padding:10px 12px!important;box-shadow:inset 0 0 18px rgba(167,123,210,.08)!important;
+ background:linear-gradient(145deg,#10233d,#10233d)!important;
+ border:1px solid #31506e!important;border-radius:9px!important;
+ padding:10px 12px!important;box-shadow:inset 0 0 18px rgba(75,132,188,.08)!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field>span,
-html body #page-content .ct-reports.mn-tactical-reports .mn-report-format-field>span{color:#d9c5ef!important}
+html body #page-content .ct-reports.mn-tactical-reports .mn-report-format-field>span{color:#c3d5e9!important}
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field select,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-format-field .ct-reports-input{
- color:#f4ecff!important;background-color:#21172f!important;
- border:1px solid #795a9e!important;accent-color:#a77bd2!important;
- color-scheme:dark!important;box-shadow:inset 0 0 14px rgba(167,123,210,.07)!important;
+ color:#e6effb!important;background-color:#10233d!important;
+ border:1px solid #31506e!important;accent-color:#4f83b2!important;
+ color-scheme:dark!important;box-shadow:inset 0 0 14px rgba(75,132,188,.07)!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field select option,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-format-field option{
- color:#f4ecff!important;background:#21172f!important;
+ color:#e6effb!important;background:#10233d!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field select:focus,
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-format-field .ct-reports-input:focus{
- outline:2px solid #a77bd2!important;border-color:#b28ad9!important;
+ outline:2px solid #4f83b2!important;border-color:#6c9bc6!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-name-field input,
 html body #page-content .ct-reports.mn-tactical-reports .mn-report-name-field input{
- color:#f4ecff!important;background:#100b1e!important;border:1px solid #654987!important;
+ color:#e6effb!important;background:#08172b!important;border:1px solid #31506e!important;
 }
 html body #workspace-view #page-content .ct-reports.mn-tactical-reports .mn-report-name-field input::placeholder,
-html body #page-content .ct-reports.mn-tactical-reports .mn-report-name-field input::placeholder{color:#a995bc!important}
+html body #page-content .ct-reports.mn-tactical-reports .mn-report-name-field input::placeholder{color:#8299b7!important}
