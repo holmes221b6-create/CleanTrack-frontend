@@ -1,85 +1,157 @@
-/* MECHNAR UNIVERSAL AUTHENTICATED-PAGE THEME
-   Single final appearance layer. Page CSS files remain for layout/functionality;
-   their per-page colour declarations are overridden here. Auth/launch are excluded. */
+/* MECHNAR UNIVERSAL WORKSPACE THEME
+   Appearance is copied from the actual Settings page in css/settings.css.
+   Structural page stylesheets remain responsible only for layout and behavior.
+   Scope: authenticated workspace only; auth and launch screens are untouched. */
+
 :root[data-theme="default"]{
- color-scheme:dark;
- --bg:#0f1016;--bg-elevated:#151821;--surface:#151821;--surface-hover:#222432;--surface-raised:#1b1d28;
- --border:#30303d;--border-strong:#454253;--text:#eeebf7;--text-secondary:#c0bacd;--text-muted:#aaa4b8;
- --primary:#a69acb;--primary-hover:#c0b1e8;--primary-contrast:#100d17;--accent:#a69acb;
- --success:#62b99a;--warning:#d9b36b;--danger:#df7d8b;--info:#8d9ed7;
- --ct-bg:#0f1016;--ct-page:#0f1016;--ct-surface:#151821;--ct-panel:#151821;--ct-panel-raised:#1b1d28;--ct-border:#30303d;--ct-text:#eeebf7;--ct-muted:#aaa4b8;
- --mn-page:#0f1016;--mn-shell:#11131b;--mn-surface:#151821;--mn-surface-raised:#1b1d28;--mn-surface-hover:#222432;--mn-text:#eeebf7;--mn-muted:#aaa4b8;--mn-border:#30303d;--mn-accent:#a69acb;--mn-accent-soft:#292338;--mn-field:#10121a;
+  color-scheme:dark;
+  --bg:#0b1020;
+  --bg-elevated:#0d1829;
+  --surface:#09172a;
+  --surface-hover:#142640;
+  --surface-raised:#142b46;
+  --border:rgba(125,145,176,.20);
+  --border-strong:#294768;
+  --text:#e8eef8;
+  --text-secondary:#9aadc6;
+  --text-muted:#879bb5;
+  --primary:#8e69d4;
+  --primary-hover:#a98be8;
+  --primary-contrast:#fff;
+  --accent:#b9a2e9;
+  --success:#62b99a;
+  --warning:#d9b36b;
+  --danger:#df7d8b;
+  --info:#8d9ed7;
+  --shadow-sm:none;
+  --shadow-md:0 14px 38px rgba(0,0,0,.24);
+  --ct-bg:#0b1020;--ct-page:#0b1020;--ct-surface:#0d1829;--ct-panel:#0d1829;
+  --ct-panel-raised:#142640;--ct-border:rgba(125,145,176,.20);--ct-text:#e8eef8;--ct-muted:#9aadc6;
+  --mn-page:#0b1020;--mn-shell:#0c1728;--mn-surface:#0d1829;--mn-surface-raised:#142640;
+  --mn-surface-hover:#142640;--mn-text:#e8eef8;--mn-muted:#9aadc6;
+  --mn-border:rgba(125,145,176,.20);--mn-accent:#8e69d4;--mn-accent-soft:#172d49;--mn-field:#09172a;
 }
 :root[data-theme="black"]{
- color-scheme:dark;--bg:#090b10;--bg-elevated:#11151d;--surface:#11151d;--surface-hover:#1a2230;--surface-raised:#171c26;--border:#2c3543;--border-strong:#3b4657;--text:#f1f4f8;--text-secondary:#a4adbb;--text-muted:#a4adbb;--primary:#a18ad0;--primary-hover:#b7a5df;--primary-contrast:#100d17;--accent:#a18ad0;
+  color-scheme:dark;
+  --bg:#090b10;--bg-elevated:#11151d;--surface:#11151d;--surface-hover:#1a2230;
+  --surface-raised:#171c26;--border:#2c3543;--border-strong:#3b4657;
+  --text:#f1f4f8;--text-secondary:#a4adbb;--text-muted:#a4adbb;
+  --primary:#a18ad0;--primary-hover:#b7a5df;--primary-contrast:#100d17;--accent:#a18ad0;
 }
 :root[data-theme="light"]{
- color-scheme:light;--bg:#fff;--bg-elevated:#fff;--surface:#fff;--surface-hover:#f0eafa;--surface-raised:#f6f8fb;--border:#dce3eb;--border-strong:#c8d2de;--text:#172334;--text-secondary:#5e6b7c;--text-muted:#5e6b7c;--primary:#7650a6;--primary-hover:#65428f;--primary-contrast:#fff;--accent:#7650a6;
+  color-scheme:light;
+  --bg:#f5f7fb;--bg-elevated:#fff;--surface:#fff;--surface-hover:#edf3f8;
+  --surface-raised:#e7eef6;--border:#d8e1eb;--border-strong:#bac9d8;
+  --text:#1d2a3b;--text-secondary:#586a7d;--text-muted:#697d91;
+  --primary:#176c56;--primary-hover:#0e5945;--primary-contrast:#fff;--accent:#355eb8;
 }
-:root[data-theme="default"] body #workspace-view,
-:root[data-theme="default"] body #workspace-view #page-content,
-:root[data-theme="default"] body #workspace-view .workspace-main,
-:root[data-theme="default"] body #workspace-view .ct-workspace-shell,
-:root[data-theme="default"] body #workspace-view .ct-workspace-main,
-:root[data-theme="default"] body .ct-team-fullscreen-shell{
- background:#0f1016!important;background-image:none!important;color:#eeebf7!important;color-scheme:dark!important;
+:root[data-theme="default"] #workspace-view,
+:root[data-theme="default"] #workspace-view #page-content,
+:root[data-theme="default"] #workspace-view .workspace-main,
+:root[data-theme="default"] #workspace-view .ct-workspace-shell,
+:root[data-theme="default"] #workspace-view .ct-workspace-main,
+:root[data-theme="default"] #workspace-view .ct-team-fullscreen-shell{
+  color:var(--text)!important;background:var(--bg)!important;background-image:none!important;color-scheme:dark;
 }
-:root[data-theme="default"] body #workspace-view :is(
- .ct-settings-page,.ct-team-channel,.mn-meetings-page,.ct-reports,.ct-sup-reports,
- .ct-performance-analysis,.ct-analytics,.ct-insights,.ct-audit-page,.ct-operations-page,
- .ct-locations-page,.ct-zones-page,.ct-staff-page,.ct-announcements-page,
- [class*="workspace-page"],[class*="page-root"]
+:root[data-theme="default"] #workspace-view :is(
+  .ct-settings-page,.ct-team-channel,.mn-meetings-page,.ct-reports,.ct-sup-reports,
+  .ct-performance-analysis,.ct-analytics,.ct-insights,.ct-audit-page,.ct-operations-page,
+  .ct-locations-page,.ct-zones-page,.ct-staff-page,.ct-announcements-page,
+  [class*="workspace-page"],[class*="page-root"]
 ){
- color:#eeebf7!important;background:#0f1016!important;background-image:none!important;border-color:#30303d!important;
+  color:var(--text)!important;background:var(--bg)!important;border-color:var(--border)!important;
 }
-:root[data-theme="default"] body #workspace-view #page-content :is(
- .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-settings-panel,
- .ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty,
- .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,
- .ct-reports-hero,.ct-reports-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,
- .ct-sup-summary-item,.ct-performance-card,.ct-analytics-card,.ct-insights-panel,
- .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card,
- .table-wrap,.table-container,.ct-card,.ct-panel,.ct-widget,[class*="-card"],[class*="-panel"],[class*="-widget"]
+:root[data-theme="default"] #workspace-view #page-content :is(
+  .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-settings-panel,
+  .ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty,
+  .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,
+  .ct-reports-hero,.ct-reports-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,
+  .ct-sup-summary-item,.ct-performance-card,.ct-analytics-card,.ct-insights-panel,
+  .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card,
+  .table-wrap,.table-container,.ct-card,.ct-panel,.ct-widget,
+  [class*="-card"],[class*="-panel"],[class*="-widget"]
 ){
- background:#151821!important;background-image:none!important;color:#eeebf7!important;border-color:#30303d!important;box-shadow:0 14px 38px rgba(0,0,0,.24)!important;
+  color:var(--text)!important;
+  background:var(--bg-elevated)!important;
+  background-image:none!important;
+  border-color:var(--border)!important;
+  box-shadow:var(--shadow-sm)!important;
 }
-:root[data-theme="default"] body #workspace-view #page-content :is(
- .ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty,
- .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation
-){--tc-bg:#0f1016!important;--tc-panel:#151821!important;--tc-card:#151821!important;--tc-line:#30303d!important;--tc-text:#eeebf7!important;--tc-muted:#aaa4b8!important;--tc-accent:#a69acb!important}
-:root[data-theme="default"] body #workspace-view #page-content :is(
- input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,
- .ct-settings-input,.ct-tc-input,.mn-meeting-field input,.mn-meeting-field select,.mn-meeting-field textarea
-){background:#10121a!important;color:#eeebf7!important;border-color:#454253!important;color-scheme:dark!important}
-:root[data-theme="default"] body #workspace-view #page-content :is(
- h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary,.ct-tc-subtitle,.mn-meeting-header p
-){color:#eeebf7!important;text-shadow:none!important}
-:root[data-theme="default"] body #workspace-view #page-content :is(
- .muted,.text-muted,.ct-muted,.subtitle,.description,.helper-text,.field-hint,.help-text,.ct-settings-muted,.ct-tc-muted
-){color:#aaa4b8!important}
-:root[data-theme="default"] body #workspace-view #page-content :is(
- button:not(.button-primary):not(.btn-primary):not(.ct-button--primary):not(.ct-settings-button-primary),
- .button-secondary,.btn-secondary,.ct-tc-button:not(.ct-tc-button-primary),.mn-meeting-button:not(.is-primary)
-){background:#1b1d28!important;color:#eeebf7!important;border-color:#30303d!important}
-:root[data-theme="default"] body #workspace-view #page-content :is(
- .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,.ct-tc-button-primary,.mn-meeting-button.is-primary
-){background:#765b9d!important;color:#fff!important;border-color:#765b9d!important}
-:root[data-theme="default"] body #workspace-view #page-content :is(
- .ct-tc-eyebrow,.ct-tc-overline,.mn-meeting-eyebrow,.ct-settings-eyebrow,.ct-reports-eyebrow
-){color:#a69acb!important}
-:root[data-theme="default"] body #workspace-view #page-content :is(
- .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,
- .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,.ct-reports-hero,.ct-reports-panel,
- .ct-sup-builder,.ct-sup-preview,.ct-sup-history,.ct-sup-summary-item
-){position:relative;isolation:isolate}
-:root[data-theme="default"] body #workspace-view #page-content :is(
- .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,
- .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,.ct-reports-hero,.ct-reports-panel,
- .ct-sup-builder,.ct-sup-preview,.ct-sup-history,.ct-sup-summary-item
+:root[data-theme="default"] #workspace-view #page-content :is(.ct-settings-nav,.ct-tc-teambar){
+  background:#0c1728!important;border-color:rgba(125,145,176,.2)!important;
+}
+:root[data-theme="default"] #workspace-view #page-content :is(
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,
+  .ct-settings-input,.ct-tc-input,.mn-meeting-field input,.mn-meeting-field select,.mn-meeting-field textarea
+){
+  background:#09172a!important;color:#edf3fc!important;border-color:#294768!important;color-scheme:dark!important;
+}
+:root[data-theme="default"] #workspace-view #page-content :is(
+  h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary
+){color:var(--text)!important;text-shadow:none!important}
+:root[data-theme="default"] #workspace-view #page-content :is(
+  .muted,.text-muted,.ct-muted,.subtitle,.description,.helper-text,.field-hint,.help-text,
+  .ct-settings-muted,.ct-tc-muted,.ct-settings-field small
+){color:var(--text-secondary)!important}
+:root[data-theme="default"] #workspace-view #page-content :is(
+  button:not(.button-primary):not(.btn-primary):not(.ct-button--primary):not(.ct-settings-button-primary),
+  .button-secondary,.btn-secondary,.ct-tc-button:not(.ct-tc-button-primary),.mn-meeting-button:not(.is-primary)
+){
+  background:#142b46!important;color:var(--text)!important;border-color:#31577e!important;
+}
+:root[data-theme="default"] #workspace-view #page-content :is(
+  .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
+  .ct-tc-button-primary,.mn-meeting-button.is-primary
+){background:#244f7b!important;color:#fff!important;border-color:#35658f!important}
+:root[data-theme="default"] #workspace-view #page-content :is(
+  .ct-tc-eyebrow,.ct-tc-overline,.mn-meeting-eyebrow,.ct-settings-eyebrow,.ct-reports-eyebrow
+){color:#b9a2e9!important}
+
+/* Match the Settings page's paired violet side-edge animation on workspace panels. */
+:root[data-theme="default"] #workspace-view #page-content :is(
+  .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-settings-panel:not([hidden]),
+  .ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty,
+  .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,
+  .ct-reports-hero,.ct-reports-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,
+  .ct-sup-summary-item,.ct-performance-card,.ct-analytics-card,.ct-insights-panel,
+  .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card
+){
+  position:relative;isolation:isolate;
+}
+:root[data-theme="default"] #workspace-view #page-content :is(
+  .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-settings-panel:not([hidden]),
+  .ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty,
+  .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,
+  .ct-reports-hero,.ct-reports-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,
+  .ct-sup-summary-item,.ct-performance-card,.ct-analytics-card,.ct-insights-panel,
+  .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card
 )::after{
- content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
- background:linear-gradient(90deg,rgba(190,137,255,.42),rgba(164,111,255,0) 30px) left center/42px 100% no-repeat,linear-gradient(270deg,rgba(190,137,255,.42),rgba(164,111,255,0) 30px) right center/42px 100% no-repeat;
- box-shadow:inset 1px 0 0 rgba(202,163,255,.3),inset -1px 0 0 rgba(202,163,255,.3);opacity:.85;animation:mn-settings-edge-flow 2.8s ease-in-out infinite alternate
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  background:
+    linear-gradient(90deg,rgba(190,137,255,.42),rgba(164,111,255,0) 30px) left center/42px 100% no-repeat,
+    linear-gradient(270deg,rgba(190,137,255,.42),rgba(164,111,255,0) 30px) right center/42px 100% no-repeat;
+  box-shadow:inset 1px 0 0 rgba(202,163,255,.3),inset -1px 0 0 rgba(202,163,255,.3);
+  opacity:.85;animation:mn-settings-edge-flow 2.8s ease-in-out infinite alternate;
 }
-@keyframes mn-settings-edge-flow{0%{opacity:.4;filter:brightness(.82);background-size:22px 100%,22px 100%}100%{opacity:1;filter:brightness(1.4);background-size:58px 100%,58px 100%}}
-@media(prefers-reduced-motion:reduce){:root[data-theme="default"] body #workspace-view #page-content :is(.ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,.ct-reports-hero,.ct-reports-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,.ct-sup-summary-item)::after{animation:none;opacity:.6}}
+:root[data-theme="default"] #workspace-view #page-content :is(
+  .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-settings-panel:not([hidden]),
+  .ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty,
+  .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,
+  .ct-reports-hero,.ct-reports-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,
+  .ct-sup-summary-item,.ct-performance-card,.ct-analytics-card,.ct-insights-panel,
+  .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card
+)>*{position:relative;z-index:1}
+@keyframes mn-settings-edge-flow{
+  0%{opacity:.4;filter:brightness(.82);background-size:22px 100%,22px 100%}
+  100%{opacity:1;filter:brightness(1.4);background-size:58px 100%,58px 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  :root[data-theme="default"] #workspace-view #page-content :is(
+    .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-settings-panel:not([hidden]),
+    .ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty,
+    .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,
+    .ct-reports-hero,.ct-reports-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,
+    .ct-sup-summary-item,.ct-performance-card,.ct-analytics-card,.ct-insights-panel,
+    .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card
+  )::after{animation:none;opacity:.6}
+}
