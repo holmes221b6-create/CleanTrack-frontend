@@ -229,33 +229,52 @@
 :root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) #page-content a{color:#c7a6ee}
 
 
-/* Sites & Zones intentionally retain their pre-universal appearance. */
+
+/* Sites & Zones: preserve their own legacy charcoal/green and dark map styling.
+   Do not inherit the Settings purple-black palette or its gradient/edge animation. */
 :root[data-theme="default"]:has(#page-content .ct-locations-page, #page-content .ct-zones-page){
- --bg:#0b1020;--bg-elevated:#10182a;--surface:#141e31;--surface-hover:#1b2940;
- --surface-raised:#202d44;--border:#29374d;--border-strong:#3a4c66;
- --text:#edf3fc;--text-secondary:#a9b8cc;--text-muted:#7e90aa;
- --primary:#64d8b0;--primary-hover:#86e6c4;--primary-contrast:#06281e;--accent:#8ca8ff;
+ --bg:#0b1020;--bg-elevated:#101820;--surface:#141e25;--surface-hover:#1b292e;
+ --surface-raised:#202d32;--border:#29363b;--border-strong:#3a484d;
+ --text:#edf1f5;--text-secondary:#a9b8cc;--text-muted:#9ca6b3;
+ --primary:#4bd6a2;--primary-hover:#73e3b8;--primary-contrast:#09261c;--accent:#8ca8ff;
 }
 :root[data-theme="default"]:has(#page-content .ct-locations-page, #page-content .ct-zones-page) body{
- background:radial-gradient(ellipse at 80% 0%,rgb(55 84 133 / 12%),transparent 42%),#0b1020!important;
- color:#edf3fc!important;
+ background:#0b1020!important;color:#edf1f5!important;
 }
 :root[data-theme="default"]:has(#page-content .ct-locations-page, #page-content .ct-zones-page) #workspace-view,
 :root[data-theme="default"]:has(#page-content .ct-locations-page, #page-content .ct-zones-page) #workspace-view #page-content{
- background:transparent!important;color:#edf3fc!important;
+ background:#0b1020!important;color:#edf1f5!important;
+}
+/* Restore Locations page's own pre-universal design tokens. */
+:root[data-theme="default"] #page-content .ct-locations-page{
+ --bg:#0b1020;--bg-elevated:#101820;--surface:#141e25;--surface-hover:#1b292e;
+ --border:#29363b;--border-strong:#3a484d;--text:#edf3fc;--text-secondary:#a9b8cc;
+ --text-muted:#7e90aa;--primary:#64d8b0;--primary-hover:#86e6c4;
+ --primary-contrast:#06281e;--accent:#8ca8ff;
+}
+/* Restore Zones' original charcoal cards, green status system and controls. */
+:root[data-theme="default"] #page-content .ct-zones-page{
+ --zc:#12151a;--zp:#191d23;--z2:#20252d;--zb:#303640;--zt:#edf1f5;--zm:#9ca6b3;--zg:#4bd6a2;
+ color:#edf1f5!important;background:transparent!important;
+}
+:root[data-theme="default"] #page-content .ct-zones-page :is(
+ .ct-zone-directory,.ct-zone-detail,.ct-zone-editor,.ct-zone-subcard,
+ .ct-zone-card,.ct-zone-detail-stat,.ct-zone-history-row,.ct-zone-empty,
+ .ct-zone-person,.ct-zone-notice,.ct-zone-metric
+){box-shadow:initial!important}
+:root[data-theme="default"] #page-content .ct-zones-page .ct-zone-btn-primary{
+ background:#4bd6a2!important;border-color:#4bd6a2!important;color:#09261c!important;
+}
+:root[data-theme="default"] #page-content .ct-zones-page .ct-zone-tab.is-active{
+ background:#24382f!important;border-color:#3d9978!important;color:#a1f0ce!important;
+}
+:root[data-theme="default"] #page-content .ct-zones-page .ct-zone-card:hover,
+:root[data-theme="default"] #page-content .ct-zones-page .ct-zone-card.is-selected{
+ border-color:#3d9878!important;background:#1a2422!important;
 }
 :root[data-theme="default"] #page-content :is(.ct-locations-page,.ct-zones-page) :is(
  .ct-loc-card,.ct-loc-metric,.ct-zone-directory,.ct-zone-detail,.ct-zone-editor,
  .ct-zone-metric,.ct-zone-card,.ct-zone-subcard,.ct-zone-detail-stat,.ct-zone-empty,
  .ct-zone-history-row,.ct-zone-person,.ct-zone-notice,.ct-zone-input,.ct-zone-btn,
  .ct-zone-tab,.ct-zone-status,.ct-zone-floor,.ct-zone-table-wrap,.ct-zone-map
-){
- box-shadow:initial!important;
-}
-:root[data-theme="default"] #page-content :is(.ct-locations-page,.ct-zones-page)::before,
-:root[data-theme="default"] #page-content :is(.ct-locations-page,.ct-zones-page)::after,
-:root[data-theme="default"] #page-content :is(.ct-locations-page,.ct-zones-page) :is(
- .ct-loc-card,.ct-loc-metric,.ct-zone-directory,.ct-zone-detail,.ct-zone-editor,
- .ct-zone-metric,.ct-zone-card,.ct-zone-subcard,.ct-zone-detail-stat,.ct-zone-empty,
- .ct-zone-history-row,.ct-zone-person,.ct-zone-notice
 )::after{content:none!important;animation:none!important}
