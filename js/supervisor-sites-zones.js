@@ -630,6 +630,43 @@ function render(container){
 .msz-modal-bg .msz-modal-body textarea{background:#1c1429!important;background-color:#1c1429!important;border-color:rgba(177,132,224,.52)!important;color:#f2eaff!important}
 .msz-modal-bg .msz-modal-body [style*="background"],
 .msz-modal-bg .msz-modal-body [style*="background-color"]{background-color:#241735!important;color:#f0e8ff!important}
+
+/* FINAL BLUE TERRITORY OVERRIDE — zone tiles and Create zone must never inherit charcoal/violet button skins. */
+.msz .msz-zone-block,
+.msz .msz-zone-grid>.msz-zone-block{
+ background:linear-gradient(145deg,#12445f 0%,#0c2c4b 100%)!important;
+ background-color:#103752!important;color:#e5f7ff!important;
+ border:2px solid rgba(64,211,200,.9)!important;
+ box-shadow:inset 0 0 25px rgba(54,205,199,.08),0 6px 20px rgba(0,0,0,.18)!important;
+}
+.msz .msz-zone-block:hover,.msz .msz-zone-block:focus-visible{
+ background:linear-gradient(145deg,#17617a,#104064)!important;border-color:#8bfff0!important;
+ box-shadow:0 0 22px rgba(64,222,211,.24)!important;
+}
+.msz .msz-zone-add,.msz .msz-zone-grid>.msz-zone-add{
+ background:linear-gradient(145deg,#0b2b43,#09223a)!important;
+ background-color:#0b2b43!important;color:#61e0d8!important;
+ border:2px dashed #3dd7ca!important;
+ box-shadow:inset 0 0 22px rgba(54,205,199,.06)!important;
+}
+.msz .msz-zone-add:hover{
+ background:linear-gradient(145deg,#124b60,#0d354e)!important;
+ border-color:#8bfff0!important;box-shadow:0 0 24px rgba(60,220,209,.2)!important;
+}
+.msz .msz-zone-add strong,.msz .msz-zone-block strong{color:#e5f7ff!important}
+.msz .msz-zone-add small,.msz .msz-zone-block small,.msz .msz-zone-floor,.msz .msz-zone-team{color:#b2d4e5!important}
+.msz .msz-zone-name{color:#65e3d8!important}
+.msz .msz-zone-index,.msz .msz-zone-state{color:#9fcedd!important}
+.msz .msz-site-picker-trigger,.msz .msz-site-picker-menu,.msz .msz-site-search,
+.msz .msz-site-filter-row button,.msz .msz-site-option{
+ background:#0b2944!important;background-image:none!important;color:#e5f7ff!important;
+ border-color:rgba(73,174,211,.55)!important;box-shadow:none!important;
+}
+.msz .msz-site-filter-row button.is-active,.msz .msz-site-option:hover,.msz .msz-site-option.is-selected{
+ background:#155071!important;border-color:#54cde8!important;color:#fff!important;
+}
+.msz .msz-site-picker-caret,.msz .msz-site-option-meta,.msz .msz-site-no-results{color:#9ed8e8!important}
+
 `;
   page.append(style);
  const header=$("header","msz-head msz-command-head"),intro=$("div");
