@@ -1,0 +1,134 @@
+/* Definitive Supervisor Reports navy skin. Loaded after every report stylesheet.
+   Palette-only override: do not alter existing animation names, durations or motion. */
+html body #workspace-view #page-content .ct-sup-reports,
+html body #workspace-view #page-content .ct-reports.ct-sup-reports,
+html body #workspace-view #page-content .ct-sup-reports.mn-tactical-reports{
+ color:#e6effb!important;background:#030914!important;
+ --mn-r-bg:#030914;--mn-r-panel:#10233d;--mn-r-raised:#10233d;
+ --mn-r-hover:#173b5d;--mn-r-border:#244361;--mn-r-border-hi:#4f83b2;
+ --mn-r-violet:#6c9bc6;--mn-r-text:#e6effb;--mn-r-muted:#9db2ce;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .ct-sup-builder,.ct-sup-preview,.ct-sup-history,.ct-sup-summary-item,
+ .ct-sup-team-badge,.ct-sup-report-view-card,.ct-sup-share-dialog,
+ .mn-report-modules,.mn-report-period,.mn-report-scope,.mn-report-custom,
+ .mn-tactical-console,.mn-tactical-preview,.mn-tactical-archive,
+ .ct-reports-panel,.ct-reports-kpi,.ct-reports-table-wrap
+){
+ color:#e6effb!important;background:#10233d!important;background-image:none!important;
+ border-color:#244361!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .ct-sup-reports-head,.ct-sup-reports-intro,.mn-tactical-scene,
+ .mn-tactical-backdrop,.mn-tactical-left
+){background-color:#030914!important;color:#e6effb!important;border-color:#244361!important}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ h1,h2,h3,h4,strong,.mn-tactical-title h1,.mn-report-section-head h2,
+ .ct-sup-history-copy>strong,.ct-sup-summary-item strong
+){color:#e6effb!important;-webkit-text-fill-color:#e6effb!important;text-shadow:none!important}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ p,small,label,.ct-reports-muted,.mn-report-section-head p,.mn-tactical-status,
+ .ct-sup-history-copy small,.ct-sup-report-hint
+){color:#9db2ce!important}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .ct-reports-eyebrow,.mn-report-kicker,.mn-tactical-overline,
+ .mn-tactical-sectionline,.mn-tactical-sectionline>span,
+ .ct-sup-reports-intro .eyebrow
+){color:#8fb7dc!important}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .mn-report-module,.mn-report-period-preset,.ct-sup-step,
+ .ct-reports-step,.ct-reports-btn,.mn-report-actions button,
+ .ct-sup-history-actions button,.mn-report-scope-toggle
+){
+ color:#dceafa!important;background:#10233d!important;background-image:none!important;
+ border-color:#31506e!important;box-shadow:none!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .mn-report-module:hover,.mn-report-module.is-selected,
+ .mn-report-period-preset:hover,.mn-report-period-preset.is-active,
+ .ct-sup-step.active,.ct-reports-step.is-current,
+ .ct-reports-btn.primary,.mn-report-generate,.mn-initiate-report,
+ .mn-report-actions button.primary
+){
+ color:#fff!important;background:#173b5d!important;background-image:none!important;
+ border-color:#4f83b2!important;box-shadow:0 0 18px rgba(79,131,178,.16)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ input:not([type=checkbox]):not([type=radio]),select,textarea,.ct-reports-input
+){
+ color:#e6effb!important;background:#10233d!important;background-image:none!important;
+ border-color:#31506e!important;caret-color:#6c9bc6!important;color-scheme:dark!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(input,select,textarea):focus{
+ outline:2px solid #4f83b2!important;border-color:#4f83b2!important;
+ box-shadow:0 0 0 3px rgba(79,131,178,.14)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(input,textarea)::placeholder{color:#8299b7!important}
+html body #workspace-view #page-content .ct-sup-reports select option{background:#10233d!important;color:#e6effb!important}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-table th{
+ background:#173b5d!important;color:#e6effb!important;border-color:#244361!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-table td{
+ background:#10233d!important;color:#dceafa!important;border-color:#244361!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-table tr:hover td{background:#173b5d!important}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .ct-sup-share-head,.ct-sup-share-actions,.ct-sup-share-person,
+ .ct-sup-history-row,.ct-sup-history-actions,.ct-sup-report-hint
+){border-color:#244361!important}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-share-person{
+ background:#10233d!important;color:#e6effb!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-alert{
+ background:#10233d!important;color:#dceafa!important;border-color:#31506e!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-alert.error{
+ background:#321f2b!important;color:#ffd8e0!important;border-color:#8a455e!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-alert.success{
+ background:#142f32!important;color:#b8f3df!important;border-color:#386b65!important;
+}
+/* Tactical atmosphere: preserve the original scan/grid/orbit animation properties,
+   but recolour their rendered light and glow to steel blue. */
+html body #workspace-view #page-content .ct-sup-reports .mn-tactical-globe{
+ background:radial-gradient(circle at 35% 31%,rgba(156,201,241,.18),transparent 28%),
+ radial-gradient(circle at 40% 38%,rgba(48,104,157,.48),#10233d 43%,#030914 77%)!important;
+ box-shadow:inset -70px -20px 120px #020711,inset 18px 5px 65px rgba(156,201,241,.12),
+ 0 0 70px rgba(75,132,188,.22),0 0 190px rgba(48,104,157,.14)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .mn-globe-latitudes,.mn-globe-longitudes,.mn-globe-core,
+ .mn-tactical-orbit,.mn-tactical-crosshair
+){border-color:rgba(108,155,198,.42)!important;box-shadow:0 0 24px rgba(79,131,178,.16)!important}
+html body #workspace-view #page-content .ct-sup-reports .mn-tactical-grid{
+ background-image:linear-gradient(rgba(91,139,184,.055) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(91,139,184,.055) 1px,transparent 1px)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-tactical-scan{
+ background:linear-gradient(180deg,transparent,rgba(95,160,215,.64) 24%,rgba(48,104,157,.45) 70%,transparent)!important;
+ box-shadow:0 0 28px rgba(95,160,215,.5)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(.mn-console-radar,.mn-tactical-console){
+ border-color:#4f83b2!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-console-radar{
+ background:radial-gradient(circle,#173b5d 0%,#10233d 72%)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-report-live i{
+ background:#6c9bc6!important;box-shadow:0 0 10px #4f83b2!important;
+}
+@keyframes mnReportPulse{
+ 0%,100%{opacity:.55;box-shadow:0 0 5px #4f83b2}
+ 50%{opacity:1;box-shadow:0 0 13px #6c9bc6}
+}
+/* Recolour existing animated paired edge-flow; retain animation timing and direction. */
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .mn-navy-flow-surface,.mn-report-modules,.mn-report-period,
+ .mn-tactical-console,.mn-tactical-preview,.mn-tactical-archive,
+ .mn-report-scope,.mn-report-custom
+)::after{
+ background:
+ linear-gradient(90deg,rgba(95,160,215,.46) 0,rgba(64,126,181,.2) 6px,rgba(64,126,181,0) 34px) left center/44px 100% no-repeat,
+ linear-gradient(270deg,rgba(95,160,215,.46) 0,rgba(64,126,181,.2) 6px,rgba(64,126,181,0) 34px) right center/44px 100% no-repeat!important;
+ box-shadow:inset 1px 0 0 rgba(111,174,228,.34),inset -1px 0 0 rgba(111,174,228,.34)!important;
+}
