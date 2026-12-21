@@ -110,3 +110,59 @@ main,.page-shell,.page-container{
  linear-gradient(90deg,rgba(49,87,125,.045) 1px,transparent 1px)!important;
 }
 /* Preserve semantic success/warning/error colours and all chart data-series colours. */
+
+
+/* UNIVERSAL PERFORMANCE WORKSPACES — solid midnight navy, no page-level violet. */
+#workspace-view #page-content :is(.pa-root,.pa-analysis),
+#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
+ .pa-stage,.pa-canvas,.pa-visual-palette,.pa-visual-icon,.pa-pane,.pa-panel,
+ .pa-data-empty-icon,.pa-data-source-summary,.pa-data-connection,.pa-field-well,
+ .pa-context,.pa-dialog,.pa-overlay,.paa-heading,.paa-controlbar,.paa-overview,
+ .paa-metrics .pa-metric,.paa-workspace-nav button,.paa-highlight,
+ .paa-period-chip,.paa-team-chip,.paa-custom-range,.paa-status){
+ background:#10233D!important;background-image:none!important;
+ color:#E1E9F3!important;border-color:#244361!important;
+ box-shadow:none!important;text-shadow:none!important;
+}
+#workspace-view #page-content :is(.pa-root,.pa-analysis){
+ background:#030914!important;color:#E1E9F3!important;
+ --pa-bg:#030914!important;--pa-panel:#10233D!important;--pa-line:#244361!important;
+ --pa-text:#E1E9F3!important;--pa-muted:#91A4BA!important;--pa-accent:#31577D!important;
+ --paa-ink:#E1E9F3!important;--paa-muted:#91A4BA!important;--paa-lilac:#9BB3CE!important;
+ --paa-border:#244361!important;
+}
+#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
+ button,input,select,textarea,.pa-control,.pa-btn,.pa-icon,.pa-build-btn,
+ .pa-view-mode-btn,.pa-dock-toggle,.pa-main-tab,.pa-sheet-wrap>button,
+ .pa-dock-tabs button,.pa-visual-icon,.paa-period-chip,.paa-team-chip){
+ background:#081426!important;background-image:none!important;
+ color:#D7E2EF!important;border-color:#244361!important;box-shadow:none!important;
+}
+#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
+ .active,.is-active,.selected,[aria-selected=true],[aria-pressed=true],
+ .pa-main-tab.active,.pa-visual-icon.active,.paa-period-chip[aria-pressed=true],
+ .paa-team-chip.is-active,.paa-workspace-nav button:hover){
+ background:#183452!important;background-image:none!important;
+ color:#F0F5FB!important;border-color:#31577D!important;
+}
+#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
+ h1,h2,h3,h4,h5,h6,strong,b,.pa-visual-glyph,.paa-kicker,.paa-control-label){
+ color:#D7E2EF!important;text-shadow:none!important;
+}
+#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
+ p,small,label,.pa-visual-label,.paa-status,.muted){color:#91A4BA!important}
+#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
+ input,select,textarea):focus-visible,
+#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(button,a,[role=button]):focus-visible{
+ outline:1px solid #31577D!important;outline-offset:2px!important;
+ box-shadow:0 0 0 2px rgba(49,87,125,.18)!important;
+}
+/* Recolour animated Arena grid/scan/orbit effects without disabling motion. */
+#workspace-view #page-content .pa-root :is(.pa-grid,.pa-scan-line,.pa-orbit,.pa-glow)::before,
+#workspace-view #page-content .pa-root :is(.pa-grid,.pa-scan-line,.pa-orbit,.pa-glow)::after{
+ border-color:rgba(49,87,125,.42)!important;
+ box-shadow:0 0 18px rgba(24,52,82,.18)!important;
+}
+#workspace-view #page-content .pa-root :is(.pa-scan-line,.scan-line){
+ background:linear-gradient(180deg,transparent,rgba(49,87,125,.28),transparent)!important;
+}
