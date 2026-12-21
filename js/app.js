@@ -1632,49 +1632,6 @@
     if (token === teamsOpenToken && teamsOverlay === overlay) overlay.querySelector(".mn-teams-close").focus();
   }
 
-  let performanceArenaOverlay = null;
-  let performanceArenaOpenToken = 0;
-  let performanceArenaPreviousPage = null;
-
-  function closePerformanceArenaOverlay() {
-    performanceArenaOpenToken++;
-    if (performanceArenaOverlay) performanceArenaOverlay.remove();
-    performanceArenaOverlay = null;
-    performanceArenaPreviousPage = null;
-    const activeUser = auth.getCurrentUser && auth.getCurrentUser();
-    if (activeUser) showPageLauncher(activeUser);
-  }
-
-  async function openPerformanceArenaOverlay() {
-    if (performanceArenaOverlay) performanceArenaOverlay.remove();
-    const token = ++performanceArenaOpenToken;
-    const overlay = document.createElement("section");
-    overlay.id = "mechnar-performance-arena-overlay";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-label", "Performance Arena");
-    overlay.innerHTML = '<header class="pa-fullscreen-top"><span class="pa-fullscreen-brand">Performance Arena</span><div class="pa-fullscreen-top-actions"><button type="button" class="pa-fullscreen-guide" aria-label="Performance Arena Guide">Guide</button><button type="button" class="pa-fullscreen-close" aria-label="Back to global pages" title="Back to global pages">×</button></div></header>' + '<div class="pa-fullscreen-loading" role="status" aria-live="polite"><span class="pa-fullscreen-spinner" aria-hidden="true"></span><strong>Working on it</strong><small>Opening Performance Arena</small></div><div class="pa-fullscreen-content" hidden></div>';
-    document.body.appendChild(overlay);
-    performanceArenaOverlay = overlay;
-    overlay.querySelector(".pa-fullscreen-close").addEventListener("click", closePerformanceArenaOverlay);
-    window.MechnarPageGuide?.attach(overlay.querySelector(".pa-fullscreen-guide"),"performance");
-    const onEscape = event => { if (event.key === "Escape" && performanceArenaOverlay === overlay) closePerformanceArenaOverlay(); };
-    overlay.addEventListener("keydown", onEscape);
-    window.setTimeout(() => {
-      if (token !== performanceArenaOpenToken || performanceArenaOverlay !== overlay) return;
-      const loading = overlay.querySelector(".pa-fullscreen-loading");
-      const content = overlay.querySelector(".pa-fullscreen-content");
-      loading.remove();
-      content.hidden = false;
-      if (window.MechnarPerformanceArena && typeof window.MechnarPerformanceArena.render === "function") {
-        window.MechnarPerformanceArena.render(content);
-      } else {
-        content.textContent = "Performance Arena could not load. Refresh the application and try again.";
-      }
-      overlay.querySelector(".pa-fullscreen-close").focus();
-    }, 1800);
-  }
-
   let staffOverlay = null;
   let staffOpenToken = 0;
   let staffPreviousPage = null;
@@ -1971,15 +1928,6 @@
       return;
     }
 
-    if (String(user?.role || "").toLowerCase() === "supervisor" && pageId === "performance") {
-      if (window.MechnarPerformanceArena && typeof window.MechnarPerformanceArena.render === "function") {
-        window.MechnarPerformanceArena.render(pageContent);
-      } else {
-        pageContent.textContent = "Performance Arena could not load. Refresh the application and try again.";
-      }
-      return;
-    }
-
     if (String(user?.role || "").toLowerCase() === "supervisor" && pageId === "sites") {
       try {
         if (!window.MechnarSupervisorSitesZones?.render) {
@@ -2003,7 +1951,7 @@
     }
 
     if (String(user?.role || "").toLowerCase() === "supervisor" &&
-        ["reviews", "performance"].includes(pageId)) {
+        pageId === "reviews") {
       const descriptions = {
         personnel: ["Personnel", "Manage staff belonging to your assigned team, including profiles and work assignments."],
         teams: ["Teams", "Manage your own team and view other organization teams in read-only mode. Other teams' employee records and private operations remain inaccessible."],
