@@ -283,7 +283,7 @@ render=function(container){
  const nameField=fields.find(f=>labelOf(f)==="report name");
  const formatField=fields.find(f=>/file format|export format/.test(labelOf(f)));
  const heading=builder.querySelector(".ct-sup-section-head,.ct-reports-panel-head");
- const modules=document.createElement("section");modules.className="mn-report-modules mn-purple-flow-surface";
+ const modules=document.createElement("section");modules.className="mn-report-modules mn-navy-flow-surface";
  const moduleHead=document.createElement("div");moduleHead.className="mn-report-section-head";
  moduleHead.innerHTML='<div><span class="mn-report-kicker">01 / DATA INTELLIGENCE</span><h2>Select a report domain</h2><p>Choose the operational dataset you want MECHNAR to assemble.</p></div><span class="mn-report-live"><i></i> DATA SOURCES READY</span>';
  modules.append(moduleHead);
@@ -315,7 +315,7 @@ render=function(container){
  }
  modules.append(tiles);
  if(heading)heading.after(modules);else builder.prepend(modules);
- const period=document.createElement("section");period.className="mn-report-period mn-purple-flow-surface";
+ const period=document.createElement("section");period.className="mn-report-period mn-navy-flow-surface";
  period.innerHTML='<div class="mn-report-section-head"><div><span class="mn-report-kicker">02 / REPORTING WINDOW</span><h2>Set the reporting period</h2><p>Use a focused preset or define an exact date range.</p></div></div><div class="mn-report-presets"></div><div class="mn-report-custom" hidden></div>';
  const presets=period.querySelector(".mn-report-presets"),custom=period.querySelector(".mn-report-custom");
  const dateInputs=dateFields.map(f=>f.querySelector('input[type="date"]')).filter(Boolean);
@@ -350,8 +350,8 @@ render=function(container){
  if(actions){actions.classList.add("mn-report-actions");const primary=[...actions.querySelectorAll("button")].find(b=>/generate/i.test(b.textContent));if(primary)primary.classList.add("mn-report-generate");}
  const alert=root.querySelector(".ct-reports-alert");
  if(alert)alert.classList.add("mn-report-status");
- root.querySelectorAll(".ct-reports-panel").forEach(p=>{if(p!==builder)p.classList.add("mn-purple-flow-surface");});
- root.querySelectorAll(".ct-sup-preview,.ct-sup-history").forEach(p=>p.classList.add("mn-purple-flow-surface"));
+ root.querySelectorAll(".ct-reports-panel").forEach(p=>{if(p!==builder)p.classList.add("mn-navy-flow-surface");});
+ root.querySelectorAll(".ct-sup-preview,.ct-sup-history").forEach(p=>p.classList.add("mn-navy-flow-surface"));
 };
 
 window.CleanTrackReports=Object.freeze({render});
