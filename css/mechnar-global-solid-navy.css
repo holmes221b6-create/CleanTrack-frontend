@@ -155,3 +155,75 @@
     .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card
   )::after{animation:none;opacity:.6}
 }
+
+
+/* Screenshot-matched Settings purple-black theme — universal authenticated workspace.
+   This block intentionally overrides legacy navy rules above it. */
+:root[data-theme="default"]{
+ --bg:#100b1d;--bg-elevated:#171126;--surface:#11101a;--surface-hover:#24183a;
+ --surface-raised:#2b1d43;--border:rgba(154,119,199,.28);--border-strong:#60447f;
+ --text:#eee9f7;--text-secondary:#c0b5d2;--text-muted:#9588aa;
+ --primary:#9b70d1;--primary-hover:#b18be4;--primary-contrast:#fff;
+ --accent:#b18be4;--shadow-sm:0 5px 18px rgba(0,0,0,.22);
+ --ct-bg:#100b1d;--ct-page:#100b1d;--ct-surface:#171126;--ct-panel:#171126;
+ --ct-panel-raised:#24183a;--ct-border:rgba(154,119,199,.28);--ct-text:#eee9f7;--ct-muted:#c0b5d2;
+ --mn-page:#100b1d;--mn-shell:#171126;--mn-surface:#171126;--mn-surface-raised:#24183a;
+ --mn-surface-hover:#24183a;--mn-text:#eee9f7;--mn-muted:#c0b5d2;
+ --mn-border:rgba(154,119,199,.28);--mn-accent:#9b70d1;--mn-accent-soft:#24183a;--mn-field:#100d18;
+}
+:root[data-theme="default"] body{
+ background:linear-gradient(180deg,#17102b 0%,#1b1428 46%,#09080e 100%) fixed!important;
+ color:var(--text)!important;
+}
+:root[data-theme="default"] #workspace-view,
+:root[data-theme="default"] #workspace-view #page-content,
+:root[data-theme="default"] #workspace-view .workspace-main,
+:root[data-theme="default"] #workspace-view .ct-workspace-shell,
+:root[data-theme="default"] #workspace-view .ct-workspace-main{
+ background:transparent!important;color:var(--text)!important;
+}
+:root[data-theme="default"] #workspace-view #page-content :is(
+ .ct-settings-nav,.ct-tc-teambar,.ct-team-channel-header,.mn-meetings-header,
+ .ct-reports-header,.ct-performance-header,.ct-analytics-header,
+ [class*="sidebar"],[class*="toolbar"],[class*="navigation"]
+){
+ background:#1b1429!important;border-color:rgba(165,128,208,.32)!important;color:#eee9f7!important;
+}
+:root[data-theme="default"] #workspace-view #page-content :is(
+ .ct-settings-card,.ct-settings-overview-item,.ct-settings-panel:not([hidden]),
+ .ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty,
+ .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,
+ .ct-reports-hero,.ct-reports-panel,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,
+ .ct-sup-summary-item,.ct-performance-card,.ct-analytics-card,.ct-insights-panel,
+ .card,.panel,.stat-card,.metric-card,.dashboard-card,.form-card,.content-card,.section-card,
+ .table-wrap,.table-container,.ct-card,.ct-panel,.ct-widget,
+ [class*="-card"],[class*="-panel"],[class*="-widget"]
+){
+ background:#171321!important;background-image:none!important;
+ color:#eee9f7!important;border-color:rgba(154,119,199,.28)!important;
+ box-shadow:0 5px 18px rgba(0,0,0,.22)!important;
+}
+:root[data-theme="default"] #workspace-view #page-content :is(
+ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,
+ .ct-settings-input,.ct-tc-input
+){
+ background:#100d18!important;color:#eee9f7!important;border-color:#60447f!important;
+}
+:root[data-theme="default"] #workspace-view #page-content :is(
+ h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary
+){color:#eee9f7!important}
+:root[data-theme="default"] #workspace-view #page-content :is(
+ .muted,.text-muted,.ct-muted,.subtitle,.description,.helper-text,.field-hint,.help-text,
+ .ct-settings-muted,.ct-settings-field small
+){color:#b9accb!important}
+:root[data-theme="default"] #workspace-view #page-content :is(
+ button:not(.button-primary):not(.btn-primary):not(.ct-button--primary):not(.ct-settings-button-primary),
+ .button-secondary,.btn-secondary,.ct-tc-button:not(.ct-tc-button-primary)
+){
+ background:#241a35!important;color:#eee9f7!important;border-color:#60447f!important;
+}
+:root[data-theme="default"] #workspace-view #page-content :is(
+ .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
+ .ct-tc-button-primary
+){background:#604080!important;color:#fff!important;border-color:#8c65b2!important}
+:root[data-theme="default"] #workspace-view #page-content a{color:#c7a6ee}
