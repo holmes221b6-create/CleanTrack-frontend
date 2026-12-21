@@ -175,21 +175,21 @@
  background:linear-gradient(180deg,#17102b 0%,#1b1428 46%,#09080e 100%) fixed!important;
  color:var(--text)!important;
 }
-:root[data-theme="default"] #workspace-view,
-:root[data-theme="default"] #workspace-view #page-content,
-:root[data-theme="default"] #workspace-view .workspace-main,
-:root[data-theme="default"] #workspace-view .ct-workspace-shell,
-:root[data-theme="default"] #workspace-view .ct-workspace-main{
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)),
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) #page-content,
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) .workspace-main,
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) .ct-workspace-shell,
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) .ct-workspace-main{
  background:transparent!important;color:var(--text)!important;
 }
-:root[data-theme="default"] #workspace-view #page-content :is(
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) #page-content :is(
  .ct-settings-nav,.ct-tc-teambar,.ct-team-channel-header,.mn-meetings-header,
  .ct-reports-header,.ct-performance-header,.ct-analytics-header,
  [class*="sidebar"],[class*="toolbar"],[class*="navigation"]
 ){
  background:#1b1429!important;border-color:rgba(165,128,208,.32)!important;color:#eee9f7!important;
 }
-:root[data-theme="default"] #workspace-view #page-content :is(
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) #page-content :is(
  .ct-settings-card,.ct-settings-overview-item,.ct-settings-panel:not([hidden]),
  .ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty,
  .mn-meeting-create,.mn-meeting-card,.mn-live-meeting,.mn-meeting-confirmation,
@@ -203,27 +203,59 @@
  color:#eee9f7!important;border-color:rgba(154,119,199,.28)!important;
  box-shadow:0 5px 18px rgba(0,0,0,.22)!important;
 }
-:root[data-theme="default"] #workspace-view #page-content :is(
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) #page-content :is(
  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,
  .ct-settings-input,.ct-tc-input
 ){
  background:#100d18!important;color:#eee9f7!important;border-color:#60447f!important;
 }
-:root[data-theme="default"] #workspace-view #page-content :is(
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) #page-content :is(
  h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary
 ){color:#eee9f7!important}
-:root[data-theme="default"] #workspace-view #page-content :is(
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) #page-content :is(
  .muted,.text-muted,.ct-muted,.subtitle,.description,.helper-text,.field-hint,.help-text,
  .ct-settings-muted,.ct-settings-field small
 ){color:#b9accb!important}
-:root[data-theme="default"] #workspace-view #page-content :is(
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) #page-content :is(
  button:not(.button-primary):not(.btn-primary):not(.ct-button--primary):not(.ct-settings-button-primary),
  .button-secondary,.btn-secondary,.ct-tc-button:not(.ct-tc-button-primary)
 ){
  background:#241a35!important;color:#eee9f7!important;border-color:#60447f!important;
 }
-:root[data-theme="default"] #workspace-view #page-content :is(
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) #page-content :is(
  .button-primary,.btn-primary,.ct-button--primary,.ct-settings-button-primary,
  .ct-tc-button-primary
 ){background:#604080!important;color:#fff!important;border-color:#8c65b2!important}
-:root[data-theme="default"] #workspace-view #page-content a{color:#c7a6ee}
+:root[data-theme="default"] #workspace-view:not(:has(#page-content .ct-locations-page, #page-content .ct-zones-page)) #page-content a{color:#c7a6ee}
+
+
+/* Sites & Zones intentionally retain their pre-universal appearance. */
+:root[data-theme="default"]:has(#page-content .ct-locations-page, #page-content .ct-zones-page){
+ --bg:#0b1020;--bg-elevated:#10182a;--surface:#141e31;--surface-hover:#1b2940;
+ --surface-raised:#202d44;--border:#29374d;--border-strong:#3a4c66;
+ --text:#edf3fc;--text-secondary:#a9b8cc;--text-muted:#7e90aa;
+ --primary:#64d8b0;--primary-hover:#86e6c4;--primary-contrast:#06281e;--accent:#8ca8ff;
+}
+:root[data-theme="default"]:has(#page-content .ct-locations-page, #page-content .ct-zones-page) body{
+ background:radial-gradient(ellipse at 80% 0%,rgb(55 84 133 / 12%),transparent 42%),#0b1020!important;
+ color:#edf3fc!important;
+}
+:root[data-theme="default"]:has(#page-content .ct-locations-page, #page-content .ct-zones-page) #workspace-view,
+:root[data-theme="default"]:has(#page-content .ct-locations-page, #page-content .ct-zones-page) #workspace-view #page-content{
+ background:transparent!important;color:#edf3fc!important;
+}
+:root[data-theme="default"] #page-content :is(.ct-locations-page,.ct-zones-page) :is(
+ .ct-loc-card,.ct-loc-metric,.ct-zone-directory,.ct-zone-detail,.ct-zone-editor,
+ .ct-zone-metric,.ct-zone-card,.ct-zone-subcard,.ct-zone-detail-stat,.ct-zone-empty,
+ .ct-zone-history-row,.ct-zone-person,.ct-zone-notice,.ct-zone-input,.ct-zone-btn,
+ .ct-zone-tab,.ct-zone-status,.ct-zone-floor,.ct-zone-table-wrap,.ct-zone-map
+){
+ box-shadow:initial!important;
+}
+:root[data-theme="default"] #page-content :is(.ct-locations-page,.ct-zones-page)::before,
+:root[data-theme="default"] #page-content :is(.ct-locations-page,.ct-zones-page)::after,
+:root[data-theme="default"] #page-content :is(.ct-locations-page,.ct-zones-page) :is(
+ .ct-loc-card,.ct-loc-metric,.ct-zone-directory,.ct-zone-detail,.ct-zone-editor,
+ .ct-zone-metric,.ct-zone-card,.ct-zone-subcard,.ct-zone-detail-stat,.ct-zone-empty,
+ .ct-zone-history-row,.ct-zone-person,.ct-zone-notice
+)::after{content:none!important;animation:none!important}
