@@ -155,3 +155,92 @@ html body [role="dialog"],html body .dropdown-menu,html body .popover{
 #cleantrack-launch-splash .ct-splash-rings:after{border-color:#6c9bc6!important}
 #cleantrack-launch-splash .ct-splash-core{background:#b7d9f6!important;box-shadow:0 0 12px #3975ad!important}
 #cleantrack-launch-splash .ct-splash-logo{filter:drop-shadow(0 0 16px rgba(57,117,173,.32))!important}
+
+/* Final override pass: remove legacy violet surfaces and accents from every page. */
+html body #page-content [class*="purple"],html body #page-content [class*="violet"],
+html body #workspace-view [class*="purple"],html body #workspace-view [class*="violet"]{
+ --primary:#174875!important;--accent:#3975ad!important;
+ --purple:#174875!important;--violet:#3975ad!important;
+}
+html body #page-content [class*="purple"],html body #page-content [class*="violet"]{
+ background-color:#08172b!important;background-image:none!important;
+ border-color:#173453!important;color:#b9cce4!important;
+}
+html body #page-content [class*="purple"] :is(button,.btn),
+html body #page-content [class*="violet"] :is(button,.btn){
+ background:#0b1b31!important;border-color:#1b3a5d!important;color:#c8d9ee!important;
+}
+html body #page-content :is(svg,path,circle,rect,line,polyline,polygon)[stroke*="#9"],
+html body #page-content :is(svg,path,circle,rect,line,polyline,polygon)[stroke*="#b"],
+html body #page-content :is(svg,path,circle,rect,line,polyline,polygon)[fill*="#9"],
+html body #page-content :is(svg,path,circle,rect,line,polyline,polygon)[fill*="#b"]{
+ stroke:#3975ad!important;fill:#3975ad!important;
+}
+html body #page-content :is(.mn-insights,.pa-root,.pa-visual-palette,.pa-visual-icon,
+.mn-report-scope,.mn-report-custom,.mn-purple-flow-surface){
+ --purple:#174875!important;--violet:#3975ad!important;--primary:#174875!important;
+ --accent:#3975ad!important;--glow:rgba(57,117,173,.24)!important;
+}
+html body #page-content :is(.mn-insights-panel,.mn-insights-kpi,.pa-root,
+.pa-visual-palette,.pa-pane,.pa-canvas,.pa-ribbon,.pa-tabs){
+ background-color:#08172b!important;background-image:none!important;border-color:#173453!important;
+}
+html body #page-content :is(.pa-visual-icon,.pa-visual-glyph,.pa-visual-palette button){
+ background:#071326!important;color:#b9cce4!important;border-color:#173453!important;
+}
+html body #page-content :is(.pa-visual-icon,.pa-visual-glyph,.pa-visual-palette button).active,
+html body #page-content :is(.pa-visual-icon,.pa-visual-glyph,.pa-visual-palette button)[aria-pressed="true"]{
+ background:#12365c!important;color:#fff!important;border-color:#3975ad!important;
+}
+
+/* Cinematic TAP TO BEGIN is typography only — no button tile or outline. */
+#cleantrack-launch-splash.ct-launch-screen{
+ background:radial-gradient(ellipse at 50% 45%,#0b1c32 0%,#050d1a 52%,#020610 100%)!important;
+ color:#e6effb!important;
+}
+#cleantrack-launch-splash.ct-launch-screen::before{
+ background:conic-gradient(from 0deg at 50% 50%,transparent 0 20%,rgba(53,112,170,.12) 28%,transparent 38% 65%,rgba(33,83,137,.1) 75%,transparent 86%)!important;
+}
+#cleantrack-launch-splash.ct-launch-screen::after{
+ background:radial-gradient(ellipse at center,transparent 25%,rgba(0,4,12,.58) 100%)!important;
+}
+#cleantrack-launch-splash .ct-launch-orbit{border-color:rgba(91,151,205,.18)!important}
+#cleantrack-launch-splash .ct-launch-figure{color:rgba(116,164,207,.42)!important;filter:drop-shadow(0 0 12px rgba(57,117,173,.2))!important}
+#cleantrack-launch-splash .ct-launch-figure svg{fill:rgba(55,104,151,.13)!important;stroke:currentColor!important}
+#cleantrack-launch-splash .figure-ai,
+#cleantrack-launch-splash .figure-knight{color:rgba(111,161,207,.68)!important;filter:drop-shadow(0 0 16px rgba(57,117,173,.28))!important}
+#cleantrack-launch-splash .figure-ai img{filter:drop-shadow(0 0 9px rgba(57,117,173,.3))!important}
+#cleantrack-launch-splash .ct-launch-particle{
+ background:#9cc9f1!important;box-shadow:0 0 12px 3px rgba(57,117,173,.55)!important;
+}
+#cleantrack-launch-splash .ct-launch-icon-stage img{filter:drop-shadow(0 0 24px rgba(57,117,173,.36))!important}
+#cleantrack-launch-splash .ct-launch-icon-stage span,
+#cleantrack-launch-splash .ct-launch-title-stage h1{color:#edf5ff!important;text-shadow:0 0 32px rgba(57,117,173,.28)!important}
+#cleantrack-launch-splash .ct-launch-tagline{color:rgba(188,210,234,.72)!important}
+#cleantrack-launch-splash .ct-launch-begin,
+#cleantrack-launch-splash.ct-launch-screen .ct-launch-begin{
+ display:block!important;padding:12px 0!important;margin:0!important;
+ border:0!important;outline:0!important;border-radius:0!important;
+ background:transparent!important;background-image:none!important;
+ box-shadow:none!important;color:#d9eaff!important;
+ -webkit-appearance:none!important;appearance:none!important;
+ font:600 13px/1.4 system-ui,sans-serif!important;letter-spacing:.22em!important;
+ text-shadow:0 0 16px rgba(57,117,173,.28)!important;
+}
+#cleantrack-launch-splash .ct-launch-begin:hover,
+#cleantrack-launch-splash .ct-launch-begin:focus,
+#cleantrack-launch-splash .ct-launch-begin:focus-visible,
+#cleantrack-launch-splash .ct-launch-begin:active{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ outline:0!important;color:#fff!important;
+}
+#cleantrack-launch-splash .ct-launch-begin span{
+ color:#7eafd9!important;text-shadow:0 0 12px rgba(57,117,173,.55)!important;
+}
+#cleantrack-launch-splash .ct-launch-keyhint{color:rgba(160,185,212,.48)!important}
+#cleantrack-launch-splash.ct-launch-preparing .ct-launch-begin{
+ color:#fff!important;text-shadow:0 0 20px rgba(90,157,214,.75)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ #cleantrack-launch-splash.ct-launch-screen::before{animation:none!important}
+}
