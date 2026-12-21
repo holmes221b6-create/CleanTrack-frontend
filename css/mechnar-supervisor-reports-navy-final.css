@@ -1,0 +1,177 @@
+/* Supervisor Reports: definitive midnight-navy override.
+   The old reports-command-centre.css contains later violet declarations.
+   This stylesheet loads after every legacy theme and targets the Supervisor
+   report builder, preview, history, overlays and dynamically added controls.
+   Existing animation names, durations and pseudo-element motion are untouched. */
+html body #workspace-view #page-content .ct-sup-reports,
+html body #page-content section.ct-reports.ct-sup-reports{
+ color:#e6effb!important;
+ background:linear-gradient(180deg,#030914 0%,#030914 100%)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .ct-sup-reports-head,.ct-sup-reports-head *,
+ .ct-sup-team-badge,.ct-sup-builder,.ct-sup-preview,.ct-sup-history,
+ .ct-sup-summary-item,.ct-sup-report-view-card,.ct-sup-share-dialog,
+ .ct-sup-report-view-overlay,.ct-sup-share-overlay,
+ .ct-sup-report-steps,.ct-sup-report-grid,.ct-sup-preview-summary,
+ .ct-sup-history-list,.ct-sup-history-row,.ct-sup-history-copy,
+ .ct-sup-history-actions,.ct-sup-section-head,.ct-sup-report-hint
+){
+ --purple:#10233d!important;--violet:#285b88!important;
+ --accent:#3975ad!important;--primary:#173b5d!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-team-badge,
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-builder,
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-preview,
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-history,
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-summary-item{
+ background:#10233d!important;background-image:none!important;
+ border:1px solid #244361!important;color:#e6effb!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.025),0 12px 32px rgba(0,0,0,.18)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-reports-head{
+ background:transparent!important;border-color:#244361!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .ct-sup-reports-intro h1,.ct-sup-section-head h2,
+ .ct-sup-history-copy>strong,.ct-sup-team-badge strong,
+ .ct-sup-summary-item strong
+){color:#e6effb!important;text-shadow:none!important}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .ct-sup-reports-intro p,.ct-sup-section-head p,.ct-sup-history-copy small,
+ .ct-sup-history-empty,.ct-sup-team-badge span,.ct-sup-summary-item span,
+ .ct-sup-report-hint,.ct-reports-muted
+){color:#9db2ce!important}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-team-badge span,
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-eyebrow,
+html body #workspace-view #page-content .ct-sup-reports .mn-report-kicker{
+ color:#8fb7dc!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-report-hint{
+ border-left-color:#3975ad!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-step{
+ background:#10233d!important;border:1px solid #244361!important;color:#9db2ce!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-step b{
+ background:#10233d!important;color:#b9d3ec!important;border:1px solid #315676!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-step.active{
+ background:#173b5d!important;border-color:#477da9!important;color:#f4f9ff!important;
+ box-shadow:inset 0 0 0 1px rgba(111,174,228,.08),0 0 18px rgba(42,99,151,.12)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-field>span{
+ color:#c3d5e9!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-input,
+html body #workspace-view #page-content .ct-sup-reports :is(input,select,textarea){
+ background:#10233d!important;background-image:none!important;
+ border-color:#31506e!important;color:#e6effb!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(input,select,textarea)::placeholder{
+ color:#8299b7!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(input,select,textarea):focus{
+ outline:2px solid #3975ad!important;border-color:#3975ad!important;
+ box-shadow:0 0 0 3px rgba(57,117,173,.14)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-btn,
+html body #workspace-view #page-content .ct-sup-reports button{
+ background:#10233d!important;background-image:none!important;
+ border:1px solid #31506e!important;color:#dceafa!important;
+ box-shadow:none!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-btn.primary,
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-history-actions .primary{
+ background:#173b5d!important;border-color:#477da9!important;color:#f4f9ff!important;
+}
+html body #workspace-view #page-content .ct-sup-reports button:hover{
+ background:#15304e!important;border-color:#477da9!important;color:#fff!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-table-wrap{
+ background:#10233d!important;border:1px solid #244361!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-table{
+ background:#10233d!important;color:#e6effb!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-table th{
+ background:#173b5d!important;color:#dceafa!important;border-color:#31506e!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-table td{
+ background:#10233d!important;color:#dceafa!important;border-color:#244361!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-reports-table tbody tr:hover td{
+ background:#15304e!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-history-row{
+ border-color:#244361!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-share-dialog,
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-report-view-card{
+ background:#10233d!important;border-color:#31506e!important;color:#e6effb!important;
+}
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .ct-sup-share-head,.ct-sup-share-actions,.ct-sup-share-person
+){border-color:#244361!important}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-share-person{
+ background:#10233d!important;color:#e6effb!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-share-person strong{
+ color:#e6effb!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-share-person small{
+ color:#9db2ce!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-share-person input{
+ accent-color:#3975ad!important;
+}
+/* Dynamic tactical modules and filter controls, also used by supervisor view. */
+html body #workspace-view #page-content .ct-sup-reports :is(
+ .mn-report-modules,.mn-report-module,.mn-report-period,.mn-report-period-preset,
+ .mn-report-scope,.mn-report-custom,.mn-report-generate
+){
+ color:#e6effb!important;border-color:#244361!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-report-module{
+ background:#10233d!important;border-color:#244361!important;color:#dceafa!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-report-module:hover,
+html body #workspace-view #page-content .ct-sup-reports .mn-report-module.is-selected{
+ background:#173b5d!important;border-color:#477da9!important;color:#fff!important;
+ box-shadow:inset 0 0 0 1px rgba(111,174,228,.08),0 0 18px rgba(42,99,151,.12)!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-report-module-index,
+html body #workspace-view #page-content .ct-sup-reports .mn-report-module-arrow{
+ color:#8fb7dc!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-report-period-preset{
+ background:#10233d!important;border-color:#31506e!important;color:#c8d9ee!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-report-period-preset:hover,
+html body #workspace-view #page-content .ct-sup-reports .mn-report-period-preset.is-active{
+ background:#173b5d!important;border-color:#477da9!important;color:#fff!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-report-scope{
+ background:#10233d!important;border-color:#244361!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-report-scope summary,
+html body #workspace-view #page-content .ct-sup-reports .mn-report-scope summary b,
+html body #workspace-view #page-content .ct-sup-reports .mn-report-scope-toggle{
+ color:#c8d9ee!important;
+}
+html body #workspace-view #page-content .ct-sup-reports .mn-report-scope summary small{
+ color:#9db2ce!important;
+}
+/* Recolour existing pulse/scan effects only. Do not disable or replace animation. */
+html body #workspace-view #page-content .ct-sup-reports .mn-report-live i{
+ background:#6c9bc6!important;box-shadow:0 0 10px #3975ad!important;
+}
+@keyframes mnReportPulse{
+ 0%,100%{opacity:.55;box-shadow:0 0 5px #3975ad}
+ 50%{opacity:1;box-shadow:0 0 13px #6c9bc6}
+}
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-builder:before,
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-history:before,
+html body #workspace-view #page-content .ct-sup-reports .ct-sup-preview:before{
+ background:linear-gradient(180deg,transparent,#4f83b2 24%,#244e76 70%,transparent)!important;
+}
