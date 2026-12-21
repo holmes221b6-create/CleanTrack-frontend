@@ -1,263 +1,117 @@
-/*
- MECHNAR GLOBAL SOLID NAVY — final application-wide skin.
- This is deliberately a single dark palette, not a collection of lighter blue themes.
- Layout, sizing, charts, data, interactions and animation timing remain in their
- component stylesheets. This file is loaded last to prevent page CSS reintroducing
- purple, cyan, pale blue or light-mode surfaces.
-*/
-:root{
- --bg:#030914!important;--bg-elevated:#081426!important;--surface:#081426!important;
- --surface-hover:#0b1b30!important;--surface-raised:#081426!important;
- --border:#172b43!important;--border-strong:#203954!important;
- --text:#e1e9f3!important;--text-secondary:#91a4ba!important;
- --primary:#183452!important;--primary-hover:#214568!important;
- --primary-contrast:#e8f0fa!important;--accent:#31577d!important;
- --ct-bg:#030914!important;--ct-page:#030914!important;--ct-surface:#081426!important;
- --ct-panel:#081426!important;--ct-panel-raised:#081426!important;
- --mn-navy-1:#030914!important;--mn-navy-2:#081426!important;--mn-navy-3:#081426!important;
- --mn-navy-4:#0b1b30!important;--mn-accent:#31577d!important;
- color-scheme:dark;
+/* MECHNAR shared authenticated-workspace theme.
+   This deliberately mirrors Settings: the original charcoal surfaces, neutral
+   borders/text, green action colour, and paired violet horizontal edge-flow.
+   Auth, registration, launch and splash screens are outside #workspace-view. */
+#workspace-view{
+  --bg:#0b1020;
+  --bg-elevated:#10182a;
+  --surface:#141e31;
+  --surface-hover:#1b2940;
+  --surface-raised:#202d44;
+  --border:#29374d;
+  --border-strong:#3a4c66;
+  --text:#edf3fc;
+  --text-secondary:#a9b8cc;
+  --text-muted:#7e90aa;
+  --primary:#64d8b0;
+  --primary-hover:#86e6c4;
+  --primary-contrast:#06281e;
+  --accent:#8ca8ff;
+  --success:#62d6a8;
+  --warning:#f4c56a;
+  --danger:#ff7f91;
+  --info:#79c8ff;
+  color:var(--text);
+  background:var(--bg);
+  color-scheme:dark;
 }
-html,body,#app,#root,#workspace-view,#workspace-shell,#workspace-main,
-.workspace-main,.workspace-content,#page-content,.app-shell,.app-main,
-main,.page-shell,.page-container{
- background-color:#030914!important;color:#e1e9f3!important;
+#workspace-view .workspace-main,
+#workspace-view #page-content{
+  color:var(--text);
+  background:var(--bg);
 }
-#page-content :is(section,article,aside,nav,header,footer,.panel,.card,.surface,
- .workspace-card,.content-card,.dashboard-card,.stat-card,.metric-card,.kpi-card,
- .form-card,.table-wrap,.table-container,.modal-content,.dialog-content,
- .settings-section,.section-card,.chart-card,.chart-panel,.widget,.tile,
- .ct-ann-card,.ct-op-card,.ct-rq-card,.ct-tc-card,.ct-tc-side-panel,
- .ct-sup-builder,.ct-sup-preview,.ct-sup-history,.ct-sup-summary-item,
- .pa-pane,.pa-canvas,.pa-ribbon,.pa-tabs,.pa-visual-palette,
- .mn-insights-panel,.mn-insights-kpi,.mn-meeting-card,.mn-meeting-create,
- .mn-live-meeting,.mn-meeting-confirmation){
- background-color:#081426!important;background-image:none!important;
- border-color:#172b43!important;color:#e1e9f3!important;
- box-shadow:none!important;
-}
-#page-content :is(input:not([type=checkbox]):not([type=radio]),select,textarea,
- .form-control,.ct-control,.ct-reports-input,.ct-tc-control,.ct-op-input,
- .ct-rq-input,.mn-meeting-field input,.mn-meeting-field select,
- .mn-meeting-field textarea){
- background-color:#081426!important;background-image:none!important;
- color:#e1e9f3!important;border-color:#203954!important;
- caret-color:#91a4ba!important;color-scheme:dark!important;
-}
-#page-content select option{background:#081426!important;color:#e1e9f3!important}
-#page-content :is(input,textarea)::placeholder{color:#7389a2!important}
-#page-content :is(input,select,textarea):focus{
- border-color:#31577d!important;outline-color:#31577d!important;
- box-shadow:0 0 0 2px rgba(49,87,125,.16)!important;
-}
-#page-content :is(button,.btn,.button,[role=button],.ct-button,.ct-reports-btn,
- .ct-tc-button,.ct-op-button,.ct-rq-tab,.mn-meeting-btn,.pa-visual-icon,
- .pa-visual-glyph){
- background-color:#081426!important;background-image:none!important;
- color:#d7e2ef!important;border-color:#203954!important;box-shadow:none!important;
-}
-#page-content :is(button,.btn,.button,[role=button]):hover{
- background-color:#0b1b30!important;color:#f0f5fb!important;border-color:#31577d!important;
-}
-#page-content :is(.active,.is-active,.selected,[aria-selected=true],[aria-pressed=true],
- .is-current,.is-selected,.current,.active-tab){
- background-color:#0b1b30!important;background-image:none!important;
- color:#eaf1f9!important;border-color:#31577d!important;
-}
-#page-content :is(h1,h2,h3,h4,h5,h6,.page-title,.section-title,.card-title){
- color:#e1e9f3!important;text-shadow:none!important;
-}
-#page-content :is(p,small,label,.muted,.text-muted,.description,.helper-text,
- .ct-ann-muted,.ct-op-muted,.ct-rq-muted,.ct-rq-description){
- color:#91a4ba!important;
-}
-#page-content :is(a,.link){color:#9bb3ce!important}
-#page-content :is(a,.link):hover{color:#d5e2f1!important}
-#page-content :is(hr,.divider,.separator){border-color:#172b43!important}
-#page-content :is(table,thead,tbody,tr,th,td){
- border-color:#172b43!important;
-}
-#page-content :is(th){background-color:#0b1b30!important;color:#d7e2ef!important}
-#page-content :is(td){background-color:#081426!important;color:#d7e2ef!important}
-#page-content tr:hover td{background-color:#0b1b30!important}
-#page-content :is(.badge,.chip,.tag,.pill,.status-pill,.filter-chip){
- background-color:#0b1b30!important;color:#b7c8da!important;border-color:#203954!important;
-}
-#page-content :is(.progress,.progress-track,.meter-track){
- background-color:#0b1b30!important;border-color:#172b43!important;
-}
-#page-content :is(.progress-bar,.meter-fill){background-color:#31577d!important}
-#page-content :is(input[type=checkbox],input[type=radio],input[type=range]){
- accent-color:#31577d!important;
-}
-/* Replace coloured decorative glow with subdued navy; preserve motion declarations. */
-#page-content :is(.mn-purple-flow-surface,.mn-navy-flow-surface,
- .mn-purple-edge-flow,.mn-navy-edge-flow,.mn-tactical-grid,
- .mn-tactical-scan,.mn-tactical-orbit,.mn-tactical-globe,
- .mn-console-radar,.pa-root,.pa-stage,.pa-canvas)::before,
-#page-content :is(.mn-purple-flow-surface,.mn-navy-flow-surface,
- .mn-purple-edge-flow,.mn-navy-edge-flow,.mn-tactical-grid,
- .mn-tactical-scan,.mn-tactical-orbit,.mn-tactical-globe,
- .mn-console-radar,.pa-root,.pa-stage,.pa-canvas)::after{
- border-color:rgba(49,87,125,.34)!important;
- box-shadow:0 0 18px rgba(24,52,82,.14)!important;
-}
-#page-content :is(.mn-tactical-scan,.pa-scan-line,.scan-line){
- background:linear-gradient(180deg,transparent,rgba(49,87,125,.28),transparent)!important;
-}
-#page-content :is(.mn-tactical-grid,.pa-grid){
- background-image:linear-gradient(rgba(49,87,125,.045) 1px,transparent 1px),
- linear-gradient(90deg,rgba(49,87,125,.045) 1px,transparent 1px)!important;
-}
-/* Preserve semantic success/warning/error colours and all chart data-series colours. */
-
-
-/* UNIVERSAL PERFORMANCE WORKSPACES — solid midnight navy, no page-level violet. */
-#workspace-view #page-content :is(.pa-root,.pa-analysis),
-#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
- .pa-stage,.pa-canvas,.pa-visual-palette,.pa-visual-icon,.pa-pane,.pa-panel,
- .pa-data-empty-icon,.pa-data-source-summary,.pa-data-connection,.pa-field-well,
- .pa-context,.pa-dialog,.pa-overlay,.paa-heading,.paa-controlbar,.paa-overview,
- .paa-metrics .pa-metric,.paa-workspace-nav button,.paa-highlight,
- .paa-period-chip,.paa-team-chip,.paa-custom-range,.paa-status){
- background:#10233D!important;background-image:none!important;
- color:#E1E9F3!important;border-color:#244361!important;
- box-shadow:none!important;text-shadow:none!important;
-}
-#workspace-view #page-content :is(.pa-root,.pa-analysis){
- background:#030914!important;color:#E1E9F3!important;
- --pa-bg:#030914!important;--pa-panel:#10233D!important;--pa-line:#244361!important;
- --pa-text:#E1E9F3!important;--pa-muted:#91A4BA!important;--pa-accent:#31577D!important;
- --paa-ink:#E1E9F3!important;--paa-muted:#91A4BA!important;--paa-lilac:#9BB3CE!important;
- --paa-border:#244361!important;
-}
-#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
- button,input,select,textarea,.pa-control,.pa-btn,.pa-icon,.pa-build-btn,
- .pa-view-mode-btn,.pa-dock-toggle,.pa-main-tab,.pa-sheet-wrap>button,
- .pa-dock-tabs button,.pa-visual-icon,.paa-period-chip,.paa-team-chip){
- background:#081426!important;background-image:none!important;
- color:#D7E2EF!important;border-color:#244361!important;box-shadow:none!important;
-}
-#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
- .active,.is-active,.selected,[aria-selected=true],[aria-pressed=true],
- .pa-main-tab.active,.pa-visual-icon.active,.paa-period-chip[aria-pressed=true],
- .paa-team-chip.is-active,.paa-workspace-nav button:hover){
- background:#183452!important;background-image:none!important;
- color:#F0F5FB!important;border-color:#31577D!important;
-}
-#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
- h1,h2,h3,h4,h5,h6,strong,b,.pa-visual-glyph,.paa-kicker,.paa-control-label){
- color:#D7E2EF!important;text-shadow:none!important;
-}
-#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
- p,small,label,.pa-visual-label,.paa-status,.muted){color:#91A4BA!important}
-#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(
- input,select,textarea):focus-visible,
-#workspace-view #page-content :is(.pa-root,.pa-analysis) :is(button,a,[role=button]):focus-visible{
- outline:1px solid #31577D!important;outline-offset:2px!important;
- box-shadow:0 0 0 2px rgba(49,87,125,.18)!important;
-}
-/* Recolour animated Arena grid/scan/orbit effects without disabling motion. */
-#workspace-view #page-content .pa-root :is(.pa-grid,.pa-scan-line,.pa-orbit,.pa-glow)::before,
-#workspace-view #page-content .pa-root :is(.pa-grid,.pa-scan-line,.pa-orbit,.pa-glow)::after{
- border-color:rgba(49,87,125,.42)!important;
- box-shadow:0 0 18px rgba(24,52,82,.18)!important;
-}
-#workspace-view #page-content .pa-root :is(.pa-scan-line,.scan-line){
- background:linear-gradient(180deg,transparent,rgba(49,87,125,.28),transparent)!important;
-}
-
-
-/* MECHNAR page system: match the Settings workspace across every app page.
-   Deliberately scoped to authenticated workspace pages; auth and launch screens are excluded. */
-html body #workspace-view,
-html body #workspace-view .workspace-main,
-html body #workspace-view #page-content{
-  --mn-page-bg:#030914;
-  --mn-page-surface:#10233D;
-  --mn-page-surface-raised:#10233D;
-  --mn-page-control:#081426;
-  --mn-page-active:#183452;
-  --mn-page-border:#244361;
-  --mn-page-text:#E1E9F3;
-  --mn-page-muted:#91A4BA;
-  background-color:#030914!important;
-  color:#E1E9F3!important;
-}
-html body #workspace-view #page-content :is(
-  .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,
-  .stat-card,.kpi-card,.dashboard-card,.chart-card,.table-wrap,.table-container,
-  .modal-content,.dialog-content,.drawer-content,.settings-card,.ct-settings-card,
-  .ct-settings-nav,.ct-settings-panel:not([hidden]),.ct-settings-overview-item,
-  .report-card,.report-panel,.meeting-card,.channel-card,.insight-card,
-  .performance-card,.analytics-card,.form-card,.filter-panel,.visual-panel
+/* Common page surfaces use the same tokens as Settings without changing layout. */
+#workspace-view #page-content :is(
+ .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,.stat-card,
+ .kpi-card,.dashboard-card,.chart-card,.table-wrap,.table-container,
+ .modal-content,.dialog-content,.drawer-content,.settings-card,
+ .report-card,.report-panel,.meeting-card,.channel-card,.insight-card,
+ .performance-card,.analytics-card,.form-card,.filter-panel,.visual-panel,
+ .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item
 ){
-  background-color:#10233D!important;
-  border-color:#244361!important;
-  color:#E1E9F3!important;
+ background-color:var(--bg-elevated);
+ border-color:var(--border);
+ color:var(--text);
 }
-html body #workspace-view #page-content :is(
-  input,select,textarea,.form-control,.search-input,.filter-control
-){
-  background-color:#081426!important;
-  border-color:#244361!important;
-  color:#E1E9F3!important;
+#workspace-view #page-content :is(input,select,textarea,.form-control,.search-input,.filter-control){
+ background-color:var(--surface);
+ border-color:var(--border-strong);
+ color:var(--text);
 }
-html body #workspace-view #page-content :is(
-  button,.button,.btn,[role="button"],.nav-item,.tab,.chip,.badge
-){
-  border-color:#244361!important;
+#workspace-view #page-content :is(button,.button,.btn,[role="button"],.nav-item,.tab,.chip,.badge){
+ border-color:var(--border-strong);
 }
-html body #workspace-view #page-content :is(
-  button.active,button[aria-selected="true"],button[aria-pressed="true"],
-  .active>.nav-item,.nav-item.active,.tab.active,.selected
-){
-  background-color:#183452!important;
-  border-color:#31577D!important;
-  color:#F0F5FB!important;
+#workspace-view #page-content :is(button.active,button[aria-selected="true"],button[aria-pressed="true"],.nav-item.active,.tab.active,.selected){
+ background-color:var(--surface-hover);
+ border-color:var(--primary);
+ color:var(--text);
 }
-html body #workspace-view #page-content :is(
-  h1,h2,h3,h4,h5,h6,.section-title,.page-title,.card-title
-){color:#E1E9F3!important}
-html body #workspace-view #page-content :is(
-  .muted,.subtitle,.helper-text,.field-hint,.description
-){color:#91A4BA!important}
-
-/* Recolour animated page accents without disabling their existing keyframes,
-   timing, direction, or movement. Login and Tap to Begin are outside this scope. */
-html body #workspace-view #page-content [class*="glow"],
-html body #workspace-view #page-content [class*="flow"],
-html body #workspace-view #page-content [class*="scan"],
-html body #workspace-view #page-content [class*="pulse"],
-html body #workspace-view #page-content [class*="orbit"],
-html body #workspace-view #page-content [class*="nebula"]{
-  --glow-color:#31577D!important;
-  --accent-glow:rgba(49,87,125,.42)!important;
-  --animation-color:#31577D!important;
-  border-color:rgba(49,87,125,.48)!important;
-}
-html body #workspace-view #page-content [class*="glow"]::before,
-html body #workspace-view #page-content [class*="glow"]::after,
-html body #workspace-view #page-content [class*="flow"]::before,
-html body #workspace-view #page-content [class*="flow"]::after,
-html body #workspace-view #page-content [class*="scan"]::before,
-html body #workspace-view #page-content [class*="scan"]::after,
-html body #workspace-view #page-content [class*="pulse"]::before,
-html body #workspace-view #page-content [class*="pulse"]::after,
-html body #workspace-view #page-content [class*="orbit"]::before,
-html body #workspace-view #page-content [class*="orbit"]::after,
-html body #workspace-view #page-content [class*="nebula"]::before,
-html body #workspace-view #page-content [class*="nebula"]::after{
-  filter:hue-rotate(-48deg) saturate(.78)!important;
-}
-
-/* Settings page edge animation: preserve its side-to-side motion, use navy light. */
-#workspace-view #page-content .ct-settings-page :is(
+#workspace-view #page-content :is(h1,h2,h3,h4,h5,h6,.section-title,.page-title,.card-title){color:var(--text)}
+#workspace-view #page-content :is(.muted,.subtitle,.helper-text,.field-hint,.description){color:var(--text-secondary)}
+#workspace-view #page-content :is(input[type="checkbox"],input[type="radio"]){accent-color:var(--primary)}
+/* Settings' paired violet edge-light, reused on the equivalent surfaces in every page. */
+#workspace-view #page-content :is(
  .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
- .ct-settings-panel:not([hidden]),.ct-settings-nav-item
+ .ct-settings-panel:not([hidden]),.ct-settings-nav-item,
+ .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,.stat-card,
+ .kpi-card,.dashboard-card,.chart-card,.report-card,.report-panel,.meeting-card,
+ .channel-card,.insight-card,.performance-card,.analytics-card,.form-card,
+ .filter-panel,.visual-panel
+){
+ position:relative;
+ isolation:isolate;
+}
+#workspace-view #page-content :is(
+ .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
+ .ct-settings-panel:not([hidden]),.ct-settings-nav-item,
+ .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,.stat-card,
+ .kpi-card,.dashboard-card,.chart-card,.report-card,.report-panel,.meeting-card,
+ .channel-card,.insight-card,.performance-card,.analytics-card,.form-card,
+ .filter-panel,.visual-panel
 )::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:0;
+ display:block;
+ pointer-events:none;
+ border-radius:inherit;
  background:
-  linear-gradient(90deg,rgba(49,87,125,.42) 0,rgba(49,87,125,.18) 5px,rgba(49,87,125,0) 30px) left center/42px 100% no-repeat,
-  linear-gradient(270deg,rgba(49,87,125,.42) 0,rgba(49,87,125,.18) 5px,rgba(49,87,125,0) 30px) right center/42px 100% no-repeat!important;
- box-shadow:inset 1px 0 0 rgba(79,131,178,.3),inset -1px 0 0 rgba(79,131,178,.3)!important;
+  linear-gradient(90deg,rgba(190,137,255,.42) 0,rgba(164,111,255,.18) 5px,rgba(164,111,255,0) 30px) left center/42px 100% no-repeat,
+  linear-gradient(270deg,rgba(190,137,255,.42) 0,rgba(164,111,255,.18) 5px,rgba(164,111,255,0) 30px) right center/42px 100% no-repeat;
+ box-shadow:inset 1px 0 0 rgba(202,163,255,.3),inset -1px 0 0 rgba(202,163,255,.3);
+ opacity:.92;
+ animation:mn-visible-edge-flow 2.8s ease-in-out infinite alternate;
+}
+#workspace-view #page-content :is(
+ .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
+ .ct-settings-panel:not([hidden]),.ct-settings-nav-item,
+ .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,.stat-card,
+ .kpi-card,.dashboard-card,.chart-card,.report-card,.report-panel,.meeting-card,
+ .channel-card,.insight-card,.performance-card,.analytics-card,.form-card,
+ .filter-panel,.visual-panel
+) > *{position:relative;z-index:1}
+@keyframes mn-visible-edge-flow{
+ 0%{opacity:.42;filter:brightness(.82);background-size:22px 100%,22px 100%}
+ 100%{opacity:1;filter:brightness(1.45);background-size:58px 100%,58px 100%}
+}
+@media(prefers-reduced-motion:reduce){
+ #workspace-view #page-content :is(
+  .ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,
+  .ct-settings-panel:not([hidden]),.ct-settings-nav-item,
+  .card,.panel,.tile,.widget,.section-card,.content-card,.metric-card,.stat-card,
+  .kpi-card,.dashboard-card,.chart-card,.report-card,.report-panel,.meeting-card,
+  .channel-card,.insight-card,.performance-card,.analytics-card,.form-card,
+  .filter-panel,.visual-panel
+ )::after{animation:none;opacity:.65}
 }
