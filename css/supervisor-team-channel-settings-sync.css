@@ -3,8 +3,8 @@
    Scoped to this one page; functionality and layout remain untouched. */
 html body #workspace-view #page-content section.ct-team-channel{
   box-sizing:border-box!important;width:100%!important;max-width:none!important;
-  margin:0!important;padding:2px 4px 6px!important;color:#f0eafa!important;
-  background:linear-gradient(180deg,#17102d 0%,#130d27 54%,#100b20 100%)!important;
+  margin:0!important;padding:2px 4px 6px!important;color:#e6effb!important;
+  background:linear-gradient(180deg,#08172b 0%,#130d27 54%,#08172b 100%)!important;
   border:1px solid #4b3972!important;border-radius:5px!important;
   min-height:calc(100vh - 90px);
 }
@@ -15,12 +15,12 @@ html body #workspace-view #page-content section.ct-team-channel .ct-tc-header{
   background:transparent!important;box-shadow:none!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-header h1{
-  margin:0!important;color:#f4efff!important;font-size:18px!important;font-weight:700!important;
+  margin:0!important;color:#e6effb!important;font-size:18px!important;font-weight:700!important;
   line-height:1.15!important;letter-spacing:-.02em!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-eyebrow,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-overline{
-  color:#c4a9f5!important;font-size:10px!important;font-weight:750!important;letter-spacing:.12em!important;
+  color:#8fb7dc!important;font-size:10px!important;font-weight:750!important;letter-spacing:.12em!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-subtitle,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-muted,
@@ -29,90 +29,90 @@ html body #workspace-view #page-content section.ct-team-channel .ct-tc-date,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-card-meta,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-receipt-state,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-receipt-summary{
-  color:#c2b6d9!important;font-size:11px!important;
+  color:#9db2ce!important;font-size:11px!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-teambar,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-summary-card,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-card,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-side-panel,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-empty{
-  color:#f0eafa!important;background:linear-gradient(145deg,#1c1435 0%,#17102d 100%)!important;
-  border:1px solid #59437f!important;border-radius:9px!important;
+  color:#e6effb!important;background:linear-gradient(145deg,#10233d 0%,#08172b 100%)!important;
+  border:1px solid #244361!important;border-radius:9px!important;
   box-shadow:inset 0 1px 0 rgb(221 194 255 / 7%),0 3px 12px rgb(0 0 0 / 18%)!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-teambar{
-  padding:10px 12px!important;background:linear-gradient(110deg,#21163d,#17102d)!important;
+  padding:10px 12px!important;background:linear-gradient(110deg,#21163d,#08172b)!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-summary-card{padding:10px 12px!important}
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-summary-card strong,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-card-title,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-side-heading,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-feed-head h2{
-  color:#f4efff!important;font-weight:700!important;
+  color:#e6effb!important;font-weight:700!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-summary-card span,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-card-meta{
-  color:#bcaed5!important;
+  color:#9db2ce!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-team-icon,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-empty-mark{
-  color:#e0caff!important;background:#2a1c49!important;border:1px solid #7656a5!important;border-radius:7px!important;
+  color:#b9d3ec!important;background:#10233d!important;border:1px solid #7656a5!important;border-radius:7px!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-button,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-icon-button{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
   min-height:30px!important;padding:6px 11px!important;border:1px solid #7959a8!important;
   border-radius:7px!important;background:linear-gradient(180deg,#382454,#291a43)!important;
-  color:#f4edff!important;font:inherit!important;font-size:11px!important;font-weight:680!important;
+  color:#e6effb!important;font:inherit!important;font-size:11px!important;font-weight:680!important;
   box-shadow:inset 0 1px 0 rgb(255 255 255 / 8%),0 2px 5px rgb(0 0 0 / 18%)!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-button:hover,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-icon-button:hover{
-  background:linear-gradient(180deg,#493066,#34214f)!important;border-color:#a17bd1!important;
+  background:linear-gradient(180deg,#173b5d,#10233d)!important;border-color:#4f83b2!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-primary{
-  background:linear-gradient(180deg,#69459a,#4d3078)!important;border-color:#a17bd1!important;color:#fff!important;
+  background:linear-gradient(180deg,#285b88,#173b5d)!important;border-color:#4f83b2!important;color:#fff!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-control{
   width:100%!important;min-height:32px!important;padding:6px 9px!important;
-  border:1px solid #624987!important;border-radius:7px!important;background:#100b20!important;
-  color:#f4efff!important;font:inherit!important;font-size:11px!important;box-shadow:inset 0 1px 3px #0006!important;
+  border:1px solid #31506e!important;border-radius:7px!important;background:#08172b!important;
+  color:#e6effb!important;font:inherit!important;font-size:11px!important;box-shadow:inset 0 1px 3px #0006!important;
 }
-html body #workspace-view #page-content section.ct-team-channel .ct-tc-control::placeholder{color:#a99abc!important}
+html body #workspace-view #page-content section.ct-team-channel .ct-tc-control::placeholder{color:#8299b7!important}
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-control:focus{
-  outline:2px solid #a77bd7!important;outline-offset:1px!important;
+  outline:2px solid #4f83b2!important;outline-offset:1px!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-tag,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-attachment,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-pinned-item,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-compose-options,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-record-panel{
-  color:#e9ddfa!important;background:#211638!important;border:1px solid #59437f!important;border-radius:7px!important;
+  color:#dceafa!important;background:#10233d!important;border:1px solid #244361!important;border-radius:7px!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-tag.is-pinned{
-  color:#eadbff!important;background:#30204d!important;border-color:#9870c8!important;
+  color:#dceafa!important;background:#173b5d!important;border-color:#4f83b2!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-tag.is-ack{
   color:#b8e8d2!important;border-color:#54856f!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-dialog{
-  color:#f0eafa!important;background:#17102d!important;border:1px solid #7959a8!important;
+  color:#e6effb!important;background:#08172b!important;border:1px solid #7959a8!important;
   border-radius:10px!important;box-shadow:0 18px 48px #000b!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-dialog-head,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-card-meta,
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-receipt-row{
-  border-color:#59437f!important;
+  border-color:#244361!important;
 }
 html body #workspace-view #page-content section.ct-team-channel .ct-tc-status{
-  color:#e9ddfa!important;background:#211638!important;border:1px solid #59437f!important;
+  color:#dceafa!important;background:#10233d!important;border:1px solid #244361!important;
 }
 html body #workspace-view #page-content section.ct-team-channel button:focus-visible,
 html body #workspace-view #page-content section.ct-team-channel a:focus-visible,
 html body #workspace-view #page-content section.ct-team-channel input:focus-visible,
 html body #workspace-view #page-content section.ct-team-channel select:focus-visible,
 html body #workspace-view #page-content section.ct-team-channel textarea:focus-visible{
-  outline:2px solid #b28be0!important;outline-offset:2px!important;
+  outline:2px solid #6c9bc6!important;outline-offset:2px!important;
 }
 @media(max-width:780px){
  html body #workspace-view #page-content section.ct-team-channel{padding:4px!important}
@@ -135,19 +135,19 @@ html body #workspace-view #page-content section.ct-team-channel :is(.ct-tc-teamb
   pointer-events:none;
   border-radius:inherit;
   background:
-    radial-gradient(ellipse 17% 88% at 0% 50%,rgb(190 145 255 / 19%),transparent 100%),
-    radial-gradient(ellipse 17% 88% at 100% 50%,rgb(190 145 255 / 19%),transparent 100%);
+    radial-gradient(ellipse 17% 88% at 0% 50%,rgb(95 160 215 / 19%),transparent 100%),
+    radial-gradient(ellipse 17% 88% at 100% 50%,rgb(95 160 215 / 19%),transparent 100%);
   background-size:115% 100%,115% 100%;
   background-position:0% 50%,100% 50%;
   background-repeat:no-repeat;
   opacity:.58;
-  animation:mn-purple-side-flow 7.5s ease-in-out infinite alternate;
+  animation:mn-navy-side-flow 7.5s ease-in-out infinite alternate;
 }
 html body #workspace-view #page-content section.ct-team-channel :is(.ct-tc-teambar,.ct-tc-summary-card,.ct-tc-card,.ct-tc-side-panel,.ct-tc-empty) > *{
   position:relative;
   z-index:1;
 }
-@keyframes mn-purple-side-flow{
+@keyframes mn-navy-side-flow{
   0%{opacity:.34;background-position:0% 50%,100% 50%;filter:brightness(.88)}
   50%{opacity:.68;filter:brightness(1.12)}
   100%{opacity:.42;background-position:5% 50%,95% 50%;filter:brightness(.96)}
@@ -173,9 +173,9 @@ html body #workspace-view #page-content section.ct-team-channel :is(.ct-tc-teamb
   pointer-events:none!important;
   border-radius:inherit!important;
   background:
-    linear-gradient(90deg,rgba(190,137,255,.42) 0,rgba(164,111,255,.18) 5px,rgba(164,111,255,0) 30px) left center/42px 100% no-repeat,
-    linear-gradient(270deg,rgba(190,137,255,.42) 0,rgba(164,111,255,.18) 5px,rgba(164,111,255,0) 30px) right center/42px 100% no-repeat!important;
-  box-shadow:inset 1px 0 0 rgba(202,163,255,.3),inset -1px 0 0 rgba(202,163,255,.3)!important;
+    linear-gradient(90deg,rgba(95,160,215,.42) 0,rgba(64,126,181,.18) 5px,rgba(64,126,181,0) 30px) left center/42px 100% no-repeat,
+    linear-gradient(270deg,rgba(95,160,215,.42) 0,rgba(64,126,181,.18) 5px,rgba(64,126,181,0) 30px) right center/42px 100% no-repeat!important;
+  box-shadow:inset 1px 0 0 rgba(111,174,228,.3),inset -1px 0 0 rgba(111,174,228,.3)!important;
   opacity:.92!important;
   animation:mn-visible-edge-flow 2.8s ease-in-out infinite alternate!important;
 }
