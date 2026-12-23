@@ -38,3 +38,119 @@ body:has(#workspace-view:not([hidden])) #app-modal,body:has(#workspace-view:not(
 }
 body:has(#workspace-view:not([hidden])) #app-modal :is(.modal-header,.modal-content),body:has(#workspace-view:not([hidden])) dialog :is(.modal-header,.modal-content){color:var(--mn-text)!important;border-color:var(--mn-border-soft)!important}
 body:has(#workspace-view:not([hidden])) #app-modal :is(input,select,textarea){color:var(--mn-text)!important;background:#1a1230!important;border-color:#684994!important}
+
+
+/* Universal authenticated page coverage: page sections, nested panels, generated
+   cards, forms and overlays. This is paint-only; existing motion declarations remain untouched. */
+#workspace-view,
+#workspace-view .ct-workspace-shell,
+#workspace-view .ct-workspace-main,
+#workspace-view .workspace-main,
+#workspace-view #page-content,
+#workspace-view .page-content {
+  background:linear-gradient(180deg,#170e2a 0%,#100b1d 52%,#09070f 100%)!important;
+  color:#f0eafa!important;
+}
+#workspace-view .ct-workspace-toolbar,
+#workspace-view .workspace-toolbar,
+#workspace-view .app-header,
+#workspace-view .page-header,
+#workspace-view .page-heading,
+#workspace-view .content-header,
+#workspace-view .section-header,
+#workspace-view .panel-header,
+#workspace-view [class*="page-header"],
+#workspace-view [class*="command-head"] {
+  background:linear-gradient(105deg,#281642 0%,#211336 56%,#160d25 100%)!important;
+  color:#f0eafa!important;
+  border-color:rgba(151,111,205,.48)!important;
+}
+#workspace-view #page-content :is(
+  .card,.panel,.widget,.stat-card,.metric-card,.dashboard-card,.content-card,
+  .section-card,.form-card,.table-wrap,.table-container,.empty-state,
+  .ct-card,.ct-panel,.ct-section,.ct-settings-card,.ct-settings-nav,
+  .ct-settings-overview-item,.ct-tc-card,.ct-tc-summary-card,.ct-tc-side-panel,
+  .ct-zone-card,.ct-zone-directory,.ct-zone-detail,.ct-zone-editor,
+  .ct-loc-card,.ct-loc-metric,.ct-reports-panel,.ct-reports-kpi,
+  .ct-sup-builder,.ct-sup-preview,.ct-sup-history,
+  [class$="-card"],[class$="-panel"],[class$="-widget"],
+  [class*="-subcard"],[class*="-surface"],[class*="-section"],
+  [class*="detail-panel"],[class*="form-panel"],[class*="content-panel"]
+) {
+  color:#f0eafa!important;
+  background:linear-gradient(145deg,rgba(35,22,57,.97),rgba(17,12,29,.99))!important;
+  border-color:rgba(151,111,205,.34)!important;
+}
+#workspace-view #page-content :is(
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  select,textarea,[contenteditable="true"],.form-control,.form-input,
+  .ct-input,.ct-select,.ct-textarea
+) {
+  color:#f0eafa!important;
+  background:linear-gradient(110deg,#1c1330 0%,#171027 100%)!important;
+  border-color:#684994!important;
+  color-scheme:dark;
+}
+#workspace-view #page-content :is(input,textarea)::placeholder {
+  color:#a395b8!important;opacity:1!important;
+}
+#workspace-view #page-content :is(button,.button,.btn,[role="button"],a.button) {
+  border-color:rgba(151,111,205,.42)!important;
+}
+#workspace-view #page-content :is(
+  .button-primary,.btn-primary,.primary-button,
+  [class*="btn-primary"],[class*="button-primary"],.ct-button--primary
+) {
+  color:#fff!important;
+  background:linear-gradient(110deg,#70449f 0%,#9864ca 55%,#7650aa 100%)!important;
+  border-color:#a77bd5!important;
+}
+#workspace-view #page-content :is(
+  h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary,strong
+) {color:#f0eafa}
+#workspace-view #page-content :is(
+  .muted,.text-muted,.subtitle,.description,.helper-text,.field-hint,.help-text,
+  [class*="muted"],[class*="subtitle"],[class*="description"]
+) {color:#b9abc9!important}
+#workspace-view .ct-sidebar,
+#workspace-view .sidebar,
+#workspace-view .workspace-sidebar {
+  color:#f0eafa!important;
+  background:linear-gradient(180deg,#1a1030 0%,#100b1d 100%)!important;
+  border-color:rgba(151,111,205,.34)!important;
+}
+#workspace-view #workspace-navigation :is(button,a),
+#workspace-view .sidebar :is(a,button) {
+  border-color:transparent!important;
+}
+#workspace-view #workspace-navigation :is(button,a).active,
+#workspace-view #workspace-navigation :is(button,a)[aria-current="page"],
+#workspace-view .sidebar :is(a,button).active,
+#workspace-view .sidebar :is(a,button)[aria-current="page"] {
+  color:#fff!important;
+  background:linear-gradient(100deg,#392052,#241638)!important;
+  border-color:#9369c1!important;
+}
+body:has(#workspace-view:not([hidden])) :is(
+  #app-modal,dialog,[role="dialog"],.modal,.modal-content,.modal-dialog,
+  .app-modal,.app-modal-content,.support-modal,.help-modal,.filter-modal,
+  .filter-panel,.popover,.dropdown-menu
+):not(#cleantrack-launch-splash) {
+  color:#f0eafa!important;
+  background:linear-gradient(150deg,#25163b 0%,#171027 66%,#0d0917 100%)!important;
+  border-color:rgba(151,111,205,.48)!important;
+}
+body:has(#workspace-view:not([hidden])) :is(
+  #app-modal,dialog,[role="dialog"],.modal,.app-modal,.app-modal-content
+) :is(input,select,textarea,[contenteditable="true"]) {
+  color:#f0eafa!important;background:#1a1230!important;border-color:#684994!important;
+}
+body:has(#workspace-view:not([hidden])) :is(
+  #app-modal,dialog,[role="dialog"],.modal,.app-modal,.app-modal-content
+) :is(h1,h2,h3,h4,p,label,small,strong,span) {color:#f0eafa}
+body:has(#workspace-view:not([hidden])) :is(
+  #app-modal,dialog,[role="dialog"],.modal,.app-modal,.app-modal-content
+) :is(.modal-header,.modal-head,.dialog-header,.support-header) {
+  background:linear-gradient(105deg,#2a1744,#1b1030)!important;
+  border-color:rgba(151,111,205,.48)!important;
+}
