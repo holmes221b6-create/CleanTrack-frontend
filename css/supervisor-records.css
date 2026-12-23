@@ -39,15 +39,6 @@ html[data-theme="light"] .sr-incident-shell{background:#fff;color:#252532;border
 html[data-theme="light"] .sr-incident-bar{background:#f8f8fc;border-color:#e1e3ea}
 @media(max-width:650px){.sr-incident-overlay{padding:0}.sr-incident-shell{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}.sr-incident-bar{min-height:56px;padding:0 15px}.sr-incident-panel-body{padding:15px}}
 
-/* Shift Handover action views use the same compact centred dialog behaviour as Insights reports. */
-dialog.sr-handover-overlay:not([open]){display:none!important}
-dialog.sr-handover-overlay.msz-modal[open]{position:fixed!important;inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;margin:auto!important;transform:none!important;z-index:10050!important;display:block!important;width:min(1120px,calc(100vw - 48px))!important;height:fit-content!important;max-width:none!important;max-height:84vh!important;overflow:auto!important;padding:22px!important;border:1px solid #9b70c8!important;border-radius:16px!important;background:linear-gradient(160deg,#211631 0%,#100b1a 68%,#09070f 100%)!important;color:#f5edff!important;box-shadow:0 28px 100px #000c!important;animation:sr-enter .2s ease-out}
-dialog.sr-handover-overlay.msz-modal::backdrop{background:#05030bcc!important;backdrop-filter:blur(5px)}
-dialog.sr-handover-overlay:not([open]){display:none!important}
-dialog.sr-handover-overlay[open] .sr-handover-shell{display:block;width:100%;height:auto;max-height:none;min-height:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
-dialog.sr-handover-overlay[open] .sr-incident-panel-body{display:block;max-height:none;height:auto;min-height:0;overflow:visible;padding:0}
-@media(max-width:600px){dialog.sr-handover-overlay.msz-modal[open]{width:calc(100vw - 20px)!important;max-height:calc(100vh - 20px)!important;padding:14px!important;border-radius:13px!important}}
-
 /* Final viewport-centering override for the Inspections & Quality and Shift Handover dialogs.
    Use explicit 50/50 anchoring so global dialog skins cannot leave the panel in document flow. */
 html body dialog.sr-handover-overlay.msz-modal[open]{
