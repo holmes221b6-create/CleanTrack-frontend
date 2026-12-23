@@ -18,7 +18,7 @@ async function render(root,mode){
  const panelTitle=el("strong","","Inspection workspace");
  const close=el("button","sr-panel-close","Close ×");close.type="button";
  const panelBody=el("div","sr-panel-body");
- bar.append(panelTitle,close);shell.append(bar,panelBody);overlay.append(shell);page.append(overlay);
+ bar.append(panelTitle,close);shell.append(bar,panelBody);overlay.append(shell);document.body.append(overlay);
  const openPanel=next=>{view=next;body=panelBody;overlay.hidden=false;document.body.classList.add("sr-panel-open");panelBody.replaceChildren(el("div","sr-loading","Loading inspection workspace…"));close.focus();draw();};
  const closePanel=()=>{overlay.hidden=true;document.body.classList.remove("sr-panel-open");body=dashboard;view="home";home();};
  close.onclick=closePanel;
