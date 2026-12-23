@@ -166,7 +166,7 @@ async function render(container){
    [[ "Team members",fmt(summary.staff_count),"Active staff in your assigned team" ],["Tasks recorded",fmt(summary.total_tasks),range.value+" day period"],["Team compliance",pct(summary.compliance_pct),"Completed ÷ recorded work"],["Average completion",summary.avg_duration==null?"—":fmt(summary.avg_duration)+" min","Completed operations only"]].forEach(([label,value,note])=>{const card=$("div","mn-insights-kpi");card.append($("span","",label),$("strong","",value),$("small","",note));kpis.appendChild(card);});
    const panels=$("div","mn-insights-panels");
    const trendPanel=$("section","mn-insights-panel");trendPanel.append($("h2","","Compliance Over Time"),$("p","mn-insights-muted","Team completion rate across the selected period."));
-   const chart=$("div","");const trendInterval=Number(range.value)>=90?"weekly":"daily";chart.innerHTML=svgLine(groupTrend(trend,trendInterval));const trendMeta=$("div","mn-insights-muted",trendInterval==="weekly"?"Weekly trend · automatically grouped for 90 days":"Daily trend · automatically grouped for selected period");trendMeta.style.cssText="text-align:right;margin-top:4px";trendPanel.append(trendMeta,chart);
+   const chart=$("div","");const trendInterval=Number(range.value)>=90?"weekly":"daily";chart.innerHTML=svgLine(groupTrend(trend,trendInterval));trendPanel.append(chart);
    const donutPanel=$("section","mn-insights-panel");donutPanel.append($("h2","","Team Work Distribution"),$("p","mn-insights-muted","Completed, missed and other recorded operations."));
    const pending=Math.max(0,Number(summary.total_tasks||0)-Number(summary.completed||0)-Number(summary.missed||0));
    const total=Number(summary.total_tasks)||0,done=Number(summary.completed)||0,missed=Number(summary.missed)||0;
@@ -181,9 +181,50 @@ async function render(container){
    const staffPanel=$("section","mn-insights-panel");staffPanel.append($("h2","","Staff Performance Ranking"),$("p","mn-insights-muted","Ranked using recorded completion rate. Staff without completed work remain unranked."));
    const table=$("table","mn-insights-table"),thead=$("thead",""),tr=$("tr","");["Staff","Completed / Total","Compliance"].forEach(x=>tr.appendChild($("th","",x)));thead.appendChild(tr);table.appendChild(thead);
    const tbody=$("tbody","");staff.forEach(person=>{const row=$("tr","");row.append($("td","",person.name||"Staff"),$("td","",fmt(person.completed)+" / "+fmt(person.total_tasks)),$("td","",pct(person.compliance_pct)));tbody.appendChild(row);});if(!staff.length){const row=$("tr","");const cell=$("td","","No staff performance records are available for this period.");cell.colSpan=3;row.appendChild(cell);tbody.appendChild(row);}table.appendChild(tbody);staffPanel.appendChild(table);
+   const operations=Array.isArray(data.operations)?data.operations:[];
+   const completedOps=operations.filter(x=>x.status==="completed"||x.status==="pending-approval");
+   const overdueOps=operations.filter(x=>Number(x.is_overdue)===1&&x.status!=="completed");
+   const missedOps=operations.filter(x=>x.status==="missed");
+   const overview=$("section","mn-insights-panel mn-insights-overview");
+   overview.append($("h2","","Operational intelligence"),$("p","mn-insights-muted","Open a focused report to inspect the records behind each team metric."));
+   const detailHost=$("section","mn-insights-record-detail");detailHost.hidden=true;
+   const cards=$("div","mn-insights-drill-cards");
+   const drillDefs=[
+    ["Operations",operations.length,"All assigned operations in this period",operations,"operations"],
+    ["Team members",staff.length,"Staff assigned to your active team",staff,"staff"],
+    ["Completed work",completedOps.length,"Completed or awaiting approval",completedOps,"completed"],
+    ["Missed operations",missedOps.length,"Operations recorded as missed",missedOps,"missed"],
+    ["Overdue work",overdueOps.length,"Open operations marked overdue",overdueOps,"overdue"],
+    ["Zones",zones.length,"Zones with team-level records",zones,"zones"]
+   ];
+   const showRecords=(title,rows,kind)=>{
+    detailHost.hidden=false;detailHost.replaceChildren();
+    const top=$("div","mn-insights-record-head");top.append($("div","",""));top.firstChild.append($("h3","",title),$("p","mn-insights-muted",rows.length+" records · "+range.value+" day period"));
+    const close=$("button","mn-insights-record-close","Close ×");close.type="button";close.addEventListener("click",()=>{detailHost.hidden=true;});top.appendChild(close);detailHost.appendChild(top);
+    const search=$("input","mn-insights-record-search");search.type="search";search.placeholder="Search names, zones, locations or status…";detailHost.appendChild(search);
+    const list=$("div","mn-insights-record-list");
+    const value=(v)=>v===null||v===undefined||v===""?"—":String(v);
+    const fields=kind==="operations"?[["Staff","assigned_staff"],["Status","status"],["Scheduled","scheduled_at"],["Location","location_name"],["Zone","zone_name"],["Duration (min)","duration_minutes"],["Started","started_at"],["Completed","completed_at"],["Overdue","is_overdue"],["Notes","notes"]]
+     :kind==="staff"?[["Completed","completed"],["Total operations","total_tasks"],["Missed","missed"],["Compliance","compliance_pct"],["Average duration (min)","avg_duration"]]
+     :kind==="zones"?[["Location","location_name"],["Floor","floor"],["Total operations","total_tasks"],["Missed","missed_count"],["Completed","completed_count"],["Compliance","compliance_pct"]]
+     :[["Staff","assigned_staff"],["Status","status"],["Scheduled","scheduled_at"],["Location","location_name"],["Zone","zone_name"],["Duration (min)","duration_minutes"],["Completed","completed_at"],["Notes","notes"]];
+    rows.forEach((record,index)=>{
+     const card=$("article","mn-insights-record");const heading=kind==="staff"?(record.name||"Staff member"):kind==="zones"?(record.name||"Zone"):"Operation · "+value(record.id).slice(0,12);
+     card.append($("strong","",heading));
+     const grid=$("div","mn-insights-record-fields");
+     fields.forEach(([label,key])=>{const v=record[key];if(v===null||v===undefined||v==="")return;const cell=$("div","");cell.append($("small","",label),$("span","",key==="compliance_pct"?pct(v):key==="is_overdue"?(Number(v)?"Yes":"No"):value(v)));grid.appendChild(cell);});
+     card.appendChild(grid);card.dataset.search=fields.map(([_,key])=>value(record[key])).join(" ").toLowerCase()+" "+heading.toLowerCase();list.appendChild(card);
+    });
+    if(!rows.length)list.appendChild($("p","mn-insights-muted","No matching records were returned for this period."));
+    detailHost.appendChild(list);
+    search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();list.querySelectorAll(".mn-insights-record").forEach(card=>card.hidden=!card.dataset.search.includes(q));});
+    detailHost.scrollIntoView({behavior:"smooth",block:"nearest"});
+   };
+   drillDefs.forEach(([title,count,desc,rows,kind])=>{const card=$("article","mn-insights-drill-card");card.append($("span","",title),$("strong","",fmt(count)),$("small","",desc));const button=$("button","","View details →");button.type="button";button.addEventListener("click",()=>showRecords(title,rows,kind));card.appendChild(button);cards.appendChild(card);});
+   overview.append(cards,detailHost);
    const heat=$("section","mn-insights-panel");heat.append($("h2","","Zone Miss Heatmap"),$("p","mn-insights-muted","Zones within your assigned team's locations, ordered by missed operations."));
    const heatGrid=$("div","mn-insights-heat");const heatDetail=$("section","mn-insights-heat-detail");heatDetail.hidden=true;zones.forEach((z,index)=>{const n=Number(z.missed_count)||0;const severity=n===0?"Low":n<=2?"Medium":n<=5?"High":"Critical";const cell=$("button","mn-insights-heat-cell");cell.type="button";cell.setAttribute("aria-expanded","false");cell.append($("strong","",z.name||"Zone"),$("span","",(z.location_name||"Location")+" · "+severity+" · "+n+" missed"),$("small","","View zone details ↗"));cell.addEventListener("click",()=>{const wasOpen=cell.getAttribute("aria-expanded")==="true";heatGrid.querySelectorAll("button").forEach(x=>x.setAttribute("aria-expanded","false"));if(wasOpen){heatDetail.hidden=true;return;}cell.setAttribute("aria-expanded","true");heatDetail.replaceChildren($("div","mn-insights-heat-detail-head"),$("div","mn-insights-heat-detail-grid"));const dh=heatDetail.firstChild;dh.append($("strong","",z.name||"Zone"),$("span","","ZONE PERFORMANCE · "+(z.location_name||"Location")));const dg=heatDetail.lastChild;const detailFields=[["Location",z.location_name],["Missed operations",z.missed_count],["Total operations",z.total_tasks??z.total_operations],["Completed",z.completed],["Compliance",z.compliance_pct==null?null:pct(z.compliance_pct)],["Zone ID",z.zone_id??z.id]];detailFields.forEach(([label,value])=>{if(value===null||value===undefined||value==="")return;const item=$("div","mn-insights-heat-detail-stat");item.append($("small","",label),$("b","",String(value)));dg.appendChild(item);});if(!dg.children.length)dg.appendChild($("p","mn-insights-muted","No additional zone metrics were returned for this reporting period."));heatDetail.hidden=false;});heatGrid.appendChild(cell);});if(!zones.length)heatGrid.appendChild($("div","mn-insights-status","No zone-level task records are available for your assigned team."));heat.append(heatGrid,heatDetail);
-   const lower=$("div","mn-insights-lower");lower.append(staffPanel,heat);const foot=$("p","mn-insights-muted mn-insights-foot","DATA SCOPE · "+(Array.isArray(data.teams)&&data.teams.length?data.teams.join(", "):"your assigned team")+" · "+range.value+" DAYS · VERIFIED OPERATION RECORDS");page.replaceChildren(head,kpis,...(total===0?[dataNote]:[]),panels,lower,foot);
+   const lower=$("div","mn-insights-lower");lower.append(staffPanel,heat);const foot=$("p","mn-insights-muted mn-insights-foot","DATA SCOPE · "+(Array.isArray(data.teams)&&data.teams.length?data.teams.join(", "):"your assigned team")+" · "+range.value+" DAYS · VERIFIED OPERATION RECORDS");page.replaceChildren(head,kpis,...(total===0?[dataNote]:[]),panels,lower,overview,foot);
   }catch(error){if(token!==request)return;status.className="mn-insights-status mn-insights-error";status.replaceChildren($("strong","","Insights could not be loaded"),$("span","",(error?.message||"The server could not return your team records.")+((error?.status===401||error?.status===403)?" Check that you are signed in with an active Supervisor account assigned to one active team.":" Check the backend terminal for the matching request error.")));const retry=$("button","mn-insights-retry","Try again");retry.type="button";retry.addEventListener("click",load);status.appendChild(retry);}
  }
  refresh.addEventListener("click",load);await load();
