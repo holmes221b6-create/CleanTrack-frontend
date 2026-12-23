@@ -12,6 +12,8 @@ async function render(root,mode){
  let body=dashboard;
  const overlay=el("div","sr-panel-overlay");
  overlay.hidden=true;
+ /* Keep the dashboard as the initial page. The overlay must not render until a dashboard action is clicked; inline important state defeats broad global dialog display rules. */
+ overlay.style.setProperty("display","none","important");
  overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Inspection workspace");
  const shell=el("section","sr-panel-shell");
  const bar=el("div","sr-panel-bar");
@@ -19,8 +21,8 @@ async function render(root,mode){
  const close=el("button","sr-panel-close","Close ×");close.type="button";
  const panelBody=el("div","sr-panel-body");
  bar.append(panelTitle,close);shell.append(bar,panelBody);overlay.append(shell);document.body.append(overlay);
- const openPanel=next=>{view=next;body=panelBody;overlay.hidden=false;document.body.classList.add("sr-panel-open");panelBody.replaceChildren(el("div","sr-loading","Loading inspection workspace…"));close.focus();draw();};
- const closePanel=()=>{overlay.hidden=true;document.body.classList.remove("sr-panel-open");body=dashboard;view="home";home();};
+ const openPanel=next=>{view=next;body=panelBody;overlay.hidden=false;overlay.style.setProperty("display","flex","important");document.body.classList.add("sr-panel-open");panelBody.replaceChildren(el("div","sr-loading","Loading inspection workspace…"));close.focus();draw();};
+ const closePanel=()=>{overlay.hidden=true;overlay.style.setProperty("display","none","important");document.body.classList.remove("sr-panel-open");body=dashboard;view="home";home();};
  close.onclick=closePanel;
  overlay.addEventListener("click",e=>{if(e.target===overlay)closePanel();});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.hidden)closePanel();});
