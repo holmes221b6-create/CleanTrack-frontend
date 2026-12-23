@@ -299,3 +299,40 @@ html > .sr-inspection-overlay .sr-inspection-panel-body{
   width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;
  }
 }
+
+
+/* Inspections uses the browser top layer; centre the dialog in the viewport. */
+dialog.sr-inspection-overlay{
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  max-width:none!important;max-height:none!important;
+  margin:0!important;padding:24px!important;border:0!important;
+  box-sizing:border-box!important;overflow:auto!important;
+  display:none!important;place-items:center!important;
+  background:rgba(5,3,12,.84)!important;color:inherit!important;
+}
+dialog.sr-inspection-overlay[open]{display:grid!important}
+dialog.sr-inspection-overlay::backdrop{
+  background:rgba(5,3,12,.84)!important;backdrop-filter:blur(8px)!important;
+}
+dialog.sr-inspection-overlay > .sr-inspection-shell{
+  position:relative!important;inset:auto!important;transform:none!important;
+  margin:0!important;justify-self:center!important;align-self:center!important;
+  width:min(1120px,calc(100vw - 48px))!important;
+  max-height:84vh!important;max-height:84dvh!important;overflow:auto!important;
+  box-sizing:border-box!important;
+  border:1px solid #9b70c8!important;border-radius:16px!important;
+  padding:22px!important;
+  background:linear-gradient(160deg,#211631 0%,#100b1a 68%,#09070f 100%)!important;
+  color:#f5edff!important;box-shadow:0 28px 100px #000c!important;
+}
+dialog.sr-inspection-overlay .sr-inspection-panel-body{
+  display:block!important;width:100%!important;height:auto!important;
+  max-height:none!important;overflow:visible!important;
+}
+@media(max-width:600px){
+ dialog.sr-inspection-overlay{padding:10px!important}
+ dialog.sr-inspection-overlay > .sr-inspection-shell{
+  width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;padding:14px!important;
+ }
+}
