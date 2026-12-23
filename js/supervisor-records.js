@@ -57,7 +57,7 @@ async function render(container,page){
   c.append(actions);return c;
  }
  function openDetail(x){
-  if(page!=="handovers"){const previous=view;window.CleanTrackNavigation?.pushViewBack(()=>{view=previous;draw();});}
+  if(page==="handovers"){previousView=view;}else{const previous=view;window.CleanTrackNavigation?.pushViewBack(()=>{view=previous;draw();});}
   view="detail";const wrap=el("div","sr-workspace");wrap.append(workspace(getTitle(x),"Record details and available actions."));
   const p=panel("Record details","Information recorded for this item.");
   if(page==="incidents"){p.append(el("p","sr-record-copy",x.description||""),el("p","sr-meta",[x.severity,x.category,x.operation_title,x.location_name,x.zone_name,date(x.created_at)].filter(Boolean).join(" · ")));if(x.resolution)p.append(el("p","sr-resolution","Resolution: "+x.resolution));if(!["resolved","closed"].includes(x.status)){const f=document.createElement("form");f.className="sr-form";f.innerHTML='<label class="sr-field"><span>Status</span><select name="status"><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></label><label class="sr-field"><span>Resolution note</span><textarea name="resolution" rows="3"></textarea></label><button class="sr-primary">Save update</button>';f.elements.status.value=x.status;f.addEventListener("submit",e=>{e.preventDefault();update(cfg.endpoint+"/"+x.id,{status:f.elements.status.value,resolution:f.elements.resolution.value});});p.append(f);}}
