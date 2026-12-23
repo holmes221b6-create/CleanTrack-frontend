@@ -47,3 +47,38 @@ dialog.sr-handover-overlay:not([open]){display:none!important}
 dialog.sr-handover-overlay[open] .sr-handover-shell{display:block;width:100%;height:auto;max-height:none;min-height:0;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
 dialog.sr-handover-overlay[open] .sr-incident-panel-body{display:block;max-height:none;height:auto;min-height:0;overflow:visible;padding:0}
 @media(max-width:600px){dialog.sr-handover-overlay.msz-modal[open]{width:calc(100vw - 20px)!important;max-height:calc(100vh - 20px)!important;padding:14px!important;border-radius:13px!important}}
+
+/* Final viewport-centering override for the Inspections & Quality and Shift Handover dialogs.
+   Use explicit 50/50 anchoring so global dialog skins cannot leave the panel in document flow. */
+html body dialog.sr-handover-overlay.msz-modal[open]{
+  position:fixed!important;
+  top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+  inset:auto!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+  display:block!important;
+  width:min(1120px,calc(100vw - 48px))!important;
+  height:auto!important;max-height:84vh!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  padding:22px!important;
+  animation:none!important;
+}
+html body dialog.sr-handover-overlay.msz-modal::backdrop{
+  background:rgba(5,3,12,.82)!important;
+  backdrop-filter:blur(8px)!important;
+}
+html body dialog.sr-handover-overlay[open] .sr-handover-shell{
+  display:block!important;width:100%!important;height:auto!important;
+  max-height:none!important;overflow:visible!important;
+}
+html body dialog.sr-handover-overlay[open] .sr-incident-panel-body{
+  display:block!important;height:auto!important;max-height:none!important;
+  min-height:0!important;overflow:visible!important;padding:0!important;
+}
+html body dialog.sr-handover-overlay:not([open]){display:none!important}
+@media(max-width:600px){
+  html body dialog.sr-handover-overlay.msz-modal[open]{
+    width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;
+    padding:14px!important;
+  }
+}
