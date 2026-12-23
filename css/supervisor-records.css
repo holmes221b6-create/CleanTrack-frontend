@@ -233,3 +233,38 @@ html > .sr-handover-overlay > .sr-handover-shell{
   width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;
  }
 }
+
+
+/* Inspections & Quality: keep the detail panel above every page button/control. */
+body > .sr-inspection-overlay{
+  position:fixed!important;inset:0!important;z-index:2147483647!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  margin:0!important;padding:24px!important;box-sizing:border-box!important;
+  isolation:isolate!important;pointer-events:auto!important;
+  background:rgba(5,3,12,.84)!important;backdrop-filter:blur(8px)!important;
+}
+body > .sr-inspection-overlay[hidden]{display:none!important}
+body > .sr-inspection-overlay > .sr-inspection-shell{
+  position:relative!important;inset:auto!important;transform:none!important;
+  z-index:1!important;pointer-events:auto!important;
+  width:min(1120px,calc(100vw - 48px))!important;
+  height:auto!important;max-height:84vh!important;max-height:84dvh!important;
+  min-height:0!important;margin:0!important;overflow:auto!important;
+  display:block!important;box-sizing:border-box!important;
+  border:1px solid #9b70c8!important;border-radius:16px!important;
+  padding:22px!important;
+  background:linear-gradient(160deg,#211631 0%,#100b1a 68%,#09070f 100%)!important;
+  color:#f5edff!important;box-shadow:0 28px 100px #000c!important;
+}
+body > .sr-inspection-overlay .sr-inspection-panel-body{
+  display:block!important;width:100%!important;height:auto!important;
+  max-height:none!important;min-height:0!important;overflow:visible!important;padding:0!important;
+}
+@media(max-width:600px){
+  body > .sr-inspection-overlay{padding:10px!important}
+  body > .sr-inspection-overlay > .sr-inspection-shell{
+    width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;
+    padding:14px!important;border-radius:13px!important;
+  }
+}
