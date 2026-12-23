@@ -20,7 +20,7 @@ async function render(container,page){
  if(page==="handovers"){
   handoverOverlay=el("div","sr-handover-overlay");handoverOverlay.hidden=true;
   const shell=el("section","sr-handover-shell");handoverPanelBody=el("div","sr-handover-panel-body");
-  shell.append(handoverPanelBody);handoverOverlay.append(shell);document.body.append(handoverOverlay);
+  shell.append(handoverPanelBody);handoverOverlay.append(shell);document.documentElement.append(handoverOverlay);
   const closePanel=()=>{handoverOverlay.hidden=true;document.body.classList.remove("sr-incident-panel-open");body.hidden=false;body.inert=false;viewBody=body;view="home";filter="";draw();};
   handoverOverlay.addEventListener("click",e=>{if(e.target===handoverOverlay)closePanel();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!handoverOverlay.hidden)closePanel();});
