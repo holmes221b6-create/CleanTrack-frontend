@@ -1,0 +1,40 @@
+/* MECHNAR unified authenticated-workspace theme.
+   Palette sampled from the supplied Contact Support screenshot.
+   Appearance only: no animation, transition, transform, or timing declarations.
+   Login, registration, launch and splash screens are excluded. */
+#workspace-view{
+  --mn-bg:#100b1d;--mn-bg-2:#160e29;--mn-panel:#130d22;--mn-panel-2:#1b1230;
+  --mn-panel-3:#211638;--mn-border:#60418a;--mn-border-soft:rgba(151,111,205,.34);
+  --mn-text:#f0eafa;--mn-muted:#b9abc9;--mn-subtle:#9182a8;
+  --mn-purple:#9868d2;--mn-purple-bright:#b58be9;--mn-field:#1a1230;
+  color:var(--mn-text)!important;background:linear-gradient(180deg,#160d29 0%,#100b1d 48%,#09070f 100%)!important;color-scheme:dark;
+}
+#workspace-view .workspace-main,#workspace-view #page-content{
+ color:var(--mn-text)!important;background:linear-gradient(180deg,#170e2a 0%,#100b1d 54%,#0c0815 100%)!important;
+}
+#workspace-view #page-content{border-color:var(--mn-border-soft)!important}
+#workspace-view #page-content :is(.page-header,.page-heading,.content-header,.section-header,.panel-header,.ct-page-header,.ct-section-header,[class*="page-header"],[class*="command-head"]){
+ color:var(--mn-text)!important;background:linear-gradient(105deg,#25143d 0%,#1b1030 56%,#130c22 100%)!important;border-color:var(--mn-border)!important;
+}
+#workspace-view #page-content :is(.card,.panel,.widget,.stat-card,.metric-card,.dashboard-card,.content-card,.section-card,.form-card,.table-wrap,.table-container,.empty-state,[class$="-card"],[class$="-panel"],[class$="-widget"],[class*="-subcard"],[class*="-surface"],[class*="-section"]){
+ color:var(--mn-text)!important;background:linear-gradient(145deg,rgba(34,21,55,.97),rgba(17,12,29,.98))!important;border-color:var(--mn-border-soft)!important;
+}
+#workspace-view #page-content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,[contenteditable="true"],.form-control,.form-input,.ct-input,.ct-select,.ct-textarea){
+ color:var(--mn-text)!important;background:linear-gradient(110deg,#1c1330 0%,#171027 100%)!important;border-color:#684994!important;color-scheme:dark;
+}
+#workspace-view #page-content :is(input,select,textarea,[contenteditable="true"]):focus{border-color:#b18ae5!important;outline-color:rgba(177,138,229,.42)!important;box-shadow:0 0 0 2px rgba(151,104,210,.18)!important}
+#workspace-view #page-content :is(input,textarea)::placeholder{color:#9889ae!important}
+#workspace-view #page-content :is(button,.button,.btn,[role="button"],a.button){border-color:var(--mn-border-soft)!important}
+#workspace-view #page-content :is(.button-primary,.btn-primary,.primary-button,[class*="btn-primary"],[class*="button-primary"],.ct-button--primary){
+ color:#fff!important;background:linear-gradient(110deg,#70449f 0%,#9864ca 55%,#7650aa 100%)!important;border-color:#a77bd5!important;
+}
+#workspace-view #page-content :is(h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary,strong){color:var(--mn-text)}
+#workspace-view #page-content :is(.muted,.text-muted,.subtitle,.description,.helper-text,.field-hint,.help-text,[class*="muted"],[class*="subtitle"],[class*="description"]){color:var(--mn-muted)}
+#workspace-view .sidebar{color:var(--mn-text)!important;background:linear-gradient(180deg,#1a1030 0%,#100b1d 100%)!important;border-color:var(--mn-border-soft)!important}
+#workspace-view .sidebar :is(.navigation-link,.nav-item,.ct-nav-group-toggle){color:var(--mn-muted)!important;border-color:var(--mn-border-soft)!important}
+#workspace-view .sidebar :is(.navigation-link:hover,.nav-item:hover,.nav-item.active,.nav-item[aria-current="page"]){color:#fff!important;background:linear-gradient(100deg,#392052,#241638)!important;border-color:#9369c1!important}
+body:has(#workspace-view:not([hidden])) #app-modal,body:has(#workspace-view:not([hidden])) dialog,body:has(#workspace-view:not([hidden])) [role="dialog"]:not(#cleantrack-launch-splash){
+ color:var(--mn-text)!important;background:linear-gradient(150deg,#1d1232 0%,#120c20 72%,#0d0917 100%)!important;border-color:#76549e!important;
+}
+body:has(#workspace-view:not([hidden])) #app-modal :is(.modal-header,.modal-content),body:has(#workspace-view:not([hidden])) dialog :is(.modal-header,.modal-content){color:var(--mn-text)!important;border-color:var(--mn-border-soft)!important}
+body:has(#workspace-view:not([hidden])) #app-modal :is(input,select,textarea){color:var(--mn-text)!important;background:#1a1230!important;border-color:#684994!important}
