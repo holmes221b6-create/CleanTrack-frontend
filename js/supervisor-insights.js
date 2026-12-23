@@ -55,6 +55,13 @@ function style(){
  .mn-insights-drill-card>span{font-size:11px;color:#c8b5dc}.mn-insights-drill-card>strong{font-size:25px;color:#f5edff}
  .mn-insights-drill-card>small{font-size:10px;line-height:1.4;color:#bdaacb;flex:1}
  .mn-insights-drill-card>button,.mn-insights-record-close{align-self:flex-start;padding:8px 11px;border:1px solid #795b9d;border-radius:8px;background:#2a1b3b;color:#eadcf8;font-size:10px;cursor:pointer}
+ .mn-insights-record-overlay{position:fixed!important;z-index:10050!important;inset:clamp(18px,4vh,48px) clamp(16px,4vw,64px)!important;width:auto!important;height:auto!important;max-height:92dvh!important;overflow:auto!important;margin:0!important;padding:22px!important;border:1px solid #9b70c8!important;border-radius:16px!important;background:linear-gradient(160deg,#211631 0%,#100b1a 68%,#09070f 100%)!important;box-shadow:0 28px 100px #000c,0 0 0 100vmax #05030bcc!important;animation:mnInsightsReportEnter .2s ease-out}
+ .mn-insights-record-overlay[hidden]{display:none!important}
+ .mn-insights-record-overlay .mn-insights-record-head{position:sticky;top:-22px;z-index:2;padding:14px 0 12px;background:linear-gradient(180deg,#211631 78%,#21163100)}
+ .mn-insights-record-overlay .mn-insights-record-list{max-height:none;overflow:visible}
+ .mn-insights-record-overlay .mn-insights-record-close{align-self:center;white-space:nowrap}
+ @keyframes mnInsightsReportEnter{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+ @media(max-width:600px){.mn-insights-record-overlay{inset:8px!important;padding:14px!important;max-height:calc(100dvh - 16px)!important}.mn-insights-record-overlay .mn-insights-record-head{top:-14px}}
  .mn-insights-record-detail{padding:14px;border:1px solid #76549e;border-radius:12px;background:linear-gradient(145deg,#211631,#100b1a)}
  .mn-insights-record-detail[hidden]{display:none}
  .mn-insights-record-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
@@ -222,9 +229,15 @@ async function render(container){
     ["Zones",zones.length,"Zones with team-level records",zones,"zones"]
    ];
    const showRecords=(title,rows,kind)=>{
-    detailHost.hidden=false;detailHost.replaceChildren();
+    detailHost.hidden=false;detailHost.classList.add("mn-insights-record-overlay");
+    detailHost.setAttribute("role","dialog");detailHost.setAttribute("aria-modal","true");detailHost.setAttribute("aria-label",title+" report");
+    document.body.appendChild(detailHost);
+    const previousFocus=document.activeElement;
+    const closePanel=()=>{detailHost.hidden=true;detailHost.classList.remove("mn-insights-record-overlay");detailHost.removeAttribute("aria-modal");detailHost.removeAttribute("role");detailHost.remove();document.removeEventListener("keydown",onEscape);previousFocus?.focus?.();};
+    const onEscape=(event)=>{if(event.key==="Escape")closePanel();};
+    document.addEventListener("keydown",onEscape);
     const top=$("div","mn-insights-record-head");top.append($("div","",""));top.firstChild.append($("h3","",title),$("p","mn-insights-muted",rows.length+" records · "+range.value+" day period"));
-    const close=$("button","mn-insights-record-close","Close ×");close.type="button";close.addEventListener("click",()=>{detailHost.hidden=true;});top.appendChild(close);detailHost.appendChild(top);
+    const close=$("button","mn-insights-record-close","← Back to Insights");close.type="button";close.addEventListener("click",closePanel);top.appendChild(close);detailHost.replaceChildren(top);
     const search=$("input","mn-insights-record-search");search.type="search";search.placeholder="Search names, zones, locations or status…";detailHost.appendChild(search);
     const list=$("div","mn-insights-record-list");
     const value=(v)=>v===null||v===undefined||v===""?"—":String(v);
@@ -242,7 +255,7 @@ async function render(container){
     if(!rows.length)list.appendChild($("p","mn-insights-muted","No matching records were returned for this period."));
     detailHost.appendChild(list);
     search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();list.querySelectorAll(".mn-insights-record").forEach(card=>card.hidden=!card.dataset.search.includes(q));});
-    detailHost.scrollIntoView({behavior:"smooth",block:"nearest"});
+    search.focus();
    };
    drillDefs.forEach(([title,count,desc,rows,kind])=>{const card=$("article","mn-insights-drill-card");card.append($("span","",title),$("strong","",fmt(count)),$("small","",desc));const button=$("button","","View details →");button.type="button";button.addEventListener("click",()=>showRecords(title,rows,kind));card.appendChild(button);cards.appendChild(card);});
    overview.append(cards,detailHost);
