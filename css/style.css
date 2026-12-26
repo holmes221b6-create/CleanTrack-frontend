@@ -2403,3 +2403,21 @@ html body #workspace-view #sidebar .nav-list {
   -webkit-mask-composite:xor!important; mask-composite:exclude!important;
   padding:1px!important; box-sizing:border-box!important;
 }
+
+/* Definitive HUD layer fix: thin violet outline + dark inset plate. No mask-composite. */
+.ct-launcher-hud:before {
+  content:""!important; position:absolute!important; inset:0!important;
+  z-index:0!important; pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(105,79,132,.82),rgba(75,57,96,.7) 50%,rgba(105,79,132,.82))!important;
+  clip-path:polygon(0 27%,14% 27%,16.8% 54%,83.2% 54%,86% 27%,100% 27%,100% 61%,83.2% 100%,16.8% 100%,0 61%)!important;
+}
+.ct-launcher-hud:after {
+  content:""!important; position:absolute!important; inset:1px!important;
+  z-index:1!important; pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(20,12,31,.995),rgba(12,7,21,.995))!important;
+  clip-path:polygon(0 27%,14% 27%,16.8% 54%,83.2% 54%,86% 27%,100% 27%,100% 61%,83.2% 100%,16.8% 100%,0 61%)!important;
+  -webkit-mask:none!important; mask:none!important;
+  -webkit-mask-composite:source-over!important; mask-composite:add!important;
+  padding:0!important; box-sizing:border-box!important;
+}
+.ct-launcher-hud-side,.ct-launcher-hud-center { z-index:2!important; }
