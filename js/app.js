@@ -290,6 +290,7 @@
     guideUtility.setAttribute("aria-label", "Guide");
     guideUtility.title = "Guide";
     guideUtility.addEventListener("click", function () {
+      restoreHudControls();
       if (navigation.setActivePage("guide")) {
         window.__mechnarPageLauncherVisible = false;
         utilities.remove();
@@ -309,6 +310,7 @@
     settingsUtility.setAttribute("aria-label", "Settings");
     settingsUtility.title = "Settings";
     settingsUtility.onclick = async function (event) {
+      restoreHudControls();
       event.preventDefault();
       event.stopPropagation();
       event.stopImmediatePropagation();
@@ -389,8 +391,7 @@
       arrow.textContent = "›";
       button.append(icon, label, arrow);
       button.addEventListener("click", function () {
-        const toolbarActions = document.querySelector(".ct-toolbar-actions");
-        [liveNotifications, liveAssistant].forEach(control => { if (control && toolbarActions && control.parentElement !== toolbarActions) toolbarActions.appendChild(control); });
+        restoreHudControls();
         if (navigation.setActivePage(pageId)) {
           // Remove the corner controls immediately when leaving the launcher.
           utilities.remove();
@@ -421,7 +422,7 @@
 
     // Move the existing live controls so their handlers and unread state remain intact.
     const liveNotifications = document.getElementById("notifications-button");
-    const liveAssistant = document.querySelector(".ct-toolbar-actions .ct-toolbar-icon-button[aria-label='Open Shadow Assistance']");
+    const liveAssistant = document.querySelector("[aria-label='Open Shadow Assistance']");
     if (liveNotifications) {
       liveNotifications.classList.add("ct-launcher-hud-icon", "ct-launcher-hud-notifications");
       hudLeft.appendChild(liveNotifications);
@@ -430,6 +431,15 @@
       liveAssistant.classList.add("ct-launcher-hud-icon");
       hudLeft.appendChild(liveAssistant);
     }
+    const restoreHudControls = function() {
+      const toolbarActions = document.querySelector(".ct-toolbar-actions");
+      [liveNotifications, liveAssistant].forEach(control => {
+        if (control && toolbarActions && control.parentElement !== toolbarActions) {
+          control.classList.remove("ct-launcher-hud-icon", "ct-launcher-hud-notifications");
+          toolbarActions.appendChild(control);
+        }
+      });
+    };
 
     const categoryGroups = [
       { label: "Teams", ids: ["teams","staff","personnel","invitations","team-channel"] },
