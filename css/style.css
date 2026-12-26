@@ -2421,3 +2421,45 @@ html body #workspace-view #sidebar .nav-list {
   padding:0!important; box-sizing:border-box!important;
 }
 .ct-launcher-hud-side,.ct-launcher-hud-center { z-index:2!important; }
+
+/* Equalise all four HUD icon controls and mirror their placement around navigation. */
+.ct-launcher-hud {
+  display:grid!important;
+  grid-template-columns:72px max-content 72px!important;
+  justify-content:center!important;
+  align-items:center!important;
+  column-gap:7px!important;
+}
+.ct-launcher-hud-left,
+.ct-launcher-hud-right {
+  width:72px!important; min-width:72px!important; max-width:72px!important;
+  height:40px!important; min-height:40px!important;
+  display:flex!important; flex-direction:row!important;
+  align-items:center!important; gap:5px!important;
+  padding:0!important; margin:0!important;
+  box-sizing:border-box!important;
+}
+.ct-launcher-hud-left { justify-content:flex-end!important; }
+.ct-launcher-hud-right { justify-content:flex-start!important; }
+.ct-launcher-hud #notifications-button,
+.ct-launcher-hud [aria-label="Open Shadow Assistance"],
+.ct-launcher-hud-right > button {
+  box-sizing:border-box!important;
+  display:inline-flex!important; flex:0 0 32px!important;
+  width:32px!important; min-width:32px!important; max-width:32px!important;
+  height:34px!important; min-height:34px!important; max-height:34px!important;
+  padding:5px!important; margin:0!important;
+  align-items:center!important; justify-content:center!important;
+  line-height:1!important; overflow:visible!important;
+}
+.ct-launcher-hud #notifications-button svg,
+.ct-launcher-hud [aria-label="Open Shadow Assistance"] svg,
+.ct-launcher-hud-right > button svg {
+  display:block!important; flex:0 0 18px!important;
+  width:18px!important; min-width:18px!important; max-width:18px!important;
+  height:18px!important; min-height:18px!important; max-height:18px!important;
+  margin:0!important;
+}
+.ct-launcher-hud #notifications-button .notification-count {
+  position:absolute!important; pointer-events:none!important;
+}
