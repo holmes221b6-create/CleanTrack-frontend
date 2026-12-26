@@ -2041,3 +2041,43 @@ html body #workspace-view #sidebar .nav-list {
   .ct-launcher-hud-category-button { min-height:32px!important; padding:0 4px!important; font-size:8px!important; }
   .ct-page-launcher-list { padding-top:96px!important; }
 }
+
+/* HUD frame now hugs the complete control group; side icons use identical compact sizing. */
+.ct-launcher-hud {
+  left:50%!important; right:auto!important; top:0!important;
+  width:max-content!important; max-width:calc(100vw - 20px)!important;
+  transform:translateX(-50%)!important;
+  grid-template-columns:auto auto auto!important;
+  justify-content:center!important; column-gap:8px!important;
+  padding:0 12px!important; height:56px!important; min-height:56px!important;
+}
+.ct-launcher-hud:before,
+.ct-launcher-hud:after {
+  clip-path:polygon(0 0,10px 0,18px 9px,calc(100% - 18px) 9px,calc(100% - 10px) 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) calc(100% - 10px),calc(100% - 18px) 100%,18px 100%,10px calc(100% - 10px),0 calc(100% - 10px))!important;
+}
+.ct-launcher-hud-left,
+.ct-launcher-hud-right {
+  display:flex!important; align-items:center!important; justify-content:center!important;
+  gap:4px!important; padding:0!important; margin:0!important;
+}
+.ct-launcher-hud-right .ct-launcher-hud-icon,
+.ct-launcher-hud-right button,
+.ct-launcher-hud-right [role="button"] {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  flex:0 0 30px!important; width:30px!important; min-width:30px!important;
+  height:30px!important; min-height:30px!important; max-width:30px!important;
+  padding:5px!important; margin:0!important; box-sizing:border-box!important;
+  border:1px solid rgba(174,155,194,.62)!important; border-radius:2px!important;
+  background:linear-gradient(145deg,rgba(55,45,67,.92),rgba(17,14,23,.98))!important;
+  color:#d6c9e2!important;
+}
+.ct-launcher-hud-right svg { width:18px!important; height:18px!important; }
+@media(max-width:760px) {
+  .ct-launcher-hud { max-width:calc(100vw - 8px)!important; column-gap:4px!important; }
+  .ct-launcher-hud-right .ct-launcher-hud-icon,
+  .ct-launcher-hud-right button,
+  .ct-launcher-hud-right [role="button"] {
+    flex-basis:27px!important; width:27px!important; min-width:27px!important;
+    height:27px!important; min-height:27px!important; max-width:27px!important;
+  }
+}
