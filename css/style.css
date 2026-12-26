@@ -2513,3 +2513,21 @@ html body #workspace-view #sidebar .nav-list {
     height:32px!important; min-height:32px!important; max-height:32px!important;
   }
 }
+
+/* HUD utility icons sit directly on the HUD plate; remove their individual boxes. */
+.ct-launcher-hud > .ct-launcher-hud-left > *,
+.ct-launcher-hud > .ct-launcher-hud-right > * {
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  clip-path:none!important;
+}
+.ct-launcher-hud > .ct-launcher-hud-left > *:hover,
+.ct-launcher-hud > .ct-launcher-hud-right > *:hover,
+.ct-launcher-hud > .ct-launcher-hud-left > *:focus-visible,
+.ct-launcher-hud > .ct-launcher-hud-right > *:focus-visible {
+  background:rgba(157,119,192,.12)!important;
+  box-shadow:none!important;
+}
