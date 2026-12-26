@@ -504,6 +504,24 @@
     guideUtility.classList.add("ct-launcher-hud-icon");
     settingsUtility.textContent = "⚙";
     guideUtility.textContent = "?";
+
+    // Apply one identical physical button box to all four HUD utilities.
+    // Inline !important sizing prevents legacy utility-dock rules from enlarging
+    // Settings/Guide while Notifications/Shadow Assistant remain compact.
+    [liveNotifications, liveAssistant, settingsUtility, guideUtility].forEach(control => {
+      if (!control) return;
+      const styles = {
+        width: "38px", minWidth: "38px", maxWidth: "38px",
+        height: "40px", minHeight: "40px", maxHeight: "40px",
+        flex: "0 0 38px", boxSizing: "border-box",
+        display: "inline-flex", alignItems: "center", justifyContent: "center",
+        padding: "5px", margin: "0", borderRadius: "2px",
+        fontSize: "18px", lineHeight: "1", transform: "none"
+      };
+      Object.entries(styles).forEach(([property, value]) => {
+        control.style.setProperty(property.replace(/[A-Z]/g, match => "-" + match.toLowerCase()), value, "important");
+      });
+    });
     hud.append(hudLeft, hudCenter, hudRight);
     utilities.remove();
     screen.append(hud, list);
