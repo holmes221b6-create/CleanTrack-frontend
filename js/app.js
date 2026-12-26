@@ -516,7 +516,10 @@
         flex: "0 0 38px", boxSizing: "border-box",
         display: "inline-flex", alignItems: "center", justifyContent: "center",
         padding: "5px", margin: "0", borderRadius: "2px",
-        fontSize: "18px", lineHeight: "1", transform: "none"
+        fontSize: "18px", lineHeight: "1", transform: "none",
+        border: "0", outline: "0", borderRadius: "0",
+        background: "transparent", boxShadow: "none",
+        clipPath: "none", appearance: "none", WebkitAppearance: "none"
       };
       Object.entries(styles).forEach(([property, value]) => {
         control.style.setProperty(property.replace(/[A-Z]/g, match => "-" + match.toLowerCase()), value, "important");
