@@ -389,6 +389,8 @@
       arrow.textContent = "›";
       button.append(icon, label, arrow);
       button.addEventListener("click", function () {
+        const toolbarActions = document.querySelector(".ct-toolbar-actions");
+        [liveNotifications, liveAssistant].forEach(control => { if (control && toolbarActions && control.parentElement !== toolbarActions) toolbarActions.appendChild(control); });
         if (navigation.setActivePage(pageId)) {
           // Remove the corner controls immediately when leaving the launcher.
           utilities.remove();
@@ -406,8 +408,95 @@
       list.appendChild(button);
     });
 
-    utilities.append(guideUtility, settingsUtility);
-    screen.append(list);
+    // Top HUD additions: retain the original animated launcher and its full page grid.
+    const hud = document.createElement("nav");
+    hud.className = "ct-launcher-hud";
+    hud.setAttribute("aria-label", "Primary navigation");
+    const hudLeft = document.createElement("div");
+    hudLeft.className = "ct-launcher-hud-side ct-launcher-hud-left";
+    const hudCenter = document.createElement("div");
+    hudCenter.className = "ct-launcher-hud-center";
+    const hudRight = document.createElement("div");
+    hudRight.className = "ct-launcher-hud-side ct-launcher-hud-right";
+
+    // Move the existing live controls so their handlers and unread state remain intact.
+    const liveNotifications = document.getElementById("notifications-button");
+    const liveAssistant = document.querySelector(".ct-toolbar-actions .ct-toolbar-icon-button[aria-label='Open Shadow Assistance']");
+    if (liveNotifications) {
+      liveNotifications.classList.add("ct-launcher-hud-icon", "ct-launcher-hud-notifications");
+      hudLeft.appendChild(liveNotifications);
+    }
+    if (liveAssistant) {
+      liveAssistant.classList.add("ct-launcher-hud-icon");
+      hudLeft.appendChild(liveAssistant);
+    }
+
+    const categoryGroups = [
+      { label: "Teams", ids: ["teams","staff","personnel","invitations","team-channel"] },
+      { label: "Sites & Zones", ids: ["sites","locations","zones"] },
+      { label: "Operations", ids: ["operations","inventory","my-tasks","my-history","reviews","incidents","inspections","handovers","incident-reports"] },
+      { label: "Meetings", ids: ["meetings"] },
+      { label: "Upgrade", ids: ["billing"] }
+    ];
+    categoryGroups.forEach(group => {
+      const available = group.ids.map(id => list.querySelector('.ct-page-launcher-item[data-page="' + id + '"]')).filter(Boolean);
+      const category = document.createElement("div");
+      category.className = "ct-launcher-hud-category";
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "ct-launcher-hud-category-button";
+      trigger.textContent = group.label;
+      trigger.setAttribute("aria-haspopup", "true");
+      trigger.setAttribute("aria-expanded", "false");
+      const menu = document.createElement("div");
+      menu.className = "ct-launcher-hud-dropdown";
+      menu.hidden = true;
+      if (!available.length) {
+        const unavailable = document.createElement("span");
+        unavailable.className = "ct-launcher-hud-empty";
+        unavailable.textContent = group.label === "Upgrade" ? "Plan management is available to your organisation administrator." : "No pages available for this role.";
+        menu.appendChild(unavailable);
+      } else {
+        available.forEach(source => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "ct-launcher-hud-dropdown-item";
+          item.textContent = source.querySelector(".ct-page-launcher-label")?.textContent || source.dataset.page;
+          item.addEventListener("click", () => source.click());
+          menu.appendChild(item);
+        });
+      }
+      trigger.addEventListener("click", event => {
+        event.stopPropagation();
+        const opening = menu.hidden;
+        hud.querySelectorAll(".ct-launcher-hud-dropdown").forEach(node => { node.hidden = true; });
+        hud.querySelectorAll(".ct-launcher-hud-category-button").forEach(node => node.setAttribute("aria-expanded", "false"));
+        menu.hidden = !opening;
+        trigger.setAttribute("aria-expanded", String(opening));
+      });
+      category.append(trigger, menu);
+      hudCenter.appendChild(category);
+    });
+    const closeHudMenus = event => {
+      if (hud.contains(event.target)) return;
+      hud.querySelectorAll(".ct-launcher-hud-dropdown").forEach(node => { node.hidden = true; });
+      hud.querySelectorAll(".ct-launcher-hud-category-button").forEach(node => node.setAttribute("aria-expanded", "false"));
+    };
+    document.addEventListener("click", closeHudMenus);
+    const previousLauncherCleanup = screen._cleanupEnterpriseNetwork;
+    screen._cleanupEnterpriseNetwork = function() {
+      document.removeEventListener("click", closeHudMenus);
+      if (previousLauncherCleanup) previousLauncherCleanup();
+    };
+
+    hudRight.append(settingsUtility, guideUtility);
+    settingsUtility.classList.add("ct-launcher-hud-icon");
+    guideUtility.classList.add("ct-launcher-hud-icon");
+    settingsUtility.textContent = "⚙";
+    guideUtility.textContent = "?";
+    hud.append(hudLeft, hudCenter, hudRight);
+    utilities.remove();
+    screen.append(hud, list);
     requestAnimationFrame(resizeEnterpriseNetwork);
     if (!networkReducedMotion) networkFrame = requestAnimationFrame(animateEnterpriseNetwork);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
@@ -417,7 +506,7 @@
     pageContent.replaceChildren(screen, networkCanvas);
     // Mount the utility dock directly on the workspace root so it cannot be
     // clipped or covered by page-content stacking/overflow rules.
-    workspaceElement.appendChild(utilities);
+    // Utility controls are part of the HUD inside the animated launcher.
     shell.classList.add("ct-page-launcher-mode");
     shell.classList.remove("ct-sidebar-collapsed");
     // Enforce the requested launcher state at the element level as well as
