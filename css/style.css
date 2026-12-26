@@ -1793,63 +1793,83 @@ html body #workspace-view #sidebar .nav-list {
   }
 }
 
-/* Primary HUD layered over the original animated Page Navigation launcher. */
+/* MECHNAR top navigation HUD — angular, full-bleed game interface. */
 .ct-page-launcher { position:relative; }
 .ct-launcher-hud {
-  position:absolute; z-index:12; top:0; left:50%; transform:translateX(-50%);
-  width:min(1500px, calc(100% - 36px)); min-height:66px; box-sizing:border-box;
-  display:grid; grid-template-columns:minmax(112px,1fr) auto minmax(112px,1fr);
-  align-items:center; gap:18px; padding:8px 18px;
-  background:linear-gradient(180deg,rgba(13,10,20,.97),rgba(24,16,34,.90));
-  border:1px solid rgba(174,133,211,.55); border-top:0;
-  border-radius:0 0 16px 16px; box-shadow:0 10px 34px rgba(0,0,0,.38),0 0 22px rgba(143,91,190,.16);
-  backdrop-filter:blur(16px);
+  position:fixed; z-index:10000; top:0; left:0; right:0;
+  width:100vw; max-width:none; min-height:72px; box-sizing:border-box;
+  transform:none; margin:0; padding:0 clamp(18px,3vw,52px);
+  display:grid; grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr);
+  align-items:center; gap:clamp(12px,2vw,30px);
+  background:linear-gradient(180deg,rgba(8,7,13,.98) 0%,rgba(15,11,22,.96) 72%,rgba(19,13,27,.93) 100%);
+  border:0; border-bottom:1px solid rgba(177,148,205,.48);
+  border-radius:0; box-shadow:0 8px 28px rgba(0,0,0,.48),inset 0 -1px rgba(211,190,229,.13);
+  backdrop-filter:blur(18px);
+  clip-path:polygon(0 0,100% 0,100% 78%,96.5% 78%,94.8% 100%,5.2% 100%,3.5% 78%,0 78%);
 }
-.ct-launcher-hud-side { display:flex; align-items:center; gap:10px; }
-.ct-launcher-hud-left { justify-content:flex-start; }
-.ct-launcher-hud-right { justify-content:flex-end; }
-.ct-launcher-hud-center { display:flex; align-items:center; justify-content:center; gap:clamp(8px,1.5vw,22px); }
+.ct-launcher-hud:before {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.9;
+  background:linear-gradient(90deg,transparent 0%,rgba(173,136,205,.20) 13%,transparent 24%,transparent 76%,rgba(173,136,205,.20) 88%,transparent 100%);
+}
+.ct-launcher-hud-side,.ct-launcher-hud-center { position:relative; z-index:1; display:flex; align-items:center; }
+.ct-launcher-hud-left { justify-content:flex-start; gap:clamp(10px,1.3vw,20px); }
+.ct-launcher-hud-right { justify-content:flex-end; gap:clamp(10px,1.3vw,20px); }
+.ct-launcher-hud-center { justify-content:center; gap:clamp(12px,2.1vw,34px); }
 .ct-launcher-hud-icon {
-  width:42px!important; height:42px!important; min-width:42px!important; padding:9px!important;
-  display:inline-flex!important; align-items:center!important; justify-content:center!important;
-  border:1px solid rgba(174,145,204,.32)!important; border-radius:12px!important;
-  background:rgba(255,255,255,.045)!important; color:#eee5f7!important; cursor:pointer;
+  position:relative!important; flex:0 0 38px; width:38px!important; height:38px!important; min-width:38px!important;
+  padding:8px!important; margin:0!important; display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  border:1px solid rgba(190,169,211,.42)!important; border-radius:3px!important;
+  background:linear-gradient(145deg,rgba(46,34,58,.78),rgba(13,11,18,.96))!important;
+  color:#e9e0f1!important; cursor:pointer;
+  clip-path:polygon(0 0,82% 0,100% 20%,100% 100%,18% 100%,0 82%);
+  box-shadow:inset 0 0 12px rgba(173,136,205,.08),0 0 10px rgba(0,0,0,.35);
 }
-.ct-launcher-hud-icon svg { width:21px; height:21px; }
-.ct-launcher-hud-notifications { color:#c69aff!important; border-color:rgba(174,125,235,.75)!important; animation:ctLauncherNotificationShine 2.8s ease-in-out infinite; }
+.ct-launcher-hud-icon svg { width:20px; height:20px; }
+#notifications-button { position:relative!important; }
+#notifications-button .notification-count {
+  position:absolute!important; top:-5px!important; right:-5px!important; z-index:3;
+  pointer-events:none!important; cursor:default!important;
+}
+.ct-launcher-hud-notifications { color:#c99cff!important; border-color:rgba(190,143,238,.88)!important; animation:ctLauncherNotificationShine 2.8s ease-in-out infinite; }
 @keyframes ctLauncherNotificationShine { 0%,100%{box-shadow:0 0 0 rgba(174,125,235,0)} 50%{box-shadow:0 0 17px rgba(174,125,235,.52),inset 0 0 10px rgba(174,125,235,.12)} }
 .ct-launcher-hud-category { position:relative; }
 .ct-launcher-hud-category-button {
-  min-height:40px; padding:0 13px; border:1px solid transparent; border-radius:10px;
-  background:transparent; color:#f0e9f7; font-family:inherit; font-size:12px; font-weight:700; letter-spacing:.035em;
-  white-space:nowrap; cursor:pointer; transition:background .18s,border-color .18s,color .18s;
+  position:relative; min-height:48px; padding:0 clamp(9px,1.2vw,19px);
+  border:0; border-bottom:2px solid transparent; border-radius:0;
+  background:transparent; color:#c9c0d0; font-family:inherit; font-size:clamp(10px,.88vw,13px);
+  font-weight:750; letter-spacing:.065em; text-transform:uppercase; white-space:nowrap;
+  cursor:pointer; transition:color .18s,border-color .18s,text-shadow .18s;
+}
+.ct-launcher-hud-category-button:after {
+  content:""; position:absolute; top:0; right:3px; width:5px; height:5px;
+  background:rgba(190,143,238,.72); transform:skew(-28deg); opacity:.45;
 }
 .ct-launcher-hud-category-button:hover,.ct-launcher-hud-category-button[aria-expanded="true"] {
-  color:#d7b7fa; border-color:rgba(173,129,211,.42); background:rgba(160,111,199,.13);
+  color:#fff; border-bottom-color:#b88be6; text-shadow:0 0 12px rgba(185,137,229,.55);
 }
 .ct-launcher-hud-dropdown {
-  position:absolute; top:calc(100% + 12px); left:50%; transform:translateX(-50%);
-  min-width:190px; max-width:260px; padding:7px; display:grid; gap:3px;
-  border:1px solid rgba(174,133,211,.48); border-radius:12px;
-  background:rgba(13,11,18,.98); box-shadow:0 16px 40px rgba(0,0,0,.48); z-index:30;
+  position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+  min-width:205px; max-width:280px; padding:7px; display:grid; gap:3px;
+  border:1px solid rgba(174,133,211,.58); border-radius:2px;
+  background:rgba(10,8,15,.98); box-shadow:0 16px 40px rgba(0,0,0,.58); z-index:30;
 }
 .ct-launcher-hud-dropdown[hidden] { display:none!important; }
-.ct-launcher-hud-dropdown-item { width:100%; padding:10px 12px; border:0; border-radius:8px; background:transparent; color:#eee7f5; text-align:left; font:inherit; cursor:pointer; }
+.ct-launcher-hud-dropdown-item { width:100%; padding:10px 12px; border:0; border-radius:2px; background:transparent; color:#eee7f5; text-align:left; font:inherit; cursor:pointer; }
 .ct-launcher-hud-dropdown-item:hover { background:rgba(157,111,194,.18); color:#d9b8fa; }
 .ct-launcher-hud-empty { display:block; padding:10px 12px; color:#aaa0b4; font-size:11px; line-height:1.5; }
 .ct-page-launcher-list { padding-top:88px; }
 @media(max-width:900px) {
-  .ct-launcher-hud { width:calc(100% - 18px); grid-template-columns:auto 1fr auto; gap:8px; padding:7px 9px; }
-  .ct-launcher-hud-center { gap:3px; }
+  .ct-launcher-hud { min-height:66px; padding:0 12px; grid-template-columns:auto 1fr auto; gap:8px; }
+  .ct-launcher-hud-center { gap:2px; }
   .ct-launcher-hud-category-button { padding:0 7px; font-size:10px; }
-  .ct-launcher-hud-icon { width:36px!important; height:36px!important; min-width:36px!important; }
+  .ct-launcher-hud-icon { flex-basis:34px; width:34px!important; height:34px!important; min-width:34px!important; }
 }
 @media(max-width:620px) {
-  .ct-launcher-hud { grid-template-columns:1fr auto; min-height:unset; }
+  .ct-launcher-hud { min-height:94px; grid-template-columns:1fr auto; padding:4px 10px 10px; clip-path:none; }
   .ct-launcher-hud-left { grid-column:1; grid-row:1; }
   .ct-launcher-hud-right { grid-column:2; grid-row:1; }
-  .ct-launcher-hud-center { grid-column:1 / -1; grid-row:2; justify-content:space-between; }
-  .ct-launcher-hud-category-button { padding:8px 5px; font-size:9px; }
+  .ct-launcher-hud-center { grid-column:1 / -1; grid-row:2; justify-content:space-between; gap:0; }
+  .ct-launcher-hud-category-button { min-height:34px; padding:0 4px; font-size:8px; letter-spacing:.02em; }
   .ct-launcher-hud-dropdown { left:auto; right:0; transform:none; }
   .ct-page-launcher-list { padding-top:112px; }
 }
