@@ -2389,3 +2389,17 @@ html body #workspace-view #sidebar .nav-list {
   height:30px!important; min-height:30px!important; max-height:30px!important;
  }
 }
+
+/* Correct HUD palette: no pale/white plate. Keep the frame in MECHNAR's purple-black theme. */
+.ct-launcher-hud:before {
+  background:linear-gradient(180deg,rgba(26,17,39,.99) 0%,rgba(15,9,25,.99) 72%,rgba(20,12,32,.99) 100%)!important;
+  clip-path:polygon(0 27%,14% 27%,16.8% 54%,83.2% 54%,86% 27%,100% 27%,100% 61%,83.2% 100%,16.8% 100%,0 61%)!important;
+}
+.ct-launcher-hud:after {
+  inset:0!important;
+  background:linear-gradient(90deg,rgba(142,105,179,.48),rgba(100,76,132,.32) 25%,rgba(157,119,192,.42) 50%,rgba(100,76,132,.32) 75%,rgba(142,105,179,.48))!important;
+  clip-path:polygon(0 27%,14% 27%,16.8% 54%,83.2% 54%,86% 27%,100% 27%,100% 61%,83.2% 100%,16.8% 100%,0 61%)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important; mask-composite:exclude!important;
+  padding:1px!important; box-sizing:border-box!important;
+}
