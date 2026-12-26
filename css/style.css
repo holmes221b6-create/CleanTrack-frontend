@@ -2463,3 +2463,53 @@ html body #workspace-view #sidebar .nav-list {
 .ct-launcher-hud #notifications-button .notification-count {
   position:absolute!important; pointer-events:none!important;
 }
+
+/* One shared sizing rule for every HUD utility icon: left and right are identical. */
+.ct-launcher-hud {
+  grid-template-columns:72px max-content 72px!important;
+  justify-content:center!important;
+  align-items:center!important;
+  column-gap:7px!important;
+}
+.ct-launcher-hud > .ct-launcher-hud-left,
+.ct-launcher-hud > .ct-launcher-hud-right {
+  width:72px!important; min-width:72px!important; max-width:72px!important;
+  height:40px!important; min-height:40px!important; max-height:40px!important;
+  display:flex!important; flex:0 0 72px!important; flex-direction:row!important;
+  align-items:center!important; gap:5px!important;
+  padding:0!important; margin:0!important; box-sizing:border-box!important;
+}
+.ct-launcher-hud > .ct-launcher-hud-left { justify-content:flex-end!important; }
+.ct-launcher-hud > .ct-launcher-hud-right { justify-content:flex-start!important; }
+.ct-launcher-hud > .ct-launcher-hud-left > *,
+.ct-launcher-hud > .ct-launcher-hud-right > * {
+  box-sizing:border-box!important;
+  display:inline-flex!important; flex:0 0 32px!important;
+  width:32px!important; min-width:32px!important; max-width:32px!important;
+  height:34px!important; min-height:34px!important; max-height:34px!important;
+  padding:5px!important; margin:0!important;
+  align-items:center!important; justify-content:center!important;
+  line-height:1!important; font-size:18px!important;
+}
+.ct-launcher-hud > .ct-launcher-hud-left > * svg,
+.ct-launcher-hud > .ct-launcher-hud-right > * svg {
+  display:block!important; flex:0 0 18px!important;
+  width:18px!important; min-width:18px!important; max-width:18px!important;
+  height:18px!important; min-height:18px!important; max-height:18px!important;
+  margin:0!important;
+}
+.ct-launcher-hud > .ct-launcher-hud-left > * .notification-count {
+  position:absolute!important; pointer-events:none!important;
+}
+@media(max-width:760px) {
+  .ct-launcher-hud > .ct-launcher-hud-left,
+  .ct-launcher-hud > .ct-launcher-hud-right {
+    width:66px!important; min-width:66px!important; max-width:66px!important;
+    flex-basis:66px!important;
+  }
+  .ct-launcher-hud > .ct-launcher-hud-left > *,
+  .ct-launcher-hud > .ct-launcher-hud-right > * {
+    flex-basis:30px!important; width:30px!important; min-width:30px!important; max-width:30px!important;
+    height:32px!important; min-height:32px!important; max-height:32px!important;
+  }
+}
