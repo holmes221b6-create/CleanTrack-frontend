@@ -159,6 +159,46 @@ function style(){
  .mn-insights .mn-insights-periods button{min-height:30px;padding:5px 10px;border:1px solid #59416f;border-radius:6px;background:#171121;color:#cdbbe0;cursor:pointer}
  .mn-insights .mn-insights-periods button[aria-pressed="true"]{background:#493264!important;border-color:#c49af2!important;color:#fff!important}
  @media(max-height:760px) and (min-width:901px){.mn-insights{height:calc(100dvh - 150px);min-height:480px;gap:7px}.mn-insights-kpi{padding:7px 11px}.mn-insights-chart{height:clamp(105px,15vh,145px)}.mn-insights-donut{width:clamp(100px,11vh,125px);height:clamp(100px,11vh,125px)}.mn-insights-table th,.mn-insights-table td{padding:4px 7px}}
+
+ /* Operations Command Deck — visual system matched to supplied reference */
+ .mn-insights{--mi-bg:#0d142b;--mi-panel:#111d3a;--mi-line:#35476f;--mi-muted:#9aabc9;--mi-text:#edf3ff;--mi-teal:#55d0c5;--mi-amber:#f2b64d;color:var(--mi-text)!important;background:transparent!important;width:100%;max-width:none;height:auto;min-height:0;max-height:none;margin:0;padding:4px 2px 18px;display:flex;flex-direction:column;gap:18px;overflow:visible!important}
+ .mn-insights-head{align-items:flex-start;margin:0;gap:20px}.mn-insights-kicker{color:#9fb4e0!important;font-size:9px;letter-spacing:.2em}.mn-insights-head h1{font-size:30px;font-weight:760;letter-spacing:-.035em;color:#f2f6ff!important}.mn-insights-sub{font-size:12px;color:#9eafd0!important}
+ .mn-insights-controls button{background:transparent!important;border:0!important;color:#899bbd!important;border-radius:4px!important;min-height:28px;padding:4px 8px!important;font-size:10px;letter-spacing:.1em}.mn-insights-controls button[aria-pressed=true]{color:#f3f6ff!important;text-decoration:underline;text-underline-offset:5px}
+ .mn-insights-section-label{font-size:9px!important;letter-spacing:.18em;color:#91a5cc!important;margin:0 0 8px!important;font-weight:750}
+ .mn-insights-command-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:22px;min-height:190px}
+ .mn-insights-command-panel{min-width:0;min-height:0;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;color:#edf3ff}
+ .mn-insights-compliance{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+ .mn-insights-compliance-value{font-size:32px;font-weight:800;color:var(--mi-amber);line-height:1.1;margin:0 0 8px}
+ .mn-insights-compliance-value strong{color:var(--mi-amber)!important}
+ .mn-insights-compliance-bar{display:flex;gap:4px;width:min(100%,390px);height:10px;margin:0 0 8px}
+ .mn-insights-compliance-bar span{display:block;background:var(--mi-teal);border-radius:2px;min-width:0}
+ .mn-insights-command-note{font-size:10px;color:#9aabcd!important;margin:6px 0 12px;line-height:1.45}
+ .mn-insights-operation-marks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;max-width:430px;margin:8px 0 10px}
+ .mn-insights-operation-mark{aspect-ratio:1;border-radius:50%;display:block;border:2px solid #7182ae;position:relative;min-width:0}
+ .mn-insights-operation-mark:before,.mn-insights-operation-mark:after{content:"";position:absolute;width:55%;height:2px;left:22%;top:calc(50% - 1px);background:currentColor;transform:rotate(45deg)}
+ .mn-insights-operation-mark:after{transform:rotate(-45deg)}
+ .mn-insights-operation-mark.is-missed{border-color:var(--mi-amber);color:var(--mi-amber)}
+ .mn-insights-operation-mark.is-complete{border-color:var(--mi-teal);color:var(--mi-teal)}
+ .mn-insights-operation-mark.is-other{border-color:#8291b4;color:#8291b4}
+ .mn-insights-operation-mark.is-complete:before,.mn-insights-operation-mark.is-complete:after{width:28%;left:34%;height:2px;transform:rotate(45deg)}
+ .mn-insights-operation-mark.is-complete:after{width:48%;left:42%;top:43%;transform:rotate(-48deg)}
+ .mn-insights-operation-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:10px;color:#c4d0e7}.mn-insights-operation-legend>span{display:flex;align-items:center;gap:5px}.mn-insights-legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid}
+ .mn-insights-legend-dot.is-complete{border-color:var(--mi-teal)}.mn-insights-legend-dot.is-missed{border-color:var(--mi-amber)}.mn-insights-legend-dot.is-other{border-color:#8797ba}
+ .mn-insights-trend{padding-left:12px!important}.mn-insights-chart{height:160px;max-height:160px;color:#8799bc}.mn-insights-trend .mn-insights-status{background:transparent;border:0;padding:8px;color:#9aabcd}
+ .mn-insights-command-middle{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:24px;align-items:start}
+ .mn-insights-heat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .mn-insights-heat-cell{min-height:120px;text-align:left;padding:14px!important;border:1px solid #3b4e78!important;border-radius:12px!important;background:linear-gradient(145deg,#142344,#101a35)!important;box-shadow:inset 0 1px 0 #ffffff0a,0 8px 18px #0003!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+ .mn-insights-heat-cell strong{font-size:14px!important;color:#f1f5ff!important}.mn-insights-heat-cell span{font-size:10px!important;color:#9fb2d4!important}.mn-insights-heat-cell small{color:#d1ddf2!important;font-size:10px!important}
+ .mn-insights-staff{padding-left:10px!important}.mn-insights-staff .mn-insights-table{margin-top:10px}.mn-insights-table th,.mn-insights-table td{padding:8px 6px;border-bottom:1px solid #2b3b60!important;font-size:10px;color:#dce6f8}
+ .mn-insights-operations{border-top:1px solid #29385c!important;padding-top:14px!important}
+ .mn-insights-drill-cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+ .mn-insights-drill-card{min-height:84px;justify-content:center;align-items:center;text-align:center;gap:5px;padding:10px 6px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#e7eefc;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+ .mn-insights-drill-card:before{content:"";width:38px;height:38px;border:2px solid #7183b2;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);position:absolute}
+ .mn-insights-drill-card strong{position:relative;font-size:17px;color:#edf3ff!important}.mn-insights-drill-card span{position:relative;font-size:10px;color:#c1cee5}.mn-insights-drill-card:hover{transform:translateY(-3px);filter:brightness(1.2)}
+ .mn-insights-foot{font-size:9px;color:#8498bd!important;letter-spacing:.12em}
+ .mn-insights-data-note{background:#172341!important;border-color:#455a87!important}
+ @media(max-width:850px){.mn-insights-command-top,.mn-insights-command-middle{grid-template-columns:1fr}.mn-insights-staff{padding-left:0!important}.mn-insights-drill-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ @media(max-width:520px){.mn-insights-head{flex-wrap:wrap}.mn-insights-operation-marks{grid-template-columns:repeat(6,minmax(0,1fr))}.mn-insights-drill-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.mn-insights-heat{grid-template-columns:1fr}}
  `;document.head.appendChild(s);
 }
 function svgLine(rows){
@@ -194,6 +234,7 @@ async function render(container){
    const data=await API.get("supervisor/insights?days="+encodeURIComponent(range.value));
    if(token!==request||!container.isConnected)return;
    const summary=data.summary||{},trend=Array.isArray(data.trend)?data.trend:[],staff=Array.isArray(data.staff)?data.staff:[],zones=Array.isArray(data.zones)?data.zones:[];
+   const operations=Array.isArray(data.operations)?data.operations:[];
    const total=Number(summary.total_tasks)||0,done=Number(summary.completed)||0,missed=Number(summary.missed)||0;
    const pending=Math.max(0,total-done-missed);
    const commandTop=$("div","mn-insights-command-top");
@@ -221,7 +262,7 @@ async function render(container){
    staffPanel.append($("p","mn-insights-section-label","STAFF PERFORMANCE RANKING"),$("p","mn-insights-command-note",staff.length?"Team ranking based on recorded completion.":"No completed work, so nobody is ranked yet."));
    const table=$("table","mn-insights-table"),thead=$("thead",""),tr=$("tr","");["Staff","Completed / Total","Compliance"].forEach(x=>tr.appendChild($("th","",x)));thead.appendChild(tr);table.appendChild(thead);
    const tbody=$("tbody","");staff.forEach(person=>{const row=$("tr","");row.append($("td","",person.name||"Staff"),$("td","",fmt(person.completed)+" / "+fmt(person.total_tasks)),$("td","",pct(person.compliance_pct)));tbody.appendChild(row);});if(!staff.length){const row=$("tr","");const cell=$("td","","No staff performance records are available for this period.");cell.colSpan=3;row.appendChild(cell);tbody.appendChild(row);}table.appendChild(tbody);staffPanel.appendChild(table);
-   const operations=Array.isArray(data.operations)?data.operations:[];
+
    const completedOps=operations.filter(x=>x.status==="completed"||x.status==="pending-approval");
    const overdueOps=operations.filter(x=>Number(x.is_overdue)===1&&x.status!=="completed");
    const missedOps=operations.filter(x=>x.status==="missed");
