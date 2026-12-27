@@ -529,7 +529,28 @@
       return shortcut;
     }).filter(Boolean);
 
-    hudRight.append(settingsUtility, guideUtility, ...rightPageShortcuts);
+    hudRight.append(settingsUtility, guideUtility);
+
+    // Keep Team Channel and Personnel outside the angular HUD frame, aligned
+    // with its top row at the far-right edge of the viewport.
+    const rightShortcutDock = document.createElement("div");
+    rightShortcutDock.className = "ct-launcher-external-shortcuts";
+    rightShortcutDock.setAttribute("aria-label", "Team shortcuts");
+    rightShortcutDock.style.cssText = "position:fixed;right:18px;display:flex;align-items:center;gap:8px;z-index:30;pointer-events:auto;";
+    rightShortcutDock.append(...rightPageShortcuts);
+    const alignRightShortcutDock = () => {
+      if (!hud.isConnected || !rightShortcutDock.isConnected) return;
+      const hudRect = hud.getBoundingClientRect();
+      rightShortcutDock.style.top = Math.round(hudRect.top + (hudRect.height - 40) / 2) + "px";
+    };
+    alignRightShortcutDock();
+    window.addEventListener("resize", alignRightShortcutDock);
+    const previousShortcutCleanup = screen._cleanupEnterpriseNetwork;
+    screen._cleanupEnterpriseNetwork = function() {
+      window.removeEventListener("resize", alignRightShortcutDock);
+      rightShortcutDock.remove();
+      if (previousShortcutCleanup) previousShortcutCleanup();
+    };
     settingsUtility.classList.add("ct-launcher-hud-icon");
     guideUtility.classList.add("ct-launcher-hud-icon");
     settingsUtility.textContent = "⚙";
@@ -562,7 +583,7 @@
       screen.appendChild(liveProfile);
     }
     utilities.remove();
-    screen.append(hud, list);
+    screen.append(hud, list, rightShortcutDock);
     requestAnimationFrame(resizeEnterpriseNetwork);
     if (!networkReducedMotion) networkFrame = requestAnimationFrame(animateEnterpriseNetwork);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
