@@ -3286,30 +3286,48 @@ function bindNavigation() {
     // Resolve authentication behind the interactive title screen. Entry is
     // user-controlled: tap/click anywhere or press Enter.
     const splash = document.getElementById("cleantrack-launch-splash");
+    let launchUser = (auth.getCurrentUser && auth.getCurrentUser()) || null;
+    let launchReady = false;
     let launchDelayElapsed = false;
     let launchEntryPending = false;
     let launchFinished = false;
     const finishLaunch = function () {
-      if (launchFinished || !splash || !splash.isConnected || !launchDelayElapsed || window.__MECHNAR_LAUNCH_AUTHORIZED__ !== true) return;
+      if (launchFinished || !splash || !splash.isConnected || !launchReady || !launchDelayElapsed || window.__MECHNAR_LAUNCH_AUTHORIZED__ !== true) return;
       launchFinished = true;
 
-      // Tap to Begin ends at the login screen. Authentication is a separate,
-      // explicit step; startup must never skip the login form using a cached user.
+      // Tap to Begin always comes first. After it, reuse today's valid login;
+      // otherwise show the login form. Never bypass the welcome interaction.
       splash.classList.add("ct-launch-exiting");
       window.setTimeout(function () { if (splash.isConnected) splash.remove(); }, 80);
       window.setTimeout(function () { if (splash.isConnected) splash.remove(); }, 700);
 
       window.setTimeout(function () {
         try {
-          setVisible(getElement("workspace-view"), false);
-          showUnauthenticatedLayout();
+          if (launchUser) {
+            setVisible(getElement("auth-view"), false);
+            const workspace = getElement("workspace-view");
+            if (workspace) {
+              setVisible(workspace, true);
+              workspace.removeAttribute("aria-busy");
+            }
+            showAuthenticatedLayout(launchUser);
+          } else {
+            setVisible(getElement("workspace-view"), false);
+            showUnauthenticatedLayout();
+          }
         } catch (layoutError) {
-          console.error("MECHNAR could not show the sign-in screen after launch:", layoutError);
+          console.error("MECHNAR could not finish launch routing:", layoutError);
           const workspace = getElement("workspace-view");
           const authView = getElement("auth-view");
-          setVisible(workspace, false);
-          setVisible(authView, true);
-          setVisible(getElement("login-view"), true);
+          if (launchUser && workspace) {
+            setVisible(authView, false);
+            setVisible(workspace, true);
+            workspace.removeAttribute("aria-busy");
+          } else {
+            setVisible(workspace, false);
+            setVisible(authView, true);
+            setVisible(getElement("login-view"), true);
+          }
         }
       }, 80);
     };
@@ -3418,8 +3436,40 @@ function bindNavigation() {
       });
     }
     setLoading(false);
-    // Intentionally do not call auth.restoreSession() during startup. Every
-    // fresh app launch must pass through Tap to Begin and then the login form.
+
+    // Resolve today's session behind the welcome screen. This never opens the
+    // workspace by itself; finishLaunch() still requires the user's Tap to Begin.
+    let restoreTimer = null;
+    let sessionRestorePromise = null;
+    try {
+      sessionRestorePromise = auth.restoreSession();
+      const restoredUser = await Promise.race([
+        sessionRestorePromise,
+        new Promise(function (resolve) {
+          restoreTimer = window.setTimeout(function () { resolve(null); }, 7000);
+        })
+      ]);
+      launchUser = (auth.getCurrentUser && auth.getCurrentUser()) || restoredUser || null;
+    } catch (restoreError) {
+      console.warn("MECHNAR same-day session check failed:", restoreError);
+      launchUser = (auth.getCurrentUser && auth.getCurrentUser()) || null;
+    } finally {
+      if (restoreTimer) window.clearTimeout(restoreTimer);
+      launchReady = true;
+      if (launchDelayElapsed) finishLaunch();
+
+      // If the server check finishes after the fallback, update the pending
+      // session decision without opening or changing screens before Tap to Begin.
+      if (sessionRestorePromise) {
+        sessionRestorePromise.then(function (restoredUser) {
+          if (!launchFinished) {
+            launchUser = (auth.getCurrentUser && auth.getCurrentUser()) || restoredUser || null;
+          }
+        }).catch(function (restoreError) {
+          console.warn("MECHNAR delayed session check failed:", restoreError);
+        });
+      }
+    }
   }
 
   (function installPageRecoveryStyles(){
