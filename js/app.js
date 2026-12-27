@@ -604,6 +604,7 @@
       { ids: ["inventory"], fallback: "Inventory", glyph: "▦" },
       { ids: ["inspections"], fallback: "Inspection & Quality", glyph: "✓" },
       { ids: ["performance-analysis"], fallback: "Performance Analysis", glyph: "▥" },
+      { ids: ["insights"], fallback: "Insights", glyph: "◉" },
       { ids: ["reports"], fallback: "Reports", glyph: "▧" },
       { ids: ["handovers"], fallback: "Shift Handover", glyph: "⇄" }
     ];
