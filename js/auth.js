@@ -295,8 +295,9 @@ function normalizeUser(user) {
     }
   }
 
-  // Do not hydrate a previous browser session on page load. MECHNAR requires
-  // an explicit sign-in after the launch screen on each new app session.
+  // Restore an authenticated session only for the day it was created.
+  // The launch screen still requires a fresh Tap to Begin before revealing it.
+  hydrateSameDayCachedSession();
 
   function markActive() {
     if (!getAuthToken()) return;
