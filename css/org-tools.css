@@ -1115,7 +1115,7 @@
   color:#9aa6c7!important;
 }
 .mt-inventory-page .mt-inventory-wheel{
-  background:radial-gradient(circle at 50% 45%,#1d2c55 0%,#152344 62%,#101b38 100%)!important;
+  background:radial-gradient(circle at 50% 42%,#0b1b33 0%,#071426 62%,#040b17 100%)!important;
   border:1px solid rgba(91,115,165,.34)!important;
   border-radius:50%!important;
   box-shadow:inset 0 0 28px rgba(4,10,27,.42),0 0 22px rgba(10,20,48,.24)!important;
@@ -1137,7 +1137,7 @@
 .mt-inventory-page .mt-inventory-wheel-section::before,
 .mt-inventory-page .mt-inventory-wheel-section::after{display:none!important;content:none!important}
 .mt-inventory-page .mt-inventory-wheel{
-  background:radial-gradient(circle at 50% 45%,#1d2c55 0%,#152344 62%,#101b38 100%)!important;
+  background:radial-gradient(circle at 50% 42%,#0b1b33 0%,#071426 62%,#040b17 100%)!important;
   border:0!important;
   border-radius:50%!important;
   box-shadow:inset 0 0 28px rgba(4,10,27,.42),0 0 22px rgba(10,20,48,.24)!important;
