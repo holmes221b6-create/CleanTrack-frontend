@@ -206,6 +206,9 @@
     const screen = document.createElement("section");
     screen.className = "ct-page-launcher";
     screen.setAttribute("aria-label", "Choose a workspace page");
+    // Make the launcher a true viewport-sized canvas. The previous containing
+    // workspace layout constrained this section, leaving large unused gutters.
+    screen.style.cssText = "position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;";
 
     // Flat list only: these are the role-authorized page buttons, not a
     // visible sidebar, menu rail, or set of nested navigation panels.
@@ -639,12 +642,18 @@
     const workspacePanel = document.createElement("main");
     workspacePanel.className = "ct-launcher-workspace-content";
     workspacePanel.setAttribute("aria-label", "My Workspace");
-    workspacePanel.style.cssText = "position:absolute!important;inset:82px 34px 18px 58px!important;z-index:2!important;overflow:auto!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;padding:10px clamp(10px,1.4vw,22px) 18px!important;";
+    workspacePanel.style.cssText = "position:absolute!important;inset:82px 28px 18px 58px!important;width:auto!important;max-width:none!important;height:auto!important;z-index:2!important;overflow:auto!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;padding:10px clamp(12px,1.5vw,26px) 18px!important;";
+
     if (String(user.role || "").toLowerCase() === "supervisor" && window.MechnarSupervisorWorkspace?.render) {
       window.MechnarSupervisorWorkspace.render(workspacePanel).then(() => {
         const layoutStyle = document.createElement("style");
         layoutStyle.textContent = [
-          ".ct-launcher-workspace-content .mw-shell{width:100%!important;max-width:none!important;margin:0!important;gap:clamp(12px,1.15vw,18px)!important;}",
+          ".ct-launcher-workspace-content .mw-shell{display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;gap:clamp(14px,1.25vw,22px)!important;}",
+          ".ct-launcher-workspace-content .mw-welcome,.ct-launcher-workspace-content .mw-stat-grid,.ct-launcher-workspace-content .mw-main-grid{width:100%!important;max-width:none!important;}",
+          ".ct-launcher-workspace-content .mw-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}",
+          ".ct-launcher-workspace-content .mw-card{min-width:0!important;}",
+          ".ct-launcher-workspace-content{left:54px!important;right:24px!important;}",
+          "@media(max-width:900px){.ct-launcher-workspace-content{left:48px!important;right:12px!important;}}",
           ".ct-launcher-workspace-content .mw-stat-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:clamp(9px,.9vw,15px)!important;}",
           ".ct-launcher-workspace-content .mw-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(12px,1.1vw,18px)!important;}",
           ".ct-launcher-workspace-content .mw-card{padding:clamp(14px,1.15vw,20px)!important;}",
