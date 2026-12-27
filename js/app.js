@@ -3419,7 +3419,7 @@ function bindNavigation() {
       }
     };
     const enterApplication = function () {
-      if (launchEntryPending || !splash || !splash.isConnected) return;
+      if (launchEntryPending || !splash || !splash.isConnected || !splash.classList.contains("ct-launch-title-active")) return;
       // The visible CTA is the authority to begin. Do not block entry on an
       // animation class: reduced-motion, slow rendering or CSS timing must not
       // leave the user trapped on the launch screen.
