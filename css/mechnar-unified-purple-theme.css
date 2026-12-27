@@ -534,3 +534,31 @@ body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-actions-v2 .ct-profile-lo
 body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-hero-avatar {
   background:#292e35!important;border-color:#69717c!important;color:#fff!important;
 }
+
+
+/* Inventory exception: the global [class*="-section"] skin must not paint a card
+   behind the circular action wheel. Keep the panel transparent and the wheel navy. */
+html body #workspace-view #page-content section.mt-inventory-wheel-section{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-color:transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  padding:0!important;
+}
+html body #workspace-view #page-content section.mt-inventory-wheel-section::before,
+html body #workspace-view #page-content section.mt-inventory-wheel-section::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body #workspace-view #page-content .mt-inventory-wheel{
+  background:radial-gradient(circle at 50% 45%,#1d2c55 0%,#152344 62%,#101b38 100%)!important;
+  border:0!important;
+  border-radius:50%!important;
+  box-shadow:inset 0 0 28px rgba(4,10,27,.42),0 0 22px rgba(10,20,48,.24)!important;
+}
