@@ -26,38 +26,14 @@ async function renderInventory(container){
  if(role()==="supervisor")root.classList.add("mt-inventory-page--supervisor");
  const canManage=["admin","supervisor"].includes(role());
  const state={items:[],requests:[],purchases:[],suppliers:[],transfers:[],locations:[],maintenance:[],analytics:null,view:"overview"};
- const toolbar=$("div","mt-toolbar mt-inventory-toolbar"),search=input("search","","search"),searchWrap=$("form","mt-inventory-search");
- search.placeholder="Search item, SKU, supplier, location, request or transfer";search.setAttribute("aria-label","Search all inventory records");
- const searchButton=btn("Search",null,true);searchButton.type="submit";searchWrap.append(search,searchButton);
- const toolbarTop=$("div","mt-inventory-toolbar-top");
- const moreActions=$("details","mt-inventory-more-actions");
- const moreToggle=$("summary","mt-inventory-more-toggle","More actions");
- moreToggle.setAttribute("aria-label","Open inventory sections and navigation");
- const moreMenu=$("div","mt-inventory-more-menu");
- const toolbarActions=$("div","mt-toolbar-actions mt-inventory-action-group");
- const isSupervisor=role()==="supervisor";
- if(isSupervisor){
-  [
-   ["+ Register item",()=>itemPanel(null),true],
-   ["Record purchase",()=>purchasePanel()],
-   ["Upload invoice",()=>invoicePanel()],
-   ["Record stock movement",()=>movementPicker()],
-   ["Receive stock",()=>movementPicker("receipt")],
-   ["Record consumption",()=>movementPicker("consumption")],
-   ["Create transfer",()=>transferPanel()],
-   ["New request",()=>requestPanel()],
-   ["Export items CSV",exportItemsCsv],
-   ["Refresh",load]
-  ].forEach(([label,action,primary])=>toolbarActions.append(btn(label,action,!!primary)));
- }else{
-  if(canManage)toolbarActions.append(btn("+ Register item",()=>itemPanel(null),true),btn("Record stock movement",()=>movementPicker()));
-  toolbarActions.append(btn("New request",()=>requestPanel()),btn("Export items CSV",exportItemsCsv),btn("Refresh",load));
- }
- const tabs=$("nav","mt-inventory-tabs");
- const views=[["overview","Overview"],["items","Items & assets"],["procurement","Procurement"],["stock","Stock control"],["locations","Locations"],["transfers","Transfers"],["requests","Requests"],["maintenance","Maintenance"],["analytics","Analytics"],["forecast","Forecast"],["history","Movement history"]];
- views.forEach(([id,label])=>{const b=btn(label,()=>{moreActions.open=false;openViewPanel(id,label)});b.dataset.view=id;tabs.append(b)});
- moreMenu.append(tabs);moreActions.append(moreToggle,moreMenu);toolbarTop.append(searchWrap,moreActions);
- toolbar.append(toolbarTop,toolbarActions);root.append(toolbar);
+ const toolbar=$("div","mt-inventory-reference-toolbar"),search=input("search","","search"),searchWrap=$("form","mt-inventory-reference-search");
+ search.placeholder="Search items and requests";search.setAttribute("aria-label","Search inventory items and requests");
+ searchWrap.append(search);
+ const referenceActions=$("div","mt-inventory-reference-actions");
+ const exportAction=btn("EXPORT ITEMS CSV",exportItemsCsv);exportAction.className="mt-inventory-reference-action";
+ const refreshAction=btn("REFRESH",load);refreshAction.className="mt-inventory-reference-action";
+ referenceActions.append(exportAction,refreshAction);
+ toolbar.append(searchWrap,referenceActions);root.append(toolbar);
  searchWrap.addEventListener("submit",e=>{e.preventDefault();drawSearchResults()});
  search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();drawSearchResults()}});
  const content=$("div","mt-content");let activeContent=content;root.append(content);
@@ -98,7 +74,6 @@ async function renderInventory(container){
     matches.push([label,title,detail||"Matching record"]);
    }
   }));
-  tabs.querySelectorAll("button").forEach(b=>b.classList.remove("is-active"));
   activeContent.replaceChildren();
   const heading=$("section","mt-section");
   heading.append($("h2","","Search results"),$("p","mt-muted",matches.length+" matching record"+(matches.length===1?"":"s")+" for “"+search.value.trim()+"”"));
@@ -109,7 +84,6 @@ async function renderInventory(container){
   byType.forEach((rows,label)=>activeContent.append(tableSection(label,["Record","Matching details"],rows)));
  }
  function draw(){
-  tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("is-active",b.dataset.view===state.view));
   activeContent.replaceChildren();const q=search.value.trim().toLowerCase();
   if(state.view==="overview"){drawOverview();return}
   if(state.view==="items"){drawItems(q);return}
