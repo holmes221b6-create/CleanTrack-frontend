@@ -627,10 +627,29 @@
       shortcut.addEventListener("click", () => source.click());
       leftShortcutDock.appendChild(shortcut);
     });
-    if (leftShortcutDock.children.length) {
-      screen.append(hud, list, rightShortcutDock, leftShortcutDock);
+    // Keep the role-filtered page entries in the DOM as hidden navigation
+    // targets for the HUD dropdowns and shortcut rails, but do not display the
+    // old central page-button grid.
+    list.hidden = true;
+    list.setAttribute("aria-hidden", "true");
+
+    // My Workspace is the central home surface. Render its real live dashboard
+    // in the middle of the launcher instead of showing another page-selection
+    // grid. The hidden role-filtered entries above remain the navigation source.
+    const workspacePanel = document.createElement("main");
+    workspacePanel.className = "ct-launcher-workspace-content";
+    workspacePanel.setAttribute("aria-label", "My Workspace");
+    workspacePanel.style.cssText = "position:absolute!important;inset:88px 76px 22px 76px!important;z-index:2!important;overflow:auto!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;";
+    if (String(user.role || "").toLowerCase() === "supervisor" && window.MechnarSupervisorWorkspace?.render) {
+      window.MechnarSupervisorWorkspace.render(workspacePanel);
     } else {
-      screen.append(hud, list, rightShortcutDock);
+      workspacePanel.style.display = "none";
+    }
+
+    if (leftShortcutDock.children.length) {
+      screen.append(hud, list, workspacePanel, rightShortcutDock, leftShortcutDock);
+    } else {
+      screen.append(hud, list, workspacePanel, rightShortcutDock);
     }
     requestAnimationFrame(() => {
       alignRightShortcutDock();
@@ -657,7 +676,7 @@
     const launcherButton = document.getElementById("ct-page-launcher-button");
     if (launcherButton) launcherButton.hidden = true;
     const pageTitle = getElement("page-title");
-    if (pageTitle) pageTitle.textContent = "Page Navigation";
+    if (pageTitle) pageTitle.textContent = String(user.role || "").toLowerCase() === "supervisor" ? "My Workspace" : "Workspace";
   }
 
   window.addEventListener("mechnar:show-page-launcher", function () {
