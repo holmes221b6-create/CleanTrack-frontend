@@ -484,3 +484,53 @@ body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-account-view {
 body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-actions-v2 {
   margin:0!important;padding:0 0 10px!important;
 }
+
+
+/* FINAL PROFILE-ONLY CHARCOAL PALETTE: near-black, not grey/light.
+   Explicitly override holographic dialog backgrounds and inherited text colours. */
+body #app-modal:has(.ct-profile-dialog-v2),
+body #app-modal:has(.ct-profile-dialog-v2) > .modal-header,
+body #app-modal:has(.ct-profile-dialog-v2) > #modal-content,
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-dialog-v2 {
+  background:#141619!important;
+  background-image:none!important;
+  color:#f7f8fa!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) > .modal-header {
+  background:#191c20!important;
+  border-bottom:1px solid #30353c!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-hero {
+  background:#1b1f24!important;
+  background-image:none!important;
+  border-color:#353b43!important;
+  color:#f7f8fa!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-section {
+  background:#191c20!important;
+  background-image:none!important;
+  border-color:#30353a!important;
+  color:#f5f6f8!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) :is(
+  h1,h2,h3,h4,h5,p,span,strong,dt,dd,label,small
+) {color:#f3f5f7!important}
+body #app-modal:has(.ct-profile-dialog-v2) :is(
+  .ct-profile-eyebrow,.ct-profile-data-item dt
+) {color:#aeb5be!important}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-email {color:#c7cdd5!important}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-role-pill {
+  background:#252a30!important;border-color:#424952!important;color:#f7f8fa!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-actions-v2 button {
+  background:#252a30!important;border-color:#424952!important;color:#fff!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-actions-v2 button:hover {
+  background:#30363e!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-actions-v2 .ct-profile-logout-button {
+  background:#302022!important;border-color:#654044!important;color:#fff!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-hero-avatar {
+  background:#292e35!important;border-color:#69717c!important;color:#fff!important;
+}
