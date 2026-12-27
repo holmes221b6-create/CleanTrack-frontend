@@ -361,3 +361,111 @@ body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-edit-input::placeholder {
   body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-data-item {grid-template-columns:minmax(100px,.8fr) minmax(0,1.2fr)!important}
   body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-actions-v2 button {flex:1 1 130px!important}
 }
+
+
+/* Dialog surfaces are static: no pulsing, travelling glow, shimmer, or entrance animation. */
+body :is(#app-modal,[role="dialog"],.modal,.app-modal,.support-modal,.help-modal,.filter-modal)
+:is(*,::before,::after) {
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+}
+body :is(#app-modal,[role="dialog"],.modal,.app-modal,.support-modal,.help-modal,.filter-modal)
+:is(*,::before,::after) {
+  animation-name:none!important;
+  animation-duration:0s!important;
+  animation-iteration-count:1!important;
+}
+
+/* Compact, balanced account profile layout. Keep the panel substantial, but
+   tighten the content grid so labels and values read as one aligned unit. */
+body #app-modal:has(.ct-profile-dialog-v2) {
+  width:min(760px,calc(100vw - 36px))!important;
+  max-width:760px!important;
+  max-height:min(84dvh,820px)!important;
+  border-radius:10px!important;
+  animation:none!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) *,
+body #app-modal:has(.ct-profile-dialog-v2) *::before,
+body #app-modal:has(.ct-profile-dialog-v2) *::after {
+  animation:none!important;
+  transition:none!important;
+  filter:none!important;
+  text-shadow:none!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) > .modal-header {
+  min-height:56px!important;
+  padding:13px 21px!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) > #modal-content {
+  max-height:calc(min(84dvh,820px) - 57px)!important;
+  padding:18px 21px 20px!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-dialog-v2,
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-account-view {
+  gap:14px!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-hero {
+  min-height:96px!important;
+  gap:16px!important;
+  padding:13px 17px!important;
+  border-radius:8px!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-hero-avatar {
+  flex-basis:68px!important;width:68px!important;min-width:68px!important;
+  height:68px!important;min-height:68px!important;
+  box-shadow:none!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-identity {gap:4px!important}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-eyebrow {
+  font-size:.64rem!important;letter-spacing:.12em!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-name {
+  font-size:1.28rem!important;line-height:1.15!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-email {font-size:.82rem!important}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-role-pill {
+  padding:4px 8px!important;font-size:.68rem!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-section {
+  padding:14px 17px!important;border-radius:8px!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-section-heading {
+  margin-bottom:9px!important;padding-bottom:8px!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-section-heading h4 {
+  font-size:.91rem!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-data-v2 {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  column-gap:20px!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-data-item {
+  grid-template-columns:minmax(82px,.72fr) minmax(0,1.28fr)!important;
+  gap:8px!important;padding:8px 0!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-data-item dt {
+  font-size:.75rem!important;line-height:1.35!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-data-item dd {
+  font-size:.8rem!important;line-height:1.35!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-actions-v2 {
+  gap:8px!important;padding-top:0!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-actions-v2 button {
+  min-height:38px!important;padding:8px 14px!important;font-size:.8rem!important;
+}
+@media(max-width:680px) {
+  body #app-modal:has(.ct-profile-dialog-v2) {
+    width:calc(100vw - 20px)!important;max-height:90dvh!important;
+  }
+  body #app-modal:has(.ct-profile-dialog-v2) > #modal-content {
+    max-height:calc(90dvh - 55px)!important;padding:13px 12px 15px!important;
+  }
+  body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-data-v2 {
+    grid-template-columns:minmax(0,1fr)!important;column-gap:0!important;
+  }
+  body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-section {padding:12px!important}
+}
