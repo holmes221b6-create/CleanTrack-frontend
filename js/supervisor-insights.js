@@ -49,6 +49,10 @@ function style(){
  .mn-insights-podium{height:188px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;border-bottom:1px solid #526184;position:relative;padding:12px 12px 0}
  .mn-insights-podium-slot{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;min-width:0}
  .mn-insights-podium-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid #4a587d;background:#1b2746;color:#e8ecf8;font-size:12px;font-weight:700;margin-bottom:7px;z-index:1}
+ .mn-insights-podium-avatar{appearance:none;padding:0;overflow:hidden;cursor:pointer;transition:transform .16s ease,border-color .16s ease}
+ .mn-insights-podium-avatar:hover{transform:scale(1.07);border-color:#55d0c5}
+ .mn-insights-podium-avatar:focus-visible{outline:2px solid #55d0c5;outline-offset:3px}
+ .mn-insights-podium-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
  .mn-insights-podium-name{font-size:9px;color:#dbe4f7;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:4px}
  .mn-insights-podium-stat{font-size:9px;color:#9aa6c7;text-align:center;margin-bottom:6px}
  .mn-insights-podium-block{width:100%;border:1px dashed #344263;border-bottom:0;border-radius:8px 8px 0 0;display:grid;place-items:center;color:#526184;font-size:18px;font-weight:700;background:#111a31}
@@ -168,12 +172,15 @@ async function render(container){
    commandTop.append(compliancePanel,trendPanel);
    const dataNote=$("div","mn-insights-data-note");
    if(total===0){dataNote.append($("strong","","No operations found in this reporting period"),$("span","","There are no operations assigned to your team within the selected dates. Try 90 days, or check that operations are assigned to your team, its locations or zones. MECHNAR will not generate placeholder figures."));}
+   let personnelMembers=[];
+   try{const personnelData=await API.get("supervisor/personnel");personnelMembers=Array.isArray(personnelData.members)?personnelData.members:[];}catch(_){}
+   const findPersonnel=(person)=>{const id=person.staff_id??person.user_id??person.member_id??person.id;return personnelMembers.find(m=>(id!=null&&String(m.id)===String(id))||String(m.name||"").trim().toLowerCase()===String(person.name||"").trim().toLowerCase());};
    const staffPanel=$("section","mn-insights-command-panel mn-insights-staff");
    staffPanel.append($("p","mn-insights-section-label","STAFF PERFORMANCE RANKING"),$("p","mn-insights-command-note",staff.length&&done>0?"Ranked by completed work.":"No completed work, so nobody is ranked yet."));
    const podium=$("div","mn-insights-podium");
    const ranked=[...staff].sort((a,b)=>(Number(b.completed)||0)-(Number(a.completed)||0));
-   const podiumPeople=done>0?ranked.slice(0,3):[null,null,ranked[0]||null];
-   [1,0,2].forEach((slotIndex)=>{const person=podiumPeople[slotIndex];const slot=$("div","mn-insights-podium-slot");if(person){const name=String(person.name||"Staff");slot.append($("div","mn-insights-podium-avatar",name.trim().charAt(0).toUpperCase()),$("div","mn-insights-podium-name",name),$("div","mn-insights-podium-stat",fmt(person.completed)+" / "+fmt(person.total_tasks)+", "+pct(person.compliance_pct)));}else{slot.append($("div","mn-insights-podium-avatar",""));}slot.appendChild($("div","mn-insights-podium-block",String(slotIndex+1)));podium.appendChild(slot);});
+   const podiumPeople=ranked.slice(0,3);
+   [1,0,2].forEach((rankIndex)=>{const person=podiumPeople[rankIndex];const slot=$("div","mn-insights-podium-slot");if(person){const name=String(person.name||"Staff"),member=findPersonnel(person),avatar=$("button","mn-insights-podium-avatar");avatar.type="button";avatar.setAttribute("aria-label","Open "+name+"'s personnel profile");avatar.title="Open "+name+"'s profile";const photo=member?.avatar_url||member?.personnel_avatar_url||person.avatar_url||person.personnel_avatar_url||"";if(photo){const img=document.createElement("img");img.src=photo;img.alt="";img.loading="lazy";avatar.appendChild(img);}else avatar.textContent=name.trim().charAt(0).toUpperCase()||"?";avatar.addEventListener("click",()=>{const memberId=member?.id??person.staff_id??person.user_id??person.member_id??person.id;if(memberId==null)return;window.__mechnarPendingPersonnelProfileId=String(memberId);window.CleanTrackNavigation?.setActivePage("personnel");});slot.append(avatar,$("div","mn-insights-podium-name",name),$("div","mn-insights-podium-stat",fmt(person.completed)+" / "+fmt(person.total_tasks)+", "+pct(person.compliance_pct)));}else{slot.append($("span","mn-insights-podium-avatar",""));}slot.appendChild($("div","mn-insights-podium-block",String(rankIndex+1)));podium.appendChild(slot);});
    staffPanel.appendChild(podium);
 
    const completedOps=operations.filter(x=>x.status==="completed"||x.status==="pending-approval");
