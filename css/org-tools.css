@@ -1120,7 +1120,8 @@
   border-radius:50%!important;
   box-shadow:inset 0 0 28px rgba(4,10,27,.42),0 0 22px rgba(10,20,48,.24)!important;
 }
-.mt-inventory-page .mt-inventory-wheel-sector{fill:#1d2644!important}
+.mt-inventory-page .mt-inventory-wheel-sector{fill:#0b1b33!important;stroke:#263b5b!important}
+.mt-inventory-page .mt-inventory-wheel-sector:hover,.mt-inventory-page .mt-inventory-wheel-sector:focus{fill:rgba(79,209,197,.25)!important;stroke:#4fd1c5!important}
 
 
 
