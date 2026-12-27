@@ -1053,3 +1053,14 @@
 @keyframes mtInventoryOrbit{to{transform:rotate(360deg)}}
 @media(max-width:900px){.mt-inventory-page .mt-inventory-command{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:22px}.mt-inventory-page .mt-inventory-slots{grid-template-columns:repeat(7,minmax(0,1fr))}.mt-inventory-page .mt-inventory-hex-metrics{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}}
 @media(max-width:640px){.mt-inventory-page .mt-inventory-command{grid-template-columns:1fr}.mt-inventory-page .mt-inventory-slots{grid-template-columns:repeat(7,minmax(0,1fr))}.mt-inventory-page .mt-inventory-wheel-section{grid-row:2}.mt-inventory-page .mt-inventory-vault-status,.mt-inventory-page .mt-inventory-feeds{grid-column:1}.mt-inventory-page .mt-inventory-hex-metrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.mt-inventory-page .mt-inventory-hex-metrics:before{display:none}.mt-inventory-page .mt-inventory-feeds{grid-template-columns:1fr}}
+
+
+/* Minimal reference header controls; legacy Inventory toolbar is intentionally absent. */
+.mt-inventory-page .mt-inventory-reference-toolbar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 28px;padding:0 0 8px;border:0;background:transparent}
+.mt-inventory-page .mt-inventory-reference-search{width:min(420px,48%);display:flex;align-items:center;gap:10px;margin:0}
+.mt-inventory-page .mt-inventory-reference-search input{width:100%;min-width:0;border:0;border-bottom:1px solid rgba(137,157,205,.32);border-radius:0;background:transparent;color:#e8ecf8;padding:10px 8px;font-size:14px;outline:none}
+.mt-inventory-page .mt-inventory-reference-search input:focus{border-bottom-color:#4fd1c5;box-shadow:0 4px 12px -10px #4fd1c5}
+.mt-inventory-page .mt-inventory-reference-actions{display:flex;align-items:center;gap:14px}
+.mt-inventory-page .mt-inventory-reference-action{border:0!important;background:transparent!important;color:#9aa6c7!important;padding:6px 0!important;font-size:10px!important;font-weight:600;letter-spacing:.16em;box-shadow:none!important}
+.mt-inventory-page .mt-inventory-reference-action:hover{color:#4fd1c5!important}
+@media(max-width:640px){.mt-inventory-page .mt-inventory-reference-toolbar{align-items:stretch;flex-direction:column;gap:10px}.mt-inventory-page .mt-inventory-reference-search{width:100%}.mt-inventory-page .mt-inventory-reference-actions{justify-content:flex-end}}
