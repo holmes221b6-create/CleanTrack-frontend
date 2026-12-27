@@ -432,7 +432,7 @@
     hudCenter.className = "ct-launcher-hud-center";
     const hudRight = document.createElement("div");
     hudRight.className = "ct-launcher-hud-side ct-launcher-hud-right";
-    hudLeft.style.cssText = "position:absolute!important;left:30%!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;z-index:10040!important;visibility:visible!important;opacity:1!important;";
+    // Left utility controls participate in the HUD grid; do not absolutely position them over the center navigation.
 
     // Move the existing live controls so their handlers and unread state remain intact.
     const liveNotifications = document.getElementById("notifications-button") || document.querySelector(".ct-launcher-hud-notifications");
