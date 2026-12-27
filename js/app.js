@@ -457,63 +457,37 @@
       });
     };
 
-    const categoryGroups = [
-      { label: "Teams", ids: ["teams","staff","personnel","invitations","team-channel"] },
-      { label: "Sites & Zones", ids: ["sites","locations","zones"] },
-      { label: "Operations", ids: ["operations","inventory","my-tasks","my-history","reviews","incidents","inspections","handovers","incident-reports"] },
-      { label: "Meetings", ids: ["meetings"] },
-      { label: "Upgrade", ids: ["billing"] }
+    // Each primary HUD control opens exactly its named destination.
+    // Secondary pages remain accessible through their dedicated page icons;
+    // do not duplicate them in category dropdowns.
+    const primaryPages = [
+      { label: "Teams", id: "teams" },
+      { label: "Sites & Zones", id: "sites" },
+      { label: "Operations", id: "operations" },
+      { label: "Meetings", id: "meetings" },
+      { label: "Upgrade", id: "billing" }
     ];
-    categoryGroups.forEach(group => {
-      const available = group.ids.map(id => list.querySelector('.ct-page-launcher-item[data-page="' + id + '"]')).filter(Boolean);
-      const category = document.createElement("div");
-      category.className = "ct-launcher-hud-category";
+    primaryPages.forEach(page => {
+      const source = list.querySelector('.ct-page-launcher-item[data-page="' + page.id + '"]');
       const trigger = document.createElement("button");
       trigger.type = "button";
       trigger.className = "ct-launcher-hud-category-button";
-      trigger.textContent = group.label;
-      trigger.setAttribute("aria-haspopup", "true");
+      trigger.textContent = page.label;
+      trigger.setAttribute("aria-haspopup", "false");
       trigger.setAttribute("aria-expanded", "false");
-      const menu = document.createElement("div");
-      menu.className = "ct-launcher-hud-dropdown";
-      menu.hidden = true;
-      if (!available.length) {
-        const unavailable = document.createElement("span");
-        unavailable.className = "ct-launcher-hud-empty";
-        unavailable.textContent = group.label === "Upgrade" ? "Plan management is available to your organisation administrator." : "No pages available for this role.";
-        menu.appendChild(unavailable);
-      } else {
-        available.forEach(source => {
-          const item = document.createElement("button");
-          item.type = "button";
-          item.className = "ct-launcher-hud-dropdown-item";
-          item.textContent = source.querySelector(".ct-page-launcher-label")?.textContent || source.dataset.page;
-          item.addEventListener("click", () => source.click());
-          menu.appendChild(item);
+      if (source) {
+        trigger.addEventListener("click", event => {
+          event.preventDefault();
+          event.stopPropagation();
+          source.click();
         });
+      } else {
+        trigger.disabled = true;
+        trigger.title = page.label + " is not available for this role.";
+        trigger.setAttribute("aria-disabled", "true");
       }
-      trigger.addEventListener("click", event => {
-        event.stopPropagation();
-        const opening = menu.hidden;
-        hud.querySelectorAll(".ct-launcher-hud-dropdown").forEach(node => { node.hidden = true; });
-        hud.querySelectorAll(".ct-launcher-hud-category-button").forEach(node => node.setAttribute("aria-expanded", "false"));
-        menu.hidden = !opening;
-        trigger.setAttribute("aria-expanded", String(opening));
-      });
-      category.append(trigger, menu);
-      hudCenter.appendChild(category);
+      hudCenter.appendChild(trigger);
     });
-    const closeHudMenus = event => {
-      if (hud.contains(event.target)) return;
-      hud.querySelectorAll(".ct-launcher-hud-dropdown").forEach(node => { node.hidden = true; });
-      hud.querySelectorAll(".ct-launcher-hud-category-button").forEach(node => node.setAttribute("aria-expanded", "false"));
-    };
-    document.addEventListener("click", closeHudMenus);
-    const previousLauncherCleanup = screen._cleanupEnterpriseNetwork;
-    screen._cleanupEnterpriseNetwork = function() {
-      document.removeEventListener("click", closeHudMenus);
-      if (previousLauncherCleanup) previousLauncherCleanup();
-    };
 
     // Add direct Team Channel and Personnel shortcuts at the far right of the
     // same HUD row. Reuse the role-filtered launcher entries so each shortcut
