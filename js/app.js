@@ -3290,7 +3290,7 @@ function bindNavigation() {
     let launchEntryPending = false;
     let launchFinished = false;
     const finishLaunch = function () {
-      if (launchFinished || !splash || !splash.isConnected || !launchDelayElapsed) return;
+      if (launchFinished || !splash || !splash.isConnected || !launchDelayElapsed || window.__MECHNAR_LAUNCH_AUTHORIZED__ !== true) return;
       launchFinished = true;
 
       // Do not wait for auth restoration or workspace rendering to remove the
@@ -3419,7 +3419,7 @@ function bindNavigation() {
       }
     };
     const enterApplication = function () {
-      if (launchEntryPending || !splash || !splash.isConnected) return;
+      if (launchEntryPending || !splash || !splash.isConnected || window.__MECHNAR_LAUNCH_AUTHORIZED__ !== true || !splash.classList.contains("ct-launch-title-active")) return;
       // The visible CTA is the authority to begin. Do not block entry on an
       // animation class: reduced-motion, slow rendering or CSS timing must not
       // leave the user trapped on the launch screen.
@@ -3438,6 +3438,7 @@ function bindNavigation() {
       }, 1800);
     };
     window.__MECHNAR_BEGIN_HANDLER__ = function () {
+      if (window.__MECHNAR_LAUNCH_AUTHORIZED__ !== true || !splash || !splash.isConnected || !splash.classList.contains("ct-launch-title-active")) return;
       if (window.__MECHNAR_TAP_SOUND_PLAYED__) {
         window.__MECHNAR_TAP_SOUND_PLAYED__ = false;
       } else {
@@ -3445,7 +3446,7 @@ function bindNavigation() {
       }
       enterApplication();
     };
-    if (window.__MECHNAR_BEGIN_PENDING__) {
+    if (window.__MECHNAR_BEGIN_PENDING__ && window.__MECHNAR_LAUNCH_AUTHORIZED__ === true) {
       window.__MECHNAR_BEGIN_PENDING__ = false;
       window.__MECHNAR_BEGIN_HANDLER__();
     }
