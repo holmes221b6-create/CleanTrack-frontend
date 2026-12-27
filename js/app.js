@@ -611,7 +611,7 @@
     const leftShortcutDock = document.createElement("nav");
     leftShortcutDock.className = "ct-launcher-left-shortcuts";
     leftShortcutDock.setAttribute("aria-label", "Operational shortcuts");
-    leftShortcutDock.style.cssText = "position:fixed!important;left:14px!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important;z-index:10030!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;";
+    leftShortcutDock.style.cssText = "position:fixed!important;left:12px!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;z-index:10030!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;";
     leftRailPages.forEach(entry => {
       const source = entry.ids.map(id => list.querySelector('.ct-page-launcher-item[data-page="' + id + '"]')).find(Boolean);
       if (!source) return;
@@ -623,7 +623,7 @@
       shortcut.textContent = sourceIcon?.textContent.trim() || entry.glyph;
       shortcut.setAttribute("aria-label", "Open " + label);
       shortcut.title = label;
-      shortcut.style.cssText = "width:44px!important;height:46px!important;min-width:44px!important;min-height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;padding:0!important;margin:0!important;color:#eee5f6!important;font-size:21px!important;line-height:1!important;background:linear-gradient(145deg,rgba(38,31,48,.97),rgba(8,8,13,.99))!important;border:1px solid rgba(155,130,181,.72)!important;border-radius:3px!important;box-shadow:inset 0 0 9px rgba(173,139,203,.12),0 3px 10px rgba(0,0,0,.42)!important;cursor:pointer!important;appearance:none!important;-webkit-appearance:none!important;";
+      shortcut.style.cssText = "width:32px!important;height:34px!important;min-width:32px!important;min-height:34px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;padding:0!important;margin:0!important;color:#d9c9e8!important;font-size:16px!important;line-height:1!important;background:linear-gradient(145deg,rgba(34,27,44,.96),rgba(8,8,13,.99))!important;border:1px solid rgba(139,116,161,.62)!important;border-radius:2px!important;box-shadow:inset 0 0 6px rgba(173,139,203,.09),0 2px 6px rgba(0,0,0,.34)!important;cursor:pointer!important;appearance:none!important;-webkit-appearance:none!important;";
       shortcut.addEventListener("click", () => source.click());
       leftShortcutDock.appendChild(shortcut);
     });
