@@ -511,7 +511,25 @@
       if (previousLauncherCleanup) previousLauncherCleanup();
     };
 
-    hudRight.append(settingsUtility, guideUtility);
+    // Add direct Team Channel and Personnel shortcuts at the far right of the
+    // same HUD row. Reuse the role-filtered launcher entries so each shortcut
+    // follows the exact same navigation and permission checks as its page card.
+    const rightPageShortcuts = ["team-channel", "personnel"].map(pageId => {
+      const source = list.querySelector('.ct-page-launcher-item[data-page="' + pageId + '"]');
+      if (!source) return null;
+      const shortcut = document.createElement("button");
+      shortcut.type = "button";
+      shortcut.className = "ct-launcher-hud-icon ct-launcher-hud-page-shortcut";
+      const sourceIcon = source.querySelector(".ct-page-launcher-icon");
+      shortcut.textContent = sourceIcon ? sourceIcon.textContent : (pageId === "personnel" ? "♙" : "▤");
+      const label = source.querySelector(".ct-page-launcher-label")?.textContent.trim() || (pageId === "personnel" ? "Personnel" : "Team Channel");
+      shortcut.setAttribute("aria-label", "Open " + label);
+      shortcut.title = label;
+      shortcut.addEventListener("click", () => source.click());
+      return shortcut;
+    }).filter(Boolean);
+
+    hudRight.append(settingsUtility, guideUtility, ...rightPageShortcuts);
     settingsUtility.classList.add("ct-launcher-hud-icon");
     guideUtility.classList.add("ct-launcher-hud-icon");
     settingsUtility.textContent = "⚙";
@@ -520,7 +538,7 @@
     // Apply one identical physical button box to all four HUD utilities.
     // Inline !important sizing prevents legacy utility-dock rules from enlarging
     // Settings/Guide while Notifications/Shadow Assistant remain compact.
-    [liveNotifications, liveAssistant, settingsUtility, guideUtility].forEach(control => {
+    [liveNotifications, liveAssistant, settingsUtility, guideUtility, ...rightPageShortcuts].forEach(control => {
       if (!control) return;
       const styles = {
         width: "38px", minWidth: "38px", maxWidth: "38px",
