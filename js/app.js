@@ -536,14 +536,22 @@
     const rightShortcutDock = document.createElement("div");
     rightShortcutDock.className = "ct-launcher-external-shortcuts";
     rightShortcutDock.setAttribute("aria-label", "Team shortcuts");
-    rightShortcutDock.style.cssText = "position:fixed;right:18px;display:flex;align-items:center;gap:8px;z-index:30;pointer-events:auto;";
+    rightShortcutDock.style.cssText = "position:fixed;display:flex;align-items:center;gap:8px;z-index:50;pointer-events:auto;";
     rightShortcutDock.append(...rightPageShortcuts);
     const alignRightShortcutDock = () => {
-      if (!hud.isConnected || !rightShortcutDock.isConnected) return;
-      const hudRect = hud.getBoundingClientRect();
-      rightShortcutDock.style.top = Math.round(hudRect.top + (hudRect.height - 40) / 2) + "px";
+      if (!rightShortcutDock.isConnected) return;
+      // Match the profile control's exact top alignment and right-side offset.
+      // The profile is the reference anchor outside the angular frame.
+      const profileRect = liveProfile && liveProfile.getBoundingClientRect();
+      if (profileRect && profileRect.width) {
+        rightShortcutDock.style.top = Math.round(profileRect.top + (profileRect.height - 40) / 2) + "px";
+        rightShortcutDock.style.right = Math.max(8, Math.round(window.innerWidth - profileRect.right)) + "px";
+      } else {
+        const hudRect = hud.getBoundingClientRect();
+        rightShortcutDock.style.top = Math.round(hudRect.top + (hudRect.height - 40) / 2) + "px";
+        rightShortcutDock.style.right = "18px";
+      }
     };
-    alignRightShortcutDock();
     window.addEventListener("resize", alignRightShortcutDock);
     const previousShortcutCleanup = screen._cleanupEnterpriseNetwork;
     screen._cleanupEnterpriseNetwork = function() {
@@ -584,7 +592,10 @@
     }
     utilities.remove();
     screen.append(hud, list, rightShortcutDock);
-    requestAnimationFrame(resizeEnterpriseNetwork);
+    requestAnimationFrame(() => {
+      alignRightShortcutDock();
+      resizeEnterpriseNetwork();
+    });
     if (!networkReducedMotion) networkFrame = requestAnimationFrame(animateEnterpriseNetwork);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
     screen.style.setProperty("--ct-launcher-rows", String(Math.ceil(list.children.length / 2)));
