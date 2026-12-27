@@ -423,6 +423,7 @@
     // Move the existing live controls so their handlers and unread state remain intact.
     const liveNotifications = document.getElementById("notifications-button");
     const liveAssistant = document.querySelector("[aria-label='Open Shadow Assistance']");
+    const liveProfile = document.querySelector(".ct-profile-trigger");
     if (liveNotifications) {
       liveNotifications.classList.add("ct-launcher-hud-icon", "ct-launcher-hud-notifications");
       hudLeft.appendChild(liveNotifications);
@@ -433,9 +434,10 @@
     }
     const restoreHudControls = function() {
       const toolbarActions = document.querySelector(".ct-toolbar-actions");
-      [liveNotifications, liveAssistant].forEach(control => {
+      [liveNotifications, liveAssistant, liveProfile].forEach(control => {
         if (control && toolbarActions && control.parentElement !== toolbarActions) {
-          control.classList.remove("ct-launcher-hud-icon", "ct-launcher-hud-notifications");
+          control.classList.remove("ct-launcher-hud-icon", "ct-launcher-hud-notifications", "ct-launcher-profile-anchor");
+          control.removeAttribute("data-launcher-profile");
           toolbarActions.appendChild(control);
         }
       });
@@ -526,6 +528,11 @@
       });
     });
     hud.append(hudLeft, hudCenter, hudRight);
+    if (liveProfile) {
+      liveProfile.classList.add("ct-launcher-profile-anchor");
+      liveProfile.setAttribute("data-launcher-profile", "true");
+      screen.appendChild(liveProfile);
+    }
     utilities.remove();
     screen.append(hud, list);
     requestAnimationFrame(resizeEnterpriseNetwork);
@@ -558,6 +565,13 @@
     if (currentUser) showPageLauncher(currentUser);
   });
   window.addEventListener("cleantrack:navigate", function () {
+    const profileAnchor = document.querySelector(".ct-launcher-profile-anchor");
+    const toolbarActions = document.querySelector(".ct-toolbar-actions");
+    if (profileAnchor && toolbarActions) {
+      profileAnchor.classList.remove("ct-launcher-profile-anchor");
+      profileAnchor.removeAttribute("data-launcher-profile");
+      toolbarActions.appendChild(profileAnchor);
+    }
     document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
     const shell = document.querySelector("#workspace-view .ct-workspace-shell");
     if (shell) {
