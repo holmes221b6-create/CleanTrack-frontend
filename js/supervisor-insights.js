@@ -314,11 +314,11 @@ async function render(container){
    const heatGrid=$("div","mn-insights-heat");zones.forEach((z,index)=>{const n=Number(z.missed_count)||0;const severity=n===0?"Low":n<=2?"Medium":n<=5?"High":"Critical";const cell=$("button","mn-insights-heat-cell");cell.type="button";cell.setAttribute("aria-haspopup","dialog");cell.append($("strong","",z.name||"Zone"),$("span","",(z.location_name||"Location")+" · "+severity+" · "+n+" missed"),$("small","","View zone details ↗"));cell.addEventListener("click",()=>showRecords("Zone · "+(z.name||"Zone"),[{...z,completed_count:z.completed_count??z.completed}], "zones"));heatGrid.appendChild(cell);});if(!zones.length)heatGrid.appendChild($("div","mn-insights-status","No zone-level task records are available for your assigned team."));heat.appendChild(heatGrid);
    const middle=$("div","mn-insights-command-middle");middle.append(heat,staffPanel);
    const lower=$("section","mn-insights-command-panel mn-insights-operations");lower.append($("p","mn-insights-section-label","OPERATIONAL INTELLIGENCE · OPEN A REPORT"));
-   const cards=$("div","mn-insights-drill-cards");
-   drillDefs.forEach(([title,count,desc,rows,kind],index)=>{const card=$("button","mn-insights-drill-card");card.type="button";card.append($("strong","",""+fmt(count)),$("span","",title));card.title=desc;card.addEventListener("click",()=>showRecords(title,rows,kind));cards.appendChild(card);});
-   lower.appendChild(cards);
+   const commandCards=$("div","mn-insights-drill-cards");
+   drillDefs.forEach(([title,count,desc,rows,kind])=>{const card=$("button","mn-insights-drill-card");card.type="button";card.append($("strong","",""+fmt(count)),$("span","",title));card.title=desc;card.addEventListener("click",()=>showRecords(title,rows,kind));commandCards.appendChild(card);});
+   lower.appendChild(commandCards);
    const foot=$("p","mn-insights-muted mn-insights-foot","DATA SCOPE · "+(Array.isArray(data.teams)&&data.teams.length?data.teams.join(", "):"your assigned team")+" · "+range.value+" DAYS · VERIFIED RECORDS");
-   page.replaceChildren(head,commandTop,middle,lower,...(total===0?[dataNote]:[]),overview,foot);
+   page.replaceChildren(head,commandTop,middle,lower,...(total===0?[dataNote]:[]),foot);
   }catch(error){if(token!==request)return;status.className="mn-insights-status mn-insights-error";status.replaceChildren($("strong","","Insights could not be loaded"),$("span","",(error?.message||"The server could not return your team records.")+((error?.status===401||error?.status===403)?" Check that you are signed in with an active Supervisor account assigned to one active team.":" Check the backend terminal for the matching request error.")));const retry=$("button","mn-insights-retry","Try again");retry.type="button";retry.addEventListener("click",load);status.appendChild(retry);}
  }
  refresh.addEventListener("click",load);await load();
