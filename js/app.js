@@ -681,11 +681,23 @@
     if (pageTitle) pageTitle.textContent = String(user.role || "").toLowerCase() === "supervisor" ? "My Workspace" : "Workspace";
   }
 
+  function setWorkspaceProfileVisibility(isWorkspace) {
+    const profile = document.querySelector(".ct-profile-trigger, .ct-launcher-profile-anchor");
+    if (!profile) return;
+    profile.style.setProperty("display", isWorkspace ? "inline-flex" : "none", "important");
+    profile.setAttribute("aria-hidden", isWorkspace ? "false" : "true");
+    profile.tabIndex = isWorkspace ? 0 : -1;
+  }
+
   window.addEventListener("mechnar:show-page-launcher", function () {
     const currentUser = auth.getCurrentUser && auth.getCurrentUser();
     if (currentUser) showPageLauncher(currentUser);
+    // The profile plaque belongs to the main Workspace launcher only.
+    setWorkspaceProfileVisibility(true);
   });
-  window.addEventListener("cleantrack:navigate", function () {
+  window.addEventListener("cleantrack:navigate", function (event) {
+    const targetPage = String(event && event.detail && event.detail.page || "");
+    setWorkspaceProfileVisibility(targetPage === "workspace");
     document.querySelectorAll("body > .ct-page-launcher, body > .ct-page-launcher-network").forEach(node => node.remove());
     const profileAnchor = document.querySelector(".ct-launcher-profile-anchor");
     const toolbarActions = document.querySelector(".ct-toolbar-actions");
