@@ -118,7 +118,7 @@ if (identity) {
     profileButton.className = "ct-profile-trigger";
     profileButton.setAttribute("aria-label", "Open profile and account data");
     profileButton.title = "Profile and account";
-    profileButton.innerHTML = '<span class="ct-profile-avatar" aria-hidden="true">U</span>';
+    profileButton.innerHTML = '<span class="ct-profile-avatar" aria-hidden="true">U</span><span class="ct-profile-trigger-name">Account</span>';
 
     const launcherButton = document.createElement("button");
     launcherButton.type = "button";
