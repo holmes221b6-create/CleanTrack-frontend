@@ -1223,3 +1223,61 @@
 }
 .mt-inventory-page .mt-inventory-reference-action{color:#91a5bf!important}
 .mt-inventory-page .mt-inventory-reference-action:hover{color:#69c9c2!important}
+
+
+/* Inventory: full purple system theme, aligned with Settings and diff panels. */
+.mt-inventory-page{
+ --inv-surface:#17141e;--inv-border:#51465e;--inv-purple:#9b5de5;
+ --inv-bright:#b78cff;--inv-soft:#a77bd0;--inv-text:#f4f0fa;--inv-muted:#aaa2b7;
+ color:var(--inv-text)!important;background:transparent!important;
+}
+.mt-inventory-page .mt-page-head h1,.mt-inventory-page h1,.mt-inventory-page h2,
+.mt-inventory-page h3,.mt-inventory-page strong,.mt-inventory-page b{color:var(--inv-text)!important}
+.mt-inventory-page p,.mt-inventory-page small,.mt-inventory-page .mt-muted,
+.mt-inventory-page .mt-inventory-eyebrow{color:var(--inv-muted)!important}
+.mt-inventory-page .mt-inventory-vault,.mt-inventory-page .mt-inventory-feed,
+.mt-inventory-page .mt-section{
+ background:linear-gradient(145deg,#1b1722,#14111b)!important;
+ border:1px solid rgba(160,140,190,.18)!important;color:var(--inv-text)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 12px 30px rgba(0,0,0,.2)!important;
+}
+.mt-inventory-page .mt-inventory-slot-empty{background:#1b1723!important;border:1px dashed #51445f!important;color:#c9a8e8!important}
+.mt-inventory-page .mt-inventory-slot-add{background:linear-gradient(145deg,#30213f,#21182d)!important;border:1px solid #9b5de5!important;color:#d9baff!important;box-shadow:0 0 0 4px rgba(155,93,229,.07),0 0 18px rgba(155,93,229,.15)!important}
+.mt-inventory-page .mt-inventory-slot-filled{background:linear-gradient(145deg,#382747,#211a2d)!important;border:1px solid rgba(183,140,255,.48)!important;color:#f4f0fa!important}
+.mt-inventory-page .mt-inventory-slot-filled:hover,.mt-inventory-page .mt-inventory-slot-add:hover{border-color:#c49cff!important;box-shadow:0 0 18px rgba(155,93,229,.24)!important}
+.mt-inventory-page .mt-inventory-slot-name,.mt-inventory-page .mt-inventory-slot-filled small{color:#d7b9f5!important}
+.mt-inventory-page .mt-inventory-wheel-section{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;outline:0!important}
+.mt-inventory-page .mt-inventory-wheel-section:before,.mt-inventory-page .mt-inventory-wheel-section:after{display:none!important;content:none!important}
+.mt-inventory-page .mt-inventory-wheel{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.mt-inventory-page .mt-inventory-wheel-orbit{stroke:#604879!important}
+.mt-inventory-page .mt-inventory-wheel-sector{fill:#30213f!important;stroke:#76529a!important;stroke-width:2!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.22))}
+.mt-inventory-page .mt-inventory-wheel-sector:hover,.mt-inventory-page .mt-inventory-wheel-sector:focus{fill:#503568!important;stroke:#c09aef!important;stroke-width:3!important;filter:drop-shadow(0 0 9px rgba(183,140,255,.35))!important}
+.mt-inventory-page .mt-inventory-wheel-number{fill:#c9a8e8!important}
+.mt-inventory-page .mt-inventory-wheel-label{fill:#f4f0fa!important;font-weight:650!important}
+.mt-inventory-page .mt-inventory-wheel-core{fill:#17121f!important;stroke:#9b5de5!important}
+.mt-inventory-page .mt-inventory-wheel-lens,.mt-inventory-page .mt-inventory-wheel-handle{stroke:#d9baff!important}
+.mt-inventory-page .mt-inventory-wheel-core-label{fill:#c9a8e8!important}
+.mt-inventory-page .mt-inventory-hex{background:#30213f!important;color:#d7b9f5!important;border:1px solid #76529a!important}
+.mt-inventory-page .mt-inventory-hex:before{border-color:#9b5de5!important}
+.mt-inventory-page .mt-inventory-hex-metrics:before{border-color:#604879!important}
+.mt-inventory-page .mt-inventory-hex-metric:hover .mt-inventory-hex{background:#503568!important;color:#fff!important;filter:drop-shadow(0 0 10px rgba(183,140,255,.28))!important}
+.mt-inventory-page .mt-inventory-hex-metric b{color:#eee5f8!important}
+.mt-inventory-page .mt-inventory-hex-metric small{color:#aaa2b7!important}
+.mt-inventory-page .mt-inventory-feed{background:rgba(23,20,30,.88)!important;border-color:rgba(160,140,190,.18)!important}
+.mt-inventory-page .mt-inventory-feed-row{border-top-color:rgba(160,140,190,.16)!important;color:#f0eaf8!important}
+.mt-inventory-page .mt-inventory-feed-token{background:#241b30!important;border-color:#76529a!important;color:#c9a8e8!important}
+.mt-inventory-page input,.mt-inventory-page select,.mt-inventory-page textarea,.mt-inventory-page .mt-input,.mt-inventory-page .mt-field input,.mt-inventory-page .mt-field select,.mt-inventory-page .mt-field textarea{
+ background:#17141e!important;color:#f4f0fa!important;border:1px solid #51445f!important;caret-color:#b78cff!important}
+.mt-inventory-page input::placeholder,.mt-inventory-page textarea::placeholder,.mt-inventory-page .mt-input::placeholder{color:#8f849d!important;opacity:1!important}
+.mt-inventory-page input:focus,.mt-inventory-page select:focus,.mt-inventory-page textarea:focus{border-color:#a77bd0!important;box-shadow:0 0 0 3px rgba(155,93,229,.14)!important;outline:none!important}
+.mt-inventory-page select option{background:#17141e!important;color:#f4f0fa!important}
+.mt-inventory-page button,.mt-inventory-page .mt-btn,.mt-inventory-page .mt-action,.mt-inventory-page .mt-inventory-reference-action{color:#eee5f8!important;border-color:#604879}
+.mt-inventory-page .mt-btn-primary,.mt-inventory-page button.mt-primary{background:linear-gradient(145deg,#7442a4,#4d2d6d)!important;border-color:#a77bd0!important;color:#fff!important}
+.mt-inventory-page button:hover,.mt-inventory-page .mt-btn:hover,.mt-inventory-page .mt-inventory-reference-action:hover{border-color:#b78cff!important;color:#fff!important}
+.mt-inventory-page .mt-inventory-reference-search input{background:transparent!important;color:#f4f0fa!important;border-bottom:1px solid #76529a!important}
+.mt-inventory-page .mt-inventory-reference-search input::placeholder{color:#8f849d!important}
+.mt-inventory-page .mt-inventory-reference-action{color:#c9a8e8!important}
+.mt-inventory-page .mt-table th{color:#c9a8e8!important}
+.mt-inventory-page .mt-table td,.mt-inventory-page .mt-table th{border-color:rgba(160,140,190,.16)!important;color:#eee8f5}
+.mt-inventory-page .mt-empty,.mt-inventory-page .mt-inventory-feed-empty{color:#aaa2b7!important}
+.mt-inventory-page a{color:#c9a8e8}.mt-inventory-page a:hover{color:#e0c7ff}
