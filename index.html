@@ -394,49 +394,36 @@ html[data-theme="black"] #cleantrack-launch-splash{
 (function(){
  var splash=document.getElementById("cleantrack-launch-splash");
  if(!splash)return;
- window.setTimeout(function(){if(splash.isConnected)splash.classList.add("ct-launch-title-active");},1720);
+ var button=splash.querySelector(".ct-launch-begin");
  var requested=false;
+ // Keep the opening logo animation passive, then reveal the actual welcome
+ // screen. Only the visible TAP TO BEGIN control (or Enter/Space) can proceed.
+ window.setTimeout(function(){
+  if(!splash.isConnected)return;
+  splash.classList.add("ct-launch-title-active");
+  if(button){button.disabled=false;button.setAttribute("aria-hidden","false");}
+ },1720);
  function begin(event){
-  // Phase one is a passive brand animation. Only the second, explicit
-  // TAP TO BEGIN screen accepts input or plays the launch sound.
   if(!splash.isConnected||!splash.classList.contains("ct-launch-title-active"))return;
   if(requested)return;
-  if(event&&event.button===2)return;
   requested=true;
   if(event&&event.cancelable)event.preventDefault();
-  // Let the application launch handler play the chime synchronously
-  // inside this same trusted pointer/keyboard gesture. A second AudioContext
-  // here could remain suspended and suppress the audible launch sound.
   splash.classList.add("ct-launch-preparing");
-  var button=splash.querySelector(".ct-launch-begin");
-  if(button)button.textContent="PREPARING MECHNAR";
+  if(button){button.textContent="PREPARING MECHNAR";button.disabled=true;}
   if(typeof window.__MECHNAR_BEGIN_HANDLER__==="function"){
    try{window.__MECHNAR_BEGIN_HANDLER__();}
    catch(error){console.error("MECHNAR launch handler failed:",error);window.__MECHNAR_BEGIN_PENDING__=true;}
   }else{
    window.__MECHNAR_BEGIN_PENDING__=true;
   }
-  // Fail-safe: a broken or late application initializer must never trap the
-  // user behind the splash. Normal launch removes this first; fallback exposes
-  // the sign-in view so the app remains reachable.
-  window.setTimeout(function(){
-   if(!splash.isConnected)return;
-   console.error("MECHNAR launch timed out; revealing sign-in recovery.");
-   splash.remove();
-   var authView=document.getElementById("auth-view");
-   var workspace=document.getElementById("workspace-view");
-   if(authView){authView.hidden=false;authView.style.display="";}
-   if(workspace&&!window.CleanTrackApp){workspace.hidden=true;workspace.style.display="none";}
-  },9000);
  }
- splash.addEventListener("pointerdown",begin,true);
- splash.addEventListener("click",begin,true);
- splash.addEventListener("touchstart",begin,{capture:true,passive:false});
+ if(button)button.addEventListener("click",begin);
  window.addEventListener("keydown",function(event){
-  if(splash.isConnected&&splash.classList.contains("ct-launch-title-active")&&(event.key==="Enter"||event.key===" ")&&!event.altKey&&!event.ctrlKey&&!event.metaKey){event.preventDefault();begin(event);}
+  if(splash.isConnected&&splash.classList.contains("ct-launch-title-active")&&(event.key==="Enter"||event.key===" ")&&!event.altKey&&!event.ctrlKey&&!event.metaKey){
+   event.preventDefault();begin(event);
+  }
  },true);
-})();
-</script>
+})();</script>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <div id="app" class="app-shell">
