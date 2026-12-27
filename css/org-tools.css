@@ -1064,3 +1064,41 @@
 .mt-inventory-page .mt-inventory-reference-action{border:0!important;background:transparent!important;color:#9aa6c7!important;padding:6px 0!important;font-size:10px!important;font-weight:600;letter-spacing:.16em;box-shadow:none!important}
 .mt-inventory-page .mt-inventory-reference-action:hover{color:#4fd1c5!important}
 @media(max-width:640px){.mt-inventory-page .mt-inventory-reference-toolbar{align-items:stretch;flex-direction:column;gap:10px}.mt-inventory-page .mt-inventory-reference-search{width:100%}.mt-inventory-page .mt-inventory-reference-actions{justify-content:flex-end}}
+
+
+/* Compact Inventory command deck: reduce dead space and keep the full dashboard balanced. */
+.mt-inventory-page .mt-page-head{margin-bottom:10px!important}
+.mt-inventory-page .mt-inventory-reference-toolbar{margin:0 0 12px!important;padding:0!important;min-height:34px}
+.mt-inventory-page .mt-inventory-command{grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr)!important;align-items:start;gap:14px 22px!important}
+.mt-inventory-page .mt-inventory-eyebrow{margin-bottom:8px!important;font-size:10px!important;letter-spacing:.14em}
+.mt-inventory-page .mt-inventory-slots{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px!important;max-width:100%!important}
+.mt-inventory-page .mt-inventory-slot{border-radius:7px!important;padding:2px!important}
+.mt-inventory-page .mt-inventory-slot-add{font-size:32px!important}
+.mt-inventory-page .mt-inventory-empty-copy{margin:10px 0 0!important;font-size:12px!important}
+.mt-inventory-page .mt-inventory-wheel-section{align-self:start}
+.mt-inventory-page .mt-inventory-wheel{width:min(100%,390px)!important}
+.mt-inventory-page .mt-inventory-wheel-label{font-size:11px!important}
+.mt-inventory-page .mt-inventory-vault-status{margin-top:0!important}
+.mt-inventory-page .mt-inventory-hex-metrics{gap:6px!important}
+.mt-inventory-page .mt-inventory-hex{width:54px!important;height:62px!important;font-size:21px!important}
+.mt-inventory-page .mt-inventory-hex-metrics:before{top:34px!important}
+.mt-inventory-page .mt-inventory-hex-metric{gap:5px!important;padding:0 3px!important}
+.mt-inventory-page .mt-inventory-hex-metric b{font-size:10px!important}
+.mt-inventory-page .mt-inventory-hex-metric small{font-size:9px!important}
+.mt-inventory-page .mt-inventory-feeds{gap:12px!important}
+.mt-inventory-page .mt-inventory-feed{padding:10px 12px!important}
+.mt-inventory-page .mt-inventory-feed-row{padding:5px 2px!important}
+.mt-inventory-page .mt-inventory-feed-token{width:24px!important;height:24px!important}
+@media(min-width:901px){
+ .mt-inventory-page .mt-inventory-command{grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr)!important}
+ .mt-inventory-page .mt-inventory-wheel{width:min(100%,360px)!important}
+}
+@media(max-width:640px){
+ .mt-inventory-page .mt-inventory-command{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .mt-inventory-page .mt-inventory-wheel{width:min(100%,340px)!important}
+ .mt-inventory-page .mt-inventory-hex-metrics{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+ .mt-inventory-page .mt-inventory-hex{width:44px!important;height:52px!important;font-size:18px!important}
+ .mt-inventory-page .mt-inventory-hex-metric b{font-size:8px!important}
+ .mt-inventory-page .mt-inventory-hex-metric small{display:none}
+ .mt-inventory-page .mt-inventory-feeds{grid-template-columns:1fr!important}
+}
