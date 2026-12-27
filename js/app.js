@@ -309,6 +309,16 @@
     settingsUtility.textContent = "⚙";
     settingsUtility.setAttribute("aria-label", "Settings");
     settingsUtility.title = "Settings";
+    // Expose the exact same Settings action used by the launcher HUD so other
+    // entry points cannot accidentally route to the Page Navigation screen.
+    window.__mechnarOpenRealSettings = function () {
+      if (typeof settingsUtility.onclick === "function") {
+        settingsUtility.onclick(new MouseEvent("click", { bubbles: true, cancelable: true }));
+        return true;
+      }
+      return false;
+    };
+
     settingsUtility.onclick = async function (event) {
       restoreHudControls();
       event.preventDefault();
