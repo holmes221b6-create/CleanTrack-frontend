@@ -1143,3 +1143,83 @@
   border-radius:50%!important;
   box-shadow:inset 0 0 28px rgba(4,10,27,.42),0 0 22px rgba(10,20,48,.24)!important;
 }
+
+
+/* Inventory visual pass — deeper graphite/navy surfaces, with the action wheel kept freestanding. */
+.mt-inventory-page{
+  color:#e4ebf5;
+}
+.mt-inventory-page .mt-page-head h1{color:#edf3fb}
+.mt-inventory-page .mt-page-head .mt-muted,
+.mt-inventory-page .mt-muted{color:#91a1b8}
+.mt-inventory-page .mt-inventory-vault,
+.mt-inventory-page .mt-inventory-feed{
+  background:linear-gradient(145deg,rgba(13,24,41,.94),rgba(8,17,31,.96))!important;
+  border-color:rgba(92,117,151,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(190,211,239,.025),0 12px 28px rgba(0,0,0,.14);
+}
+.mt-inventory-page .mt-inventory-slot-empty{
+  background:#0a1728!important;
+  border-color:#263b55!important;
+}
+.mt-inventory-page .mt-inventory-slot-filled{
+  background:linear-gradient(145deg,rgba(29,69,82,.48),rgba(12,27,46,.98))!important;
+  border-color:rgba(79,166,171,.42)!important;
+}
+.mt-inventory-page .mt-inventory-slot-add{
+  background:rgba(32,91,94,.12)!important;
+  border-color:#397f83!important;
+  color:#75c9c5!important;
+  box-shadow:0 0 0 4px rgba(79,209,197,.045),0 0 16px rgba(79,209,197,.08)!important;
+}
+.mt-inventory-page .mt-inventory-wheel-section{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  padding:0!important;box-shadow:none!important;outline:0!important;
+}
+.mt-inventory-page .mt-inventory-wheel-section::before,
+.mt-inventory-page .mt-inventory-wheel-section::after{display:none!important;content:none!important}
+.mt-inventory-page .mt-inventory-wheel{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;
+}
+.mt-inventory-page .mt-inventory-wheel-sector{
+  fill:#14243d!important;
+  stroke:#344b68!important;
+  stroke-width:2!important;
+}
+.mt-inventory-page .mt-inventory-wheel-sector:hover,
+.mt-inventory-page .mt-inventory-wheel-sector:focus{
+  fill:#17404a!important;
+  stroke:#55c8c1!important;
+  stroke-width:3!important;
+  filter:drop-shadow(0 0 8px rgba(79,209,197,.24))!important;
+}
+.mt-inventory-page .mt-inventory-wheel-number{fill:#a8b8cf!important}
+.mt-inventory-page .mt-inventory-wheel-label{fill:#edf3fb!important;font-weight:650!important}
+.mt-inventory-page .mt-inventory-wheel-core{
+  fill:#091729!important;stroke:#3a526e!important;
+}
+.mt-inventory-page .mt-inventory-wheel-orbit{stroke:#314762!important}
+.mt-inventory-page .mt-inventory-hex{
+  background:#101e32!important;color:#a8bad1!important;
+}
+.mt-inventory-page .mt-inventory-hex-metric:hover .mt-inventory-hex{
+  background:#173747!important;color:#72d0c9!important;
+}
+.mt-inventory-page .mt-inventory-hex-metrics:before{border-color:#263e58!important}
+.mt-inventory-page .mt-inventory-feed{
+  background:rgba(9,19,33,.82)!important;
+  border-color:rgba(73,99,130,.34)!important;
+}
+.mt-inventory-page .mt-inventory-feed-row{
+  border-top-color:rgba(73,99,130,.24)!important;
+  color:#dce6f2!important;
+}
+.mt-inventory-page .mt-inventory-feed-token{
+  background:#0d1d30!important;border-color:#344b68!important;color:#69c9c2!important;
+}
+.mt-inventory-page .mt-inventory-reference-search input{
+  color:#e6eef8!important;border-bottom-color:rgba(112,143,180,.35)!important;
+}
+.mt-inventory-page .mt-inventory-reference-action{color:#91a5bf!important}
+.mt-inventory-page .mt-inventory-reference-action:hover{color:#69c9c2!important}
