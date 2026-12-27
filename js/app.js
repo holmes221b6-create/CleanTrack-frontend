@@ -560,6 +560,7 @@
     screen._cleanupEnterpriseNetwork = function() {
       window.removeEventListener("resize", alignRightShortcutDock);
       rightShortcutDock.remove();
+      leftShortcutDock.remove();
       if (previousShortcutCleanup) previousShortcutCleanup();
     };
     settingsUtility.classList.add("ct-launcher-hud-icon");
@@ -594,7 +595,42 @@
       screen.appendChild(liveProfile);
     }
     utilities.remove();
-    screen.append(hud, list, rightShortcutDock);
+    // Left-side operational quick-access rail. Only create shortcuts for
+    // pages present in the role-filtered launcher, preserving existing access
+    // rules and navigation handlers.
+    const leftRailPages = [
+      { ids: ["reviews"], fallback: "Review Queue", glyph: "▤" },
+      { ids: ["incidents", "incident-reports"], fallback: "Incidents & Issues", glyph: "⚠" },
+      { ids: ["inventory"], fallback: "Inventory", glyph: "▦" },
+      { ids: ["inspections"], fallback: "Inspection & Quality", glyph: "✓" },
+      { ids: ["performance-analysis"], fallback: "Performance Analysis", glyph: "▥" },
+      { ids: ["reports"], fallback: "Reports", glyph: "▧" },
+      { ids: ["handovers"], fallback: "Shift Handover", glyph: "⇄" }
+    ];
+    const leftShortcutDock = document.createElement("nav");
+    leftShortcutDock.className = "ct-launcher-left-shortcuts";
+    leftShortcutDock.setAttribute("aria-label", "Operational shortcuts");
+    leftShortcutDock.style.cssText = "position:fixed!important;left:14px!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important;z-index:10030!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;";
+    leftRailPages.forEach(entry => {
+      const source = entry.ids.map(id => list.querySelector('.ct-page-launcher-item[data-page="' + id + '"]')).find(Boolean);
+      if (!source) return;
+      const label = source.querySelector(".ct-page-launcher-label")?.textContent.trim() || entry.fallback;
+      const sourceIcon = source.querySelector(".ct-page-launcher-icon");
+      const shortcut = document.createElement("button");
+      shortcut.type = "button";
+      shortcut.className = "ct-launcher-left-shortcut";
+      shortcut.textContent = sourceIcon?.textContent.trim() || entry.glyph;
+      shortcut.setAttribute("aria-label", "Open " + label);
+      shortcut.title = label;
+      shortcut.style.cssText = "width:44px!important;height:46px!important;min-width:44px!important;min-height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;padding:0!important;margin:0!important;color:#eee5f6!important;font-size:21px!important;line-height:1!important;background:linear-gradient(145deg,rgba(38,31,48,.97),rgba(8,8,13,.99))!important;border:1px solid rgba(155,130,181,.72)!important;border-radius:3px!important;box-shadow:inset 0 0 9px rgba(173,139,203,.12),0 3px 10px rgba(0,0,0,.42)!important;cursor:pointer!important;appearance:none!important;-webkit-appearance:none!important;";
+      shortcut.addEventListener("click", () => source.click());
+      leftShortcutDock.appendChild(shortcut);
+    });
+    if (leftShortcutDock.children.length) {
+      screen.append(hud, list, rightShortcutDock, leftShortcutDock);
+    } else {
+      screen.append(hud, list, rightShortcutDock);
+    }
     requestAnimationFrame(() => {
       alignRightShortcutDock();
       resizeEnterpriseNetwork();
