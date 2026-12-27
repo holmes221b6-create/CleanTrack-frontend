@@ -1102,3 +1102,18 @@
  .mt-inventory-page .mt-inventory-hex-metric small{display:none}
  .mt-inventory-page .mt-inventory-feeds{grid-template-columns:1fr!important}
 }
+
+
+/* Inventory Actions panel: black command surface, retaining the existing wheel artwork. */
+.mt-inventory-page .mt-inventory-wheel-section{
+  background:#05070c!important;
+  border:1px solid rgba(87,111,157,.22)!important;
+  border-radius:12px!important;
+  padding:12px 14px 14px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 10px 28px rgba(0,0,0,.18)!important;
+}
+.mt-inventory-page .mt-inventory-wheel-section>.mt-inventory-eyebrow{
+  color:#a5b2d1!important;
+}
+.mt-inventory-page .mt-inventory-wheel-sector{fill:#101522!important}
+.mt-inventory-page .mt-inventory-wheel-sector.is-primary{fill:rgba(79,209,197,.22)!important}
