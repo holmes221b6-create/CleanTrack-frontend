@@ -469,3 +469,18 @@ body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-actions-v2 button {
   }
   body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-section {padding:12px!important}
 }
+
+
+/* Profile dialog ends snugly at the action buttons; no unused footer gap. */
+body #app-modal:has(.ct-profile-dialog-v2) {
+  height:fit-content!important;
+  max-height:min(84dvh,820px)!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) > #modal-content {padding-bottom:0!important}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-dialog-v2,
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-account-view {
+  padding-bottom:0!important;margin-bottom:0!important;
+}
+body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-actions-v2 {
+  margin:0!important;padding:0 0 10px!important;
+}
