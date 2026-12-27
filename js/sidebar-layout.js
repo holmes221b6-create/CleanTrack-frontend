@@ -1077,11 +1077,14 @@ if (identity) {
         if (settingsPage) {
           addDialogButton(actionsRow, "Settings", () => {
             if (modal && modal.open) modal.close();
-            // Let the dialog close handler finish before routing, so it cannot
-            // overwrite Settings with the Page Navigation launcher.
+            // Use the launcher's canonical Settings handler. Do not route through
+            // setActivePage("settings"), which is intercepted by launcher mode.
             window.setTimeout(() => {
-              if (window.CleanTrackNavigation && typeof window.CleanTrackNavigation.setActivePage === "function") {
-                window.CleanTrackNavigation.setActivePage("settings");
+              if (typeof window.__mechnarOpenRealSettings === "function") {
+                const opened = window.__mechnarOpenRealSettings();
+                if (!opened) console.error("MECHNAR: Settings launcher is not available.");
+              } else {
+                console.error("MECHNAR: Settings launcher handler is not ready.");
               }
             }, 80);
           }, "ct-profile-settings-button");
