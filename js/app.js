@@ -225,7 +225,7 @@
     let networkLastTime = 0;
     const networkReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function resizeEnterpriseNetwork() {
-      const bounds = pageContent.getBoundingClientRect();
+      const bounds = { width: window.innerWidth, height: window.innerHeight };
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       networkWidth = Math.max(1, bounds.width);
       networkHeight = Math.max(1, bounds.height);
@@ -682,8 +682,10 @@
     // Mount the launcher directly under body. #page-content is inside
     // transformed/narrow workspace containers, which constrain fixed children.
     pageContent.replaceChildren();
-    networkCanvas.style.cssText = "position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;";
-    screen.style.setProperty("z-index", "1", "important");
+    networkCanvas.style.cssText = "position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483000!important;pointer-events:none!important;";
+    // The authenticated workspace can create its own stacking context above
+    // body-level children. Keep the launcher above that context after tap-to-begin.
+    screen.style.cssText += ";position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483001!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;";
     document.body.append(networkCanvas, screen);
     // Mount the utility dock directly on the workspace root so it cannot be
     // clipped or covered by page-content stacking/overflow rules.
