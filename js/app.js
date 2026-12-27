@@ -432,11 +432,12 @@
     hudCenter.className = "ct-launcher-hud-center";
     const hudRight = document.createElement("div");
     hudRight.className = "ct-launcher-hud-side ct-launcher-hud-right";
+    hudLeft.style.cssText = "position:absolute!important;left:30%!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;z-index:10040!important;visibility:visible!important;opacity:1!important;";
 
     // Move the existing live controls so their handlers and unread state remain intact.
-    const liveNotifications = document.getElementById("notifications-button");
-    const liveAssistant = document.querySelector("[aria-label='Open Shadow Assistance']");
-    const liveProfile = document.querySelector(".ct-profile-trigger");
+    const liveNotifications = document.getElementById("notifications-button") || document.querySelector(".ct-launcher-hud-notifications");
+    const liveAssistant = document.querySelector("[aria-label='Open Shadow Assistance']") || document.querySelector(".ct-launcher-hud-left .ct-launcher-hud-icon:not(.ct-launcher-hud-notifications)");
+    const liveProfile = document.querySelector(".ct-profile-trigger") || document.querySelector(".ct-launcher-profile-anchor");
     if (liveNotifications) {
       liveNotifications.classList.add("ct-launcher-hud-icon", "ct-launcher-hud-notifications");
       hudLeft.appendChild(liveNotifications);
@@ -595,6 +596,7 @@
     if (liveProfile) {
       liveProfile.classList.add("ct-launcher-profile-anchor");
       liveProfile.setAttribute("data-launcher-profile", "true");
+      liveProfile.style.cssText += ";position:fixed!important;top:8px!important;left:14px!important;right:auto!important;bottom:auto!important;z-index:2147483002!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;";
       screen.appendChild(liveProfile);
     }
     utilities.remove();
