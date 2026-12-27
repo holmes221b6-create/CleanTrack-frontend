@@ -111,7 +111,7 @@
     <script src="js/supervisor-personnel.js?v=20261207-remove-your-team-v1" defer></script>
     <link rel="stylesheet" href="css/meetings.css?v=20261113-meetings-polish-v2">
     <script src="js/meetings.js?v=20261113-admin-supervisor-meetings-v1" defer></script>
-    <script src="js/app.js?v=20261227-original-click-anywhere-v3" defer></script>
+    <script src="js/app.js?v=20261227-trusted-click-launch-ca91a222" defer></script>
     <script src="js/modal-scroll-lock.js?v=20261128-modal-scroll-lock-v2" defer></script>
     <script src="js/teams.js?v=20261209-report-panel-v1" defer></script>
     <script src="js/org-tools.js?v=20261127-inventory-nav-contained-v6" defer></script>
@@ -359,7 +359,7 @@ html[data-theme="black"] #cleantrack-launch-splash{
 }
 </style>
 
-    <link rel="stylesheet" href="css/launch-screen.css?v=20261227-tap-to-begin-gated-v2">
+    <link rel="stylesheet" href="css/launch-screen.css?v=20261227-trusted-click-launch-ca91a222">
     <link rel="stylesheet" href="css/notification-bell.css?v=20261126-vertical-bell-shine-v4">
     <link rel="stylesheet" href="css/whats-new.css?v=20261127-inplace-discovery-v6">
 
@@ -394,15 +394,20 @@ html[data-theme="black"] #cleantrack-launch-splash{
 (function(){
  var splash=document.getElementById("cleantrack-launch-splash");
  if(!splash)return;
+ // Lock every page load; launch must be authorized by a fresh trusted gesture.
+ window.__MECHNAR_LAUNCH_AUTHORIZED__=false;
+ window.__MECHNAR_BEGIN_PENDING__=false;
  window.setTimeout(function(){if(splash.isConnected)splash.classList.add("ct-launch-title-active");},1720);
  var requested=false;
  function begin(event){
+  if(!event||event.isTrusted!==true)return;
   // Phase one is a passive brand animation. Only the second, explicit
   // TAP TO BEGIN screen accepts input or plays the launch sound.
   if(!splash.isConnected||!splash.classList.contains("ct-launch-title-active"))return;
   if(requested)return;
-  if(event&&event.button===2)return;
+  if(event.button===2)return;
   requested=true;
+  window.__MECHNAR_LAUNCH_AUTHORIZED__=true;
   if(event&&event.cancelable)event.preventDefault();
   // Let the application launch handler play the chime synchronously
   // inside this same trusted pointer/keyboard gesture. A second AudioContext
