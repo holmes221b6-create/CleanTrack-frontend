@@ -459,3 +459,45 @@
 @keyframes paaNodePulse{50%{box-shadow:0 0 0 8px rgba(72,207,199,.12),0 0 0 14px rgba(72,207,199,.05),0 0 28px rgba(72,207,199,.24)}}
 @media(max-width:760px){#page-content .pa-analysis .paa-arena-battle{grid-template-columns:1fr 1.4fr;gap:14px}.paa-arena-boss{grid-column:1/-1}.paa-boss-shield{width:92px!important;height:104px!important}.paa-level-trail{gap:10px}.paa-level-number{width:46px!important;height:46px!important}}
 @media(max-width:520px){#page-content .pa-analysis .paa-arena-top{display:grid}.paa-arena-actions{justify-content:flex-start!important}.paa-arena-battle{grid-template-columns:1fr!important}.paa-arena-combat{grid-row:2}.paa-level-trail{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:18px}.paa-trail-path{display:none}.paa-level-node:nth-of-type(2),.paa-level-node:nth-of-type(4){margin-top:0!important}}
+
+
+/* Keep the existing four report experiences, restyled to the arena palette. */
+.paa-ranking-dialog,.paa-ranking-dialog>header,.paa-ranking-content,
+.paa-history-content,.paa-goals-content,.paa-improvement-content{
+ background:#121a36!important;color:#eaf0ff!important;border-color:rgba(116,143,201,.25)!important
+}
+.paa-ranking-dialog{box-shadow:0 28px 90px rgba(0,0,0,.58)!important}
+.paa-ranking-dialog>header{border-bottom-color:rgba(116,143,201,.22)!important}
+.paa-ranking-dialog>header p,.paa-ranking-content .paa-section-head p,
+.paa-leaderboard-heading>div>p{color:#6fd8d0!important}
+.paa-ranking-close{border-color:rgba(105,211,205,.45)!important;color:#eaf0ff!important}
+.paa-ranking-close:hover{background:rgba(78,208,199,.12)!important}
+.paa-ranking-launch button,.paa-improvement-launch button,
+.paa-ranking-content button,.paa-improvement-content button,
+.paa-history-content button,.paa-goals-content button{
+ background:rgba(56,190,185,.10)!important;border-color:rgba(83,210,202,.42)!important;color:#dffdfa!important
+}
+.paa-ranking-content .paa-section,.paa-history-content .paa-section,
+.paa-goals-content .paa-section,.paa-improvement-content .paa-section{
+ background:transparent!important;color:#eaf0ff!important
+}
+.paa-ranking-content .paa-note,.paa-history-content .paa-note,
+.paa-goals-content .paa-note,.paa-improvement-content .paa-note,
+.paa-ranking-content small,.paa-history-content small,
+.paa-goals-content small,.paa-improvement-content small{color:#aab8d8!important}
+.paa-ranking-content .pa-analysis-table th,.paa-history-content .pa-analysis-table th{color:#8fa5d2!important}
+.paa-ranking-content .pa-analysis-table td,.paa-history-content .pa-analysis-table td{color:#e0e8fb!important;border-color:rgba(116,143,201,.2)!important}
+.paa-ranking-content .pa-analysis-table th,.paa-history-content .pa-analysis-table th{border-color:rgba(116,143,201,.28)!important}
+.paa-ranking-content .paa-leader-row,.paa-ranking-content .paa-podium-card,
+.paa-improvement-content .paa-improvement,.paa-improvement-content .paa-notice,
+.paa-goals-content .paa-goals article{
+ background:rgba(25,38,75,.72)!important;border-color:rgba(104,133,191,.27)!important;color:#eaf0ff!important
+}
+.paa-ranking-content input,.paa-improvement-content input,
+.paa-history-content input,.paa-goals-content input{
+ background:#0e1630!important;border:1px solid rgba(105,211,205,.35)!important;color:#eef4ff!important
+}
+.paa-ranking-content .paa-leader-progress i{background:#55d0c7!important}
+.paa-ranking-content .paa-leader-score,.paa-ranking-content .paa-podium-medal,
+.paa-improvement-content .paa-priority,.paa-goals-content article>span{color:#ffbd58!important}
+.paa-ranking-content .paa-unranked-banner{background:rgba(28,42,80,.7)!important;border-color:rgba(116,143,201,.25)!important;color:#dce7ff!important}
