@@ -1281,27 +1281,3 @@
 .mt-inventory-page .mt-table td,.mt-inventory-page .mt-table th{border-color:rgba(160,140,190,.16)!important;color:#eee8f5}
 .mt-inventory-page .mt-empty,.mt-inventory-page .mt-inventory-feed-empty{color:#aaa2b7!important}
 .mt-inventory-page a{color:#c9a8e8}.mt-inventory-page a:hover{color:#e0c7ff}
-
-
-/* Inventory exception: keep the Action Wheel navy while the rest of the page stays purple. */
-.mt-inventory-page .mt-inventory-wheel-sector{
-  fill:#102541!important;
-  stroke:#29496d!important;
-  filter:drop-shadow(0 2px 4px rgba(0,0,0,.24))!important;
-}
-.mt-inventory-page .mt-inventory-wheel-sector:hover,
-.mt-inventory-page .mt-inventory-wheel-sector:focus{
-  fill:#173b5b!important;
-  stroke:#67b8d4!important;
-  filter:drop-shadow(0 0 9px rgba(83,174,211,.28))!important;
-}
-.mt-inventory-page .mt-inventory-wheel-number{fill:#9ebbd8!important}
-.mt-inventory-page .mt-inventory-wheel-label{fill:#edf5ff!important}
-.mt-inventory-page .mt-inventory-wheel-core{
-  fill:#091a30!important;
-  stroke:#36577b!important;
-}
-.mt-inventory-page .mt-inventory-wheel-lens,
-.mt-inventory-page .mt-inventory-wheel-handle{stroke:#a8c9e8!important}
-.mt-inventory-page .mt-inventory-wheel-core-label{fill:#b9d0e8!important}
-.mt-inventory-page .mt-inventory-wheel-orbit{stroke:#29496d!important}
