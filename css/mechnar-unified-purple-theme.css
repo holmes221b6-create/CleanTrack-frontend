@@ -364,13 +364,13 @@ body #app-modal:has(.ct-profile-dialog-v2) .ct-profile-edit-input::placeholder {
 
 
 /* Dialog surfaces are static: no pulsing, travelling glow, shimmer, or entrance animation. */
-body :is(#app-modal,[role="dialog"],.modal,.app-modal,.support-modal,.help-modal,.filter-modal)
+body :is(#app-modal,[role="dialog"]:not(#cleantrack-launch-splash),.modal,.app-modal,.support-modal,.help-modal,.filter-modal)
 :is(*,::before,::after) {
   animation:none!important;
   transition:none!important;
   scroll-behavior:auto!important;
 }
-body :is(#app-modal,[role="dialog"],.modal,.app-modal,.support-modal,.help-modal,.filter-modal)
+body :is(#app-modal,[role="dialog"]:not(#cleantrack-launch-splash),.modal,.app-modal,.support-modal,.help-modal,.filter-modal)
 :is(*,::before,::after) {
   animation-name:none!important;
   animation-duration:0s!important;
