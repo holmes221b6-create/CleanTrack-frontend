@@ -536,21 +536,24 @@
     const rightShortcutDock = document.createElement("div");
     rightShortcutDock.className = "ct-launcher-external-shortcuts";
     rightShortcutDock.setAttribute("aria-label", "Team shortcuts");
-    rightShortcutDock.style.cssText = "position:fixed;display:flex;align-items:center;gap:8px;z-index:50;pointer-events:auto;";
+    rightShortcutDock.style.cssText = "position:fixed!important;top:8px!important;right:14px!important;display:flex!important;align-items:center!important;gap:8px!important;z-index:10030!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;";
     rightShortcutDock.append(...rightPageShortcuts);
+    // These two controls are deliberately OUTSIDE the angular HUD frame.
+    // Give them their own visible button treatment because HUD descendant
+    // styles do not apply to this external dock.
+    rightPageShortcuts.forEach(control => {
+      control.style.setProperty("color", "#e5d8f0", "important");
+      control.style.setProperty("border", "1px solid rgba(150,124,179,.72)", "important");
+      control.style.setProperty("background", "linear-gradient(145deg,rgba(49,34,65,.96),rgba(17,10,28,.99))", "important");
+      control.style.setProperty("box-shadow", "inset 0 0 8px rgba(171,132,204,.12),0 2px 8px rgba(0,0,0,.28)", "important");
+      control.style.setProperty("font-size", "19px", "important");
+      control.style.setProperty("cursor", "pointer", "important");
+    });
     const alignRightShortcutDock = () => {
-      if (!rightShortcutDock.isConnected) return;
-      // Match the profile control's exact top alignment and right-side offset.
-      // The profile is the reference anchor outside the angular frame.
-      const profileRect = liveProfile && liveProfile.getBoundingClientRect();
-      if (profileRect && profileRect.width) {
-        rightShortcutDock.style.top = Math.round(profileRect.top + (profileRect.height - 40) / 2) + "px";
-        rightShortcutDock.style.right = Math.max(8, Math.round(window.innerWidth - profileRect.right)) + "px";
-      } else {
-        const hudRect = hud.getBoundingClientRect();
-        rightShortcutDock.style.top = Math.round(hudRect.top + (hudRect.height - 40) / 2) + "px";
-        rightShortcutDock.style.right = "18px";
-      }
+      // Keep the controls pinned to the top-right viewport edge, never inside
+      // the centered angular frame or at a static-position fallback.
+      rightShortcutDock.style.setProperty("top", "8px", "important");
+      rightShortcutDock.style.setProperty("right", "14px", "important");
     };
     window.addEventListener("resize", alignRightShortcutDock);
     const previousShortcutCleanup = screen._cleanupEnterpriseNetwork;
