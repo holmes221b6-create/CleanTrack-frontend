@@ -139,7 +139,7 @@ async function render(root){
  body.innerHTML=
  '<section class="paa-arena" aria-label="Performance arena">'+
  '<div class="paa-arena-top"><div class="paa-arena-brand"><p>PERFORMANCE INTELLIGENCE</p><h3>'+(data.scope?.role==="Supervisor"?(own?.team_name||"Your team"):(own?.team_name||"Team performance"))+'</h3><span>'+esc(data.period.start_date)+' — '+esc(data.period.end_date)+'</span></div>'+
- '<div class="paa-arena-actions"><span class="paa-arena-period">'+esc(data.period.start_date)+' — '+esc(data.period.end_date)+'</span><button type="button" id="paa-refresh">↻ Refresh</button><button type="button" data-export="csv">CSV</button><button type="button" data-export="pdf">PDF</button><button type="button" data-export="png">PNG</button></div></div>'+
+ '<div class="paa-arena-actions"><span class="paa-arena-period">'+esc(data.period.start_date)+' — '+esc(data.period.end_date)+'</span><button type="button" id="paa-arena-refresh">↻ Refresh</button><button type="button" data-export="csv">CSV</button><button type="button" data-export="pdf">PDF</button><button type="button" data-export="png">PNG</button></div></div>'+
  '<div class="paa-arena-battle">'+
  '<div class="paa-arena-player"><div class="paa-completion-ring" style="--paa-progress:'+Math.max(0,Math.min(100,Number(o.completion_rate)||0))+'%"><div><strong>'+esc(pct(o.completion_rate))+'</strong><small>completion</small></div></div><h4>'+esc(own?.team_name||(data.scope?.role==="Supervisor"?"Your team":"Organisation"))+'</h4><p>Completed '+num(o.completed)+'</p><div class="paa-secondary-rings"><div><span>—</span><small>On-time</small></div><div><span>—</span><small>Approval</small></div></div></div>'+
  '<div class="paa-arena-combat"><div class="paa-shotline"><span></span><b>'+num(o.completed)+' hits landed</b></div><p class="paa-boss-caption">THE BACKLOG · '+num(o.pending)+' PENDING</p><div class="paa-healthbar" role="img" aria-label="'+num(o.overdue)+' overdue operations and '+num(Math.max(0,Number(o.pending||0)-Number(o.overdue||0)))+' pending operations not yet overdue">'+Array.from({length:Math.min(60,Math.max(0,Number(o.total_operations)||0))},(_,i)=>'<i class="'+(i<Math.min(Number(o.overdue)||0,60)?'is-overdue':i<Math.min((Number(o.overdue)||0)+(Number(o.pending)||0),60)?'is-pending':'is-complete')+'"></i>').join("")+'</div><div class="paa-health-legend"><span><i class="is-overdue"></i>Overdue '+num(o.overdue)+'</span><span><i class="is-pending"></i>Pending, not yet overdue '+num(Math.max(0,Number(o.pending||0)-Number(o.overdue||0)))+'</span></div></div>'+
@@ -155,7 +155,6 @@ async function render(root){
  root.querySelectorAll(".paa-period-chip[data-days]").forEach(button=>button.addEventListener("click",()=>setPeriod(Number(button.dataset.days))));
  root.querySelector("#paa-custom-toggle").onclick=()=>{const box=root.querySelector(".paa-custom-range");box.hidden=!box.hidden;};
  root.querySelector("#paa-custom-apply").onclick=()=>{if(!start.value||!end.value||start.value>end.value){status.textContent="Choose a valid date range.";status.hidden=false;return;}root.querySelectorAll(".paa-period-chip[data-days]").forEach(x=>x.setAttribute("aria-pressed","false"));root.querySelector(".paa-custom-range").hidden=true;load();};
- root.querySelector("#paa-refresh").onclick=load;
  document.querySelectorAll(".paa-ranking-overlay").forEach(node=>node.remove());
  const rankingOverlay=document.createElement("div");
  rankingOverlay.className="paa-ranking-overlay";
@@ -227,7 +226,7 @@ async function render(root){
  
  }catch(e){status.textContent=e?.message||"Performance data could not be loaded. Check your connection and try again.";status.classList.add("is-error");}
  }
- root.querySelector("#paa-refresh").onclick=load;await load();
+ root.querySelector("#paa-arena-refresh").onclick=load;await load();
 }
 window.MechnarPerformanceAnalysis={render};
 })();
