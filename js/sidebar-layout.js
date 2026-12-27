@@ -140,13 +140,6 @@ if (identity) {
         : null;
     }
 
-    function userInitials(user) {
-      const source = String(user && (user.name || user.email) || "U").trim();
-      const parts = source.includes("@") ? [source.split("@")[0]] : source.split(/\\s+/);
-      const initials = parts.slice(0, 2).map(part => part.charAt(0)).join("");
-      return (initials || "U").toUpperCase();
-    }
-
     function readAccountAvatar(id) { try { return localStorage.getItem("cleantrack.avatar." + id) || ""; } catch (_) { return ""; } }
     function updateProfileTrigger() {
       const user = getUser();
@@ -154,7 +147,7 @@ if (identity) {
       const name = profileButton.querySelector(".ct-profile-trigger-name");
       const savedAvatar = user && user.id != null ? readAccountAvatar(user.id) : "";
       if (avatar) {
-        avatar.textContent = savedAvatar ? "" : userInitials(user);
+        avatar.textContent = "";
         avatar.style.backgroundImage = savedAvatar ? "url('" + savedAvatar + "')" : "";
         avatar.style.backgroundSize = savedAvatar ? "cover" : "";
         avatar.style.backgroundPosition = savedAvatar ? "center" : "";
@@ -961,7 +954,7 @@ if (identity) {
         const summary = document.createElement("section");
         summary.className = "ct-profile-hero";
         const savedAvatar = user && user.id != null ? readAccountAvatar(user.id) : "";
-        const avatar = appendText(summary, "div", savedAvatar ? "" : userInitials(user), "ct-profile-avatar ct-profile-avatar-large ct-profile-hero-avatar");
+        const avatar = appendText(summary, "div", "", "ct-profile-avatar ct-profile-avatar-large ct-profile-hero-avatar");
         if (savedAvatar) { avatar.style.backgroundImage = "url('" + savedAvatar + "')"; avatar.style.backgroundSize = "cover"; avatar.style.backgroundPosition = "center"; avatar.style.color = "transparent"; }
         avatar.setAttribute("role", "button");
         avatar.setAttribute("tabindex", "0");
