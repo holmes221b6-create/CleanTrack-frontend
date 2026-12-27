@@ -1123,13 +1123,22 @@
 .mt-inventory-page .mt-inventory-wheel-sector{fill:#1d2644!important}
 
 
-/* Inventory Actions backdrop: navy panel; all wheel sectors share the same resting theme. */
+
+
+/* Final override: no rectangular container behind the Inventory Action Wheel. */
 .mt-inventory-page .mt-inventory-wheel-section{
-  background:linear-gradient(145deg,#142344 0%,#101b38 100%)!important;
-  border:1px solid rgba(91,115,165,.28)!important;
-  border-radius:14px!important;
-  padding:12px 14px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 10px 28px rgba(0,0,0,.16)!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  box-shadow:none!important;
+  outline:0!important;
 }
-.mt-inventory-page .mt-inventory-wheel-section>.mt-inventory-eyebrow{color:#9aa6c7!important}
-.mt-inventory-page .mt-inventory-wheel-sector{fill:#1d2644!important;stroke:#33406a!important}
+.mt-inventory-page .mt-inventory-wheel-section::before,
+.mt-inventory-page .mt-inventory-wheel-section::after{display:none!important;content:none!important}
+.mt-inventory-page .mt-inventory-wheel{
+  background:radial-gradient(circle at 50% 45%,#1d2c55 0%,#152344 62%,#101b38 100%)!important;
+  border:0!important;
+  border-radius:50%!important;
+  box-shadow:inset 0 0 28px rgba(4,10,27,.42),0 0 22px rgba(10,20,48,.24)!important;
+}
