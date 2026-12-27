@@ -95,6 +95,19 @@ function style(){
  .mn-insights .mn-insights-drill-card span{position:relative!important;z-index:1!important;display:block!important;max-width:100%!important;margin-top:8px!important;padding:0!important;font-size:10px!important;line-height:1.2!important;text-align:center!important;white-space:normal!important;color:#c5d0e6!important}
  @media(max-width:850px){.mn-insights .mn-insights-operation-marks{grid-template-columns:repeat(8,minmax(0,1fr))!important}.mn-insights .mn-insights-drill-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
  @media(max-width:560px){.mn-insights .mn-insights-operation-marks{grid-template-columns:repeat(6,minmax(0,1fr))!important}.mn-insights .mn-insights-drill-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+ /* Only the clipped hexagon is interactive; the report label and surrounding space are not. */
+ .mn-insights .mn-insights-drill-cards{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:10px!important;align-items:start!important}
+ .mn-insights .mn-insights-drill-item{display:flex!important;min-width:0!important;min-height:82px!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+ .mn-insights .mn-insights-drill-hex{appearance:none!important;position:relative!important;isolation:isolate!important;display:grid!important;place-items:center!important;flex:0 0 54px!important;width:54px!important;height:52px!important;min-width:54px!important;min-height:52px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%)!important;background:#7182b4!important;color:#edf3ff!important;cursor:pointer!important;box-shadow:none!important;transition:filter .16s ease,transform .16s ease!important}
+ .mn-insights .mn-insights-drill-hex:before{content:""!important;position:absolute!important;z-index:-1!important;inset:2px!important;clip-path:inherit!important;background:#0b1020!important}
+ .mn-insights .mn-insights-drill-item:nth-child(2) .mn-insights-drill-hex,.mn-insights .mn-insights-drill-item:nth-child(6) .mn-insights-drill-hex{background:#55d0c5!important}
+ .mn-insights .mn-insights-drill-hex strong{display:block!important;position:relative!important;margin:0!important;padding:0!important;font-size:19px!important;line-height:1!important;font-weight:750!important;color:#edf3ff!important;pointer-events:none!important}
+ .mn-insights .mn-insights-drill-hex:hover{filter:brightness(1.25)!important;transform:translateY(-2px)!important}
+ .mn-insights .mn-insights-drill-hex:focus-visible{outline:2px solid #edf3ff!important;outline-offset:4px!important}
+ .mn-insights .mn-insights-drill-label{display:block!important;position:static!important;max-width:100%!important;margin:0!important;padding:0!important;font-size:10px!important;line-height:1.25!important;text-align:center!important;white-space:normal!important;color:#c5d0e6!important;pointer-events:none!important}
+ @media(max-width:850px){.mn-insights .mn-insights-drill-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+ @media(max-width:560px){.mn-insights .mn-insights-drill-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
  `;
  document.head.appendChild(s);
 }
@@ -215,7 +228,7 @@ async function render(container){
    const middle=$("div","mn-insights-command-middle");middle.append(heat,staffPanel);
    const lower=$("section","mn-insights-command-panel mn-insights-operations");lower.append($("p","mn-insights-section-label","OPERATIONAL INTELLIGENCE · OPEN A REPORT"));
    const commandCards=$("div","mn-insights-drill-cards");
-   drillDefs.forEach(([title,count,desc,rows,kind])=>{const card=$("button","mn-insights-drill-card");card.type="button";card.append($("strong","",""+fmt(count)),$("span","",title));card.title=desc;card.addEventListener("click",()=>showRecords(title,rows,kind));commandCards.appendChild(card);});
+   drillDefs.forEach(([title,count,desc,rows,kind],index)=>{const item=$("div","mn-insights-drill-item");const hex=$("button","mn-insights-drill-hex");hex.type="button";hex.setAttribute("aria-label","Open "+title+" report");hex.title=desc;hex.appendChild($("strong","",""+fmt(count)));hex.addEventListener("click",()=>showRecords(title,rows,kind));const label=$("span","mn-insights-drill-label",title);item.append(hex,label);commandCards.appendChild(item);});
    lower.appendChild(commandCards);
    const foot=$("p","mn-insights-muted mn-insights-foot","DATA SCOPE · "+(Array.isArray(data.teams)&&data.teams.length?data.teams.join(", "):"your assigned team")+" · "+range.value+" DAYS · VERIFIED RECORDS");
    page.replaceChildren(head,commandTop,middle,lower,foot);
