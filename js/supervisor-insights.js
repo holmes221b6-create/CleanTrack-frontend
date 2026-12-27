@@ -80,6 +80,22 @@ function style(){
  @media(max-width:850px){.mn-insights{gap:14px}.mn-insights-command-top,.mn-insights-command-middle{grid-template-columns:1fr;gap:16px}.mn-insights-trend{padding:0!important}.mn-insights-drill-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.mn-insights-operation-marks{grid-template-columns:repeat(8,minmax(0,1fr))}}
  @media(max-width:560px){.mn-insights-head{flex-wrap:wrap}.mn-insights-heat{grid-template-columns:1fr}.mn-insights-drill-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.mn-insights-record-list{grid-template-columns:1fr}.mn-insights-record-fields{grid-template-columns:1fr}.mn-insights-operation-marks{grid-template-columns:repeat(6,minmax(0,1fr))}}
  `;
+
+ /* Targeted layout corrections for the Insights page only */
+ .mn-insights .mn-insights-compliance{width:100%;min-width:0}
+ .mn-insights .mn-insights-compliance>.mn-insights-command-note{display:block!important;width:100%!important;max-width:430px!important;min-width:0!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.5!important}
+ .mn-insights .mn-insights-operation-marks{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;align-items:center!important;justify-items:stretch!important;width:min(100%,430px)!important;max-width:430px!important;min-width:0!important}
+ .mn-insights .mn-insights-operation-marks>.mn-insights-empty-operations{grid-column:1/-1!important;display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;margin:8px 0 10px!important;text-align:left!important}
+ .mn-insights .mn-insights-operations{width:100%;min-width:0}
+ .mn-insights .mn-insights-drill-cards{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:center!important;gap:10px!important;width:100%!important}
+ .mn-insights .mn-insights-drill-card{position:relative!important;isolation:isolate!important;display:flex!important;min-width:0!important;min-height:104px!important;height:104px!important;padding:6px 2px!important;margin:0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#e8ecf8!important}
+ .mn-insights .mn-insights-drill-card:before{content:""!important;position:absolute!important;z-index:-2!important;top:9px!important;left:50%!important;transform:translateX(-50%)!important;width:46px!important;height:44px!important;border:0!important;border-radius:0!important;background:#7182b4!important;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%)!important}
+ .mn-insights .mn-insights-drill-card:after{content:""!important;position:absolute!important;z-index:-1!important;top:11px!important;left:50%!important;transform:translateX(-50%)!important;width:42px!important;height:40px!important;border:0!important;border-radius:0!important;background:#0b1020!important;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%)!important}
+ .mn-insights .mn-insights-drill-card:nth-child(2):before,.mn-insights .mn-insights-drill-card:nth-child(6):before{background:#55d0c5!important}
+ .mn-insights .mn-insights-drill-card strong{position:relative!important;z-index:1!important;display:block!important;margin:0!important;padding:0!important;font-size:19px!important;line-height:1!important;font-weight:750!important;color:#edf3ff!important}
+ .mn-insights .mn-insights-drill-card span{position:relative!important;z-index:1!important;display:block!important;max-width:100%!important;margin-top:8px!important;padding:0!important;font-size:10px!important;line-height:1.2!important;text-align:center!important;white-space:normal!important;color:#c5d0e6!important}
+ @media(max-width:850px){.mn-insights .mn-insights-operation-marks{grid-template-columns:repeat(8,minmax(0,1fr))!important}.mn-insights .mn-insights-drill-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+ @media(max-width:560px){.mn-insights .mn-insights-operation-marks{grid-template-columns:repeat(6,minmax(0,1fr))!important}.mn-insights .mn-insights-drill-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
  document.head.appendChild(s);
 }
 function svgLine(rows){
@@ -129,7 +145,7 @@ async function render(container){
    const opsLabel=$("p","mn-insights-section-label",fmt(total)+" OPERATIONS, LAST "+range.value+" DAYS");
    const opsMarks=$("div","mn-insights-operation-marks");
    operations.forEach(op=>{const status=String(op.status||"other").toLowerCase();const mark=$("span","mn-insights-operation-mark "+(status==="completed"||status==="pending-approval"?"is-complete":status==="missed"?"is-missed":"is-other"));mark.title=(op.status||"Other")+" · "+(op.assigned_staff||"Unassigned");mark.setAttribute("aria-label",mark.title);opsMarks.appendChild(mark);});
-   if(!operations.length)opsMarks.appendChild($("p","mn-insights-command-note","No operation records in this period."));
+   if(!operations.length)opsMarks.appendChild($("p","mn-insights-empty-operations","No operation records in this period."));
    const opLegend=$("div","mn-insights-operation-legend");
    [["is-complete","Completed "+fmt(done)],["is-missed","Missed "+fmt(missed)],["is-other","Other "+fmt(pending)]].forEach(([cls,label])=>{const item=$("span","");item.append($("i","mn-insights-legend-dot "+cls),document.createTextNode(label));opLegend.appendChild(item);});
    compliancePanel.append(opsLabel,opsMarks,opLegend);
