@@ -401,7 +401,15 @@ html[data-theme="black"] #cleantrack-launch-splash{
  window.setTimeout(function(){
   if(!splash.isConnected)return;
   splash.classList.add("ct-launch-title-active");
-  if(button){button.disabled=false;button.setAttribute("aria-hidden","false");}
+  // Fail-safe visibility: the title and CTA must still appear if a cached or
+  // delayed stylesheet prevents the launch animation rules from applying.
+  var atmosphere=splash.querySelector(".ct-launch-atmosphere");
+  var title=splash.querySelector(".ct-launch-title-stage");
+  var hint=splash.querySelector(".ct-launch-keyhint");
+  if(atmosphere){atmosphere.style.visibility="visible";atmosphere.style.opacity="1";atmosphere.style.transform="scale(1)";atmosphere.style.filter="blur(0)";}
+  if(title){title.style.opacity="1";title.style.transform="translate(-50%,-50%) scale(1)";}
+  if(button){button.disabled=false;button.setAttribute("aria-hidden","false");button.style.zIndex="20";button.style.visibility="visible";button.style.opacity="1";button.style.pointerEvents="auto";}
+  if(hint){hint.style.visibility="visible";hint.style.opacity="1";}
  },1720);
  function begin(event){
   if(!splash.isConnected||!splash.classList.contains("ct-launch-title-active"))return;
