@@ -3286,72 +3286,32 @@ function bindNavigation() {
     // Resolve authentication behind the interactive title screen. Entry is
     // user-controlled: tap/click anywhere or press Enter.
     const splash = document.getElementById("cleantrack-launch-splash");
-    let launchUser = null, launchReady = false, launchRequested = false, launchDelayElapsed = false;
+    let launchDelayElapsed = false;
     let launchEntryPending = false;
     let launchFinished = false;
     const finishLaunch = function () {
       if (launchFinished || !splash || !splash.isConnected || !launchDelayElapsed || window.__MECHNAR_LAUNCH_AUTHORIZED__ !== true) return;
       launchFinished = true;
 
-      // Do not wait for auth restoration or workspace rendering to remove the
-      // launch layer. The old sequence rendered the whole workspace first;
-      // a synchronous page-render error could therefore strand the splash.
-      try {
-        if (!launchUser) launchUser = (auth.getCurrentUser && auth.getCurrentUser()) || null;
-        if (!launchUser) {
-          const token = localStorage.getItem("cleantrack_token");
-          const cached = JSON.parse(localStorage.getItem("mechnar.cached-user.v1") || "null");
-          const authDay = localStorage.getItem("mechnar.authenticated-day.v1") || "";
-          const today = new Date().getFullYear() + "-" + String(new Date().getMonth()+1).padStart(2,"0") + "-" + String(new Date().getDate()).padStart(2,"0");
-          if (token && cached && (!authDay || authDay === today)) launchUser = cached;
-        }
-      } catch (error) {
-        console.warn("MECHNAR cached session could not be read:", error);
-      }
-
-      // Remove the splash immediately. Never make this depend on navigation,
-      // API calls, optional widgets, or the first workspace page rendering.
+      // Tap to Begin ends at the login screen. Authentication is a separate,
+      // explicit step; startup must never skip the login form using a cached user.
       splash.classList.add("ct-launch-exiting");
       window.setTimeout(function () { if (splash.isConnected) splash.remove(); }, 80);
       window.setTimeout(function () { if (splash.isConnected) splash.remove(); }, 700);
 
       window.setTimeout(function () {
         try {
-          if (launchUser) {
-            try {
-              const greetingIdentity = String(launchUser.id ?? launchUser.email ?? "current").toLowerCase();
-              sessionStorage.setItem("mechnar.workspace-greeting-pending." + greetingIdentity, "1");
-              sessionStorage.removeItem("mechnar.workspace-greeting-shown." + greetingIdentity);
-            } catch (_) {}
-            // Reveal the shell before running page navigation/render code.
-            setVisible(getElement("auth-view"), false);
-            const workspace = getElement("workspace-view");
-            if (workspace) {
-              setVisible(workspace, true);
-              workspace.removeAttribute("aria-busy");
-            }
-            showAuthenticatedLayout(launchUser);
-          } else {
-            showUnauthenticatedLayout();
-          }
+          setVisible(getElement("workspace-view"), false);
+          showUnauthenticatedLayout();
         } catch (layoutError) {
-          console.error("MECHNAR workspace initialization failed after launch:", layoutError);
+          console.error("MECHNAR could not show the sign-in screen after launch:", layoutError);
           const workspace = getElement("workspace-view");
           const authView = getElement("auth-view");
-          if (launchUser && workspace) {
-            setVisible(authView, false);
-            setVisible(workspace, true);
-            workspace.removeAttribute("aria-busy");
-            const pageContent = getElement("page-content");
-            if (pageContent) {
-              pageContent.innerHTML = '<div class="ct-launch-recovery"><h2>MECHNAR is open</h2><p>Your workspace could not finish loading. Refresh to retry the workspace.</p><button type="button" onclick="location.reload()">Refresh workspace</button></div>';
-            }
-          } else {
-            setVisible(workspace, false);
-            setVisible(authView, true);
-          }
+          setVisible(workspace, false);
+          setVisible(authView, true);
+          setVisible(getElement("login-view"), true);
         }
-      }, 0);
+      }, 80);
     };
     // Create audio only after a real user gesture. Some browsers keep an
     // AudioContext created during page load permanently suspended on first play.
@@ -3433,7 +3393,6 @@ function bindNavigation() {
       window.setTimeout(function () {
         if (!splash.isConnected) return;
         launchDelayElapsed = true;
-        launchRequested = true;
         finishLaunch();
       }, 1800);
     };
@@ -3459,54 +3418,8 @@ function bindNavigation() {
       });
     }
     setLoading(false);
-    // A stalled auth/me request must never hold the launch screen forever.
-    // Give normal restoration time to finish; on network timeout, use only the
-    // same-day cached identity when a saved auth token still exists.
-    let restoreTimer = null;
-    let sessionRestorePromise = null;
-    try {
-      sessionRestorePromise = auth.restoreSession();
-      const restoredUser = await Promise.race([
-        sessionRestorePromise,
-        new Promise(function (resolve) {
-          restoreTimer = window.setTimeout(function () { resolve(null); }, 7000);
-        })
-      ]);
-      launchUser = (auth.getCurrentUser && auth.getCurrentUser()) || restoredUser || null;
-      if (!launchUser) {
-        try {
-          const token = localStorage.getItem("cleantrack_token");
-          const cached = JSON.parse(localStorage.getItem("mechnar.cached-user.v1") || "null");
-          const authDay = localStorage.getItem("mechnar.authenticated-day.v1") || "";
-          const today = new Date().getFullYear() + "-" + String(new Date().getMonth()+1).padStart(2,"0") + "-" + String(new Date().getDate()).padStart(2,"0");
-          if (token && cached && (!authDay || authDay === today)) launchUser = cached;
-        } catch (_) {}
-      }
-    } catch (error) {
-      state.error = error.message;
-      launchUser = (auth.getCurrentUser && auth.getCurrentUser()) || null;
-    } finally {
-      if (restoreTimer) window.clearTimeout(restoreTimer);
-      launchReady = true;
-      if (launchRequested && launchDelayElapsed) finishLaunch();
-      // If the launch timeout revealed a cached identity before auth/me
-      // completed, the first route dispatch may have been rejected because
-      // Navigation requires CleanTrackAuth.currentUser. Retry routing once
-      // the real session restoration settles; do not leave a topbar-only shell.
-      if (sessionRestorePromise) {
-        sessionRestorePromise.then(function (restoredUser) {
-          const activeUser = (auth.getCurrentUser && auth.getCurrentUser()) || restoredUser;
-          if (!activeUser) return;
-          const defaultPage = navigation.getDefaultPage(activeUser.role);
-          if (defaultPage && !window.__mechnarPageLauncherVisible && navigation.getActivePage() !== defaultPage) {
-            launchUser = activeUser;
-            showAuthenticatedLayout(activeUser);
-          }
-        }).catch(function (error) {
-          console.warn("MECHNAR delayed session restoration failed:", error);
-        });
-      }
-    }
+    // Intentionally do not call auth.restoreSession() during startup. Every
+    // fresh app launch must pass through Tap to Begin and then the login form.
   }
 
   (function installPageRecoveryStyles(){
