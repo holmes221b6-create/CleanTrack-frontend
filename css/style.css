@@ -2743,3 +2743,26 @@ html body .ct-launcher-hud .ct-launcher-hud-category-button {
     padding:0 3px!important;
   }
 }
+
+
+/* Extend only the angular HUD plate to align with the external profile plaque
+   and the Team Channels control; keep the button groups compact and unchanged. */
+html body .ct-launcher-hud {
+  width: min(760px, calc(100vw - 30px)) !important;
+  max-width: calc(100vw - 30px) !important;
+  height: 70px !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+  box-sizing: border-box !important;
+}
+html body .ct-launcher-hud:before,
+html body .ct-launcher-hud:after {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+}
+@media (min-width: 1100px) {
+  html body .ct-launcher-hud {
+    width: min(900px, calc(100vw - 30px)) !important;
+  }
+}
