@@ -639,9 +639,21 @@
     const workspacePanel = document.createElement("main");
     workspacePanel.className = "ct-launcher-workspace-content";
     workspacePanel.setAttribute("aria-label", "My Workspace");
-    workspacePanel.style.cssText = "position:absolute!important;inset:88px 76px 22px 76px!important;z-index:2!important;overflow:auto!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;";
+    workspacePanel.style.cssText = "position:absolute!important;inset:82px 34px 18px 58px!important;z-index:2!important;overflow:auto!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;padding:10px clamp(10px,1.4vw,22px) 18px!important;";
     if (String(user.role || "").toLowerCase() === "supervisor" && window.MechnarSupervisorWorkspace?.render) {
-      window.MechnarSupervisorWorkspace.render(workspacePanel);
+      window.MechnarSupervisorWorkspace.render(workspacePanel).then(() => {
+        const layoutStyle = document.createElement("style");
+        layoutStyle.textContent = [
+          ".ct-launcher-workspace-content .mw-shell{width:100%!important;max-width:none!important;margin:0!important;gap:clamp(12px,1.15vw,18px)!important;}",
+          ".ct-launcher-workspace-content .mw-stat-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:clamp(9px,.9vw,15px)!important;}",
+          ".ct-launcher-workspace-content .mw-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(12px,1.1vw,18px)!important;}",
+          ".ct-launcher-workspace-content .mw-card{padding:clamp(14px,1.15vw,20px)!important;}",
+          ".ct-launcher-workspace-content .mw-stat{min-height:clamp(82px,7vw,112px)!important;padding:clamp(12px,1vw,18px)!important;}",
+          "@media(max-width:900px){.ct-launcher-workspace-content{inset:76px 12px 12px 50px!important}.ct-launcher-workspace-content .mw-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ct-launcher-workspace-content .mw-main-grid{grid-template-columns:1fr!important}}",
+          "@media(min-width:1600px){.ct-launcher-workspace-content .mw-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}"
+        ].join("");
+        workspacePanel.appendChild(layoutStyle);
+      });
     } else {
       workspacePanel.style.display = "none";
     }
