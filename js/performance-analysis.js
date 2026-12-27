@@ -224,9 +224,12 @@ async function render(root){
  body.hidden=false;status.hidden=true;
  
  
- }catch(e){status.textContent=e?.message||"Performance data could not be loaded. Check your connection and try again.";status.classList.add("is-error");}
+ }catch(e){console.error("MECHNAR Performance Analysis failed to render:",e);status.textContent=e?.message||"Performance data could not be loaded. Check your connection and try again.";status.hidden=false;status.classList.add("is-error");body.hidden=true;}
  }
- root.querySelector("#paa-arena-refresh").onclick=load;await load();
+ root.addEventListener("click",e=>{const exportButton=e.target.closest("[data-export]");if(exportButton&&root.contains(exportButton)){e.preventDefault();runExport(exportButton.dataset.export,exportButton);}});
+ const arenaRefresh=root.querySelector("#paa-arena-refresh");if(arenaRefresh)arenaRefresh.addEventListener("click",load);
+ const legacyRefresh=root.querySelector("#paa-refresh");if(legacyRefresh)legacyRefresh.addEventListener("click",load);
+ await load();
 }
 window.MechnarPerformanceAnalysis={render};
 })();
