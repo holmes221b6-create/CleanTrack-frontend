@@ -679,9 +679,12 @@
     if (!networkReducedMotion) networkFrame = requestAnimationFrame(animateEnterpriseNetwork);
     screen.style.setProperty("--ct-launcher-count", String(list.children.length));
     screen.style.setProperty("--ct-launcher-rows", String(Math.ceil(list.children.length / 2)));
-    // Keep utility controls inside the workspace launcher. They must never
-    // be portalled to document.body, where they float over login and splash UI.
-    pageContent.replaceChildren(screen, networkCanvas);
+    // Mount the launcher directly under body. #page-content is inside
+    // transformed/narrow workspace containers, which constrain fixed children.
+    pageContent.replaceChildren();
+    networkCanvas.style.cssText = "position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;";
+    screen.style.setProperty("z-index", "1", "important");
+    document.body.append(networkCanvas, screen);
     // Mount the utility dock directly on the workspace root so it cannot be
     // clipped or covered by page-content stacking/overflow rules.
     // Utility controls are part of the HUD inside the animated launcher.
@@ -705,6 +708,7 @@
     if (currentUser) showPageLauncher(currentUser);
   });
   window.addEventListener("cleantrack:navigate", function () {
+    document.querySelectorAll("body > .ct-page-launcher, body > .ct-page-launcher-network").forEach(node => node.remove());
     const profileAnchor = document.querySelector(".ct-launcher-profile-anchor");
     const toolbarActions = document.querySelector(".ct-toolbar-actions");
     if (profileAnchor && toolbarActions) {
