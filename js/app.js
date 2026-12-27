@@ -740,7 +740,7 @@
     if (launcherButton) launcherButton.remove();
   });
 
-  function showAuthenticatedLayout(user) {
+  function showAuthenticatedLayout(user, immediateEntry) {
     // Clear any previous launcher-only controls before rendering the authenticated shell.
     document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
     const workspaceElement = getElement("workspace-view");
@@ -801,13 +801,20 @@
     showPageLauncher(user);
     if (workspaceElement) {
       setVisible(workspaceElement, true);
-      workspaceElement.classList.add("mn-workspace-entering");
-      window.requestAnimationFrame(function () {
+      if (immediateEntry) {
+        // Startup handoff is intentionally atomic: do not replay the workspace
+        // entrance animation after the launch screen has already animated.
+        workspaceElement.classList.remove("mn-workspace-entering");
+        workspaceElement.removeAttribute("aria-busy");
+      } else {
+        workspaceElement.classList.add("mn-workspace-entering");
         window.requestAnimationFrame(function () {
-          workspaceElement.classList.remove("mn-workspace-entering");
-          workspaceElement.removeAttribute("aria-busy");
+          window.requestAnimationFrame(function () {
+            workspaceElement.classList.remove("mn-workspace-entering");
+            workspaceElement.removeAttribute("aria-busy");
+          });
         });
-      });
+      }
     }
     showWelcomeBackIfNeeded(user);
     window.setTimeout(function(){ showShadowFeatureAnnouncement(user); }, 520);
@@ -3295,41 +3302,41 @@ function bindNavigation() {
       if (launchFinished || !splash || !splash.isConnected || !launchReady || !launchDelayElapsed || window.__MECHNAR_LAUNCH_AUTHORIZED__ !== true) return;
       launchFinished = true;
 
-      // Tap to Begin always comes first. After it, reuse today's valid login;
-      // otherwise show the login form. Never bypass the welcome interaction.
-      splash.classList.add("ct-launch-exiting");
-      window.setTimeout(function () { if (splash.isConnected) splash.remove(); }, 80);
-      window.setTimeout(function () { if (splash.isConnected) splash.remove(); }, 700);
-
-      window.setTimeout(function () {
-        try {
-          if (launchUser) {
-            setVisible(getElement("auth-view"), false);
-            const workspace = getElement("workspace-view");
-            if (workspace) {
-              setVisible(workspace, true);
-              workspace.removeAttribute("aria-busy");
-            }
-            showAuthenticatedLayout(launchUser);
-          } else {
-            setVisible(getElement("workspace-view"), false);
-            showUnauthenticatedLayout();
-          }
-        } catch (layoutError) {
-          console.error("MECHNAR could not finish launch routing:", layoutError);
-          const workspace = getElement("workspace-view");
-          const authView = getElement("auth-view");
-          if (launchUser && workspace) {
-            setVisible(authView, false);
-            setVisible(workspace, true);
-            workspace.removeAttribute("aria-busy");
-          } else {
-            setVisible(workspace, false);
-            setVisible(authView, true);
-            setVisible(getElement("login-view"), true);
-          }
+      // Resolve the latest same-day identity once, prepare exactly one target
+      // screen underneath the splash, then reveal it in the same frame.
+      const currentUser = (auth.getCurrentUser && auth.getCurrentUser()) || launchUser || null;
+      try {
+        if (currentUser) {
+          setVisible(getElement("auth-view"), false);
+          showAuthenticatedLayout(currentUser, true);
+        } else {
+          setVisible(getElement("workspace-view"), false);
+          showUnauthenticatedLayout();
         }
-      }, 80);
+      } catch (layoutError) {
+        console.error("MECHNAR could not finish launch routing:", layoutError);
+        const workspace = getElement("workspace-view");
+        const authView = getElement("auth-view");
+        if (currentUser && workspace) {
+          setVisible(authView, false);
+          showAuthenticatedLayout(currentUser, true);
+        } else {
+          setVisible(workspace, false);
+          setVisible(authView, true);
+          setVisible(getElement("login-view"), true);
+        }
+      }
+
+      // The destination is now ready behind the launch layer. Fade only the
+      // launch layer; never expose an intermediate login/workspace frame.
+      splash.classList.add("ct-launch-exiting");
+      const removeSplash = function () {
+        if (splash.isConnected) splash.remove();
+      };
+      splash.addEventListener("transitionend", function (event) {
+        if (event.target === splash && event.propertyName === "opacity") removeSplash();
+      }, { once: true });
+      window.setTimeout(removeSplash, 560);
     };
     // Create audio only after a real user gesture. Some browsers keep an
     // AudioContext created during page load permanently suspended on first play.
