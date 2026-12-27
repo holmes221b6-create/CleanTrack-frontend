@@ -295,7 +295,8 @@ function normalizeUser(user) {
     }
   }
 
-  hydrateSameDayCachedSession();
+  // Do not hydrate a previous browser session on page load. MECHNAR requires
+  // an explicit sign-in after the launch screen on each new app session.
 
   function markActive() {
     if (!getAuthToken()) return;
