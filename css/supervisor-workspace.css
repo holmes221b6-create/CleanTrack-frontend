@@ -879,3 +879,23 @@ html[data-theme="light"] .mw-scheduled-dialog{background:#fff;color:#202532;bord
   width:38px!important;height:20px!important;border:0!important;border-radius:50%!important;
   background:#e8ecf8!important;color:#222c57!important;font-size:9px!important;letter-spacing:2px!important;
 }
+
+
+/* Workspace destination hit-testing: keep animated decoration out of the click path. */
+.mw-command-shell .mw-hub-connectors,
+.mw-command-shell .mw-hub-stars,
+.mw-command-shell .mw-node-mark::before,
+.mw-command-shell .mw-node-mark::after,
+.mw-command-shell .mw-node-building::before{
+  pointer-events:none!important;
+}
+.mw-command-shell .mw-hub-node{
+  z-index:20!important;
+  pointer-events:auto!important;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.mw-command-shell .mw-hub-node:focus-visible{
+  outline:2px solid #a78bfa!important;
+  outline-offset:5px;
+}
