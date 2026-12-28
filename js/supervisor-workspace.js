@@ -246,13 +246,14 @@
   function setupOperationsSummary(root, metrics) {
     const trigger = root.querySelector("[data-mw-summary-trigger]");
     if (!trigger) return;
-    document.querySelectorAll("body > .mw-summary-overlay").forEach(node => node.remove());
+    document.querySelectorAll(".mw-summary-overlay").forEach(node => node.remove());
     const items = [["Total operations", Number(metrics.total_operations || 0), ""], ["In progress", Number(metrics.in_progress || 0), ""], ["Awaiting review", Number(metrics.submitted || 0), ""], ["Due in 24 hours", Number(metrics.due_soon || 0), ""], ["Overdue", Number(metrics.overdue || 0), "is-alert"]];
     const overlay = document.createElement("div"); overlay.className = "mw-summary-overlay"; overlay.hidden = true;
     overlay.innerHTML = '<section class="mw-summary-dialog" role="dialog" aria-modal="true" aria-labelledby="mw-summary-title"><header class="mw-summary-head"><div><span class="mw-eyebrow">LIVE TEAM METRICS</span><h2 id="mw-summary-title">Operations Summary</h2><p>Current status across your assigned team.</p></div><button type="button" data-summary-close aria-label="Close operations summary">×</button></header><div class="mw-summary-grid">' + items.map(item => '<article class="mw-summary-card ' + item[2] + '"><span>' + esc(item[0]) + '</span><strong>' + item[1] + '</strong></article>').join("") + '</div></section>';
-    document.body.appendChild(overlay);
+    document.documentElement.appendChild(overlay);
+    overlay.style.cssText = "position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:2147483647!important;pointer-events:auto!important;";
     const close = () => { overlay.hidden = true; overlay.style.display = "none"; trigger.setAttribute("aria-expanded", "false"); trigger.focus(); };
-    trigger.addEventListener("click", event => { event.preventDefault(); overlay.hidden = false; overlay.style.display = "flex"; overlay.style.visibility = "visible"; overlay.style.pointerEvents = "auto"; trigger.setAttribute("aria-expanded", "true"); overlay.querySelector("[data-summary-close]")?.focus(); });
+    trigger.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); overlay.hidden = false; overlay.style.display = "flex"; overlay.style.visibility = "visible"; overlay.style.pointerEvents = "auto"; trigger.setAttribute("aria-expanded", "true"); overlay.querySelector("[data-summary-close]")?.focus(); }, true);
     overlay.querySelector("[data-summary-close]").addEventListener("click", close);
     overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
     overlay.querySelector(".mw-summary-dialog").addEventListener("keydown", event => { if (event.key === "Escape") { event.stopPropagation(); close(); } });
@@ -289,10 +290,11 @@
     let scheduled=operations.filter(o=>dateValue(o.due_at)).sort((a,b)=>dateValue(a.due_at)-dateValue(b.due_at));
     // Mount the calendar at document level so transformed/overflowing
     // workspace containers cannot clip its fixed viewport-sized backdrop.
-    document.querySelectorAll("body > .mw-scheduled-overlay").forEach(node=>node.remove());
+    document.querySelectorAll(".mw-scheduled-overlay").forEach(node=>node.remove());
     const overlay=document.createElement("div");overlay.className="mw-scheduled-overlay";overlay.hidden=true;
     overlay.innerHTML='<section class="mw-scheduled-dialog" role="dialog" aria-modal="true"><header class="mw-scheduled-head"><div><span class="mw-eyebrow">TEAM SCHEDULE</span><h2>Scheduled Operations</h2><p data-summary></p></div><button type="button" data-close aria-label="Close">×</button></header><div class="mw-scheduled-toolbar"><label class="mw-scheduled-search">Search operations<input type="search" data-search placeholder="Search title, location, staff…"></label><button type="button" class="mw-scheduled-create" data-create>+ Create operation</button></div><div class="mw-scheduled-list" data-list></div></section>';
-    document.body.appendChild(overlay);
+    document.documentElement.appendChild(overlay);
+    overlay.style.cssText = "position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:2147483647!important;pointer-events:auto!important;";
     const list=overlay.querySelector("[data-list]"),search=overlay.querySelector("[data-search]");
     function render(){
       const q=search.value.toLowerCase().trim(),rows=scheduled.filter(o=>!q||[o.title,o.location_name,o.zone_name,o.assigned_to_name,o.status,o.priority].join(" ").toLowerCase().includes(q));
@@ -324,7 +326,7 @@
     }
     async function refreshScheduled(){try{const fresh=await window.CleanTrackApi.get("operations");operations=fresh.operations||fresh;scheduled=operations.filter(o=>dateValue(o.due_at)).sort((a,b)=>dateValue(a.due_at)-dateValue(b.due_at));}catch(error){throw error;}}
     const close=function(){overlay.hidden=true;overlay.style.display="none";trigger.setAttribute("aria-expanded","false");trigger.focus();};
-    trigger.addEventListener("click",function(event){event.preventDefault();overlay.hidden=false;overlay.style.display="flex";overlay.style.visibility="visible";overlay.style.pointerEvents="auto";trigger.setAttribute("aria-expanded","true");render();overlay.querySelector("[data-close]").focus();});
+    trigger.addEventListener("click",function(event){event.preventDefault();event.stopPropagation();overlay.hidden=false;overlay.style.display="flex";overlay.style.visibility="visible";overlay.style.pointerEvents="auto";trigger.setAttribute("aria-expanded","true");render();overlay.querySelector("[data-close]").focus();},true);
     search.addEventListener("input",render);overlay.querySelector("[data-close]").addEventListener("click",close);overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
     overlay.querySelector(".mw-scheduled-dialog").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();close();}});
     overlay.querySelector("[data-create]").addEventListener("click",openCreate);render();
