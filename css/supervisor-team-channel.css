@@ -200,3 +200,34 @@ html[data-theme="light"] body #page-content .ct-team-channel .ct-tc-summary-card
 html[data-theme="light"] body #page-content .ct-team-channel .ct-tc-teambar{
   color:#24212b;background:#fff;border-color:#e5e1eb;
 }
+
+
+/* NEW TEAM POST: make the native dialog itself the reliable scroll container. */
+html body dialog.ct-tc-dialog.ct-tc-compose-dialog[open]{
+  box-sizing:border-box;
+  width:min(620px,calc(100vw - 28px));
+  max-width:calc(100vw - 28px);
+  height:auto;
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  min-height:0;
+  margin:auto;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  scrollbar-gutter:stable;
+}
+html body dialog.ct-tc-dialog.ct-tc-compose-dialog[open]>.ct-tc-form{
+  min-height:0;
+  overflow:visible;
+}
+@media(max-width:560px){
+  html body dialog.ct-tc-dialog.ct-tc-compose-dialog[open]{
+    width:calc(100vw - 20px);
+    max-width:calc(100vw - 20px);
+    max-height:calc(100vh - 20px);
+    max-height:calc(100dvh - 20px);
+  }
+}
