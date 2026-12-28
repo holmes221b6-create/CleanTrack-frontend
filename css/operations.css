@@ -2634,3 +2634,43 @@ body .ct-op-team-summary-modal .ct-op-team-summary-dialog{
   max-height:calc(100dvh - 20px)!important;
  }
 }
+
+
+/* Final viewport portal positioning for Operations overlays.
+   The modal roots are portalled to <html>, outside transformed app containers. */
+html .ct-op-queue-modal,
+html .ct-op-team-summary-modal{
+ position:fixed!important;
+ inset:0!important;
+ width:100vw!important;
+ height:100vh!important;
+ height:100dvh!important;
+ min-height:100vh!important;
+ min-height:100dvh!important;
+ display:grid!important;
+ place-items:center!important;
+ padding:16px!important;
+ box-sizing:border-box!important;
+ margin:0!important;
+ overflow:hidden!important;
+}
+html .ct-op-queue-modal .ct-op-queue-modal-panel,
+html .ct-op-team-summary-modal .ct-op-team-summary-dialog{
+ position:relative!important;
+ inset:auto!important;
+ left:auto!important;
+ top:auto!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:none!important;
+ margin:0!important;
+ max-height:calc(100dvh - 32px)!important;
+ overflow-y:auto!important;
+}
+html .ct-op-queue-modal .ct-op-queue-modal-panel{
+ width:min(900px,calc(100vw - 32px))!important;
+ animation:none!important;
+}
+html .ct-op-team-summary-modal .ct-op-team-summary-dialog{
+ width:min(650px,calc(100vw - 32px))!important;
+}
