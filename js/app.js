@@ -746,7 +746,7 @@
     // Restore this user's browser-local avatar preference whenever a session is shown.
     if (avatarElement && user && user.id !== undefined && user.id !== null) {
       let avatarUrl = user.avatarUrl || user.avatar_url || "";
-      try { if (!avatarUrl) avatarUrl = localStorage.getItem("cleantrack.avatar." + user.id) || ""; } catch (_) {}
+      try { if (!avatarUrl) avatarUrl = localStorage.getItem("cleantrack.avatar." + user.id) || localStorage.getItem("cleantrack.avatar.current") || ""; } catch (_) {}
       avatarElement.textContent = (user.name || user.email || "U").trim().charAt(0).toUpperCase() || "U";
       avatarElement.style.backgroundImage = avatarUrl ? "url('" + avatarUrl.replace(/['()\\]/g, "") + "')" : "";
       avatarElement.style.backgroundSize = avatarUrl ? "cover" : "";
