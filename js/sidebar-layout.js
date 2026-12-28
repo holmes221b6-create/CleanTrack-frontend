@@ -140,7 +140,7 @@ if (identity) {
         : null;
     }
 
-    function readAccountAvatar(id) { try { return localStorage.getItem("cleantrack.avatar." + id) || ""; } catch (_) { return ""; } }
+    function readAccountAvatar(id) { try { return localStorage.getItem("cleantrack.avatar.current") || (id != null ? localStorage.getItem("cleantrack.avatar." + id) : "") || ""; } catch (_) { return ""; } }
     function updateProfileTrigger() {
       const user = getUser();
       const avatar = profileButton.querySelector(".ct-profile-avatar");
@@ -166,7 +166,7 @@ if (identity) {
       // Settings and the Account dialog may have been initialized with
       // different user-object instances; the event payload is authoritative.
       if (incoming) {
-        try { localStorage.setItem("cleantrack.avatar." + currentUser.id, incoming); } catch (_) {}
+        try { localStorage.setItem("cleantrack.avatar.current", incoming); if (currentUser.id != null) localStorage.setItem("cleantrack.avatar." + currentUser.id, incoming); } catch (_) {}
       }
       const savedAvatar = incoming || readAccountAvatar(currentUser.id);
       updateProfileTrigger();
