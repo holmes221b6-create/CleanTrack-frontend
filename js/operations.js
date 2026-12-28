@@ -715,7 +715,7 @@ function openStatsPanel(root){
   const head=el("header","ct-op-stats-head"),copy=el("div","");
   copy.append(el("span","ct-op-queue-modal-eyebrow","SUPERVISOR OPERATIONS"),el("h2","","Operations analytics"),el("p","ct-op-muted","Live totals calculated from operations currently visible to your account."));
   const close=button("×","ct-op-queue-modal-close",()=>closeStatsPanel(root));close.setAttribute("aria-label","Close operations analytics");
-  const body=el("div","ct-op-stats-body");head.append(copy,close);panel.append(head,body);modal.append(backdrop,panel);root.appendChild(modal);modal._body=body;modal._closeButton=close;root._opStatsModal=modal;
+  const body=el("div","ct-op-stats-body");head.append(copy,close);panel.append(head,body);modal.append(backdrop,panel);document.body.appendChild(modal);modal._body=body;modal._closeButton=close;root._opStatsModal=modal;
   modal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeStatsPanel(root);}});
  }
  modal._body.appendChild(stats);stats.hidden=false;renderStats(root);modal.hidden=false;modal._closeButton?.focus();
@@ -771,6 +771,7 @@ function openTeamSummaryPanel(root){
  const grid=el("div","ct-op-team-summary-grid");
  stats.forEach(([label,value,kind])=>{const item=el("div","ct-op-team-summary-metric "+kind);item.append(el("span","",label),el("strong","",String(value)));grid.appendChild(item);});
  modal._body.replaceChildren(grid);
+ if(modal.parentNode!==document.body)document.body.appendChild(modal);
  modal.hidden=false;modal._closeButton?.focus();
 }
 
@@ -917,10 +918,10 @@ function openQueueModal(root){
   heading.append(el("span","ct-op-queue-modal-eyebrow","SUPERVISOR OPERATIONS"),el("h2","","Work queue"));
   const close=button("×","ct-op-queue-modal-close",()=>closeQueueModal(root));close.setAttribute("aria-label","Close work queue");
   const body=el("div","ct-op-queue-modal-body");head.append(heading,close);panel.append(head,body);modal.append(backdrop,panel);
-  modal._body=body;modal._listCard=listCard;modal._closeButton=close;root.appendChild(modal);root._opQueueModal=modal;
+  modal._body=body;modal._listCard=listCard;modal._closeButton=close;document.body.appendChild(modal);root._opQueueModal=modal;
   modal.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeQueueModal(root);}});
  }
- modal._listCard=listCard;modal._body.appendChild(listCard);directory.hidden=true;modal.hidden=false;
+ modal._listCard=listCard;modal._body.appendChild(listCard);if(modal.parentNode!==document.body)document.body.appendChild(modal);directory.hidden=true;modal.hidden=false;
  renderRows(root);modal._closeButton?.focus();
 }
 async function render(container,mode="operations"){host=container;const root=shell(container,mode);if(role()==="supervisor")startSupervisorAutoRefresh(root);else stopSupervisorAutoRefresh();if(!API||!AUTH?.getCurrentUser?.()){root.replaceChildren(el("p","ct-op-error","Sign in to view operations."));return;}if(mode==="operations"&&!["admin","supervisor"].includes(role())){root.replaceChildren(el("p","ct-op-error","Operations management is available to Admins and Supervisors. Open My Work to execute assigned operations."));return;}try{await loadData();buildForm(root);
