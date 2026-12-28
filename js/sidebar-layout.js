@@ -148,10 +148,16 @@ if (identity) {
       const savedAvatar = user && user.id != null ? readAccountAvatar(user.id) : "";
       if (avatar) {
         avatar.textContent = "";
-        avatar.style.backgroundImage = savedAvatar ? "url('" + savedAvatar + "')" : "";
-        avatar.style.backgroundSize = savedAvatar ? "cover" : "";
-        avatar.style.backgroundPosition = savedAvatar ? "center" : "";
+        avatar.style.backgroundImage = savedAvatar ? "url('" + savedAvatar + "')" : "none";
+        avatar.style.backgroundSize = "cover";
+        avatar.style.backgroundPosition = "center";
+        avatar.style.backgroundRepeat = "no-repeat";
         avatar.style.color = savedAvatar ? "transparent" : "";
+        let image = avatar.querySelector("img");
+        if (savedAvatar) {
+          if (!image) { image = document.createElement("img"); image.alt = ""; image.draggable = false; avatar.appendChild(image); }
+          image.src = savedAvatar;
+        } else if (image) image.remove();
       }
       if (name) name.textContent = user && (user.name || user.email) || "Account";
       profileButton.title = user ? (user.name || user.email || "Profile and account") : "Profile and account";
@@ -170,13 +176,18 @@ if (identity) {
       }
       const savedAvatar = incoming || readAccountAvatar(currentUser.id);
       updateProfileTrigger();
-      document.querySelectorAll(".ct-profile-hero-avatar, .ct-profile-dialog .ct-profile-avatar-large").forEach(avatar => {
+      document.querySelectorAll(".ct-profile-avatar, .ct-profile-hero-avatar, .ct-profile-avatar-large").forEach(avatar => {
         avatar.textContent = "";
         avatar.style.setProperty("background-image", savedAvatar ? "url('" + savedAvatar + "')" : "none", "important");
         avatar.style.setProperty("background-size", "cover", "important");
         avatar.style.setProperty("background-position", "center", "important");
         avatar.style.setProperty("background-repeat", "no-repeat", "important");
         avatar.style.color = savedAvatar ? "transparent" : "";
+        let image = avatar.querySelector("img.ct-avatar-image");
+        if (savedAvatar) {
+          if (!image) { image = document.createElement("img"); image.className = "ct-avatar-image"; image.alt = ""; image.draggable = false; avatar.appendChild(image); }
+          image.src = savedAvatar;
+        } else if (image) image.remove();
       });
     }
     window.CleanTrackSyncAccountAvatar = syncAccountAvatar;
@@ -982,7 +993,18 @@ if (identity) {
         summary.className = "ct-profile-hero";
         const savedAvatar = user && user.id != null ? readAccountAvatar(user.id) : "";
         const avatar = appendText(summary, "div", "", "ct-profile-avatar ct-profile-avatar-large ct-profile-hero-avatar");
-        if (savedAvatar) { avatar.style.backgroundImage = "url('" + savedAvatar + "')"; avatar.style.backgroundSize = "cover"; avatar.style.backgroundPosition = "center"; avatar.style.color = "transparent"; }
+        if (savedAvatar) {
+          avatar.style.backgroundImage = "url('" + savedAvatar + "')";
+          avatar.style.backgroundSize = "cover";
+          avatar.style.backgroundPosition = "center";
+          avatar.style.color = "transparent";
+          const image = document.createElement("img");
+          image.className = "ct-avatar-image";
+          image.alt = "";
+          image.draggable = false;
+          image.src = savedAvatar;
+          avatar.appendChild(image);
+        }
         avatar.setAttribute("role", "button");
         avatar.setAttribute("tabindex", "0");
         avatar.setAttribute("aria-label", "Change profile picture");
@@ -1025,13 +1047,16 @@ if (identity) {
           const reader = new FileReader();
           reader.onload = () => {
             const data = String(reader.result || "");
-            try { localStorage.setItem("cleantrack.avatar." + user.id, data); }
+            try { localStorage.setItem("cleantrack.avatar.current", data); localStorage.setItem("cleantrack.avatar." + user.id, data); }
             catch (_) { avatarHint.textContent = "Unable to save the image in this browser. Try a smaller picture."; return; }
             avatar.textContent = "";
             avatar.style.backgroundImage = "url('" + data + "')";
             avatar.style.backgroundSize = "cover";
             avatar.style.backgroundPosition = "center";
             avatar.style.color = "transparent";
+            let image = avatar.querySelector("img.ct-avatar-image");
+            if (!image) { image = document.createElement("img"); image.className = "ct-avatar-image"; image.alt = ""; image.draggable = false; avatar.appendChild(image); }
+            image.src = data;
             updateProfileTrigger();
             window.dispatchEvent(new CustomEvent("cleantrack:avatar-updated", { detail: { userId: user.id, avatar: data } }));
             avatarHint.textContent = "Profile picture updated.";
