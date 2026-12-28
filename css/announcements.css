@@ -314,3 +314,35 @@ html:not([data-theme="light"]) body #page-content .ct-ann-page textarea:focus-vi
  .ct-ann-recorder .ct-ann-button,.ct-ann-speech-settings .ct-ann-button{width:100%}
  .ct-ann-voice-player audio{width:100%}
 }
+
+
+/* Create/Edit Announcement: keep the full composer usable inside a scroll-locked workspace panel. */
+.ct-ann-composer-host{min-width:0;min-height:0;align-self:start}
+.ct-ann-compose-card{
+  position:sticky;
+  top:92px;
+  max-height:calc(100vh - 112px);
+  max-height:calc(100dvh - 112px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#514566 transparent;
+  -webkit-overflow-scrolling:touch;
+}
+.ct-ann-compose-card .ct-ann-compose-actions{
+  position:sticky;
+  bottom:-1px;
+  z-index:2;
+  padding:10px 0 2px;
+  background:linear-gradient(180deg,transparent 0%,#10141c 24%);
+}
+@media(max-width:820px){
+  .ct-ann-compose-card{
+    position:relative;
+    top:auto;
+    max-height:calc(100vh - 92px);
+    max-height:calc(100dvh - 92px);
+    overflow-y:auto;
+  }
+}
