@@ -4,7 +4,7 @@
     ".mt-overlay", ".modal-backdrop", "#app-modal[open]", ".app-modal[open]",
     ".filter-modal:not([hidden])", '[role="dialog"][aria-modal="true"]'
   ];
-  let locked = false, savedScrollY = 0, previous = null, frame = 0;
+  let locked = false, previous = null, frame = 0;
   function visible(el) {
     if (!el || !el.isConnected) return false;
     const cs = getComputedStyle(el);
@@ -18,30 +18,20 @@
   function lock() {
     if (locked || !document.body) return;
     locked = true;
-    savedScrollY = window.scrollY || window.pageYOffset || 0;
     const b = document.body, h = document.documentElement;
-    previous = {
-      position:b.style.position, top:b.style.top, left:b.style.left,
-      right:b.style.right, width:b.style.width, overflow:b.style.overflow,
-      htmlOverflow:h.style.overflow, overscroll:h.style.overscrollBehavior
-    };
+    previous = { bodyOverflow:b.style.overflow, htmlOverflow:h.style.overflow,
+      bodyOverscroll:b.style.overscrollBehavior, htmlOverscroll:h.style.overscrollBehavior };
     h.style.overflow = "hidden";
-    h.style.overscrollBehavior = "none";
-    b.style.position = "fixed";
-    b.style.top = -savedScrollY + "px";
-    b.style.left = "0";
-    b.style.right = "0";
-    b.style.width = "100%";
     b.style.overflow = "hidden";
+    h.style.overscrollBehavior = "none";
+    b.style.overscrollBehavior = "none";
   }
   function unlock() {
     if (!locked || !previous) return;
     const b = document.body, h = document.documentElement, p = previous;
-    b.style.position=p.position; b.style.top=p.top; b.style.left=p.left;
-    b.style.right=p.right; b.style.width=p.width; b.style.overflow=p.overflow;
-    h.style.overflow=p.htmlOverflow; h.style.overscrollBehavior=p.overscroll;
+    b.style.overflow=p.bodyOverflow; h.style.overflow=p.htmlOverflow;
+    b.style.overscrollBehavior=p.bodyOverscroll; h.style.overscrollBehavior=p.htmlOverscroll;
     locked = false; previous = null;
-    window.scrollTo(0, savedScrollY);
   }
   function sync() {
     cancelAnimationFrame(frame);
@@ -56,7 +46,7 @@
       if (e.key === "Escape") setTimeout(sync, 0);
     }, true);
     document.addEventListener("click", e => {
-      if (e.target.closest(".mt-close,[data-action='close-modal'],[data-modal-close],.modal-close,.close-modal"))
+      if (e.target.closest(".mt-close,[data-action='close-modal'],[data-modal-close],.modal-close,.close-modal,[data-summary-close],[data-close],[data-mw-activity-close]"))
         setTimeout(sync, 0);
     }, true);
     sync();
