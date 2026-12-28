@@ -233,8 +233,8 @@
     const overlay = document.createElement("div"); overlay.className = "mw-summary-overlay"; overlay.hidden = true;
     overlay.innerHTML = '<section class="mw-summary-dialog" role="dialog" aria-modal="true" aria-labelledby="mw-summary-title"><header class="mw-summary-head"><div><span class="mw-eyebrow">LIVE TEAM METRICS</span><h2 id="mw-summary-title">Operations Summary</h2><p>Current status across your assigned team.</p></div><button type="button" data-summary-close aria-label="Close operations summary">×</button></header><div class="mw-summary-grid">' + items.map(item => '<article class="mw-summary-card ' + item[2] + '"><span>' + esc(item[0]) + '</span><strong>' + item[1] + '</strong></article>').join("") + '</div></section>';
     document.body.appendChild(overlay);
-    const close = () => { overlay.hidden = true; trigger.setAttribute("aria-expanded", "false"); trigger.focus(); };
-    trigger.addEventListener("click", () => { overlay.hidden = false; trigger.setAttribute("aria-expanded", "true"); overlay.querySelector("[data-summary-close]")?.focus(); });
+    const close = () => { overlay.hidden = true; overlay.style.display = "none"; trigger.setAttribute("aria-expanded", "false"); trigger.focus(); };
+    trigger.addEventListener("click", event => { event.preventDefault(); overlay.hidden = false; overlay.style.display = "flex"; overlay.style.visibility = "visible"; overlay.style.pointerEvents = "auto"; trigger.setAttribute("aria-expanded", "true"); overlay.querySelector("[data-summary-close]")?.focus(); });
     overlay.querySelector("[data-summary-close]").addEventListener("click", close);
     overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
     overlay.querySelector(".mw-summary-dialog").addEventListener("keydown", event => { if (event.key === "Escape") { event.stopPropagation(); close(); } });
@@ -247,8 +247,8 @@
     overlay.hidden=true;
     overlay.innerHTML='<section class="mw-activity-dialog" role="dialog" aria-modal="true" aria-labelledby="mw-activity-dialog-title"><header class="mw-activity-dialog-head"><div><span class="mw-eyebrow">TEAM TIMELINE</span><h2 id="mw-activity-dialog-title">Activity History</h2><p>Recorded activity across your team operations.</p></div><button type="button" class="mw-activity-close" data-mw-activity-close aria-label="Close activity history">×</button></header><div class="mw-activity-dialog-body">'+(activity.length?'<div class="mw-activity-list">'+activity.map(renderActivityItem).join("")+'</div>':empty("No operation activity has been recorded."))+'</div></section>';
     document.body.appendChild(overlay);
-    const close=()=>{overlay.hidden=true;trigger.focus();};
-    trigger.addEventListener("click",()=>{overlay.hidden=false;overlay.querySelector("[data-mw-activity-close]")?.focus();});
+    const close=()=>{overlay.hidden=true;overlay.style.display="none";trigger.focus();};
+    trigger.addEventListener("click",event=>{event.preventDefault();overlay.hidden=false;overlay.style.display="flex";overlay.style.visibility="visible";overlay.style.pointerEvents="auto";overlay.querySelector("[data-mw-activity-close]")?.focus();});
     overlay.querySelector("[data-mw-activity-close]").addEventListener("click",close);
     overlay.addEventListener("click",event=>{if(event.target===overlay)close();});
     overlay.querySelector(".mw-activity-dialog").addEventListener("keydown",event=>{if(event.key==="Escape"){event.stopPropagation();close();}});
@@ -305,8 +305,8 @@
       });
     }
     async function refreshScheduled(){try{const fresh=await window.CleanTrackApi.get("operations");operations=fresh.operations||fresh;scheduled=operations.filter(o=>dateValue(o.due_at)).sort((a,b)=>dateValue(a.due_at)-dateValue(b.due_at));}catch(error){throw error;}}
-    const close=function(){overlay.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus();};
-    trigger.addEventListener("click",function(){overlay.hidden=false;trigger.setAttribute("aria-expanded","true");render();overlay.querySelector("[data-close]").focus();});
+    const close=function(){overlay.hidden=true;overlay.style.display="none";trigger.setAttribute("aria-expanded","false");trigger.focus();};
+    trigger.addEventListener("click",function(event){event.preventDefault();overlay.hidden=false;overlay.style.display="flex";overlay.style.visibility="visible";overlay.style.pointerEvents="auto";trigger.setAttribute("aria-expanded","true");render();overlay.querySelector("[data-close]").focus();});
     search.addEventListener("input",render);overlay.querySelector("[data-close]").addEventListener("click",close);overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
     overlay.querySelector(".mw-scheduled-dialog").addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();close();}});
     overlay.querySelector("[data-create]").addEventListener("click",openCreate);render();
