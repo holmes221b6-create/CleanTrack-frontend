@@ -1256,3 +1256,11 @@ html body #workspace-view .ct-workspace-toolbar:has(+ #page-content .ct-settings
 #page-content .ct-settings-avatar-picker-text{
   display:inline-flex!important;align-items:center!important;min-height:58px!important;
 }
+
+
+/* Avatar components are intentionally dimensioned independently of settings form-card layout. */
+.ct-settings-avatar-picker{display:flex!important;align-items:center!important;gap:14px!important;width:100%!important;min-height:64px!important}
+.ct-settings-avatar-picker .ct-settings-avatar-circle{position:relative!important;display:inline-flex!important;flex:0 0 58px!important;width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;max-width:58px!important;max-height:58px!important;aspect-ratio:1/1!important;box-sizing:border-box!important;padding:0!important;margin:0!important;overflow:hidden!important;border-radius:50%!important}
+.ct-settings-avatar-picker .ct-settings-avatar-image{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:50%!important;pointer-events:none!important}
+#app-modal .ct-profile-avatar-large,#app-modal .ct-profile-hero-avatar{position:relative!important;display:inline-flex!important;flex:0 0 96px!important;width:96px!important;height:96px!important;min-width:96px!important;min-height:96px!important;max-width:96px!important;max-height:96px!important;aspect-ratio:1/1!important;box-sizing:border-box!important;overflow:hidden!important;border-radius:50%!important}
+#app-modal .ct-profile-avatar-large>img.ct-avatar-image,#app-modal .ct-profile-hero-avatar>img.ct-avatar-image{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:50%!important;pointer-events:none!important}
