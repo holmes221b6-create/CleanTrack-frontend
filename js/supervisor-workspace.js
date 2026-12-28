@@ -215,7 +215,25 @@
         '</nav>'+
       '</div>';
     root.querySelectorAll("[data-mw-footer-action]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();const action=link.dataset.mwFooterAction;const original=document.querySelector('#app-footer [data-help-action="'+action+'"]');if(original)original.click();}));
-    root.querySelectorAll("[data-mw-page]").forEach(btn=>btn.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const target=btn.dataset.mwPage;if(!target)return;const navigation=window.CleanTrackNavigation||nav;if(!navigation||typeof navigation.setActivePage!=="function"){console.error("MECHNAR workspace navigation is unavailable.");return;}const opened=navigation.setActivePage(target,{origin:"workspace"});if(!opened)console.error("MECHNAR could not open workspace destination:",target);}));
+    if(!root.__mwWorkspacePageNavigationBound){
+      root.__mwWorkspacePageNavigationBound=true;
+      root.addEventListener("click",event=>{
+        const origin=event.target instanceof Element?event.target:null;
+        const trigger=origin&&origin.closest("[data-mw-page]");
+        if(!trigger||!root.contains(trigger))return;
+        const target=String(trigger.dataset.mwPage||"").trim();
+        if(!target)return;
+        event.preventDefault();
+        event.stopPropagation();
+        const navigation=window.CleanTrackNavigation||nav;
+        if(!navigation||typeof navigation.setActivePage!=="function"){
+          console.error("MECHNAR workspace navigation is unavailable.");
+          return;
+        }
+        const opened=navigation.setActivePage(target,{origin:"workspace"});
+        if(!opened)console.error("MECHNAR could not open workspace destination:",target);
+      },true);
+    }
     setupOperationsSummary(root, metrics);
     setupScheduledOperations(root, operations);
     setupActivityHistory(root, activity);
