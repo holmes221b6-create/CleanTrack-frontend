@@ -163,32 +163,43 @@ if (identity) {
       profileButton.title = user ? (user.name || user.email || "Profile and account") : "Profile and account";
     }
 
-    // Keep every account-avatar surface in sync, including an Account dialog
-    // that is already open when the picture is changed from Settings.
+    function styleAvatarNode(avatar, savedAvatar) {
+      const isLarge = avatar.classList.contains("ct-profile-avatar-large") || avatar.classList.contains("ct-profile-hero-avatar");
+      avatar.style.setProperty("position", "relative", "important");
+      avatar.style.setProperty("display", "inline-flex", "important");
+      avatar.style.setProperty("flex", isLarge ? "0 0 96px" : "0 0 28px", "important");
+      avatar.style.setProperty("width", isLarge ? "96px" : "28px", "important");
+      avatar.style.setProperty("height", isLarge ? "96px" : "28px", "important");
+      avatar.style.setProperty("min-width", isLarge ? "96px" : "28px", "important");
+      avatar.style.setProperty("min-height", isLarge ? "96px" : "28px", "important");
+      avatar.style.setProperty("max-width", isLarge ? "96px" : "28px", "important");
+      avatar.style.setProperty("max-height", isLarge ? "96px" : "28px", "important");
+      avatar.style.setProperty("aspect-ratio", "1 / 1", "important");
+      avatar.style.setProperty("box-sizing", "border-box", "important");
+      avatar.style.setProperty("overflow", "hidden", "important");
+      avatar.style.setProperty("border-radius", "50%", "important");
+      avatar.style.setProperty("background-image", savedAvatar ? "url('" + savedAvatar + "')" : "none", "important");
+      avatar.style.setProperty("background-size", "cover", "important");
+      avatar.style.setProperty("background-position", "center", "important");
+      avatar.style.setProperty("background-repeat", "no-repeat", "important");
+      avatar.style.color = savedAvatar ? "transparent" : "";
+      let image = avatar.querySelector("img.ct-avatar-image");
+      if (savedAvatar) {
+        if (!image) { image = document.createElement("img"); image.className = "ct-avatar-image"; image.alt = ""; image.draggable = false; avatar.appendChild(image); }
+        image.src = savedAvatar;
+        Object.assign(image.style, {position:"absolute",inset:"0",display:"block",width:"100%",height:"100%",minWidth:"100%",minHeight:"100%",maxWidth:"none",maxHeight:"none",objectFit:"cover",borderRadius:"50%",zIndex:"1",pointerEvents:"none"});
+      } else if (image) image.remove();
+    }
     function syncAccountAvatar(detail) {
       const currentUser = getUser();
       if (!currentUser || currentUser.id == null) return;
       const incoming = detail && typeof detail.avatar === "string" ? detail.avatar : "";
-      // Settings and the Account dialog may have been initialized with
-      // different user-object instances; the event payload is authoritative.
       if (incoming) {
-        try { localStorage.setItem("cleantrack.avatar.current", incoming); if (currentUser.id != null) localStorage.setItem("cleantrack.avatar." + currentUser.id, incoming); } catch (_) {}
+        try { localStorage.setItem("cleantrack.avatar." + currentUser.id, incoming); localStorage.setItem("cleantrack.avatar.current", incoming); } catch (_) {}
       }
       const savedAvatar = incoming || readAccountAvatar(currentUser.id);
       updateProfileTrigger();
-      document.querySelectorAll(".ct-profile-avatar, .ct-profile-hero-avatar, .ct-profile-avatar-large").forEach(avatar => {
-        avatar.textContent = "";
-        avatar.style.setProperty("background-image", savedAvatar ? "url('" + savedAvatar + "')" : "none", "important");
-        avatar.style.setProperty("background-size", "cover", "important");
-        avatar.style.setProperty("background-position", "center", "important");
-        avatar.style.setProperty("background-repeat", "no-repeat", "important");
-        avatar.style.color = savedAvatar ? "transparent" : "";
-        let image = avatar.querySelector("img.ct-avatar-image");
-        if (savedAvatar) {
-          if (!image) { image = document.createElement("img"); image.className = "ct-avatar-image"; image.alt = ""; image.draggable = false; avatar.appendChild(image); }
-          image.src = savedAvatar;
-        } else if (image) image.remove();
-      });
+      document.querySelectorAll(".ct-profile-avatar, .ct-profile-hero-avatar, .ct-profile-avatar-large").forEach(avatar => styleAvatarNode(avatar, savedAvatar));
     }
     window.CleanTrackSyncAccountAvatar = syncAccountAvatar;
     window.addEventListener("cleantrack:avatar-updated", event => {
@@ -993,6 +1004,7 @@ if (identity) {
         summary.className = "ct-profile-hero";
         const savedAvatar = user && user.id != null ? readAccountAvatar(user.id) : "";
         const avatar = appendText(summary, "div", "", "ct-profile-avatar ct-profile-avatar-large ct-profile-hero-avatar");
+        Object.assign(avatar.style, {position:"relative",display:"inline-flex",flex:"0 0 96px",width:"96px",height:"96px",minWidth:"96px",minHeight:"96px",maxWidth:"96px",maxHeight:"96px",aspectRatio:"1 / 1",boxSizing:"border-box",overflow:"hidden",borderRadius:"50%"});
         if (savedAvatar) {
           avatar.style.backgroundImage = "url('" + savedAvatar + "')";
           avatar.style.backgroundSize = "cover";
@@ -1003,6 +1015,7 @@ if (identity) {
           image.alt = "";
           image.draggable = false;
           image.src = savedAvatar;
+          Object.assign(image.style, {position:"absolute",inset:"0",display:"block",width:"100%",height:"100%",minWidth:"100%",minHeight:"100%",maxWidth:"none",maxHeight:"none",objectFit:"cover",borderRadius:"50%",zIndex:"1",pointerEvents:"none"});
           avatar.appendChild(image);
         }
         avatar.setAttribute("role", "button");
