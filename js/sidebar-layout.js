@@ -157,6 +157,22 @@ if (identity) {
       profileButton.title = user ? (user.name || user.email || "Profile and account") : "Profile and account";
     }
 
+    // Keep every account-avatar surface in sync, including an Account dialog
+    // that is already open when the picture is changed from Settings.
+    window.addEventListener("cleantrack:avatar-updated", event => {
+      const user = getUser();
+      if (!user || user.id == null || String(event.detail && event.detail.userId) !== String(user.id)) return;
+      updateProfileTrigger();
+      const savedAvatar = readAccountAvatar(user.id);
+      document.querySelectorAll("#app-modal .ct-profile-hero-avatar").forEach(avatar => {
+        avatar.textContent = "";
+        avatar.style.backgroundImage = savedAvatar ? "url('" + savedAvatar + "')" : "";
+        avatar.style.backgroundSize = savedAvatar ? "cover" : "";
+        avatar.style.backgroundPosition = "center";
+        avatar.style.color = savedAvatar ? "transparent" : "";
+      });
+    });
+
     function closeSearch() {
       searchWrap.querySelector("#ct-global-search-results").hidden = true;
       searchWrap.querySelector("#ct-global-search-input").setAttribute("aria-expanded", "false");
