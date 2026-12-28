@@ -2603,3 +2603,34 @@ body>.ct-op-detail-panel{z-index:2147483004!important}
  #page-content .ct-op-supervisor-page .ct-op-stats-head,
  #page-content .ct-op-supervisor-page .ct-op-stats-body{padding-left:12px!important;padding-right:12px!important}
 }
+
+
+/* Operations overlays: pin the actual dialog panels to the viewport midpoint.
+   This avoids any visual offset from app layout, scroll position, or entrance transforms. */
+body .ct-op-queue-modal .ct-op-queue-modal-panel,
+body .ct-op-team-summary-modal .ct-op-team-summary-dialog{
+ position:fixed!important;
+ left:50vw!important;
+ top:50dvh!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+ max-height:calc(100dvh - 32px)!important;
+ overflow-y:auto!important;
+}
+body .ct-op-queue-modal .ct-op-queue-modal-panel{
+ width:min(900px,calc(100vw - 32px))!important;
+ animation:none!important;
+}
+body .ct-op-team-summary-modal .ct-op-team-summary-dialog{
+ width:min(650px,calc(100vw - 32px))!important;
+}
+@media(max-width:640px){
+ body .ct-op-queue-modal .ct-op-queue-modal-panel,
+ body .ct-op-team-summary-modal .ct-op-team-summary-dialog{
+  width:calc(100vw - 20px)!important;
+  max-height:calc(100dvh - 20px)!important;
+ }
+}
