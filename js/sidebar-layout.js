@@ -159,19 +159,26 @@ if (identity) {
 
     // Keep every account-avatar surface in sync, including an Account dialog
     // that is already open when the picture is changed from Settings.
-    window.addEventListener("cleantrack:avatar-updated", event => {
-      const user = getUser();
-      if (!user || user.id == null || String(event.detail && event.detail.userId) !== String(user.id)) return;
+    function syncAccountAvatar(userId) {
+      const currentUser = getUser();
+      if (!currentUser || currentUser.id == null || String(userId) !== String(currentUser.id)) return;
+      const savedAvatar = readAccountAvatar(currentUser.id);
       updateProfileTrigger();
-      const savedAvatar = readAccountAvatar(user.id);
-      document.querySelectorAll("#app-modal .ct-profile-hero-avatar").forEach(avatar => {
+      // The Account dialog is a native <dialog> in the document top layer.
+      // Query the live document rather than assuming a particular modal wrapper.
+      document.querySelectorAll(".ct-profile-hero-avatar, .ct-profile-dialog .ct-profile-avatar-large").forEach(avatar => {
         avatar.textContent = "";
-        avatar.style.backgroundImage = savedAvatar ? "url('" + savedAvatar + "')" : "";
+        avatar.style.backgroundImage = savedAvatar ? "url('" + savedAvatar.replace(/['()\\\\]/g, "\\\\$&") + "')" : "";
         avatar.style.backgroundSize = savedAvatar ? "cover" : "";
         avatar.style.backgroundPosition = "center";
+        avatar.style.backgroundRepeat = "no-repeat";
         avatar.style.color = savedAvatar ? "transparent" : "";
       });
-    });
+    }
+    window.CleanTrackSyncAccountAvatar = syncAccountAvatar;
+    window.addEventListener("cleantrack:avatar-updated", event => {
+      syncAccountAvatar(event.detail && event.detail.userId);
+    });;
 
     function closeSearch() {
       searchWrap.querySelector("#ct-global-search-results").hidden = true;
