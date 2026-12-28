@@ -1224,3 +1224,10 @@ html body #workspace-view .ct-workspace-toolbar:has(+ #page-content .ct-settings
   min-height:56px!important;
   line-height:1.35!important;
 }
+
+/* Real image elements ensure profile pictures render consistently above theme backgrounds. */
+#page-content button.ct-settings-avatar-circle{display:inline-flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;border-radius:50%!important;aspect-ratio:1/1!important;}
+#page-content .ct-settings-avatar-image{display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;border-radius:50%!important;}
+#workspace-view .ct-profile-avatar img.ct-avatar-image,
+#app-modal .ct-profile-avatar img.ct-avatar-image,
+#app-modal .ct-profile-hero-avatar img.ct-avatar-image{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;border-radius:50%!important;z-index:1!important;pointer-events:none!important;}
