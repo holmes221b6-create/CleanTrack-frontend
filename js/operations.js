@@ -562,8 +562,10 @@ panel.appendChild(form);
 }
 return panel;
 }
-async function openDetail(id){
- const root=host?.querySelector?.(".ct-operations-page")||host;
+async function openDetail(id, rootContext){
+ // Use the exact Operations page that owns the clicked orbit. The module-level
+ // host can point at a stale page after workspace navigation or a repaint.
+ const root=rootContext?.querySelector?.(".ct-operations-page")||rootContext||host?.querySelector?.(".ct-operations-page")||host;
  if(!root)return;
  chosen=id;
  const detail=root._opDetailPanel||root.querySelector("[data-op-detail]");
@@ -862,7 +864,8 @@ function renderSupervisorCommandDeck(root){
   node.append(opSvg("text",{x,y:y+25,"text-anchor":"middle",fill:"#8295b5","font-size":"7.5"},String(context).length>20?String(context).slice(0,19)+"…":context));
   node.append(opSvg("title",{},title+" · "+context+" · "+sLabel(op)));
   node.append(opSvg("circle",{cx:x,cy:y,r:42,fill:"transparent",stroke:"none","pointer-events":"all"}));
-  const open=()=>openDetail(op.id);
+  node.dataset.operationId=String(op.id);
+  const open=event=>{event?.preventDefault?.();event?.stopPropagation?.();openDetail(op.id,root);};
   node.addEventListener("click",open);
   node.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
   inner.appendChild(node);
