@@ -159,25 +159,29 @@ if (identity) {
 
     // Keep every account-avatar surface in sync, including an Account dialog
     // that is already open when the picture is changed from Settings.
-    function syncAccountAvatar(userId) {
+    function syncAccountAvatar(detail) {
       const currentUser = getUser();
-      if (!currentUser || currentUser.id == null || String(userId) !== String(currentUser.id)) return;
-      const savedAvatar = readAccountAvatar(currentUser.id);
+      if (!currentUser || currentUser.id == null) return;
+      const incoming = detail && typeof detail.avatar === "string" ? detail.avatar : "";
+      // Settings and the Account dialog may have been initialized with
+      // different user-object instances; the event payload is authoritative.
+      if (incoming) {
+        try { localStorage.setItem("cleantrack.avatar." + currentUser.id, incoming); } catch (_) {}
+      }
+      const savedAvatar = incoming || readAccountAvatar(currentUser.id);
       updateProfileTrigger();
-      // The Account dialog is a native <dialog> in the document top layer.
-      // Query the live document rather than assuming a particular modal wrapper.
       document.querySelectorAll(".ct-profile-hero-avatar, .ct-profile-dialog .ct-profile-avatar-large").forEach(avatar => {
         avatar.textContent = "";
-        avatar.style.backgroundImage = savedAvatar ? "url('" + savedAvatar.replace(/['()\\\\]/g, "\\\\$&") + "')" : "";
-        avatar.style.backgroundSize = savedAvatar ? "cover" : "";
-        avatar.style.backgroundPosition = "center";
-        avatar.style.backgroundRepeat = "no-repeat";
+        avatar.style.setProperty("background-image", savedAvatar ? "url('" + savedAvatar + "')" : "none", "important");
+        avatar.style.setProperty("background-size", "cover", "important");
+        avatar.style.setProperty("background-position", "center", "important");
+        avatar.style.setProperty("background-repeat", "no-repeat", "important");
         avatar.style.color = savedAvatar ? "transparent" : "";
       });
     }
     window.CleanTrackSyncAccountAvatar = syncAccountAvatar;
     window.addEventListener("cleantrack:avatar-updated", event => {
-      syncAccountAvatar(event.detail && event.detail.userId);
+      syncAccountAvatar(event.detail || {});
     });;
 
     function closeSearch() {
@@ -1029,7 +1033,7 @@ if (identity) {
             avatar.style.backgroundPosition = "center";
             avatar.style.color = "transparent";
             updateProfileTrigger();
-            window.dispatchEvent(new CustomEvent("cleantrack:avatar-updated", { detail: { userId: user.id } }));
+            window.dispatchEvent(new CustomEvent("cleantrack:avatar-updated", { detail: { userId: user.id, avatar: data } }));
             avatarHint.textContent = "Profile picture updated.";
           };
           reader.onerror = () => { avatarHint.textContent = "Unable to read this image."; };
