@@ -1175,3 +1175,52 @@ html body #workspace-view .ct-workspace-toolbar:has(+ #page-content .ct-settings
 @media(prefers-reduced-motion:reduce){
  #workspace-view #page-content .ct-settings-page :is(.ct-settings-card,.ct-settings-nav,.ct-settings-overview-item,.ct-settings-panel:not([hidden]),.ct-settings-nav-item)::after{animation:none!important;opacity:.65!important}
 }
+
+
+/* Profile picture picker: keep it a true circular avatar, not a form-control box. */
+#page-content .ct-settings-avatar-picker{
+  display:flex!important;
+  align-items:center!important;
+  gap:14px!important;
+  min-height:64px!important;
+  width:100%!important;
+}
+#page-content button.ct-settings-avatar-circle{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 56px!important;
+  width:56px!important;
+  min-width:56px!important;
+  max-width:56px!important;
+  height:56px!important;
+  min-height:56px!important;
+  max-height:56px!important;
+  aspect-ratio:1 / 1!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  border:1px solid var(--border-strong,#8b7bb8)!important;
+  border-radius:50%!important;
+  background-color:var(--surface,#17152a)!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:cover!important;
+  color:var(--text,#f4efff)!important;
+  font-size:24px!important;
+  line-height:1!important;
+  cursor:pointer!important;
+}
+#page-content button.ct-settings-avatar-circle:focus-visible{
+  outline:2px solid var(--primary,#a78bfa)!important;
+  outline-offset:3px!important;
+}
+#page-content .ct-settings-avatar-picker-text{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:56px!important;
+  line-height:1.35!important;
+}
