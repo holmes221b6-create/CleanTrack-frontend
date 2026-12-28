@@ -140,7 +140,7 @@ if (identity) {
         : null;
     }
 
-    function readAccountAvatar(id) { try { return localStorage.getItem("cleantrack.avatar.current") || (id != null ? localStorage.getItem("cleantrack.avatar." + id) : "") || ""; } catch (_) { return ""; } }
+    function readAccountAvatar(id) { try { return (id != null ? localStorage.getItem("cleantrack.avatar." + id) : "") || localStorage.getItem("cleantrack.avatar.current") || ""; } catch (_) { return ""; } }
     function updateProfileTrigger() {
       const user = getUser();
       const avatar = profileButton.querySelector(".ct-profile-avatar");
