@@ -1231,3 +1231,28 @@ html body #workspace-view .ct-workspace-toolbar:has(+ #page-content .ct-settings
 #workspace-view .ct-profile-avatar img.ct-avatar-image,
 #app-modal .ct-profile-avatar img.ct-avatar-image,
 #app-modal .ct-profile-hero-avatar img.ct-avatar-image{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;border-radius:50%!important;z-index:1!important;pointer-events:none!important;}
+
+
+/* Final avatar sizing: keep the picker circular even under generic button rules. */
+#page-content .ct-settings-avatar-picker{
+  display:flex!important;align-items:center!important;gap:14px!important;
+  width:100%!important;min-height:64px!important;
+}
+#page-content .ct-settings-avatar-picker > button.ct-settings-avatar-circle{
+  display:inline-flex!important;position:relative!important;
+  flex:0 0 58px!important;width:58px!important;min-width:58px!important;max-width:58px!important;
+  height:58px!important;min-height:58px!important;max-height:58px!important;
+  aspect-ratio:1/1!important;box-sizing:border-box!important;
+  align-items:center!important;justify-content:center!important;
+  padding:0!important;margin:0!important;overflow:hidden!important;
+  border-radius:50%!important;line-height:1!important;
+}
+#page-content .ct-settings-avatar-picker > button.ct-settings-avatar-circle > img.ct-settings-avatar-image{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+  max-width:none!important;max-height:none!important;object-fit:cover!important;
+  border-radius:50%!important;pointer-events:none!important;
+}
+#page-content .ct-settings-avatar-picker-text{
+  display:inline-flex!important;align-items:center!important;min-height:58px!important;
+}
