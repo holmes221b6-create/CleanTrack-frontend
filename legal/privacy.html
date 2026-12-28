@@ -8,10 +8,40 @@
   <title>Privacy Policy | MECHNAR</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
+    /* Legal documents are standalone pages: centre the reading panel in the
+       viewport and keep long content scrolling inside the panel. */
+    html, body {
+      width: 100%;
+      min-width: 0;
+      min-height: 100%;
+      height: 100%;
+      margin: 0 !important;
+      overflow: hidden;
+    }
+
+    body {
+      box-sizing: border-box;
+      display: grid !important;
+      place-items: center !important;
+      padding: 24px;
+    }
+
     .legal-container {
-      width: min(900px, 92%);
-      margin: 40px auto;
+      box-sizing: border-box;
+      width: min(900px, 100%);
+      max-height: calc(100vh - 48px);
+      max-height: calc(100dvh - 48px);
+      margin: 0 !important;
+      padding: 28px 34px;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       line-height: 1.7;
+      border: 1px solid rgba(148, 163, 184, .2);
+      border-radius: 18px;
+      background: rgba(10, 16, 30, .96);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .48);
     }
 
     .legal-container h1,
@@ -22,6 +52,15 @@
     .legal-updated {
       color: #a5adbd;
       font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .legal-container {
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+        padding: 22px 18px;
+      }
     }
   </style>
 </head>
