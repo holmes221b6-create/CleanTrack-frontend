@@ -745,7 +745,7 @@
     const syncVisibility = () => {
       const style = getComputedStyle(workspaceElement);
       const activePage = window.CleanTrackNavigation?.getActivePage?.() || "";
-      const isMainHome = mainHomePages.has(activePage) && !window.__mechnarPageLauncherVisible;
+      // The canonical main home is the Page Launcher surface; it intentionally has no active route. Individual content pages set this flag to false when navigation begins.\n      const isMainHome = window.__mechnarPageLauncherVisible === true || mainHomePages.has(activePage);
       const workspaceVisible = !workspaceElement.hidden &&
         workspaceElement.getAttribute("aria-hidden") !== "true" &&
         style.display !== "none" && style.visibility !== "hidden";
