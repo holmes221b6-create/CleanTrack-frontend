@@ -1,4 +1,4 @@
-/* MECHNAR Nexus / Feed — robust authenticated-workspace launcher. */
+/* MECHNAR Nexus / Feed — lightweight workspace visibility and panel controls. */
 (function(){
  "use strict";
  function init(){
@@ -6,35 +6,53 @@
   const overlay=document.getElementById("mn-social-hub-overlay");
   const close=overlay&&overlay.querySelector(".mn-social-hub-close");
   const workspace=document.getElementById("workspace-view");
-  if(!launcher||!overlay||!close||!workspace){console.error("MECHNAR Feed: required launcher elements are missing.");return;}
-  let previousFocus=null;
-  function workspaceIsVisible(){
-   if(workspace.hidden||workspace.getAttribute("aria-hidden")==="true")return false;
-   const style=window.getComputedStyle(workspace);
-   return style.display!=="none"&&style.visibility!=="hidden";
+  if(!launcher||!overlay||!close||!workspace){
+   console.error("MECHNAR Feed: launcher initialisation failed; required elements are missing.");
+   return;
   }
-  function closePanel(){
+  let previousFocus=null;
+  function isWorkspaceVisible(){
+   return !workspace.hidden && workspace.getAttribute("aria-hidden")!=="true";
+  }
+  function closePanel(restoreFocus){
    if(overlay.hidden)return;
-   overlay.hidden=true;document.body.style.overflow="";
-   if(previousFocus&&previousFocus.isConnected)previousFocus.focus({preventScroll:true});
+   overlay.hidden=true;
+   document.body.style.overflow="";
+   if(restoreFocus!==false&&previousFocus&&previousFocus.isConnected){
+    previousFocus.focus({preventScroll:true});
+   }
   }
   function syncVisibility(){
-   const visible=workspaceIsVisible();
-   launcher.hidden=!visible;launcher.setAttribute("aria-hidden",String(!visible));
-   if(!visible)closePanel();
+   const visible=isWorkspaceVisible();
+   if(launcher.hidden===visible)return;
+   launcher.hidden=!visible;
+   launcher.setAttribute("aria-hidden",visible?"false":"true");
+   if(!visible)closePanel(false);
   }
   launcher.addEventListener("click",function(){
-   syncVisibility();if(launcher.hidden)return;
-   previousFocus=document.activeElement;overlay.hidden=false;
-   document.body.style.overflow="hidden";close.focus({preventScroll:true});
+   if(!isWorkspaceVisible())return;
+   previousFocus=document.activeElement;
+   overlay.hidden=false;
+   document.body.style.overflow="hidden";
+   close.focus({preventScroll:true});
   });
-  close.addEventListener("click",closePanel);
-  overlay.addEventListener("click",event=>{if(event.target===overlay)closePanel();});
-  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!overlay.hidden)closePanel();});
+  close.addEventListener("click",function(){closePanel(true);});
+  overlay.addEventListener("click",function(event){
+   if(event.target===overlay)closePanel(true);
+  });
+  document.addEventListener("keydown",function(event){
+   if(event.key==="Escape"&&!overlay.hidden)closePanel(true);
+  });
+  // Observe only the authenticated workspace's visibility state. The prior
+  // document-wide observer watched mutations caused by its own callback,
+  // creating an unbounded MutationObserver feedback loop and freezing Edge.
   const observer=new MutationObserver(syncVisibility);
-  observer.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden","aria-hidden","style","class"]});
-  window.addEventListener("pageshow",syncVisibility);window.addEventListener("focus",syncVisibility);
+  observer.observe(workspace,{attributes:true,attributeFilter:["hidden","aria-hidden"]});
   syncVisibility();
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+ if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",init,{once:true});
+ }else{
+  init();
+ }
 })();
