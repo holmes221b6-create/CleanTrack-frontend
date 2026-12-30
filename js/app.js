@@ -720,6 +720,12 @@
   window.addEventListener("cleantrack:navigate", function (event) {
     const targetPage = String(event && event.detail && event.detail.page || "");
     setWorkspaceProfileVisibility(targetPage === "workspace");
+    // Preserve Feed outside the disposable home launcher before its dock is removed.
+    const feedLauncher = document.getElementById("mn-social-hub-launcher");
+    if (feedLauncher) {
+      feedLauncher.hidden = true;
+      document.body.appendChild(feedLauncher);
+    }
     document.querySelectorAll("body > .ct-page-launcher, body > .ct-page-launcher-network").forEach(node => node.remove());
     const profileAnchor = document.querySelector(".ct-launcher-profile-anchor");
     const toolbarActions = document.querySelector(".ct-toolbar-actions");
