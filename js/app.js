@@ -767,11 +767,19 @@
     }
     if (launcher.dataset.mechnarFeedBound === "true") return;
     launcher.dataset.mechnarFeedBound = "true";
+    // Never let bubbled or synthetic clicks from other home controls open
+    // the Feed dialog. Only a real user click directly on the Feed button
+    // may open it.
+    overlay.hidden = true;
     launcher.addEventListener("click", event => {
+      if (!event.isTrusted || event.target !== launcher) return;
       event.preventDefault();
       event.stopPropagation();
       overlay.hidden = false;
       closeButton.focus({ preventScroll: true });
+    });
+    window.addEventListener("cleantrack:navigate", () => {
+      overlay.hidden = true;
     });
     const dismiss = () => {
       overlay.hidden = true;
