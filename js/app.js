@@ -338,6 +338,7 @@
       document.getElementById("mechnar-settings-overlay")?.remove();
 
       window.__mechnarPageLauncherVisible = false;
+      window.dispatchEvent(new Event("mechnar:feed-visibility-change"));
       utilities.remove();
 
       const previousPage = navigation.getActivePage && navigation.getActivePage();
@@ -744,8 +745,9 @@
     const mainHomePages = new Set(["workspace", "home", "my-desk"]);
     const syncVisibility = () => {
       const style = getComputedStyle(workspaceElement);
-      const activePage = window.CleanTrackNavigation?.getActivePage?.() || "";
-      // The canonical main home is the Page Launcher surface; it intentionally has no active route. Individual content pages set this flag to false when navigation begins.\n      const isMainHome = window.__mechnarPageLauncherVisible === true || mainHomePages.has(activePage);
+      // Visibility is controlled by the actual launcher state, not the last
+      // active route (which can remain "workspace" while another page is open).
+      const isMainHome = window.__mechnarPageLauncherVisible === true;
       const workspaceVisible = !workspaceElement.hidden &&
         workspaceElement.getAttribute("aria-hidden") !== "true" &&
         style.display !== "none" && style.visibility !== "hidden";
@@ -776,10 +778,21 @@
       // The workspace shell remains mounted while its inner page changes, so
       // shell mutations alone cannot determine whether the user is on Home.
       // Re-evaluate on every navigation transition as well.
-      window.addEventListener("cleantrack:navigate", syncVisibility);
-      window.addEventListener("mechnar:show-page-launcher", syncVisibility);
+      window.addEventListener("cleantrack:navigate", () => {
+        // Any actual page navigation leaves the one canonical home surface.
+        window.__mechnarPageLauncherVisible = false;
+        syncVisibility();
+      });
+      window.addEventListener("mechnar:show-page-launcher", () => {
+        window.__mechnarPageLauncherVisible = true;
+        syncVisibility();
+      });
+      window.addEventListener("mechnar:feed-visibility-change", syncVisibility);
       window.addEventListener("cleantrack:session-restored", syncVisibility);
-      window.addEventListener("cleantrack:logout", syncVisibility);
+      window.addEventListener("cleantrack:logout", () => {
+        window.__mechnarPageLauncherVisible = false;
+        syncVisibility();
+      });
     }
     if (launcher.dataset.mechnarFeedObserver !== "true") {
       launcher.dataset.mechnarFeedObserver = "true";
