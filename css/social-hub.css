@@ -1,9 +1,9 @@
 /* MECHNAR Nexus / Feed — right-edge game-event launcher. */
 .mn-social-hub-launcher{
-  position:fixed!important;right:14px!important;top:clamp(150px,18vh,190px)!important;z-index:2147483646!important;visibility:visible;opacity:1;pointer-events:auto;
+  position:fixed!important;right:18px!important;top:112px!important;z-index:2147483646!important;visibility:visible;opacity:1;pointer-events:auto;
   display:flex;flex-direction:column;align-items:center;gap:0;
-  width:86px;min-height:116px;padding:0 0 4px;border:0;background:transparent;color:#eaf4ff;
-  cursor:pointer;isolation:isolate;filter:drop-shadow(0 8px 18px rgba(0,0,0,.38));
+  width:48px;min-height:60px;padding:0 0 2px;border:0;background:transparent;color:#eaf4ff;
+  cursor:pointer;isolation:isolate;filter:drop-shadow(0 4px 10px rgba(0,0,0,.34));
   transform:translateX(0);animation:mnFeedIdle 4.8s ease-in-out infinite;
   transition:transform .24s ease,filter .24s ease;
 }
@@ -13,20 +13,19 @@
   filter:drop-shadow(0 0 16px rgba(91,205,239,.32)) drop-shadow(0 8px 18px rgba(0,0,0,.42));
 }
 .mn-social-hub-launcher:focus-visible{outline:2px solid #8c9cff;outline-offset:5px;border-radius:12px}
-.mn-social-hub-art{display:block;width:82px;height:88px;position:relative}
+.mn-social-hub-art{display:block;width:46px;height:49px;position:relative}
 .mn-social-hub-art svg{display:block;width:100%;height:100%;overflow:visible}
 .mn-feed-hex{filter:drop-shadow(0 0 7px rgba(91,180,255,.22))}
 .mn-feed-orbit{stroke-dasharray:112 42;transform-origin:50px 52px;animation:mnFeedOrbit 8s linear infinite}
 .mn-feed-node{filter:drop-shadow(0 0 5px currentColor);animation:mnFeedNode 2.4s ease-in-out infinite}
 .mn-feed-node.node-b{animation-delay:.5s}.mn-feed-node.node-c{animation-delay:1s}
-.mn-feed-badge-ring{transform-origin:82px 18px;animation:mnFeedBadge 2.6s ease-out infinite}
 .mn-social-hub-ribbon{
   position:relative;z-index:2;display:grid;place-items:center;
-  width:82px;height:24px;margin-top:-2px;
+  width:48px;height:15px;margin-top:-1px;
   clip-path:polygon(0 0,100% 0,91% 50%,100% 100%,0 100%,9% 50%);
   background:linear-gradient(105deg,#5144a5,#367da9 52%,#6251ad);
   border:1px solid rgba(157,220,255,.5);color:#f5f7ff;
-  font:800 12px/1 system-ui,sans-serif;letter-spacing:2.4px;
+  font:800 8px/1 system-ui,sans-serif;letter-spacing:1.4px;
   text-shadow:0 1px 7px rgba(0,0,0,.45);
   box-shadow:0 4px 14px rgba(38,92,157,.25);
 }
@@ -101,11 +100,11 @@
 @keyframes mnFeedStatusPulse{0%,100%{opacity:.65}50%{opacity:1}}
 @keyframes mnFeedProgress{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
 @media(max-width:600px){
-  .mn-social-hub-launcher{right:5px;top:112px;transform:scale(.88);transform-origin:top right}
+  .mn-social-hub-launcher{right:8px!important;top:112px!important;transform-origin:top right}
   .mn-social-hub-tooltip{display:none}
   .mn-social-hub-dialog{padding:38px 23px 28px}
 }
 @media(prefers-reduced-motion:reduce){
-  .mn-social-hub-launcher,.mn-feed-orbit,.mn-feed-node,.mn-feed-badge-ring,.mn-social-hub-ribbon:after,
+  .mn-social-hub-launcher,.mn-feed-orbit,.mn-feed-node,.mn-social-hub-ribbon:after,
   .mn-social-hub-dialog,.mn-social-hub-dialog-orbit,.mn-social-hub-status-dot,.mn-social-hub-progress span{animation:none!important;transition:none!important}
 }
