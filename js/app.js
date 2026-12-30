@@ -3452,12 +3452,10 @@ function bindNavigation() {
     } finally {
       if (restoreTimer) window.clearTimeout(restoreTimer);
       launchReady = true;
-      // A valid same-day session bypasses the title/Tap-to-Begin gate.
-      // Unauthenticated users retain the normal sign-in entry screen.
-      if (launchUser) {
-        window.__MECHNAR_LAUNCH_AUTHORIZED__ = true;
-        launchDelayElapsed = true;
-      }
+      // Resolve authentication behind the title screen, but keep entry
+      // explicitly user-controlled through Tap to Begin.
+      // A valid same-day session authorizes the handoff without skipping it.
+      window.__MECHNAR_LAUNCH_AUTHORIZED__ = true;
       if (launchDelayElapsed) finishLaunch();
 
       // If the server check finishes after the fallback, update the pending
