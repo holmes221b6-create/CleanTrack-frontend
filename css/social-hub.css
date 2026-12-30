@@ -108,3 +108,6 @@
   .mn-social-hub-launcher,.mn-feed-orbit,.mn-feed-node,.mn-social-hub-ribbon:after,
   .mn-social-hub-dialog,.mn-social-hub-dialog-orbit,.mn-social-hub-status-dot,.mn-social-hub-progress span{animation:none!important;transition:none!important}
 }
+
+/* Use the actual MECHNAR vortex emblem in the Feed dialog, not a text monogram. */
+.mn-social-hub-dialog-logo{display:block;width:54px;height:54px;object-fit:contain;transform:rotate(-45deg);filter:drop-shadow(0 0 10px rgba(151,103,255,.42))}
