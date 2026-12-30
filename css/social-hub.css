@@ -111,3 +111,6 @@
 
 /* Use the actual MECHNAR vortex emblem in the Feed dialog, not a text monogram. */
 .mn-social-hub-dialog-logo{display:block;width:54px;height:54px;object-fit:contain;transform:rotate(-45deg);filter:drop-shadow(0 0 10px rgba(151,103,255,.42))}
+
+/* Official MECHNAR vortex emblem in the Feed dialog; no text monogram. */
+.mn-social-hub-dialog-logo{display:block;width:54px;height:54px;object-fit:contain;transform:rotate(-45deg);filter:drop-shadow(0 0 10px rgba(151,103,255,.42))}
