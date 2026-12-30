@@ -508,6 +508,21 @@
     }).filter(Boolean);
 
     hudRight.append(settingsUtility, guideUtility);
+    // Feed is a permanent primary-home HUD control, rendered alongside
+    // Settings and Guide as part of this same launcher composition.
+    const feedLauncher = document.getElementById("mn-social-hub-launcher");
+    if (feedLauncher) {
+      feedLauncher.hidden = false;
+      feedLauncher.style.setProperty("position", "relative", "important");
+      feedLauncher.style.setProperty("top", "auto", "important");
+      feedLauncher.style.setProperty("right", "auto", "important");
+      feedLauncher.style.setProperty("z-index", "auto", "important");
+      feedLauncher.style.setProperty("width", "48px", "important");
+      feedLauncher.style.setProperty("min-height", "54px", "important");
+      feedLauncher.style.setProperty("margin", "0", "important");
+      feedLauncher.style.setProperty("flex", "0 0 auto", "important");
+      hudRight.appendChild(feedLauncher);
+    }
 
     // Keep Team Channel and Personnel outside the angular HUD frame, aligned
     // with its top row at the far-right edge of the viewport.
@@ -739,82 +754,34 @@
       console.error("MECHNAR Feed: required launcher markup is missing.");
       return;
     }
-    // Keep fixed UI outside transformed or overflow-clipped application containers.
-    if (launcher.parentElement !== document.body) document.body.appendChild(launcher);
-    if (overlay.parentElement !== document.body) document.body.appendChild(overlay);
+    // The Feed control is a child of the main launcher's HUD, not a separate
+    // floating element. It remains mounted with the other home controls.
+    launcher.hidden = false;
+    launcher.setAttribute("aria-hidden", "false");
     const closeButton = overlay.querySelector(".mn-social-hub-close");
     if (!closeButton) {
       console.error("MECHNAR Feed: close control is missing.");
       return;
     }
-    const mainHomePages = new Set(["workspace", "home", "my-desk"]);
-    const syncVisibility = () => {
-      const style = getComputedStyle(workspaceElement);
-      // The canonical home is the actual full-screen launcher surface.
-      // Use its live DOM presence rather than route/global flags, which can be
-      // stale or toggled by unrelated page transitions.
-      const homeSurface = document.querySelector("body > .ct-page-launcher");
-      const homeStyle = homeSurface ? getComputedStyle(homeSurface) : null;
-      const isMainHome = !!homeSurface && homeSurface.isConnected &&
-        homeStyle.display !== "none" && homeStyle.visibility !== "hidden" &&
-        homeStyle.opacity !== "0";
-      const workspaceVisible = !workspaceElement.hidden &&
-        workspaceElement.getAttribute("aria-hidden") !== "true" &&
-        style.display !== "none" && style.visibility !== "hidden";
-      const visible = workspaceVisible && isMainHome;
-      launcher.hidden = !visible;
-      launcher.setAttribute("aria-hidden", visible ? "false" : "true");
-      if (!visible) overlay.hidden = true;
+    if (launcher.dataset.mechnarFeedBound === "true") return;
+    launcher.dataset.mechnarFeedBound = "true";
+    launcher.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      overlay.hidden = false;
+      closeButton.focus({ preventScroll: true });
+    });
+    const dismiss = () => {
+      overlay.hidden = true;
+      launcher.focus({ preventScroll: true });
     };
-    if (launcher.dataset.mechnarFeedBound !== "true") {
-      launcher.dataset.mechnarFeedBound = "true";
-      launcher.addEventListener("click", () => {
-        syncVisibility();
-        if (launcher.hidden) return;
-        overlay.hidden = false;
-        closeButton.focus({ preventScroll: true });
-      });
-      const dismiss = () => {
-        overlay.hidden = true;
-        if (!launcher.hidden) launcher.focus({ preventScroll: true });
-      };
-      closeButton.addEventListener("click", dismiss);
-      overlay.addEventListener("click", event => {
-        if (event.target === overlay) dismiss();
-      });
-      document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && !overlay.hidden) dismiss();
-      });
-      // The workspace shell remains mounted while its inner page changes, so
-      // shell mutations alone cannot determine whether the user is on Home.
-      // Re-evaluate on every navigation transition as well.
-      window.addEventListener("cleantrack:navigate", () => {
-        // Any actual page navigation leaves the one canonical home surface.
-        window.__mechnarPageLauncherVisible = false;
-        syncVisibility();
-      });
-      window.addEventListener("mechnar:show-page-launcher", () => {
-        window.__mechnarPageLauncherVisible = true;
-        syncVisibility();
-      });
-      window.addEventListener("mechnar:feed-visibility-change", syncVisibility);
-      window.addEventListener("cleantrack:session-restored", syncVisibility);
-      window.addEventListener("cleantrack:logout", () => {
-        window.__mechnarPageLauncherVisible = false;
-        syncVisibility();
-      });
-    }
-    if (launcher.dataset.mechnarFeedObserver !== "true") {
-      launcher.dataset.mechnarFeedObserver = "true";
-      // The home surface is mounted/removed as a direct body child. Observe
-      // only body child-list changes; never watch the launcher's own attributes.
-      new MutationObserver(syncVisibility).observe(document.body, {
-        childList: true,
-        subtree: false
-      });
-      workspaceElement.addEventListener("transitionend", syncVisibility);
-    }
-    syncVisibility();
+    closeButton.addEventListener("click", dismiss);
+    overlay.addEventListener("click", event => {
+      if (event.target === overlay) dismiss();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !overlay.hidden) dismiss();
+    });
   }
 
   function showAuthenticatedLayout(user, immediateEntry) {
