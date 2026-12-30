@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="css/places-explorer.css?v=20261015-building-places-v1">
     <link rel="stylesheet" href="css/audit.css?v=20261016-audit-fields-v1">
     <link rel="stylesheet" href="css/sidebar-layout.css?v=20261228-profile-picture-img-v6">
-<link rel="stylesheet" href="css/social-hub.css?v=20261230-nexus-feed-launcher-v2">
+<link rel="stylesheet" href="css/social-hub.css?v=20261230-nexus-feed-launcher-v4">
 
     <link rel="stylesheet" href="css/announcements.css?v=20261016-charcoal-match-v4">
     <link rel="stylesheet" href="css/supervisor-team-channel.css?v=20261214-settings-theme-trial-v1">
@@ -1118,6 +1118,42 @@ html[data-theme="black"] #cleantrack-launch-splash{
             <small>CONNECT <span aria-hidden="true">•</span> SHARE KNOWLEDGE <span aria-hidden="true">•</span> GROW</small>
           </section>
         </div>
+
+        <script>
+        /* Feed visibility is tied directly to the authenticated workspace state. */
+        (function () {
+          function bindFeedVisibility() {
+            var workspace = document.getElementById("workspace-view");
+            var launcher = document.getElementById("mn-social-hub-launcher");
+            var overlay = document.getElementById("mn-social-hub-overlay");
+            if (!workspace || !launcher || !overlay) return;
+            if (launcher.parentElement !== document.body) document.body.appendChild(launcher);
+            if (overlay.parentElement !== document.body) document.body.appendChild(overlay);
+            function sync() {
+              var style = window.getComputedStyle(workspace);
+              var active = !workspace.hidden &&
+                workspace.getAttribute("aria-hidden") !== "true" &&
+                style.display !== "none" && style.visibility !== "hidden";
+              launcher.hidden = !active;
+              launcher.setAttribute("aria-hidden", active ? "false" : "true");
+              if (!active) overlay.hidden = true;
+            }
+            sync();
+            if (workspace.dataset.feedVisibilityBound !== "true") {
+              workspace.dataset.feedVisibilityBound = "true";
+              new MutationObserver(sync).observe(workspace, {
+                attributes: true,
+                attributeFilter: ["hidden", "aria-hidden", "style", "class"]
+              });
+            }
+          }
+          if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bindFeedVisibility, { once: true });
+          } else {
+            bindFeedVisibility();
+          }
+        })();
+        </script>
 
         <!-- Shared modal -->
         <dialog id="app-modal" class="app-modal" aria-labelledby="modal-title">
