@@ -45,6 +45,7 @@
     <link rel="stylesheet" href="css/places-explorer.css?v=20261015-building-places-v1">
     <link rel="stylesheet" href="css/audit.css?v=20261016-audit-fields-v1">
     <link rel="stylesheet" href="css/sidebar-layout.css?v=20261228-profile-picture-img-v6">
+<link rel="stylesheet" href="css/social-hub.css?v=20261230-nexus-feed-launcher-v1">
 
     <link rel="stylesheet" href="css/announcements.css?v=20261016-charcoal-match-v4">
     <link rel="stylesheet" href="css/supervisor-team-channel.css?v=20261214-settings-theme-trial-v1">
@@ -116,6 +117,7 @@
     <script src="js/teams.js?v=20261209-report-panel-v1" defer></script>
     <script src="js/org-tools.js?v=20261227-inventory-wheel-navy-uniform-v3" defer></script>
     <script src="js/sidebar-layout.js?v=20261228-avatar-final-v7" defer></script>
+<script src="js/social-hub.js?v=20261230-nexus-feed-launcher-v1" defer></script>
 <script id="mechnar-appearance-before-paint">
 (function(){
  try{
@@ -1072,6 +1074,50 @@ html[data-theme="black"] #cleantrack-launch-splash{
             </section>
 
         </main>
+
+
+        <!-- MECHNAR Nexus: independent Social Hub entry point (coming soon). -->
+        <button id="mn-social-hub-launcher" class="mn-social-hub-launcher" type="button"
+                aria-label="Open MECHNAR Feed — coming soon" aria-haspopup="dialog" aria-controls="mn-social-hub-overlay" hidden>
+          <span class="mn-social-hub-art" aria-hidden="true">
+            <svg viewBox="0 0 112 116" role="img">
+              <defs>
+                <linearGradient id="mnFeedHexGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#62d7e8"/><stop offset=".52" stop-color="#858bff"/><stop offset="1" stop-color="#b58bff"/>
+                </linearGradient>
+                <linearGradient id="mnFeedBadgeGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#a7b6ff"/><stop offset="1" stop-color="#6558b9"/>
+                </linearGradient>
+              </defs>
+              <path class="mn-feed-hex" d="M56 7 98 31v49L56 104 14 80V31Z" fill="#111b3b" fill-opacity=".94" stroke="url(#mnFeedHexGradient)" stroke-width="3.2"/>
+              <path d="M30 45a27 27 0 0 1 51-5" fill="none" stroke="#8c9bff" stroke-width="4.2" stroke-linecap="round" opacity=".88"/>
+              <path class="mn-feed-orbit" d="M31 69a28 28 0 0 0 48 15" fill="none" stroke="#62d7e8" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="56" cy="44" r="10.5" fill="#e8efff"/>
+              <path d="M34 77c3-12 13-18 22-18s19 6 22 18" fill="#e8efff"/>
+              <circle class="mn-feed-node node-a" cx="83" cy="16" r="4.6" fill="#8c9bff"/>
+              <circle class="mn-feed-node node-b" cx="19" cy="72" r="3.8" fill="#69d9ed"/>
+              <circle class="mn-feed-node node-c" cx="84" cy="89" r="4.1" fill="#a58cff"/>
+              <circle cx="91" cy="19" r="17" fill="#101a34" stroke="url(#mnFeedBadgeGradient)" stroke-width="3"/>
+              <circle class="mn-feed-badge-ring" cx="91" cy="19" r="17" fill="none" stroke="#8fa7ff" stroke-width="2"/>
+              <circle cx="91" cy="19" r="12" fill="url(#mnFeedBadgeGradient)"/>
+              <text x="91" y="23.2" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="system-ui,sans-serif">3</text>
+            </svg>
+          </span>
+          <span class="mn-social-hub-ribbon">FEED</span>
+          <span class="mn-social-hub-tooltip">MECHNAR NEXUS <i>COMING SOON</i></span>
+        </button>
+        <div id="mn-social-hub-overlay" class="mn-social-hub-overlay" hidden>
+          <section class="mn-social-hub-dialog" role="dialog" aria-modal="true" aria-labelledby="mn-social-hub-title" aria-describedby="mn-social-hub-description" tabindex="-1">
+            <button class="mn-social-hub-close" type="button" aria-label="Close">×</button>
+            <div class="mn-social-hub-dialog-emblem" aria-hidden="true"><span class="mn-social-hub-dialog-orbit"></span><span class="mn-social-hub-dialog-core">N</span></div>
+            <div class="mn-social-hub-eyebrow">MECHNAR <span>•</span> SOCIAL INTELLIGENCE</div>
+            <h2 id="mn-social-hub-title">A New Network Is Forming.</h2>
+            <p id="mn-social-hub-description">A professional space for ideas, knowledge, companies and meaningful connections. MECHNAR Nexus is currently in development.</p>
+            <div class="mn-social-hub-status"><span class="mn-social-hub-status-dot"></span> COMING SOON</div>
+            <div class="mn-social-hub-progress" aria-hidden="true"><span></span></div>
+            <small>CONNECT <span aria-hidden="true">•</span> SHARE KNOWLEDGE <span aria-hidden="true">•</span> GROW</small>
+          </section>
+        </div>
 
         <!-- Shared modal -->
         <dialog id="app-modal" class="app-modal" aria-labelledby="modal-title">
