@@ -721,6 +721,82 @@
     if (launcherButton) launcherButton.remove();
   });
 
+  function ensureMechnarSocialHub(workspaceElement) {
+    if (!workspaceElement || document.getElementById("mn-social-hub-launcher")) return;
+    const launcher = document.createElement("button");
+    launcher.id = "mn-social-hub-launcher";
+    launcher.className = "mn-social-hub-launcher";
+    launcher.type = "button";
+    launcher.setAttribute("aria-label", "Open MECHNAR Feed — coming soon");
+    launcher.setAttribute("aria-haspopup", "dialog");
+    launcher.setAttribute("aria-controls", "mn-social-hub-coming-soon");
+    launcher.innerHTML = `
+      <span class="mn-social-hub-art" aria-hidden="true">
+        <svg viewBox="0 0 100 104" focusable="false">
+          <defs>
+            <linearGradient id="mn-feed-frame" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#62e5ef"/><stop offset=".52" stop-color="#8b8bff"/><stop offset="1" stop-color="#b68aff"/>
+            </linearGradient>
+            <linearGradient id="mn-feed-ribbon" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6654c8"/><stop offset=".52" stop-color="#398bc2"/><stop offset="1" stop-color="#7155bd"/>
+            </linearGradient>
+            <linearGradient id="mn-feed-arc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c4a5ff"/><stop offset="1" stop-color="#52e0eb"/>
+            </linearGradient>
+          </defs>
+          <path class="mn-feed-hex" d="M50 5 88 27v45L50 94 12 72V27Z" fill="#111b3b" fill-opacity=".9" stroke="url(#mn-feed-frame)" stroke-width="3.5" stroke-linejoin="round"/>
+          <path class="mn-feed-orbit" d="M27 55a24 24 0 1 1 36 21" fill="none" stroke="url(#mn-feed-arc)" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="50" cy="39" r="8" fill="#e8f2ff"/>
+          <path d="M32 69c2-10 34-10 36 0" fill="#e8f2ff"/>
+          <circle class="mn-feed-node node-a" cx="72" cy="17" r="4" fill="#65dce9"/>
+          <circle class="mn-feed-node node-b" cx="18" cy="66" r="3.5" fill="#a99aff"/>
+          <circle class="mn-feed-node node-c" cx="79" cy="76" r="4" fill="#63d9d0"/>
+          <circle class="mn-feed-badge-ring" cx="82" cy="18" r="13" fill="#10182d" stroke="#9c8bff" stroke-width="2"/>
+          <circle cx="82" cy="18" r="9" fill="#6d62c9"/>
+          <path d="M78 18h8M82 14v8" stroke="#f3f4ff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="mn-social-hub-ribbon" aria-hidden="true">FEED</span>
+      <span class="mn-social-hub-tooltip">OPEN FEED <i aria-hidden="true">↗</i></span>`;
+    const overlay = document.createElement("div");
+    overlay.id = "mn-social-hub-coming-soon";
+    overlay.className = "mn-social-hub-overlay";
+    overlay.hidden = true;
+    overlay.setAttribute("role", "presentation");
+    overlay.innerHTML = `
+      <section class="mn-social-hub-dialog" role="dialog" aria-modal="true" aria-labelledby="mn-social-hub-title" aria-describedby="mn-social-hub-description">
+        <button class="mn-social-hub-close" type="button" aria-label="Close coming soon panel">×</button>
+        <div class="mn-social-hub-dialog-emblem" aria-hidden="true">
+          <span class="mn-social-hub-dialog-orbit"></span><span class="mn-social-hub-dialog-core">N</span>
+        </div>
+        <p class="mn-social-hub-eyebrow">MECHNAR NETWORK <span>•</span> IN DEVELOPMENT</p>
+        <h2 id="mn-social-hub-title">A new space to connect.</h2>
+        <p id="mn-social-hub-description">Share knowledge, discover companies, build professional connections and explore opportunities — all in one place.</p>
+        <div class="mn-social-hub-status"><span class="mn-social-hub-status-dot"></span> COMING SOON</div>
+        <div class="mn-social-hub-progress" aria-hidden="true"><span></span></div>
+        <small>THE NEXT CHAPTER OF MECHNAR</small>
+      </section>`;
+    document.body.append(launcher, overlay);
+    const close = () => {
+      overlay.hidden = true;
+      launcher.focus();
+    };
+    launcher.addEventListener("click", () => {
+      overlay.hidden = false;
+      overlay.querySelector(".mn-social-hub-close").focus();
+    });
+    overlay.querySelector(".mn-social-hub-close").addEventListener("click", close);
+    overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
+    overlay.addEventListener("keydown", event => { if (event.key === "Escape") { event.preventDefault(); close(); } });
+    const syncVisibility = () => {
+      const visible = !workspaceElement.hidden && getComputedStyle(workspaceElement).display !== "none";
+      launcher.hidden = !visible;
+      if (!visible) overlay.hidden = true;
+    };
+    syncVisibility();
+    new MutationObserver(syncVisibility).observe(workspaceElement, { attributes: true, attributeFilter: ["hidden", "style", "class"] });
+  }
+
   function showAuthenticatedLayout(user, immediateEntry) {
     // Clear any previous launcher-only controls before rendering the authenticated shell.
     document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
@@ -784,6 +860,7 @@
     showPageLauncher(user);
     if (workspaceElement) {
       setVisible(workspaceElement, true);
+      ensureMechnarSocialHub(workspaceElement);
       if (immediateEntry) {
         // Startup handoff is intentionally atomic: do not replay the workspace
         // entrance animation after the launch screen has already animated.
