@@ -1316,3 +1316,58 @@
 .mt-inventory-page .mt-inventory-flow-signal.is-warning .mt-inventory-flow-signal-count{border-color:#ffb547;color:#ffcf83}
 @media(max-width:900px){.mt-inventory-page .mt-inventory-supply-stage{grid-template-columns:minmax(0,1fr) minmax(170px,.75fr) minmax(0,1fr);gap:10px}.mt-inventory-page .mt-inventory-flow-lane{flex-wrap:wrap}.mt-inventory-page .mt-inventory-flow-node{max-width:96px}}
 @media(max-width:680px){.mt-inventory-page .mt-inventory-supply-stage{display:flex;flex-direction:column;gap:16px;min-height:0;padding:10px 0}.mt-inventory-page .mt-inventory-supply-stage:before,.mt-inventory-page .mt-inventory-supply-stage:after{display:none}.mt-inventory-page .mt-inventory-flow-lane{width:100%;justify-content:center;flex-wrap:wrap;padding:12px 6px;border:1px dashed rgba(79,209,197,.35);border-radius:12px}.mt-inventory-page .mt-inventory-outbound{border-color:rgba(139,156,255,.4)}.mt-inventory-page .mt-inventory-lane-label{position:static;width:100%;text-align:center}.mt-inventory-page .mt-inventory-flow-node.is-register,.mt-inventory-page .mt-inventory-flow-node.is-movement{order:-1;flex-direction:row}.mt-inventory-page .mt-inventory-flow-signals{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.mt-inventory-page .mt-inventory-stock-tank{width:min(100%,260px);min-height:210px}}
+
+
+/* Reference motion: continuously travelling supply dashes and soft pulse rings. */
+.mt-inventory-page .mt-inventory-supply-stage:before,
+.mt-inventory-page .mt-inventory-supply-stage:after{
+  height:6px;
+  border:0;
+  background:repeating-linear-gradient(90deg,rgba(79,209,197,.82) 0 14px,transparent 14px 28px);
+  background-size:28px 6px;
+  animation:mtInventoryFlow 1.6s linear infinite;
+}
+.mt-inventory-page .mt-inventory-supply-stage:after{
+  background-image:repeating-linear-gradient(90deg,rgba(139,156,255,.82) 0 14px,transparent 14px 28px);
+}
+.mt-inventory-page .mt-inventory-flow-button{
+  position:relative;
+  isolation:isolate;
+}
+.mt-inventory-page .mt-inventory-flow-button:after{
+  content:"";
+  position:absolute;
+  inset:-7px;
+  border:2px solid currentColor;
+  border-radius:inherit;
+  opacity:0;
+  pointer-events:none;
+  animation:mtInventoryPing 2.4s ease-out infinite;
+}
+.mt-inventory-page .mt-inventory-flow-node:nth-child(2) .mt-inventory-flow-button:after{animation-delay:.3s}
+.mt-inventory-page .mt-inventory-flow-node:nth-child(3) .mt-inventory-flow-button:after{animation-delay:.6s}
+.mt-inventory-page .mt-inventory-flow-node:nth-child(4) .mt-inventory-flow-button:after{animation-delay:.9s}
+.mt-inventory-page .mt-inventory-stock-tank{
+  animation:mtInventoryTankGlow 4s ease-in-out infinite;
+}
+.mt-inventory-page .mt-inventory-tank-body:before,
+.mt-inventory-page .mt-inventory-tank-body:after{
+  animation:mtInventoryMarkerPulse 3s ease-in-out infinite;
+}
+.mt-inventory-page .mt-inventory-tank-body:after{animation-delay:1.5s}
+.mt-inventory-page .mt-inventory-flow-node.is-register .mt-inventory-flow-button:after,
+.mt-inventory-page .mt-inventory-flow-node.is-movement .mt-inventory-flow-button:after{
+  animation-duration:2.4s;
+}
+@keyframes mtInventoryFlow{to{background-position:-28px 0}}
+@keyframes mtInventoryPing{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.5);opacity:0}}
+@keyframes mtInventoryTankGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(79,209,197,0))}50%{filter:drop-shadow(0 0 12px rgba(79,209,197,.13))}}
+@keyframes mtInventoryMarkerPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .mt-inventory-page .mt-inventory-supply-stage:before,
+ .mt-inventory-page .mt-inventory-supply-stage:after,
+ .mt-inventory-page .mt-inventory-flow-button:after,
+ .mt-inventory-page .mt-inventory-stock-tank,
+ .mt-inventory-page .mt-inventory-tank-body:before,
+ .mt-inventory-page .mt-inventory-tank-body:after{animation:none!important}
+}
