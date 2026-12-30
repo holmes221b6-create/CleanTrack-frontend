@@ -741,11 +741,15 @@
       console.error("MECHNAR Feed: close control is missing.");
       return;
     }
+    const mainHomePages = new Set(["workspace", "home", "my-desk"]);
     const syncVisibility = () => {
       const style = getComputedStyle(workspaceElement);
-      const visible = !workspaceElement.hidden &&
+      const activePage = window.CleanTrackNavigation?.getActivePage?.() || "";
+      const isMainHome = mainHomePages.has(activePage) && !window.__mechnarPageLauncherVisible;
+      const workspaceVisible = !workspaceElement.hidden &&
         workspaceElement.getAttribute("aria-hidden") !== "true" &&
         style.display !== "none" && style.visibility !== "hidden";
+      const visible = workspaceVisible && isMainHome;
       launcher.hidden = !visible;
       launcher.setAttribute("aria-hidden", visible ? "false" : "true");
       if (!visible) overlay.hidden = true;
@@ -760,7 +764,7 @@
       });
       const dismiss = () => {
         overlay.hidden = true;
-        launcher.focus({ preventScroll: true });
+        if (!launcher.hidden) launcher.focus({ preventScroll: true });
       };
       closeButton.addEventListener("click", dismiss);
       overlay.addEventListener("click", event => {
@@ -769,6 +773,13 @@
       document.addEventListener("keydown", event => {
         if (event.key === "Escape" && !overlay.hidden) dismiss();
       });
+      // The workspace shell remains mounted while its inner page changes, so
+      // shell mutations alone cannot determine whether the user is on Home.
+      // Re-evaluate on every navigation transition as well.
+      window.addEventListener("cleantrack:navigate", syncVisibility);
+      window.addEventListener("mechnar:show-page-launcher", syncVisibility);
+      window.addEventListener("cleantrack:session-restored", syncVisibility);
+      window.addEventListener("cleantrack:logout", syncVisibility);
     }
     if (launcher.dataset.mechnarFeedObserver !== "true") {
       launcher.dataset.mechnarFeedObserver = "true";
