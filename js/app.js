@@ -724,13 +724,12 @@
   function ensureMechnarSocialHub(workspaceElement) {
     if (!workspaceElement) return;
     const launcher = document.getElementById("mn-social-hub-launcher");
-    const overlay = document.getElementById("mn-social-hub-overlay") ||
-      document.getElementById("mn-social-hub-coming-soon");
+    const overlay = document.getElementById("mn-social-hub-overlay");
     if (!launcher || !overlay) {
-      console.error("MECHNAR Feed: launcher markup is missing.");
+      console.error("MECHNAR Feed: required launcher markup is missing.");
       return;
     }
-    // Keep the fixed UI outside the app shell's transformed/overflow-clipped layout.
+    // Keep fixed UI outside transformed or overflow-clipped application containers.
     if (launcher.parentElement !== document.body) document.body.appendChild(launcher);
     if (overlay.parentElement !== document.body) document.body.appendChild(overlay);
     const closeButton = overlay.querySelector(".mn-social-hub-close");
@@ -755,21 +754,16 @@
         overlay.hidden = false;
         closeButton.focus({ preventScroll: true });
       });
-      closeButton.addEventListener("click", () => {
+      const dismiss = () => {
         overlay.hidden = true;
         launcher.focus({ preventScroll: true });
-      });
+      };
+      closeButton.addEventListener("click", dismiss);
       overlay.addEventListener("click", event => {
-        if (event.target === overlay) {
-          overlay.hidden = true;
-          launcher.focus({ preventScroll: true });
-        }
+        if (event.target === overlay) dismiss();
       });
       document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && !overlay.hidden) {
-          overlay.hidden = true;
-          launcher.focus({ preventScroll: true });
-        }
+        if (event.key === "Escape" && !overlay.hidden) dismiss();
       });
     }
     if (launcher.dataset.mechnarFeedObserver !== "true") {
