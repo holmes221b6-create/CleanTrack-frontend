@@ -1281,3 +1281,38 @@
 .mt-inventory-page .mt-table td,.mt-inventory-page .mt-table th{border-color:rgba(160,140,190,.16)!important;color:#eee8f5}
 .mt-inventory-page .mt-empty,.mt-inventory-page .mt-inventory-feed-empty{color:#aaa2b7!important}
 .mt-inventory-page a{color:#c9a8e8}.mt-inventory-page a:hover{color:#e0c7ff}
+
+
+/* Inventory supply-line layout, mapped to live MECHNAR inventory actions. */
+.mt-inventory-page .mt-inventory-supply-deck{display:grid;gap:24px;min-width:0}
+.mt-inventory-page .mt-inventory-supply-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.8fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;align-items:center;gap:12px 18px;min-height:470px;padding:8px 0;isolation:isolate}
+.mt-inventory-page .mt-inventory-supply-stage:before,.mt-inventory-page .mt-inventory-supply-stage:after{content:"";position:absolute;z-index:-1;top:48%;width:31%;border-top:6px dashed rgba(79,209,197,.65);pointer-events:none}
+.mt-inventory-page .mt-inventory-supply-stage:before{left:0}.mt-inventory-page .mt-inventory-supply-stage:after{right:0;border-color:rgba(139,156,255,.7)}
+.mt-inventory-page .mt-inventory-stock-tank{grid-column:2;grid-row:2;position:relative;min-height:230px;display:flex;align-items:center;justify-content:center}
+.mt-inventory-page .mt-inventory-tank-top{position:absolute;top:0;left:0;right:0;height:42px;border:3px solid #5b6a9a;border-radius:50%;background:#18244a}
+.mt-inventory-page .mt-inventory-tank-body{position:absolute;top:20px;bottom:18px;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-left:3px solid #5b6a9a;border-right:3px solid #5b6a9a;background:linear-gradient(90deg,#0f1a3a,#16244c 50%,#0f1a3a);text-align:center}
+.mt-inventory-page .mt-inventory-tank-body:before,.mt-inventory-page .mt-inventory-tank-body:after{content:"";position:absolute;left:-3px;right:-3px;border-top:2px dashed #ffb547}
+.mt-inventory-page .mt-inventory-tank-body:before{top:23%}.mt-inventory-page .mt-inventory-tank-body:after{bottom:23%}
+.mt-inventory-page .mt-inventory-tank-total{font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;color:#33406a!important}
+.mt-inventory-page .mt-inventory-tank-caption,.mt-inventory-page .mt-inventory-tank-units{font-size:11px;color:#aab8d2!important}
+.mt-inventory-page .mt-inventory-tank-base{position:absolute;bottom:0;left:0;right:0;height:38px;border:3px solid #5b6a9a;border-top:0;border-radius:0 0 50% 50%}
+.mt-inventory-page .mt-inventory-flow-lane{display:flex;align-items:center;justify-content:space-around;gap:8px;min-width:0}
+.mt-inventory-page .mt-inventory-inbound{grid-column:1;grid-row:2}.mt-inventory-page .mt-inventory-outbound{grid-column:3;grid-row:2}
+.mt-inventory-page .mt-inventory-lane-label{position:absolute;top:calc(48% - 48px);font-size:10px;letter-spacing:.18em;color:#4fd1c5!important}
+.mt-inventory-page .mt-inventory-outbound .mt-inventory-lane-label{color:#8b9cff!important}
+.mt-inventory-page .mt-inventory-flow-node{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;max-width:116px;text-align:center}
+.mt-inventory-page .mt-inventory-flow-button{width:52px;height:52px;min-width:52px;min-height:52px;padding:0!important;display:grid;place-items:center;border:3px solid #4fd1c5!important;border-radius:50% 50% 50% 8px!important;background:#16244c!important;color:#d9e9f6!important;font-size:18px;font-weight:800}
+.mt-inventory-page .mt-inventory-outbound .mt-inventory-flow-button{border-color:#8b9cff!important}
+.mt-inventory-page .mt-inventory-flow-button:hover{transform:translateY(-3px);box-shadow:0 0 18px rgba(79,209,197,.2)!important}
+.mt-inventory-page .mt-inventory-flow-copy{display:grid;gap:4px}.mt-inventory-page .mt-inventory-flow-copy strong{font-size:10px;line-height:1.25;color:#e8ecf8!important}.mt-inventory-page .mt-inventory-flow-copy small{font-size:9px;line-height:1.3;color:#9aa6c7!important}
+.mt-inventory-page .mt-inventory-flow-node.is-register{grid-column:2;grid-row:1;justify-self:center;flex-direction:row;align-items:center;max-width:250px;text-align:left}
+.mt-inventory-page .mt-inventory-flow-node.is-register .mt-inventory-flow-button{border-radius:8px 8px 22px 22px!important;width:62px;height:48px;min-width:62px}
+.mt-inventory-page .mt-inventory-flow-node.is-movement{grid-column:2;grid-row:3;justify-self:center;flex-direction:row;align-items:center;max-width:250px;text-align:left}
+.mt-inventory-page .mt-inventory-flow-node.is-movement .mt-inventory-flow-button{border-radius:10px!important;width:60px;height:40px;min-width:60px;min-height:40px}
+.mt-inventory-page .mt-inventory-flow-signals{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:5px}
+.mt-inventory-page .mt-inventory-flow-signal{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;column-gap:8px;min-width:0;padding:8px!important;border:1px solid rgba(91,106,154,.42)!important;border-radius:11px;background:rgba(29,38,68,.6)!important;text-align:left}
+.mt-inventory-page .mt-inventory-flow-signal-count{grid-row:span 2;width:36px;height:36px;display:grid;place-items:center;border:2px solid #5b6a9a;clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);font-size:14px;font-weight:800;color:#e8ecf8}
+.mt-inventory-page .mt-inventory-flow-signal-copy{display:grid;gap:3px}.mt-inventory-page .mt-inventory-flow-signal-copy strong{font-size:9px;letter-spacing:.04em}.mt-inventory-page .mt-inventory-flow-signal small{font-size:9px;color:#9aa6c7!important;line-height:1.25}
+.mt-inventory-page .mt-inventory-flow-signal.is-warning .mt-inventory-flow-signal-count{border-color:#ffb547;color:#ffcf83}
+@media(max-width:900px){.mt-inventory-page .mt-inventory-supply-stage{grid-template-columns:minmax(0,1fr) minmax(170px,.75fr) minmax(0,1fr);gap:10px}.mt-inventory-page .mt-inventory-flow-lane{flex-wrap:wrap}.mt-inventory-page .mt-inventory-flow-node{max-width:96px}}
+@media(max-width:680px){.mt-inventory-page .mt-inventory-supply-stage{display:flex;flex-direction:column;gap:16px;min-height:0;padding:10px 0}.mt-inventory-page .mt-inventory-supply-stage:before,.mt-inventory-page .mt-inventory-supply-stage:after{display:none}.mt-inventory-page .mt-inventory-flow-lane{width:100%;justify-content:center;flex-wrap:wrap;padding:12px 6px;border:1px dashed rgba(79,209,197,.35);border-radius:12px}.mt-inventory-page .mt-inventory-outbound{border-color:rgba(139,156,255,.4)}.mt-inventory-page .mt-inventory-lane-label{position:static;width:100%;text-align:center}.mt-inventory-page .mt-inventory-flow-node.is-register,.mt-inventory-page .mt-inventory-flow-node.is-movement{order:-1;flex-direction:row}.mt-inventory-page .mt-inventory-flow-signals{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.mt-inventory-page .mt-inventory-stock-tank{width:min(100%,260px);min-height:210px}}
