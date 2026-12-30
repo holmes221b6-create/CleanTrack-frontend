@@ -782,9 +782,10 @@
     }
     refreshAnnouncementBadge();
 
-    // Start with the role-authorized page launcher. Individual workspaces
-    // are opened only after the user chooses a page from this screen.
-    showPageLauncher(user);
+    // Enter the authenticated workspace directly after sign-in/session restore.
+    // The page launcher remains available from workspace navigation.
+    window.__mechnarPageLauncherVisible = false;
+    navigation.setActivePage("workspace", { origin: "workspace" });
     if (workspaceElement) {
       setVisible(workspaceElement, true);
       if (immediateEntry) {
@@ -3451,6 +3452,12 @@ function bindNavigation() {
     } finally {
       if (restoreTimer) window.clearTimeout(restoreTimer);
       launchReady = true;
+      // A valid same-day session bypasses the title/Tap-to-Begin gate.
+      // Unauthenticated users retain the normal sign-in entry screen.
+      if (launchUser) {
+        window.__MECHNAR_LAUNCH_AUTHORIZED__ = true;
+        launchDelayElapsed = true;
+      }
       if (launchDelayElapsed) finishLaunch();
 
       // If the server check finishes after the fallback, update the pending
