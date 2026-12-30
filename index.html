@@ -1102,7 +1102,7 @@ html[data-theme="black"] #cleantrack-launch-splash{
         <div id="mn-social-hub-overlay" class="mn-social-hub-overlay" hidden>
           <section class="mn-social-hub-dialog" role="dialog" aria-modal="true" aria-labelledby="mn-social-hub-title" aria-describedby="mn-social-hub-description" tabindex="-1">
             <button class="mn-social-hub-close" type="button" aria-label="Close">×</button>
-            <div class="mn-social-hub-dialog-emblem" aria-hidden="true"><span class="mn-social-hub-dialog-orbit"></span><span class="mn-social-hub-dialog-core">N</span></div>
+            <div class="mn-social-hub-dialog-emblem" aria-hidden="true"><span class="mn-social-hub-dialog-orbit"></span><img class="mn-social-hub-dialog-logo" src="assets/omnix-mark.svg" alt=""></div>
             <div class="mn-social-hub-eyebrow">MECHNAR <span>•</span> SOCIAL INTELLIGENCE</div>
             <h2 id="mn-social-hub-title">A New Network Is Forming.</h2>
             <p id="mn-social-hub-description">A professional space for ideas, knowledge, companies and meaningful connections. MECHNAR Nexus is currently in development.</p>
@@ -1112,41 +1112,7 @@ html[data-theme="black"] #cleantrack-launch-splash{
           </section>
         </div>
 
-        <script>
-        /* Feed visibility is tied directly to the authenticated workspace state. */
-        (function () {
-          function bindFeedVisibility() {
-            var workspace = document.getElementById("workspace-view");
-            var launcher = document.getElementById("mn-social-hub-launcher");
-            var overlay = document.getElementById("mn-social-hub-overlay");
-            if (!workspace || !launcher || !overlay) return;
-            if (launcher.parentElement !== document.body) document.body.appendChild(launcher);
-            if (overlay.parentElement !== document.body) document.body.appendChild(overlay);
-            function sync() {
-              var style = window.getComputedStyle(workspace);
-              var active = !workspace.hidden &&
-                workspace.getAttribute("aria-hidden") !== "true" &&
-                style.display !== "none" && style.visibility !== "hidden";
-              launcher.hidden = !active;
-              launcher.setAttribute("aria-hidden", active ? "false" : "true");
-              if (!active) overlay.hidden = true;
-            }
-            sync();
-            if (workspace.dataset.feedVisibilityBound !== "true") {
-              workspace.dataset.feedVisibilityBound = "true";
-              new MutationObserver(sync).observe(workspace, {
-                attributes: true,
-                attributeFilter: ["hidden", "aria-hidden", "style", "class"]
-              });
-            }
-          }
-          if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", bindFeedVisibility, { once: true });
-          } else {
-            bindFeedVisibility();
-          }
-        })();
-        </script>
+/script>
 
         <!-- Shared modal -->
         <dialog id="app-modal" class="app-modal" aria-labelledby="modal-title">
