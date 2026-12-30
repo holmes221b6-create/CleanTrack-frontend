@@ -508,8 +508,18 @@
     }).filter(Boolean);
 
     hudRight.append(settingsUtility, guideUtility);
-    // Feed is a permanent primary-home HUD control, rendered alongside
-    // Settings and Guide as part of this same launcher composition.
+    // Keep Team Channel and Personnel outside the angular HUD frame, aligned
+    // with its top row at the far-right edge of the viewport.
+    const rightShortcutDock = document.createElement("div");
+    rightShortcutDock.className = "ct-launcher-external-shortcuts";
+    rightShortcutDock.setAttribute("aria-label", "Team shortcuts");
+    rightShortcutDock.style.cssText = "position:fixed!important;top:8px!important;right:14px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;z-index:10030!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;";
+    const rightShortcutRow = document.createElement("div");
+    rightShortcutRow.style.cssText = "display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;";
+    rightShortcutRow.append(...rightPageShortcuts);
+    rightShortcutDock.appendChild(rightShortcutRow);
+    // Feed sits directly beneath the two existing top-right home icons.
+    // It is moved into this dock only while the main launcher is composed.
     const feedLauncher = document.getElementById("mn-social-hub-launcher");
     if (feedLauncher) {
       feedLauncher.hidden = false;
@@ -521,16 +531,8 @@
       feedLauncher.style.setProperty("min-height", "54px", "important");
       feedLauncher.style.setProperty("margin", "0", "important");
       feedLauncher.style.setProperty("flex", "0 0 auto", "important");
-      hudRight.appendChild(feedLauncher);
+      rightShortcutDock.appendChild(feedLauncher);
     }
-
-    // Keep Team Channel and Personnel outside the angular HUD frame, aligned
-    // with its top row at the far-right edge of the viewport.
-    const rightShortcutDock = document.createElement("div");
-    rightShortcutDock.className = "ct-launcher-external-shortcuts";
-    rightShortcutDock.setAttribute("aria-label", "Team shortcuts");
-    rightShortcutDock.style.cssText = "position:fixed!important;top:8px!important;right:14px!important;display:flex!important;align-items:center!important;gap:8px!important;z-index:10030!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;";
-    rightShortcutDock.append(...rightPageShortcuts);
     // These two controls are deliberately OUTSIDE the angular HUD frame.
     // Give them their own visible button treatment because HUD descendant
     // styles do not apply to this external dock.
