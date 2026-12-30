@@ -782,10 +782,11 @@
     }
     refreshAnnouncementBadge();
 
-    // Enter the authenticated workspace directly after sign-in/session restore.
-    // The page launcher remains available from workspace navigation.
-    window.__mechnarPageLauncherVisible = false;
-    navigation.setActivePage("workspace", { origin: "workspace" });
+    // The single authenticated home is the Page Launcher. Do not route
+    // startup/session restoration into a role workspace page; all pages are
+    // opened from this launcher and return to it through the existing controls.
+    window.__mechnarPageLauncherVisible = true;
+    showPageLauncher(user);
     if (workspaceElement) {
       setVisible(workspaceElement, true);
       if (immediateEntry) {
@@ -1428,6 +1429,19 @@
   }
   // The Workspace guide is mounted by renderPage after the real page DOM is ready.
   window.CleanTrackSetupGuide = Object.freeze({ open: function(container){ const user=auth.getCurrentUser(); if(!user)return; const target=container&&container.isConnected?container:document.querySelector("#mechnar-settings-overlay .ct-settings-panel[data-settings-panel=\"setup\"]"); const settingsRoot=target&&target.closest("#mechnar-settings-overlay"); showSetupGuide(user,0,settingsRoot||null); } });
+  // Never leave credentials in the address bar, browser history, or copied URLs.
+  // Older login links may contain email/password/remember query parameters.
+  (function stripCredentialQueryParameters() {
+    try {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has("password")) return;
+      ["password", "email", "remember"].forEach(key => url.searchParams.delete(key));
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    } catch (error) {
+      console.warn("MECHNAR could not sanitize credential query parameters:", error);
+    }
+  })();
+
   function showUnauthenticatedLayout() {
     // Launcher utilities must never appear on login, registration, or recovery screens.
     document.querySelectorAll(".ct-page-launcher-utilities").forEach(node => node.remove());
