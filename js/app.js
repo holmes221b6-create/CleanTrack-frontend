@@ -675,6 +675,11 @@
     main.style.setProperty("display", "block", "important");
     main.style.setProperty("width", "100%", "important");
     window.__mechnarPageLauncherVisible = true;
+    // Explicitly notify the Feed launcher after the canonical home has been
+    // mounted. Body observers can miss this transition when the home surface
+    // is rebuilt during an existing workspace render; this signal makes the
+    // permanent home-only button resync on every return to the launcher.
+    window.dispatchEvent(new Event("mechnar:feed-visibility-change"));
     const launcherButton = document.getElementById("ct-page-launcher-button");
     if (launcherButton) launcherButton.hidden = true;
     const pageTitle = getElement("page-title");
