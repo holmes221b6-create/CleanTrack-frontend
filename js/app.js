@@ -284,18 +284,22 @@
     guideUtility.textContent = "?";
     guideUtility.setAttribute("aria-label", "Guide");
     guideUtility.title = "Guide";
-    guideUtility.addEventListener("click", function () {
+    guideUtility.dataset.mechnarGuideUtility = "true";
+    guideUtility.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
       restoreHudControls();
-      if (navigation.setActivePage("guide")) {
-        window.__mechnarPageLauncherVisible = false;
-        utilities.remove();
-        shell.classList.remove("ct-page-launcher-mode");
-        sidebar.style.removeProperty("display");
-        if (toolbar) toolbar.style.removeProperty("display");
-        shell.classList.remove("ct-sidebar-collapsed");
-        const launcherButton = document.getElementById("ct-page-launcher-button");
-        if (launcherButton) launcherButton.hidden = false;
+      const currentUser = auth.getCurrentUser();
+      const allowedPages = navigation.getMenu(currentUser?.role) || [];
+      const guidePage = allowedPages.some(item => item.id === "workspace")
+        ? "workspace"
+        : (allowedPages.some(item => item.id === "home") ? "home" : (allowedPages[0]?.id || "workspace"));
+      const guideContext = workspacePanel && workspacePanel.isConnected ? workspacePanel : pageContent;
+      if (!currentUser || !guideContext || !guideContext.isConnected) {
+        console.error("MECHNAR Guide: authenticated workspace context is unavailable.");
+        return;
       }
+      showContextualPageGuide(currentUser, guidePage, guideContext, pageContent);
     });
 
     const settingsUtility = document.createElement("button");
@@ -1437,6 +1441,10 @@
         ?target.closest("button,a,[role='button'],.ct-page-setup-trigger")
         :null;
       if(!button)return;
+      // The top-right Page Launcher Guide has its own workspace-level handler.
+      // Do not let the generic page-guide capture listener steal it and route
+      // the user through navigation (which previously bounced back to Home).
+      if(button.dataset.mechnarGuideUtility === "true")return;
       const label=String(button.getAttribute("aria-label")||button.textContent||"").trim();
       const marked=button.matches("[data-mechnar-guide-page],.mn-personnel-guide,.ct-team-fullscreen-guide,.ct-page-setup-trigger button")||
         /(^|\\s)guide($|\\s)/i.test(label);
