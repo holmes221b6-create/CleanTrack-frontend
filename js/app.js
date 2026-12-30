@@ -745,9 +745,14 @@
     const mainHomePages = new Set(["workspace", "home", "my-desk"]);
     const syncVisibility = () => {
       const style = getComputedStyle(workspaceElement);
-      // Visibility is controlled by the actual launcher state, not the last
-      // active route (which can remain "workspace" while another page is open).
-      const isMainHome = window.__mechnarPageLauncherVisible === true;
+      // The canonical home is the actual full-screen launcher surface.
+      // Use its live DOM presence rather than route/global flags, which can be
+      // stale or toggled by unrelated page transitions.
+      const homeSurface = document.querySelector("body > .ct-page-launcher");
+      const homeStyle = homeSurface ? getComputedStyle(homeSurface) : null;
+      const isMainHome = !!homeSurface && homeSurface.isConnected &&
+        homeStyle.display !== "none" && homeStyle.visibility !== "hidden" &&
+        homeStyle.opacity !== "0";
       const workspaceVisible = !workspaceElement.hidden &&
         workspaceElement.getAttribute("aria-hidden") !== "true" &&
         style.display !== "none" && style.visibility !== "hidden";
@@ -796,10 +801,13 @@
     }
     if (launcher.dataset.mechnarFeedObserver !== "true") {
       launcher.dataset.mechnarFeedObserver = "true";
-      new MutationObserver(syncVisibility).observe(workspaceElement, {
-        attributes: true,
-        attributeFilter: ["hidden", "aria-hidden", "style", "class"]
+      // The home surface is mounted/removed as a direct body child. Observe
+      // only body child-list changes; never watch the launcher's own attributes.
+      new MutationObserver(syncVisibility).observe(document.body, {
+        childList: true,
+        subtree: false
       });
+      workspaceElement.addEventListener("transitionend", syncVisibility);
     }
     syncVisibility();
   }
