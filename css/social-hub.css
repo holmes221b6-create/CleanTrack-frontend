@@ -1,6 +1,6 @@
 /* MECHNAR Nexus / Feed — right-edge game-event launcher. */
 .mn-social-hub-launcher{
-  position:fixed;right:12px;top:clamp(112px,14vh,148px);z-index:2147482000;
+  position:fixed!important;right:14px!important;top:clamp(150px,18vh,190px)!important;z-index:2147483646!important;visibility:visible;opacity:1;pointer-events:auto;
   display:flex;flex-direction:column;align-items:center;gap:0;
   width:86px;min-height:116px;padding:0 0 4px;border:0;background:transparent;color:#eaf4ff;
   cursor:pointer;isolation:isolate;filter:drop-shadow(0 8px 18px rgba(0,0,0,.38));
