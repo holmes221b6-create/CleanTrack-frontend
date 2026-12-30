@@ -139,20 +139,12 @@
       const activeUser = auth.getCurrentUser && auth.getCurrentUser();
       if (!activeUser) return;
 
-      // My Workspace itself is the destination selected from Page Navigation,
-      // so its × returns to the launcher. Child pages opened from within
-      // Workspace return one level to Workspace instead.
-      const activePage = navigation.getActivePage && navigation.getActivePage();
-      if (activePage === "workspace") {
-        window.__mechnarPageLauncherVisible = true;
-        showPageLauncher(activeUser);
-      } else if (window.__mechnarNavigationOrigin === "workspace") {
-        window.__mechnarPageLauncherVisible = false;
-        navigation.setActivePage("workspace", { fromHistory: true, origin: "workspace" });
-      } else {
-        window.__mechnarPageLauncherVisible = true;
-        showPageLauncher(activeUser);
-      }
+      // The HUD + Supervisor Workspace composition is the one permanent
+      // authenticated home. Every page-level close/back-to-home action returns
+      // to that screen; never open a second standalone Workspace route.
+      window.__mechnarPageLauncherVisible = true;
+      showPageLauncher(activeUser);
+      setWorkspaceProfileVisibility(true);
     };
     closeButton.disabled = false;
     closeButton.removeAttribute("data-page-navigation-handler");
@@ -383,7 +375,10 @@
 
     Array.from(menuElement.querySelectorAll(".nav-item[data-page]")).forEach(function (sourceItem) {
       const pageId = sourceItem.dataset.page;
-      if (pageId === "settings" || pageId === "org-settings" || pageId === "guide") return;
+      // My Workspace is already the permanent main home shown behind this
+      // launcher HUD. Do not expose a duplicate route that opens a second
+      // Workspace page with its own close/back controls.
+      if (pageId === "workspace" || pageId === "settings" || pageId === "org-settings" || pageId === "guide") return;
       const sourceLabel = sourceItem.querySelector(".nav-item-label");
       const sourceIcon = sourceItem.querySelector(".nav-item-icon");
       if (!pageId || !sourceLabel || sourceLabel.textContent.trim().toLowerCase() === "guide") return;
