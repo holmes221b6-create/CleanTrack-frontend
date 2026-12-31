@@ -288,7 +288,8 @@
     guideUtility.addEventListener("click", function (event) {
       event.preventDefault();
       event.stopPropagation();
-      restoreHudControls();
+      // Guide is an overlay on the launcher, not a route change. Keep the
+      // permanent HUD controls mounted in the launcher while it is open.
       const currentUser = auth.getCurrentUser();
       const allowedPages = navigation.getMenu(currentUser?.role) || [];
       const guidePage = allowedPages.some(item => item.id === "workspace")
@@ -319,7 +320,9 @@
     };
 
     settingsUtility.onclick = async function (event) {
-      restoreHudControls();
+      // Settings opens above the launcher and returns to it on close. Do not
+      // move the permanent profile/toolbar controls into the hidden workspace
+      // toolbar while the launcher remains visible.
       event.preventDefault();
       event.stopPropagation();
       event.stopImmediatePropagation();
