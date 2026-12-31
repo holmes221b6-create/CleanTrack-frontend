@@ -4,7 +4,7 @@ const API=window.CleanTrackApi, AUTH=window.CleanTrackAuth;
 const CATS=["Cleaning Operations","Maintenance & Repairs","Delivery & Logistics","Assignments & Documentation","Employee Operations","General Operations","Other Operations"];
 const PRIORITIES=["Low","Normal","High","Urgent"];
 const STATUSES=["Pending","Assigned","In Progress","Submitted","Completed","Overdue","Rejected","Cancelled"];
-let host=null, rows=[], opts={teams:[],locations:[],zones:[],members:[]}, chosen=null, busy=false, activeView="directory", calendarView="month", calendarCursor=new Date(), calendarSelectedDate=new Date(), remoteSupervisorScope="";
+let host=null, rows=[], opts={teams:[],locations:[],zones:[],members:[]}, chosen=null, busy=false, dataLoadWarning="", activeView="directory", calendarView="month", calendarCursor=new Date(), calendarSelectedDate=new Date(), remoteSupervisorScope="";
 let supervisorQueue="all", supervisorRefreshTimer=null, supervisorRefreshBusy=false, supervisorRefreshHost=null;
 let filter={q:"",status:"",category:"",location:"",zone:"",team:"",supervisor:"",priority:"",from:"",to:""};
 const role=()=>String(AUTH?.getCurrentUser()?.role||"").toLowerCase();
@@ -28,7 +28,7 @@ function overdue(op){if(typeof op.overdue==="boolean")return op.overdue;if(compl
 function sLabel(op){return overdue(op)?"Overdue":(op.status||"Pending");}
 function idName(list,id){const x=(list||[]).find(v=>String(v.id)===String(id));return x?(x.name||x.title||""):"";}
 function canManage(op){if(role()==="admin")return true;return role()==="supervisor"&&(String(op.assigned_supervisor_id)===String(AUTH.getCurrentUser()?.id)||String(op.assigned_to_id)===String(AUTH.getCurrentUser()?.id)||opts.teams.some(t=>String(t.id)===String(op.team_id)));}
-async function loadData(){const params=new URLSearchParams(window.location.search);const supervisorId=role()==="admin"?(filter.supervisor||params.get("supervisor_id")||""):"";remoteSupervisorScope=supervisorId;const operationPath=supervisorId?"operations?supervisor_id="+encodeURIComponent(supervisorId):"operations";const [o,d]=await Promise.all([API.get(operationPath),API.get("operations/options")]);rows=Array.isArray(o)?o:(o.operations||[]);opts={teams:d.teams||[],locations:d.locations||[],zones:d.zones||[],members:d.members||[]};}
+async function loadData(){const params=new URLSearchParams(window.location.search);const supervisorId=role()==="admin"?(filter.supervisor||params.get("supervisor_id")||""):"";remoteSupervisorScope=supervisorId;const operationPath=supervisorId?"operations?supervisor_id="+encodeURIComponent(supervisorId):"operations";const d=await API.get("operations/options");opts={teams:d.teams||[],locations:d.locations||[],zones:d.zones||[],members:d.members||[]};try{const o=await API.get(operationPath);rows=Array.isArray(o)?o:(o.operations||[]);dataLoadWarning="";}catch(error){rows=[];dataLoadWarning="Operation records could not be loaded ("+(error.message||"request failed")+"). You can still create an operation; the directory will refresh when the records endpoint is available.";} }
 function filtered(){
  const q=norm(filter.q),from=filter.from?new Date(filter.from+"T00:00:00"):null,to=filter.to?new Date(filter.to+"T23:59:59.999"):null;
  return rows.filter(op=>{
@@ -933,6 +933,7 @@ if(supervisorId)filter.supervisor=supervisorId;
 if(locationId||zoneId){filter.location=locationId;filter.zone=zoneId;}
 makeFilters(root);renderStats(root);renderRows(root);renderSupervisorCommandDeck(root);
 const context=root.querySelector("[data-op-notice]");
+if(dataLoadWarning)notice(context,dataLoadWarning,true);
 if(locationId||zoneId){
 const loc=opts.locations.find(x=>String(x.id)===String(locationId));
 const zone=opts.zones.find(x=>String(x.id)===String(zoneId));
@@ -946,7 +947,7 @@ const sup=opts.members.find(x=>String(x.id)===String(supervisorId));
 notice(context,"Supervisor schedule"+(sup?": "+sup.name:"")+" — showing operations assigned to this supervisor and their associated teams/sites.",false);
 setView(root,"calendar");
 }
-if(window.location.hash.startsWith("#operation-"))await openDetail(window.location.hash.slice("#operation-".length));}catch(err){root.querySelector("[data-op-rows]")?.replaceChildren(el("p","ct-op-error",err.message||"Could not load operations."));actionNotice("No sample operations are shown or inserted. Check your connection and permissions.",true);}}
+if(window.location.hash.startsWith("#operation-"))await openDetail(window.location.hash.slice("#operation-".length));}catch(err){if(!root.querySelector("[data-op-form]"))buildForm(root);root.querySelector("[data-op-rows]")?.replaceChildren(el("p","ct-op-error",err.message||"Could not load operation assignment options."));actionNotice("Operation assignment options could not be loaded: "+(err.message||"request failed")+". Retry loading the page; the create form remains available.",true);}}
 async function refresh(){if(!host)return;await loadData();const root=host.querySelector(".ct-operations-page");if(root){renderStats(root);makeFilters(root);renderRows(root);renderSupervisorCommandDeck(root);if(!root.querySelector("[data-op-blockers]")?.hidden)loadBlockers(root);}}
 function stopSupervisorAutoRefresh(){if(supervisorRefreshTimer){window.clearInterval(supervisorRefreshTimer);supervisorRefreshTimer=null;}supervisorRefreshHost=null;}
 function startSupervisorAutoRefresh(root){
