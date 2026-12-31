@@ -90,7 +90,20 @@
       const badge=node("span","mn-meeting-status "+(m.status==="cancelled"?"is-cancelled":m.status==="scheduled"?"is-scheduled":""));
       badge.textContent=m.status==="cancelled"?"Cancelled":(new Date(m.start_at).getTime()>now?"Scheduled":"Ready");
       top.append(title,badge);
-      const meta=node("p","mn-meeting-meta",m.team_name+" · "+fmt(m.start_at)+" · "+m.duration_minutes+" min");
+      const role=String(AUTH.getCurrentUser()?.role||"").toLowerCase();
+      const isStaff=role==="staff"||role==="employee";
+      const originLabel=isStaff
+        ? (m.audience_role==="Staff" ? "Supervisor meeting" : "Organisation Admin meeting")
+        : (m.audience_role==="Staff" ? "Team meeting" : "Organisation meeting");
+      const meta=node("p","mn-meeting-meta",[
+        m.team_name||"Team",
+        fmt(m.start_at),
+        (m.duration_minutes||40)+" min",
+        isStaff ? originLabel : ""
+      ].filter(Boolean).join(" · "));
+      const creator=isStaff && m.created_by
+        ? node("p","mn-meeting-meta","Scheduled by "+m.created_by)
+        : null;
       const agenda=node("p","mn-meeting-agenda",m.agenda||"No agenda provided.");
       const actions=node("div","mn-meeting-actions");
       if(m.status==="scheduled"){
@@ -101,7 +114,9 @@
           cancel.type="button";cancel.addEventListener("click",()=>cancelMeeting(root,m,cancel));actions.append(cancel);
         }
       }
-      card.append(top,meta,agenda,actions);list.append(card);
+      card.append(top,meta);
+      if(creator) card.append(creator);
+      card.append(agenda,actions);list.append(card);
     });
     return list;
   }
@@ -174,8 +189,8 @@
     root.append(content);
     try{
       await loadData();
-      if(["supervisor","admin"].includes(String(AUTH.getCurrentUser()?.role||"").toLowerCase())) renderCreateForm(root,content);
-      content.append(node("h2","mn-meeting-section-title",isAdmin?"Organisation meetings":isStaff?"Meetings for your team and organisation":"Team meetings"),renderList(root));
+      if(["supervisor","admin"].includes(role)) renderCreateForm(root,content);
+      content.append(node("h2","mn-meeting-section-title",isAdmin?"Organisation meetings":isStaff?"Meetings from your Supervisor and organisation Admin":"Team meetings"),renderList(root));
     }catch(e){notice(root,e.message||"Meetings could not be loaded.",true);}
   }
   function renderCreateForm(root,content){
