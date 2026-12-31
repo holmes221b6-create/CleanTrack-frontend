@@ -1,0 +1,141 @@
+/* Operations dialogs use the exact visual language of Settings cards:
+   purple-black layered surfaces, violet borders, purple controls and animated edge light.
+   Loaded after the shared theme because these dialogs are portalled outside #page-content. */
+:root:not([data-theme="light"]) html,
+html:not([data-theme="light"]) {}
+
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+){
+ color:#f0eafa!important;
+ background:linear-gradient(145deg,rgba(35,22,57,.97),rgba(17,12,29,.99))!important;
+ border:1px solid rgba(151,111,205,.48)!important;
+ box-shadow:0 24px 80px rgba(0,0,0,.48),inset 0 1px 0 rgba(190,150,255,.08)!important;
+ isolation:isolate!important;
+}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) :is(.ct-op-card,.ct-op-execution-attempt,.ct-op-history li,.ct-op-evidence-item,
+.ct-op-maintenance-stat,.ct-op-maintenance-review,.ct-op-team-summary-metric,.ct-op-blocker-row){
+ color:#f0eafa!important;
+ background:linear-gradient(145deg,rgba(35,22,57,.97),rgba(17,12,29,.99))!important;
+ border-color:rgba(151,111,205,.34)!important;
+}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) :is(.ct-op-card-head,.ct-op-queue-modal-head,.ct-op-maintenance-head,.ct-op-stats-head,.ct-op-team-summary-head,.ct-op-detail-header){
+ color:#f0eafa!important;
+ background:linear-gradient(105deg,#281642 0%,#211336 56%,#160d25 100%)!important;
+ border-color:rgba(151,111,205,.48)!important;
+}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.ct-op-input){
+ color:#f0eafa!important;
+ background:linear-gradient(110deg,#1c1330 0%,#171027 100%)!important;
+ border-color:#684994!important;
+ color-scheme:dark!important;
+}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) :is(input,textarea)::placeholder{color:#a395b8!important;opacity:1!important}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) :is(h1,h2,h3,h4,h5,h6,p,label,small,li,dt,dd,th,td,legend,summary,strong,span){
+ color:#f0eafa;
+}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) :is(.ct-op-muted,.ct-op-field>span,.ct-op-card-head p,.ct-op-stats-head p,.ct-op-maintenance-head p,.ct-op-team-summary-head p,.ct-op-queue-modal-eyebrow,.ct-op-detail-data dt){
+ color:#b9abc9!important;
+}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) .ct-op-button{border-color:rgba(151,111,205,.42)!important}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) .ct-op-button-primary{
+ color:#fff!important;background:linear-gradient(110deg,#70449f 0%,#9864ca 55%,#7650aa 100%)!important;
+ border-color:#a77bd5!important;
+}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) .ct-op-button:not(.ct-op-button-primary){
+ color:#f0eafa!important;background:linear-gradient(110deg,#1c1330 0%,#171027 100%)!important;
+ border-color:rgba(151,111,205,.42)!important;
+}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) .ct-op-form-actions{
+ background:linear-gradient(180deg,rgba(35,22,57,.97),rgba(17,12,29,.99))!important;
+ border-color:rgba(151,111,205,.34)!important;
+}
+/* Same paired, animated violet edge-light used by Settings panels and cards. */
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel,
+ .ct-op-form-modal-dialog .ct-op-card,.ct-op-reassign-modal-dialog .ct-op-card,
+ .ct-op-maintenance-dialog .ct-op-card,.ct-op-stats-dialog .ct-op-card,
+ .ct-op-queue-modal-panel .ct-op-card,.ct-op-team-summary-dialog .ct-op-card,
+ .ct-op-detail-panel .ct-op-card
+){
+ position:relative!important;isolation:isolate!important;
+}
+html:not([data-theme="light"]) :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel,
+ .ct-op-form-modal-dialog .ct-op-card,.ct-op-reassign-modal-dialog .ct-op-card,
+ .ct-op-maintenance-dialog .ct-op-card,.ct-op-stats-dialog .ct-op-card,
+ .ct-op-queue-modal-panel .ct-op-card,.ct-op-team-summary-dialog .ct-op-card,
+ .ct-op-detail-panel .ct-op-card
+)::after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:2!important;
+ display:block!important;pointer-events:none!important;border-radius:inherit!important;
+ background:
+ linear-gradient(90deg,rgba(190,137,255,.42) 0,rgba(164,111,255,.18) 5px,rgba(164,111,255,0) 30px) left center/42px 100% no-repeat,
+ linear-gradient(270deg,rgba(190,137,255,.42) 0,rgba(164,111,255,.18) 5px,rgba(164,111,255,0) 30px) right center/42px 100% no-repeat!important;
+ box-shadow:inset 1px 0 0 rgba(202,163,255,.3),inset -1px 0 0 rgba(202,163,255,.3)!important;
+ opacity:.92!important;animation:mn-visible-edge-flow 2.8s ease-in-out infinite alternate!important;
+}
+@keyframes mn-visible-edge-flow{
+ 0%{opacity:.42;filter:brightness(.82);background-size:22px 100%,22px 100%}
+ 100%{opacity:1;filter:brightness(1.45);background-size:58px 100%,58px 100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-theme="light"]) :is(
+  .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+  .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel,
+  .ct-op-form-modal-dialog .ct-op-card,.ct-op-reassign-modal-dialog .ct-op-card,
+  .ct-op-maintenance-dialog .ct-op-card,.ct-op-stats-dialog .ct-op-card,
+  .ct-op-queue-modal-panel .ct-op-card,.ct-op-team-summary-dialog .ct-op-card,
+  .ct-op-detail-panel .ct-op-card
+ )::after{animation:none!important;opacity:.65!important}
+}
+html[data-theme="light"] :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+){
+ color:#292333!important;background:linear-gradient(145deg,#fff 0%,#f5f0fb 100%)!important;
+ border-color:#c9b9e2!important;
+}
+html[data-theme="light"] :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) :is(.ct-op-card,.ct-op-execution-attempt,.ct-op-history li,.ct-op-evidence-item,.ct-op-maintenance-stat,.ct-op-maintenance-review,.ct-op-team-summary-metric,.ct-op-blocker-row){
+ background:#fff!important;color:#292333!important;border-color:#ded3ed!important;
+}
+html[data-theme="light"] :is(
+ .ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,
+ .ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel
+) :is(input,select,textarea,.ct-op-input){background:#fff!important;color:#292333!important;border-color:#c9b9e2!important;color-scheme:light!important}
