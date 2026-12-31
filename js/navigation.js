@@ -59,16 +59,13 @@
 
     employee: [
       { id: "my-desk", label: "My Desk", icon: "⌂" },
-      { id: "inventory", label: "Inventory", icon: "▣" },
-      { id: "my-tasks", label: "My Work", icon: "☷" },
-      { id: "my-history", label: "Work History", icon: "◷" },
-      { id: "incident-reports", label: "Incidents & Issues", icon: "⚠" },
-      { id: "inspections", label: "Team Leader Inspections", icon: "◉" },
-      { id: "announcements", label: "Announcements", icon: "♢" },
-      { id: "team-channel", label: "Team Channel", icon: "♧" },
-      { id: "meetings", label: "Meetings", icon: "◉" },
-      { id: "skills", label: "My Skills", icon: "★" },
-      { id: "audit", label: "My Activity", icon: "◷" },
+      { id: "my-tasks", label: "My Operations", icon: "☷" },
+      { id: "qr-scanner", label: "QR Scanner", icon: "▦" },
+      { id: "my-history", label: "My Activity", icon: "◷" },
+      { id: "my-team", label: "My Team", icon: "♧" },
+      { id: "team-channel", label: "Team Channel", icon: "▤" },
+      { id: "my-performance", label: "My Performance", icon: "▥" },
+      { id: "incident-reports", label: "Report a Problem", icon: "⚠" },
       { id: "settings", label: "Settings", icon: "⚙" }
     ]
   };
@@ -94,6 +91,9 @@
     }
 
     const allowedRoutes = getMenu(user.role);
+    if (String(user.role || "").toLowerCase() === "staff" && staffTeamLeaderAccess === true) {
+      allowedRoutes.push({ id: "inspections", label: "Team Leader Inspections", icon: "◉" });
+    }
     const allowed = allowedRoutes.some(function (item) {
       return item.id === pageId;
     });
@@ -239,6 +239,10 @@
       return;
     }
     const menu = getMenu(user.role);
+    if (String(user.role || "").toLowerCase() === "staff" && staffTeamLeaderAccess === true &&
+        !menu.some(item => item.id === "inspections")) {
+      menu.push({ id: "inspections", label: "Team Leader Inspections", icon: "◉" });
+    }
     const fragment = document.createDocumentFragment();
 
     // Group the existing role-authorized pages into expandable sidebar sections.
