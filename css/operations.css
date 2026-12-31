@@ -2674,3 +2674,15 @@ html .ct-op-queue-modal .ct-op-queue-modal-panel{
 html .ct-op-team-summary-modal .ct-op-team-summary-dialog{
  width:min(650px,calc(100vw - 32px))!important;
 }
+
+
+/* All Operations forms use the same viewport-centred dialog surface for every role. */
+.ct-op-reassign-modal{position:fixed!important;inset:0!important;z-index:2147483007!important;display:grid!important;place-items:center!important;padding:22px!important;box-sizing:border-box!important}
+.ct-op-reassign-modal[hidden]{display:none!important}
+.ct-op-reassign-modal-dialog{width:min(680px,calc(100vw - 44px))!important;max-height:min(86dvh,760px)!important;overflow-y:auto!important}
+.ct-op-reassign-modal-dialog .ct-op-reassign-card{margin:0!important}
+.ct-op-reassign-modal-dialog .ct-op-card-head{align-items:center!important}
+.ct-op-reassign-modal-dialog .ct-op-card-head h2{margin:0!important}
+.ct-op-reassign-modal-dialog .ct-op-form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+.ct-op-reassign-modal-dialog .ct-op-form-actions{justify-content:flex-end!important}
+@media(max-width:640px){.ct-op-reassign-modal{padding:8px!important}.ct-op-reassign-modal-dialog{width:100%!important;max-height:94dvh!important}}
