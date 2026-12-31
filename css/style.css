@@ -2766,3 +2766,23 @@ html body .ct-launcher-hud:after {
     width: min(900px, calc(100vw - 30px)) !important;
   }
 }
+
+
+/* MECHNAR global scrollbar visibility rule: preserve scrolling; hide only scrollbar UI. */
+html, body, html body *,
+html body *::before,
+html body *::after {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+html body *::-webkit-scrollbar,
+html body *::-webkit-scrollbar-track,
+html body *::-webkit-scrollbar-thumb,
+html body *::-webkit-scrollbar-corner {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
