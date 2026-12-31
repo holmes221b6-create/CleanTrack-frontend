@@ -46,6 +46,41 @@
   function stat(label, value, note, target, alert) {
     return '<button type="button" class="mw-stat ' + (alert ? 'mw-stat-alert' : '') + '" data-staff-filter="' + esc(target) + '"><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong><small>' + esc(note) + '</small></button>';
   }
+  function openOperationsSummary(rows, trigger) {
+    document.getElementById("staff-operations-summary-overlay")?.remove();
+    if (!document.getElementById("staff-operations-summary-styles")) {
+      const style=document.createElement("style");
+      style.id="staff-operations-summary-styles";
+      style.textContent=`
+        #staff-operations-summary-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,3,8,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-sizing:border-box}
+        #staff-operations-summary-dialog{width:min(560px,100%);max-height:min(760px,calc(100dvh - 48px));overflow:auto;box-sizing:border-box;padding:26px;border:1px solid rgba(177,139,215,.34);border-radius:18px;background:linear-gradient(145deg,#17121f 0%,#0b0910 72%);color:#f4f0f8;box-shadow:0 24px 90px rgba(0,0,0,.62)}
+        #staff-operations-summary-dialog .staff-summary-heading{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px}
+        #staff-operations-summary-dialog .staff-summary-heading>div{min-width:0}
+        #staff-operations-summary-dialog .staff-summary-eyebrow{font-size:10px;letter-spacing:.18em;color:#b99bd6;font-weight:700}
+        #staff-operations-summary-dialog h2{margin:7px 0 5px;font-size:23px;line-height:1.2}
+        #staff-operations-summary-dialog .staff-summary-subtitle{margin:0;color:#aaa1b4;font-size:13px}
+        #staff-operations-summary-dialog .staff-summary-close{margin-left:auto;flex:0 0 36px;width:36px;height:36px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.05);color:#fff;font-size:22px;cursor:pointer}
+        #staff-operations-summary-dialog .staff-summary-rows{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.10)}
+        #staff-operations-summary-dialog .staff-summary-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 2px;border-bottom:1px solid rgba(255,255,255,.09)}
+        #staff-operations-summary-dialog .staff-summary-row span{color:#c6bdce;font-size:14px}
+        #staff-operations-summary-dialog .staff-summary-row strong{color:#fff;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
+        #staff-operations-summary-dialog .staff-summary-note{margin:18px 0 0;color:#8f8798;font-size:11px;line-height:1.5}
+        @media(max-width:520px){#staff-operations-summary-overlay{padding:14px}#staff-operations-summary-dialog{padding:20px;border-radius:14px}#staff-operations-summary-dialog h2{font-size:20px}}
+      `;
+      document.head.appendChild(style);
+    }
+    const overlay=document.createElement("div");
+    overlay.id="staff-operations-summary-overlay";
+    overlay.innerHTML='<section id="staff-operations-summary-dialog" role="dialog" aria-modal="true" aria-labelledby="staff-operations-summary-title" tabindex="-1"><header class="staff-summary-heading"><div><div class="staff-summary-eyebrow">STAFF WORKSPACE</div><h2 id="staff-operations-summary-title">Operations Summary</h2><p class="staff-summary-subtitle">A breakdown of your assigned operations.</p></div><button type="button" class="staff-summary-close" aria-label="Close Operations Summary">×</button></header><div class="staff-summary-rows">'+rows.map(row=>'<div class="staff-summary-row"><span>'+esc(row.label)+'</span><strong>'+esc(row.value)+'</strong></div>').join("")+'</div><p class="staff-summary-note">Figures reflect the operations currently assigned to your account.</p></section>';
+    const close=()=>{overlay.remove();document.removeEventListener("keydown",onKeyDown);if(trigger?.isConnected)trigger.focus();};
+    const onKeyDown=event=>{if(event.key==="Escape")close();};
+    overlay.addEventListener("click",event=>{if(event.target===overlay)close();});
+    overlay.querySelector(".staff-summary-close").addEventListener("click",close);
+    document.addEventListener("keydown",onKeyDown);
+    document.body.appendChild(overlay);
+    overlay.querySelector("#staff-operations-summary-dialog").focus();
+  }
+
   function empty(message) { return '<div class="mw-empty">' + esc(message) + '</div>'; }
   function recordRows(items, emptyText) {
     if (!items.length) return empty(emptyText);
@@ -64,7 +99,7 @@
     root.innerHTML =
       '<div class="mw-shell mw-command-shell staff-command-shell">' +
         '<header class="mw-welcome mw-command-header"><div class="mw-welcome-copy"><div class="mw-eyebrow">MECHNAR · STAFF WORKSPACE</div><h1>Welcome back, ' + esc(name) + '.</h1><p>Your personal operations, schedule and work status.</p></div>' +
-        '<div class="mw-header-actions"><div class="mw-updated">PERSONAL WORKSPACE<span>' + esc(today.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})) + '</span></div></div></header>' +
+        '<div class="mw-header-actions"><div class="mw-updated">PERSONAL WORKSPACE<span>' + esc(today.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})) + '</span></div><button type="button" class="mw-link-button" data-staff-open-summary>Operations Summary</button></div></header>' +
         '<div class="mw-loading" data-staff-loading role="status">Loading your assigned operations…</div>' +
         '<div data-staff-dashboard hidden></div>' +
       '</div>';
@@ -97,14 +132,6 @@
       const urgent=tasks.filter(t=>!terminal(statusOf(t)) && (overdue(t)||rejected(statusOf(t))||["urgent","critical"].includes(String(t.priority||"").toLowerCase())));
       const upcoming=tasks.filter(t=>{const d=dueOf(t);return d&&d>=new Date(new Date().setHours(0,0,0,0))&&d<=new Date(Date.now()+7*86400000)&&!terminal(statusOf(t));}).sort((a,b)=>(dueOf(a)?.getTime()||Infinity)-(dueOf(b)?.getTime()||Infinity));
       const recent=tasks.slice().sort((a,b)=>(dateValue(b.updated_at||b.completed_at||b.created_at||b.scheduled_at)?.getTime()||0)-(dateValue(a.updated_at||a.completed_at||a.created_at||a.scheduled_at)?.getTime()||0)).slice(0,4);
-      const statGrid='<section class="mw-stat-grid">' +
-        stat("Assigned operations",counts.assigned,"All assigned records","all") +
-        stat("Pending",counts.pending,"Not yet started","pending") +
-        stat("In progress",counts.progress,"Currently active","in-progress") +
-        stat("Submitted",counts.submitted,"Waiting for review","submitted") +
-        stat("Overdue",counts.overdue,"Requires attention","overdue",counts.overdue>0) +
-        stat("Completed",counts.completed,"Recorded as complete","completed") +
-      '</section>';
       const attention=recordRows(urgent.slice(0,4),"No overdue, returned or urgent operations need attention.");
       const upcomingRows=recordRows(upcoming.slice(0,4),"No upcoming deadlines are recorded for the next seven days.");
       const recentRows=recordRows(recent,"No assigned operation records were returned.");
@@ -112,7 +139,7 @@
         ? '<div class="mw-workload-rows"><div><span>Completion rate</span><strong>'+(performance.compliance_pct==null?"—":esc(performance.compliance_pct)+"%")+'</strong></div><div><span>Completed</span><strong>'+esc(performance.completed??"—")+'</strong></div><div><span>Missed</span><strong>'+esc(performance.missed??"—")+'</strong></div><div><span>Total in 30 days</span><strong>'+esc(performance.total_tasks??"—")+'</strong></div></div>'
         : empty(performanceError?"Personal performance data could not be loaded.":"No performance records are available in the current 30-day reporting window.");
       const workload='<div class="mw-workload-rows"><div><span>Open operations</span><strong>'+open.length+'</strong></div><div><span>Due in 7 days</span><strong>'+upcoming.length+'</strong></div><div><span>Awaiting review</span><strong>'+counts.submitted+'</strong></div><div><span>Returned for correction</span><strong>'+tasks.filter(t=>rejected(statusOf(t))).length+'</strong></div></div>';
-      host.innerHTML=statGrid+
+      host.innerHTML=
         '<section class="mw-command-layout staff-command-layout">' +
           '<aside class="mw-command-rail mw-command-left">' +
             '<section class="mw-rail-section"><h2>PRIORITY ALERTS</h2>'+attention+'</section>' +
@@ -140,6 +167,16 @@
       '</div>';
       loading.remove();
       host.hidden=false;
+      host.querySelector("[data-staff-open-summary]")?.addEventListener("click",event=>{
+        openOperationsSummary([
+          {label:"Assigned operations",value:counts.assigned},
+          {label:"Pending",value:counts.pending},
+          {label:"In progress",value:counts.progress},
+          {label:"Submitted",value:counts.submitted},
+          {label:"Overdue",value:counts.overdue},
+          {label:"Completed",value:counts.completed}
+        ],event.currentTarget);
+      });
       host.querySelectorAll("[data-staff-filter]").forEach(button=>button.addEventListener("click",()=>{
         const target=button.dataset.staffFilter;
         const nav=window.CleanTrackNavigation;
