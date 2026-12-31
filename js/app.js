@@ -600,10 +600,8 @@
     const leftRailPages = [
       ...(String(user.role || "").toLowerCase() === "staff" || String(user.role || "").toLowerCase() === "employee"
         ? [
-            { ids: ["my-tasks"], fallback: "My Operations", glyph: "☷" },
             { ids: ["qr-scanner"], fallback: "QR Scanner", glyph: "▦" },
             { ids: ["my-history"], fallback: "My Activity", glyph: "◷" },
-            { ids: ["my-team"], fallback: "My Team", glyph: "♧" },
             { ids: ["my-performance"], fallback: "My Performance", glyph: "▥" },
             { ids: ["incident-reports"], fallback: "Report a Problem", glyph: "⚠" }
           ]
