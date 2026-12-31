@@ -2688,47 +2688,6 @@ html .ct-op-team-summary-modal .ct-op-team-summary-dialog{
 @media(max-width:640px){.ct-op-reassign-modal{padding:8px!important}.ct-op-reassign-modal-dialog{width:100%!important;max-height:94dvh!important}}
 
 
-/* MECHNAR purple visual system for every Operations overlay only. The underlying Operations page keeps its existing page styling. */
-html :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel){
- background:linear-gradient(145deg,#1b1725 0%,#12101a 100%)!important;
- color:#f1edf8!important;
- border-color:rgba(157,126,205,.42)!important;
- box-shadow:0 24px 80px rgba(0,0,0,.52),0 0 0 1px rgba(157,126,205,.06)!important;
-}
-html :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) :is(.ct-op-card,.ct-op-execution-attempt,.ct-op-history li,.ct-op-evidence-item,.ct-op-maintenance-stat,.ct-op-maintenance-review,.ct-op-team-summary-metric,.ct-op-blocker-row){
- background:linear-gradient(145deg,#211b2d 0%,#17131f 100%)!important;
- border-color:rgba(157,126,205,.25)!important;
- color:#eee8f8!important;
-}
-html :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) :is(.ct-op-card-head h2,.ct-op-card h3,.ct-op-detail-header h2,.ct-op-stats-head h2,.ct-op-maintenance-head h2,.ct-op-team-summary-head h2,.ct-op-queue-modal-head h2){color:#f1edf8!important}
-html :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) :is(.ct-op-muted,.ct-op-field>span,.ct-op-card-head p,.ct-op-stats-head p,.ct-op-maintenance-head p,.ct-op-team-summary-head p,.ct-op-queue-modal-eyebrow){color:#b5a9c8!important}
-html :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) .ct-op-input{
- background:#100d18!important;color:#f1edf8!important;border-color:#514263!important;color-scheme:dark;
-}
-html :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) .ct-op-input:focus{
- border-color:#a98bd7!important;box-shadow:0 0 0 3px rgba(169,139,215,.17)!important;outline:0!important;
-}
-html :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) .ct-op-button:not(.ct-op-button-primary){
- background:#211b2b!important;color:#e9e1f5!important;border-color:#514263!important;
-}
-html :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) .ct-op-button:not(.ct-op-button-primary):hover{
- background:#2b2238!important;border-color:#9274bf!important;
-}
-html :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) .ct-op-button-primary{
- background:linear-gradient(135deg,#7656a8,#9a78cb)!important;border-color:#a98bd7!important;color:#fff!important;
-}
-html :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) .ct-op-form-actions{
- background:linear-gradient(180deg,rgba(27,23,37,.94),#17131f)!important;border-color:rgba(157,126,205,.25)!important;
-}
-html[data-theme="light"] :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel){
- background:linear-gradient(145deg,#fff 0%,#f5f0fb 100%)!important;color:#292333!important;border-color:#c9b9e2!important;
-}
-html[data-theme="light"] :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) :is(.ct-op-card,.ct-op-execution-attempt,.ct-op-history li,.ct-op-evidence-item,.ct-op-maintenance-stat,.ct-op-maintenance-review,.ct-op-team-summary-metric,.ct-op-blocker-row){
- background:#fff!important;color:#292333!important;border-color:#ded3ed!important;
-}
-html[data-theme="light"] :is(.ct-op-form-modal-dialog,.ct-op-reassign-modal-dialog,.ct-op-maintenance-dialog,.ct-op-stats-dialog,.ct-op-queue-modal-panel,.ct-op-team-summary-dialog,.ct-op-detail-panel) .ct-op-input{background:#fff!important;color:#292333!important;border-color:#c9b9e2!important;color-scheme:light}
-
-
 /* Final Operations overlay contract: portal every true dialog to the viewport root,
    so transformed application/page containers cannot pull it toward the bottom. */
 html :is(.ct-op-form-modal,.ct-op-reassign-modal,.ct-op-maintenance-modal,.ct-op-stats-modal,.ct-op-queue-modal,.ct-op-team-summary-modal){
