@@ -717,8 +717,40 @@
     // The profile plaque belongs to the main Workspace launcher only.
     setWorkspaceProfileVisibility(true);
   });
+  function restorePersistentWorkspaceHudControls() {
+    const toolbarActions = document.querySelector("#workspace-view .ct-toolbar-actions");
+    if (!toolbarActions) return;
+
+    // The notification, assistant and account controls are permanent workspace
+    // controls. The launcher may temporarily position them inside its disposable
+    // full-screen HUD, but route changes must return every control before that
+    // launcher is removed. Moving only the profile caused intermittent missing
+    // icons after visiting pages such as the Supervisor Review Queue.
+    const persistentControls = document.querySelectorAll(
+      ".ct-launcher-hud-icon, .ct-launcher-profile-anchor, [data-launcher-profile='true']"
+    );
+    persistentControls.forEach(control => {
+      control.classList.remove(
+        "ct-launcher-hud-icon",
+        "ct-launcher-hud-notifications",
+        "ct-launcher-profile-anchor"
+      );
+      control.removeAttribute("data-launcher-profile");
+      control.style.removeProperty("position");
+      control.style.removeProperty("top");
+      control.style.removeProperty("left");
+      control.style.removeProperty("right");
+      control.style.removeProperty("bottom");
+      control.style.removeProperty("z-index");
+      control.style.removeProperty("pointer-events");
+      toolbarActions.appendChild(control);
+    });
+  }
+
   window.addEventListener("cleantrack:navigate", function (event) {
     const targetPage = String(event && event.detail && event.detail.page || "");
+    // Restore permanent toolbar controls before deleting the launcher DOM.
+    restorePersistentWorkspaceHudControls();
     setWorkspaceProfileVisibility(targetPage === "workspace");
     // Preserve Feed outside the disposable home launcher before its dock is removed.
     const feedLauncher = document.getElementById("mn-social-hub-launcher");
