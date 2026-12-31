@@ -210,7 +210,7 @@
       if(["supervisor","admin"].includes(role)) renderCreateForm(root,content);
       if(isStaff){
         const now=Date.now();
-        const current=meetings.filter(m=>m.status==="scheduled" && !meetingExpired(m));
+        const current=meetings.filter(meetingCanJoin);
         const records=meetings.filter(m=>m.status==="cancelled" || meetingExpired(m) || m.status!=="scheduled");
         const controls=node("div","mn-meeting-record-controls");
         const currentButton=node("button","mn-meeting-btn mn-primary","Available meetings");
