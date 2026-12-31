@@ -598,14 +598,25 @@
     // pages present in the role-filtered launcher, preserving existing access
     // rules and navigation handlers.
     const leftRailPages = [
-      { ids: ["reviews"], fallback: "Review Queue", glyph: "▤" },
-      { ids: ["incidents", "incident-reports"], fallback: "Incidents & Issues", glyph: "⚠" },
-      { ids: ["inventory"], fallback: "Inventory", glyph: "▦" },
-      { ids: ["inspections"], fallback: "Inspection & Quality", glyph: "✓" },
-      { ids: ["performance-analysis"], fallback: "Performance Analysis", glyph: "▥" },
-      { ids: ["insights"], fallback: "Insights", glyph: "◉" },
-      { ids: ["reports"], fallback: "Reports", glyph: "▧" },
-      { ids: ["handovers"], fallback: "Shift Handover", glyph: "⇄" }
+      ...(String(user.role || "").toLowerCase() === "staff" || String(user.role || "").toLowerCase() === "employee"
+        ? [
+            { ids: ["my-tasks"], fallback: "My Operations", glyph: "☷" },
+            { ids: ["qr-scanner"], fallback: "QR Scanner", glyph: "▦" },
+            { ids: ["my-history"], fallback: "My Activity", glyph: "◷" },
+            { ids: ["my-team"], fallback: "My Team", glyph: "♧" },
+            { ids: ["my-performance"], fallback: "My Performance", glyph: "▥" },
+            { ids: ["incident-reports"], fallback: "Report a Problem", glyph: "⚠" }
+          ]
+        : [
+            { ids: ["reviews"], fallback: "Review Queue", glyph: "▤" },
+            { ids: ["incidents"], fallback: "Incidents & Issues", glyph: "⚠" },
+            { ids: ["inventory"], fallback: "Inventory", glyph: "▦" },
+            { ids: ["inspections"], fallback: "Inspection & Quality", glyph: "✓" },
+            { ids: ["performance-analysis"], fallback: "Performance Analysis", glyph: "▥" },
+            { ids: ["insights"], fallback: "Insights", glyph: "◉" },
+            { ids: ["reports"], fallback: "Reports", glyph: "▧" },
+            { ids: ["handovers"], fallback: "Shift Handover", glyph: "⇄" }
+          ])
     ];
     const leftShortcutDock = document.createElement("nav");
     leftShortcutDock.className = "ct-launcher-left-shortcuts";
@@ -640,7 +651,12 @@
     workspacePanel.setAttribute("aria-label", "My Workspace");
     workspacePanel.style.cssText = "position:absolute!important;inset:82px 5vw 18px max(72px,5vw)!important;width:auto!important;max-width:none!important;height:auto!important;z-index:2!important;overflow:auto!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;padding:10px clamp(12px,1.5vw,26px) 18px!important;";
 
-    if (String(user.role || "").toLowerCase() === "supervisor" && window.MechnarSupervisorWorkspace?.render) {
+    if ((String(user.role || "").toLowerCase() === "staff" || String(user.role || "").toLowerCase() === "employee") && window.MechnarEmployeePages?.render) {
+      window.MechnarEmployeePages.render(workspacePanel, "my-desk", user);
+      const employeeLayoutStyle = document.createElement("style");
+      employeeLayoutStyle.textContent = ".ct-launcher-workspace-content{left:max(72px,5vw)!important;right:5vw!important}.ct-launcher-workspace-content .ct-employee-page{max-width:none!important;padding:clamp(18px,2vw,30px)!important}@media(max-width:900px){.ct-launcher-workspace-content{inset:76px 12px 12px 50px!important}}";
+      workspacePanel.appendChild(employeeLayoutStyle);
+    } else if (String(user.role || "").toLowerCase() === "supervisor" && window.MechnarSupervisorWorkspace?.render) {
       window.MechnarSupervisorWorkspace.render(workspacePanel).then(() => {
         const layoutStyle = document.createElement("style");
         layoutStyle.textContent = [
@@ -2232,6 +2248,15 @@
       return;
     }
 
+    if (["qr-scanner", "my-team", "my-performance"].includes(pageId) && ["staff", "employee"].includes(String(user?.role || "").toLowerCase())) {
+      if (window.MechnarEmployeePages?.render) {
+        window.MechnarEmployeePages.render(pageContent, pageId, user);
+      } else {
+        pageContent.textContent = "Employee page module could not load. Refresh the page and try again.";
+      }
+      return;
+    }
+
     if (pageId === "meetings" && ["admin","supervisor","staff","employee"].includes(String(user?.role || "").toLowerCase())) {
       if (window.MechnarMeetings && typeof window.MechnarMeetings.render === "function") {
         await window.MechnarMeetings.render(pageContent);
@@ -2559,8 +2584,8 @@
         { id: "teams", title: "Teams", description: "View and manage teams." },
         { id: "operations", title: "Operations", description: "Review work and operational tasks." },
         { id: "reports", title: "Reports", description: "Review available reports." },
-        { id: "my-tasks", title: "My Tasks", description: "View your assigned tasks." },
-        { id: "my-history", title: "My History", description: "Review your work history." }
+        { id: "my-tasks", title: "My Operations", description: "View your assigned operations." },
+        { id: "my-history", title: "My Activity", description: "Review your work activity." }
       ];
 
       const allowedIds = navigation.getMenu(user?.role).map(item => item.id);
