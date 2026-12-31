@@ -105,6 +105,17 @@
       '</div>';
     const loading=root.querySelector("[data-staff-loading]");
     const host=root.querySelector("[data-staff-dashboard]");
+    let staffSummaryRows=null;
+    const summaryButton=root.querySelector("[data-staff-open-summary]");
+    if(summaryButton){
+      summaryButton.addEventListener("click",event=>{
+        if(!staffSummaryRows){
+          console.warn("MECHNAR Staff Operations Summary is not ready yet.");
+          return;
+        }
+        openOperationsSummary(staffSummaryRows,event.currentTarget);
+      });
+    }
     if (!currentApi?.get) { loading.textContent="MECHNAR data service is unavailable. Refresh and try again."; loading.className="mw-error"; return; }
     try {
       const [taskResponse, performanceResponse] = await Promise.all([
@@ -138,6 +149,14 @@
       const perf=performance
         ? '<div class="mw-workload-rows"><div><span>Completion rate</span><strong>'+(performance.compliance_pct==null?"—":esc(performance.compliance_pct)+"%")+'</strong></div><div><span>Completed</span><strong>'+esc(performance.completed??"—")+'</strong></div><div><span>Missed</span><strong>'+esc(performance.missed??"—")+'</strong></div><div><span>Total in 30 days</span><strong>'+esc(performance.total_tasks??"—")+'</strong></div></div>'
         : empty(performanceError?"Personal performance data could not be loaded.":"No performance records are available in the current 30-day reporting window.");
+      staffSummaryRows=[
+        {label:"Assigned operations",value:counts.assigned},
+        {label:"Pending",value:counts.pending},
+        {label:"In progress",value:counts.progress},
+        {label:"Submitted",value:counts.submitted},
+        {label:"Overdue",value:counts.overdue},
+        {label:"Completed",value:counts.completed}
+      ];
       const workload='<div class="mw-workload-rows"><div><span>Open operations</span><strong>'+open.length+'</strong></div><div><span>Due in 7 days</span><strong>'+upcoming.length+'</strong></div><div><span>Awaiting review</span><strong>'+counts.submitted+'</strong></div><div><span>Returned for correction</span><strong>'+tasks.filter(t=>rejected(statusOf(t))).length+'</strong></div></div>';
       host.innerHTML=
         '<section class="mw-command-layout staff-command-layout">' +
@@ -167,16 +186,6 @@
       '</div>';
       loading.remove();
       host.hidden=false;
-      root.querySelector("[data-staff-open-summary]")?.addEventListener("click",event=>{
-        openOperationsSummary([
-          {label:"Assigned operations",value:counts.assigned},
-          {label:"Pending",value:counts.pending},
-          {label:"In progress",value:counts.progress},
-          {label:"Submitted",value:counts.submitted},
-          {label:"Overdue",value:counts.overdue},
-          {label:"Completed",value:counts.completed}
-        ],event.currentTarget);
-      });
       host.querySelectorAll("[data-staff-filter]").forEach(button=>button.addEventListener("click",()=>{
         const target=button.dataset.staffFilter;
         const nav=window.CleanTrackNavigation;
