@@ -72,14 +72,16 @@
     if (!currentApi?.get) { loading.textContent="MECHNAR data service is unavailable. Refresh and try again."; loading.className="mw-error"; return; }
     try {
       const [taskResponse, performanceResponse] = await Promise.all([
-        currentApi.get("tasks"),
+        currentApi.get("operations?assigned_to_id=" + encodeURIComponent(user?.id || "")),
         currentApi.get("analytics/staff").catch(error => ({__error:error}))
       ]);
       if (!root.isConnected || !host.isConnected) return;
-      if (!Array.isArray(taskResponse)) {
-        throw new Error("The assigned-operations endpoint returned an unexpected response. No zero values have been substituted.");
+      const tasks = taskResponse && Array.isArray(taskResponse.operations)
+        ? taskResponse.operations
+        : null;
+      if (!tasks) {
+        throw new Error("The operations API returned an unexpected response. No zero values have been substituted.");
       }
-      const tasks=taskResponse;
       const performanceError=performanceResponse && performanceResponse.__error;
       const performance=Array.isArray(performanceResponse) ? performanceResponse.find(row => String(row.id)===String(user?.id)) || performanceResponse[0] || null : null;
       const counts={
