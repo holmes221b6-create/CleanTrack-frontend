@@ -176,10 +176,16 @@
         throw error;
       }
 
+      const endpoint = config.apiBaseUrl + normalizePath(path);
+      const reason = error && error.message ? String(error.message) : "Unknown browser network error";
+      const origin = window.location && window.location.origin ? window.location.origin : "unknown origin";
       throw new ApiError(
-        "MECHNAR is temporarily unavailable. Check your internet connection and try again.",
+        "Could not reach the MECHNAR API at " + endpoint +
+        ". Browser error: " + reason +
+        ". Page origin: " + origin +
+        ". Check backend availability and backend CORS configuration.",
         0,
-        null
+        { endpoint, reason, origin }
       );
     } finally {
       window.clearTimeout(timeoutId);
