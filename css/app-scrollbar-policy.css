@@ -1,0 +1,19 @@
+/* Global MECHNAR scrollbar policy.
+   Keep every existing scroll container scrollable; hide only the visual scrollbar UI.
+   Applies to all roles, pages, overlays, dialogs, and future dynamically-created elements. */
+html,
+body,
+html *,
+body * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+html *::-webkit-scrollbar,
+body *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
