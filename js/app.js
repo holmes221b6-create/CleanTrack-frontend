@@ -3347,10 +3347,23 @@ function bindNavigation() {
         showMessage("You are now signed in.", "success");
         maybeShowFirstSetup(user);
       } catch (error) {
-        showMessage(
-          error.message || "Unable to sign in. Please try again.",
-          "error"
-        );
+        // Give an actionable result for authentication failures instead of
+        // collapsing rejected credentials, account restrictions and outages
+        // into the same generic "login not working" message.
+        const status = Number(error && error.status || 0);
+        let message = error && error.message || "Unable to sign in. Please try again.";
+        if (status === 401 || /invalid credentials/i.test(message)) {
+          message = "Incorrect email or password. Check both details and try again.";
+        } else if (status === 403 && /waiting for admin approval/i.test(message)) {
+          message = "This staff account is awaiting Admin approval. Ask your workspace Admin to approve it.";
+        } else if (status === 403 && /inactive/i.test(message)) {
+          message = "This staff account is inactive. Ask your workspace Admin to reactivate it.";
+        } else if (status === 0) {
+          message = /timed out/i.test(message)
+            ? "The server is taking too long to respond. It may be waking up; please retry."
+            : "MECHNAR could not reach the login server. Check your connection and retry.";
+        }
+        showMessage(message, "error");
       } finally {
         setLoading(false);
       }
