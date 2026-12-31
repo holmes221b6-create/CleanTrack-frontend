@@ -2923,6 +2923,14 @@
           "error"
         );
       } finally {
+        // A voluntary logout is an in-app account switch, not a fresh app
+        // launch. Permanently dismiss any launch layer before showing login;
+        // the MECHNAR welcome/Tap to Begin experience is reserved for a
+        // genuine document/application start.
+        const launchSplash = document.getElementById("cleantrack-launch-splash");
+        if (launchSplash) launchSplash.remove();
+        window.__MECHNAR_LAUNCH_AUTHORIZED__ = true;
+        window.__MECHNAR_BEGIN_PENDING__ = false;
         state.started = false;
         showUnauthenticatedLayout();
         clearMessage();
