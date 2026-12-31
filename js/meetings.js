@@ -78,17 +78,33 @@
     const team=teamData.team||teamData;
     teams=team && team.id ? [team] : [];
   }
-  function renderList(root){
+  function meetingWindow(m){
+    const start=new Date(m.start_at).getTime();
+    const end=start+Number(m.duration_minutes||40)*60000;
+    return {start,end,now:Date.now(),valid:Number.isFinite(start)};
+  }
+  function meetingCanJoin(m){
+    const w=meetingWindow(m);
+    return m.status==="scheduled" && w.valid && w.now>=w.start && w.now<w.end;
+  }
+  function meetingExpired(m){
+    const w=meetingWindow(m);
+    return w.valid && w.now>=w.end;
+  }
+  function renderList(root,items,emptyMessage){
     const list=node("div","mn-meeting-list");
     const now=Date.now();
-    const sorted=[...meetings].sort((a,b)=>new Date(a.start_at)-new Date(b.start_at));
-    if(!sorted.length){const role=String(AUTH.getCurrentUser()?.role||"").toLowerCase();list.append(node("div","mn-meeting-empty",role==="admin"?"No meetings have been scheduled for your organisation yet.":(role==="staff"||role==="employee")?"No meetings have been scheduled for your team or organisation yet.":"No meetings have been scheduled for your team yet."));return list;}
+    const sorted=[...items].sort((a,b)=>new Date(a.start_at)-new Date(b.start_at));
+    if(!sorted.length){list.append(node("div","mn-meeting-empty",emptyMessage||"No meetings are available."));return list;}
     sorted.forEach(m=>{
       const card=node("article","mn-meeting-card");
       const top=node("div","mn-meeting-card-top");
       const title=node("h3","",m.topic);
       const badge=node("span","mn-meeting-status "+(m.status==="cancelled"?"is-cancelled":m.status==="scheduled"?"is-scheduled":""));
-      badge.textContent=m.status==="cancelled"?"Cancelled":(new Date(m.start_at).getTime()>now?"Scheduled":"Ready");
+      const windowState=meetingWindow(m);
+      const expired=meetingExpired(m);
+      const joinable=meetingCanJoin(m);
+      badge.textContent=m.status==="cancelled"?"Cancelled":expired?"Ended":windowState.valid&&now<windowState.start?"Upcoming":joinable?"In progress":"Ended";
       top.append(title,badge);
       const role=String(AUTH.getCurrentUser()?.role||"").toLowerCase();
       const isStaff=role==="staff"||role==="employee";
@@ -106,9 +122,12 @@
         : null;
       const agenda=node("p","mn-meeting-agenda",m.agenda||"No agenda provided.");
       const actions=node("div","mn-meeting-actions");
-      if(m.status==="scheduled"){
-        const join=node("button","mn-meeting-btn mn-primary",m.is_host?"Start meeting":"Join meeting");
-        join.type="button";join.addEventListener("click",()=>joinMeeting(root,m,join));actions.append(join);
+      if(m.status==="scheduled" && !expired){
+        const join=node("button","mn-meeting-btn mn-primary",joinable?(m.is_host?"Start meeting":"Join meeting"):"Available at "+fmt(m.start_at));
+        join.type="button";
+        if(joinable) join.addEventListener("click",()=>joinMeeting(root,m,join));
+        else join.disabled=true;
+        actions.append(join);
         if(m.is_host && ["supervisor","admin"].includes(String(AUTH.getCurrentUser()?.role||"").toLowerCase())){
           const cancel=node("button","mn-meeting-btn mn-secondary","Cancel");
           cancel.type="button";cancel.addEventListener("click",()=>cancelMeeting(root,m,cancel));actions.append(cancel);
@@ -173,8 +192,7 @@
   }
   async function refresh(root){
     await loadData();
-    const area=root.querySelector(".mn-meeting-content");
-    if(area) area.replaceChildren(renderList(root));
+    await render(root);
   }
   async function render(root){
     root.classList.add("mn-meetings-page");
@@ -190,7 +208,26 @@
     try{
       await loadData();
       if(["supervisor","admin"].includes(role)) renderCreateForm(root,content);
-      content.append(node("h2","mn-meeting-section-title",isAdmin?"Organisation meetings":isStaff?"Meetings from your Supervisor and organisation Admin":"Team meetings"),renderList(root));
+      if(isStaff){
+        const now=Date.now();
+        const current=meetings.filter(m=>m.status==="scheduled" && !meetingExpired(m));
+        const records=meetings.filter(m=>m.status==="cancelled" || meetingExpired(m) || m.status!=="scheduled");
+        const controls=node("div","mn-meeting-record-controls");
+        const currentButton=node("button","mn-meeting-btn mn-primary","Available meetings");
+        const recordsButton=node("button","mn-meeting-btn mn-secondary","Meeting Records");
+        currentButton.type=recordsButton.type="button";
+        const currentPanel=node("section","mn-meeting-record-panel");
+        const recordsPanel=node("section","mn-meeting-record-panel");
+        currentPanel.append(node("h2","mn-meeting-section-title","Available meetings"),renderList(root,current,"There are no upcoming or active meetings available."));
+        recordsPanel.append(node("h2","mn-meeting-section-title","Meeting Records"),renderList(root,records,"No previous or cancelled meetings have been recorded."));
+        recordsPanel.hidden=true;
+        currentButton.addEventListener("click",()=>{currentPanel.hidden=false;recordsPanel.hidden=true;currentButton.classList.add("mn-primary");currentButton.classList.remove("mn-secondary");recordsButton.classList.add("mn-secondary");recordsButton.classList.remove("mn-primary");});
+        recordsButton.addEventListener("click",()=>{currentPanel.hidden=true;recordsPanel.hidden=false;recordsButton.classList.add("mn-primary");recordsButton.classList.remove("mn-secondary");currentButton.classList.add("mn-secondary");currentButton.classList.remove("mn-primary");});
+        controls.append(currentButton,recordsButton);
+        content.append(controls,currentPanel,recordsPanel);
+      }else{
+        content.append(node("h2","mn-meeting-section-title",isAdmin?"Organisation meetings":"Team meetings"),renderList(root,meetings));
+      }
     }catch(e){notice(root,e.message||"Meetings could not be loaded.",true);}
   }
   function renderCreateForm(root,content){
