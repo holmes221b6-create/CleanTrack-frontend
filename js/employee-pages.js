@@ -167,7 +167,7 @@
       '</div>';
       loading.remove();
       host.hidden=false;
-      host.querySelector("[data-staff-open-summary]")?.addEventListener("click",event=>{
+      root.querySelector("[data-staff-open-summary]")?.addEventListener("click",event=>{
         openOperationsSummary([
           {label:"Assigned operations",value:counts.assigned},
           {label:"Pending",value:counts.pending},
