@@ -13,7 +13,8 @@
   const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
   const dateValue = value => { if (!value) return null; const d = new Date(value); return Number.isNaN(d.getTime()) ? null : d; };
   const statusOf = task => String(task.status || "").trim().toLowerCase().replace(/[ _]+/g, "-");
-  const done = s => ["completed","approved","verified","done","cancelled","canceled"].includes(s);
+  const done = s => ["completed","complete","approved","verified","done","closed"].includes(s);
+  const terminal = s => done(s) || ["cancelled","canceled","archived"].includes(s);
   const submitted = s => ["submitted","pending-review","awaiting-review","awaiting-approval"].includes(s);
   const rejected = s => ["rejected","needs-correction","returned"].includes(s);
   const dueOf = t => dateValue(t.due_at || t.deadline || t.scheduled_at);
@@ -83,7 +84,7 @@
         throw new Error("The operations API returned an unexpected response. No zero values have been substituted.");
       }
       const performanceError=performanceResponse && performanceResponse.__error;
-      const performance=Array.isArray(performanceResponse) ? performanceResponse.find(row => String(row.id)===String(user?.id)) || performanceResponse[0] || null : null;
+      const performance=performanceResponse && !performanceResponse.__error && typeof performanceResponse==="object" ? performanceResponse : null;
       const counts={
         assigned:tasks.length,
         pending:tasks.filter(t=>["pending","assigned","not-started",""].includes(statusOf(t))).length,
@@ -92,9 +93,9 @@
         overdue:tasks.filter(overdue).length,
         completed:tasks.filter(t=>done(statusOf(t))).length
       };
-      const open=tasks.filter(t=>!done(statusOf(t)));
-      const urgent=tasks.filter(t=>!done(statusOf(t)) && (overdue(t)||rejected(statusOf(t))||["urgent","critical"].includes(String(t.priority||"").toLowerCase())));
-      const upcoming=tasks.filter(t=>{const d=dueOf(t);return d&&d>=new Date(new Date().setHours(0,0,0,0))&&d<=new Date(Date.now()+7*86400000)&&!done(statusOf(t));}).sort((a,b)=>(dueOf(a)?.getTime()||Infinity)-(dueOf(b)?.getTime()||Infinity));
+      const open=tasks.filter(t=>!terminal(statusOf(t)));
+      const urgent=tasks.filter(t=>!terminal(statusOf(t)) && (overdue(t)||rejected(statusOf(t))||["urgent","critical"].includes(String(t.priority||"").toLowerCase())));
+      const upcoming=tasks.filter(t=>{const d=dueOf(t);return d&&d>=new Date(new Date().setHours(0,0,0,0))&&d<=new Date(Date.now()+7*86400000)&&!terminal(statusOf(t));}).sort((a,b)=>(dueOf(a)?.getTime()||Infinity)-(dueOf(b)?.getTime()||Infinity));
       const recent=tasks.slice().sort((a,b)=>(dateValue(b.updated_at||b.completed_at||b.created_at||b.scheduled_at)?.getTime()||0)-(dateValue(a.updated_at||a.completed_at||a.created_at||a.scheduled_at)?.getTime()||0)).slice(0,4);
       const statGrid='<section class="mw-stat-grid">' +
         stat("Assigned operations",counts.assigned,"All assigned records","all") +
