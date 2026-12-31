@@ -441,6 +441,12 @@
     const liveNotifications = document.getElementById("notifications-button") || document.querySelector(".ct-launcher-hud-notifications");
     const liveAssistant = document.querySelector("[aria-label='Open Shadow Assistance']") || document.querySelector(".ct-launcher-hud-left .ct-launcher-hud-icon:not(.ct-launcher-hud-notifications)");
     const liveProfile = document.querySelector(".ct-profile-trigger") || document.querySelector(".ct-launcher-profile-anchor");
+    // Tag only the three genuine workspace toolbar controls. Other HUD icons
+    // (Settings, Guide and page shortcuts) are launcher-only and must never be
+    // moved into the authenticated page toolbar.
+    [liveNotifications, liveAssistant, liveProfile].filter(Boolean).forEach(control => {
+      control.dataset.mechnarPersistentToolbarControl = "true";
+    });
     if (liveNotifications) {
       liveNotifications.classList.add("ct-launcher-hud-icon", "ct-launcher-hud-notifications");
       hudLeft.appendChild(liveNotifications);
@@ -744,7 +750,7 @@
     // launcher is removed. Moving only the profile caused intermittent missing
     // icons after visiting pages such as the Supervisor Review Queue.
     const persistentControls = document.querySelectorAll(
-      ".ct-launcher-hud-icon, .ct-launcher-profile-anchor, [data-launcher-profile='true']"
+      "[data-mechnar-persistent-toolbar-control='true']"
     );
     persistentControls.forEach(control => {
       control.classList.remove(
