@@ -1,0 +1,31 @@
+/* Global scrollbar visibility policy for MECHNAR.
+   Preserve native overflow, wheel, touch, keyboard and programmatic scrolling.
+   Only the scrollbar chrome is hidden. This applies to all current and future
+   pages, roles, dialogs, nested panels, and dynamically-created scroll regions. */
+html,
+body,
+*,
+*::before,
+*::after{
+ scrollbar-width:none!important;
+ -ms-overflow-style:none!important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar,
+*::before::-webkit-scrollbar,
+*::after::-webkit-scrollbar{
+ display:none!important;
+ width:0!important;
+ height:0!important;
+ background:transparent!important;
+}
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb,
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track{
+ background:transparent!important;
+ border:0!important;
+}
