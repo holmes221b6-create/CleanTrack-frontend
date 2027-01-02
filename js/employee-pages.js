@@ -269,7 +269,7 @@
     const openPersonnelProfile=member=>{
       if(!member?.id)return;
       window.__mechnarPendingPersonnelProfileId=member.id;
-      window.CleanTrackNavigation?.setActivePage?.("personnel");
+      window.CleanTrackNavigation?.setActivePage?.("personnel",{returnPage:"teams"});
     };
     const contactCard=member=>{
       const card=node("article","ct-staff-team-person"),face=node("div","ct-staff-team-avatar");
@@ -278,7 +278,7 @@
       const actions=node("div","ct-staff-team-contact-actions");
       if(member.email){const a=node("a","ct-staff-team-button","Email");a.href="mailto:"+member.email;actions.append(a);}
       if(member.phone){const a=node("a","ct-staff-team-button","Call");a.href="tel:"+member.phone;actions.append(a);}
-      if(!member.is_current_user&&member.email){const b=node("button","ct-staff-team-button is-primary","Message");b.type="button";b.onclick=async()=>{b.disabled=true;try{const result=await api.post("supervisor/personnel/staff/contacts",{email:member.email});if(!result.contact?.id)throw Error("The contact could not be opened.");window.__mechnarPendingPersonnelChatId=result.contact.id;window.CleanTrackNavigation?.setActivePage?.("personnel");}catch(e){window.alert(e.message||"Could not open this contact.");}finally{b.disabled=false;}};actions.append(b);}
+      if(!member.is_current_user&&member.email){const b=node("button","ct-staff-team-button is-primary","Message");b.type="button";b.onclick=async()=>{b.disabled=true;try{const result=await api.post("supervisor/personnel/staff/contacts",{email:member.email});if(!result.contact?.id)throw Error("The contact could not be opened.");window.__mechnarPendingPersonnelChatId=result.contact.id;window.CleanTrackNavigation?.setActivePage?.("personnel",{returnPage:"teams"});}catch(e){window.alert(e.message||"Could not open this contact.");}finally{b.disabled=false;}};actions.append(b);}
       card.append(face,info,actions);return card;
     };
     function renderAll(data){
