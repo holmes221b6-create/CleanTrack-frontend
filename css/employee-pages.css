@@ -735,3 +735,7 @@
 .ct-staff-ops-panel-empty,.ct-staff-ops-panel-count{margin:8px 0;color:#8b98ad;font-size:.72rem}.ct-staff-ops-panel-count{text-align:right}
 @media(max-width:620px){.ct-staff-ops-panel{width:100%;padding:18px 14px}.ct-staff-ops-panel-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-staff-ops-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.ct-staff-ops-panel-backdrop,.ct-staff-ops-panel{transition:none}}
+
+/* The tooltip's "+ more operations" affordance opens the full operations panel. */
+.ct-staff-team-ops-tooltip-more{display:block;width:100%;margin-top:7px;padding:7px 8px;border:1px solid rgba(255,255,255,.13);border-radius:5px;background:#111722;color:#75d7ce;text-align:left;font:inherit;font-size:.66rem;font-weight:700;cursor:pointer}
+.ct-staff-team-ops-tooltip-more:hover,.ct-staff-team-ops-tooltip-more:focus-visible{background:#192332;border-color:rgba(117,215,206,.45);outline:none}
