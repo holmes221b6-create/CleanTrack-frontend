@@ -390,10 +390,10 @@
       moduleGrid.append(opsModule);
 
       const activityVisual=node("div","ct-staff-team-activity-preview");
-      const recent=activity.slice(0,9);
-      recent.forEach((entry,index)=>{const mark=node("span","");mark.style.height=(18+((index*17+recent.length*9)%42))+"px";activityVisual.append(mark);});
+      const recent=activity.slice(0,3);
+      recent.forEach(entry=>{const row=node("div","ct-staff-team-activity-preview-row");const dot=node("i","");dot.classList.add(/^(operation|task)\\./i.test(String(entry.action||""))?"is-operation":"is-team");row.append(dot,node("span","",actionText(entry.action)));activityVisual.append(row);});
       if(!recent.length)activityVisual.append(empty("No recorded team events"));
-      moduleGrid.append(module("activity","Team activity",activity.length+" recorded team events",activityVisual));
+      moduleGrid.append(module("activity","Team activity",activity.length+" recorded events · latest first",activityVisual));
 
       const perfVisual=node("div","ct-staff-team-performance-preview");
       const perfNumber=node("strong","",t.completion_rate==null?"—":completion+"%");
@@ -468,7 +468,59 @@
       repaintOps();
       opsView.append(opsSection);
 
-      const activityView=views.get("activity");activityView.replaceChildren();const activitySection=section("Team activity",activity.length+" recorded events");activitySection.append(table(["When","Person","Event","Details"],activity.map(a=>[date(a.created_at),a.actor_name||"System",status(a.action),a.details?.message||a.details?.task_title||a.details?.name||"—"])));activityView.append(activitySection);
+      const activityView=views.get("activity");activityView.replaceChildren();
+      const activitySection=section("Team activity","A chronological record of recorded events across your assigned team.");
+      const activityToolbar=node("div","ct-staff-team-activity-toolbar");
+      const activitySearch=node("input","ct-staff-team-filter");
+      activitySearch.type="search";activitySearch.placeholder="Search people, operations or events…";activitySearch.setAttribute("aria-label","Search team activity");
+      const activityFilters=node("div","ct-staff-team-activity-filters");
+      const filterOptions=[["all","All activity"],["operations","Operations"],["team","Team changes"]];
+      let selectedActivityFilter="all";
+      const filterButtons=filterOptions.map(([key,label])=>{const button=node("button","ct-staff-team-activity-filter",label);button.type="button";button.dataset.activityFilter=key;button.setAttribute("aria-pressed",key==="all"?"true":"false");button.addEventListener("click",()=>{selectedActivityFilter=key;filterButtons.forEach(item=>{const active=item.dataset.activityFilter===key;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",active?"true":"false");});paintActivity();});activityFilters.append(button);return button;});
+      activityToolbar.append(activitySearch,activityFilters);
+      const activityResults=node("div","ct-staff-team-activity-results");
+      const activityCount=node("p","ct-staff-team-activity-count");
+      const actionText=value=>{const raw=String(value||"Team activity").replace(/^operation\./i,"").replace(/^task\./i,"").replace(/^team\./i,"").replace(/[._-]+/g," ").trim();const labels={"created":"Created","assigned":"Assigned","updated":"Updated","status changed":"Status changed","submitted":"Submitted","approved":"Approved","completed":"Completed","deleted":"Deleted","member added":"Member added","member removed":"Member removed"};return labels[raw.toLowerCase()]||status(raw||"Team activity");};
+      const activityCategory=entry=>/^(operation|task)\./i.test(String(entry.action||""))?"operations":"team";
+      const eventIcon=entry=>{const action=String(entry.action||"").toLowerCase();if(/complete|approve/.test(action))return "✓";if(/delete|remove|cancel/.test(action))return "−";if(/create|add|assign/.test(action))return "+";if(/submit/.test(action))return "↗";return activityCategory(entry)==="operations"?"↻":"◇";};
+      const eventDetail=entry=>{const d=entry.details||{};const parts=[];const target=d.task_title||d.operation_title||d.name;if(target)parts.push(String(target));if(d.previous_status||d.new_status)parts.push((d.previous_status?status(d.previous_status):"—")+" → "+(d.new_status?status(d.new_status):"—"));if(d.message)parts.push(String(d.message));if(!parts.length&&d.description)parts.push(String(d.description));return parts.join(" · ")||"No additional details were recorded.";};
+      const dayLabel=value=>{if(!value)return "Date not recorded";const parsed=new Date(value);if(Number.isNaN(parsed.getTime()))return "Date not recorded";const today=new Date();const start=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();const delta=Math.round((start(today)-start(parsed))/86400000);if(delta===0)return "Today";if(delta===1)return "Yesterday";return parsed.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short",year:parsed.getFullYear()===today.getFullYear()?undefined:"numeric"});};
+      const paintActivity=()=>{
+        const query=activitySearch.value.trim().toLowerCase();
+        const filtered=activity.filter(entry=>{
+          if(selectedActivityFilter!=="all"&&activityCategory(entry)!==selectedActivityFilter)return false;
+          if(!query)return true;
+          const details=entry.details||{};
+          return [entry.actor_name,entry.action,details.task_title,details.operation_title,details.message,details.name,details.description,details.previous_status,details.new_status].some(value=>String(value||"").toLowerCase().includes(query));
+        }).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+        activityResults.replaceChildren();
+        activityCount.textContent=filtered.length+" of "+activity.length+" recorded events";
+        if(!filtered.length){activityResults.append(empty(activity.length?"No events match your search or selected filter.":"No team activity has been recorded yet."));return;}
+        const groups=new Map();
+        filtered.forEach(entry=>{const label=dayLabel(entry.created_at);if(!groups.has(label))groups.set(label,[]);groups.get(label).push(entry);});
+        groups.forEach((entries,label)=>{
+          const group=node("section","ct-staff-team-activity-day");
+          group.append(node("h4","ct-staff-team-activity-day-label",label));
+          const timeline=node("div","ct-staff-team-activity-timeline");
+          entries.forEach(entry=>{
+            const category=activityCategory(entry),item=node("article","ct-staff-team-activity-item is-"+category);
+            const marker=node("span","ct-staff-team-activity-marker",eventIcon(entry));marker.setAttribute("aria-hidden","true");
+            const content=node("div","ct-staff-team-activity-content");
+            const top=node("div","ct-staff-team-activity-top");
+            const who=node("strong","ct-staff-team-activity-person",entry.actor_name||"System");
+            const when=node("time","ct-staff-team-activity-time",entry.created_at?new Date(entry.created_at).toLocaleString():"Time not recorded");
+            if(entry.created_at&&!Number.isNaN(new Date(entry.created_at).getTime()))when.dateTime=new Date(entry.created_at).toISOString();
+            top.append(who,when);
+            const headline=node("div","ct-staff-team-activity-headline");
+            headline.append(node("span","ct-staff-team-activity-category",category==="operations"?"OPERATION":"TEAM"),node("strong","ct-staff-team-activity-action",actionText(entry.action)));
+            content.append(top,headline,node("p","ct-staff-team-activity-detail",eventDetail(entry)));
+            item.append(marker,content);timeline.append(item);
+          });
+          group.append(timeline);activityResults.append(group);
+        });
+      };
+      activitySearch.addEventListener("input",paintActivity);
+      activitySection.append(activityToolbar,activityCount,activityResults);activityView.append(activitySection);paintActivity();
 
       const perfView=views.get("performance");perfView.replaceChildren();const perfSection=section("Team performance","Aggregate team metrics only. Individual performance and member rankings are not available here.");
       const pstats=node("div","ct-staff-team-stats");pstats.append(metric("Total operations",t.total_operation_count),metric("Completed",t.completed_operation_count),metric("Overdue",t.overdue_operation_count),metric("Completion rate",t.completion_rate==null?"—":t.completion_rate+"%"));perfSection.append(pstats);
