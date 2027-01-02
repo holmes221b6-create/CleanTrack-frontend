@@ -106,7 +106,7 @@
   }
   window.CleanTrackOrganizationContext = Object.freeze({ apply: applyOrganizationIdentity, refresh: loadOrganizationIdentity });
 
-  function ensureAllPagesButton(user) {
+  function ensureAllPagesButton(user, activePageId) {
     const workspace = getElement("workspace-view");
     const main = workspace && workspace.querySelector(".ct-workspace-main, .workspace-main");
     if (!workspace || !main) return;
@@ -161,7 +161,7 @@
     } else if (toolbar) {
       toolbar.insertBefore(closeButton, toolbar.firstChild);
     }
-    closeButton.hidden = false;
+    closeButton.hidden = activePageId === "team-channel";
 
 
     const shell = workspace.querySelector(".ct-workspace-shell");
@@ -416,7 +416,7 @@
           shell.classList.add("ct-single-page-mode");
           sidebar.style.setProperty("display", "none", "important");
           if (toolbar) toolbar.style.removeProperty("display");
-          ensureAllPagesButton(user);
+          ensureAllPagesButton(user, pageId);
           shell.classList.remove("ct-sidebar-collapsed");
           const launcherButton = document.getElementById("ct-page-launcher-button");
           if (launcherButton) launcherButton.remove();
@@ -2148,7 +2148,7 @@
 
   async function renderPageContent(pageId) {
     const currentUserForNavigation = auth.getCurrentUser();
-    if (currentUserForNavigation) ensureAllPagesButton(currentUserForNavigation);
+    if (currentUserForNavigation) ensureAllPagesButton(currentUserForNavigation, pageId);
     const previousPage = state.currentPage;
     if (pageId === "org-settings") {
       const currentUser = auth.getCurrentUser();
