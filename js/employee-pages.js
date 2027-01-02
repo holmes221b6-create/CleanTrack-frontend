@@ -82,6 +82,23 @@
     overlay.querySelector("#staff-operations-summary-dialog").focus();
   }
 
+  // Bind once at document level: Staff page containers can be replaced or
+  // restored from the page cache, so a listener attached to a transient root
+  // is not a reliable owner for this action.
+  if (!window.__MECHNAR_STAFF_SUMMARY_GLOBAL_HANDLER__) {
+    window.__MECHNAR_STAFF_SUMMARY_GLOBAL_HANDLER__ = true;
+    document.addEventListener("click", event => {
+      const origin = event.target instanceof Element ? event.target : null;
+      const trigger = origin && origin.closest("[data-staff-open-summary]");
+      if (!trigger) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const root = trigger.closest("[data-staff-workspace-root]");
+      const rows = root && Array.isArray(root.__staffSummaryRows) ? root.__staffSummaryRows : null;
+      openOperationsSummary(rows, trigger);
+    }, true);
+  }
+
   function empty(message) { return '<div class="mw-empty">' + esc(message) + '</div>'; }
   function recordRows(items, emptyText) {
     if (!items.length) return empty(emptyText);
@@ -97,6 +114,7 @@
     const currentApi=api();
     const name=String(user?.name || user?.full_name || user?.email || "there").trim().split(/\s+/)[0];
     const today=new Date();
+    root.setAttribute("data-staff-workspace-root", "true");
     root.innerHTML =
       '<div class="mw-shell mw-command-shell staff-command-shell">' +
         '<header class="mw-welcome mw-command-header"><div class="mw-welcome-copy"><div class="mw-eyebrow">MECHNAR · STAFF WORKSPACE</div><h1>Welcome back, ' + esc(name) + '.</h1><p>Your personal operations, schedule and work status.</p></div>' +
@@ -106,19 +124,7 @@
       '</div>';
     const loading=root.querySelector("[data-staff-loading]");
     const host=root.querySelector("[data-staff-dashboard]");
-    let staffSummaryRows=null;
-    let summaryOverlayOpen=false;
-    const summaryButton=root.querySelector("[data-staff-open-summary]");
-    // Open synchronously on the user's click. The dialog itself displays a
-    // loading state until the operations request has produced real figures.
-    if(summaryButton){
-      summaryButton.addEventListener("click",event=>{
-        event.preventDefault();
-        event.stopPropagation();
-        summaryOverlayOpen=true;
-        openOperationsSummary(staffSummaryRows,summaryButton);
-      });
-    }
+    root.__staffSummaryRows = null;
     if (!currentApi?.get) { loading.textContent="MECHNAR data service is unavailable. Refresh and try again."; loading.className="mw-error"; return; }
     try {
       const [taskResponse, performanceResponse] = await Promise.all([
@@ -152,7 +158,7 @@
       const perf=performance
         ? '<div class="mw-workload-rows"><div><span>Completion rate</span><strong>'+(performance.compliance_pct==null?"—":esc(performance.compliance_pct)+"%")+'</strong></div><div><span>Completed</span><strong>'+esc(performance.completed??"—")+'</strong></div><div><span>Missed</span><strong>'+esc(performance.missed??"—")+'</strong></div><div><span>Total in 30 days</span><strong>'+esc(performance.total_tasks??"—")+'</strong></div></div>'
         : empty(performanceError?"Personal performance data could not be loaded.":"No performance records are available in the current 30-day reporting window.");
-      staffSummaryRows=[
+      root.__staffSummaryRows=[
         {label:"Assigned operations",value:counts.assigned},
         {label:"Pending",value:counts.pending},
         {label:"In progress",value:counts.progress},
@@ -160,11 +166,10 @@
         {label:"Overdue",value:counts.overdue},
         {label:"Completed",value:counts.completed}
       ];
-      if(summaryOverlayOpen){
-        const rowsHost=document.querySelector("#staff-operations-summary-overlay .staff-summary-rows");
-        if(rowsHost){
-          rowsHost.innerHTML=staffSummaryRows.map(row=>'<div class="staff-summary-row"><span>'+esc(row.label)+'</span><strong>'+esc(row.value)+'</strong></div>').join("");
-        }
+      const openSummary=document.querySelector("#staff-operations-summary-overlay");
+      if(openSummary){
+        const rowsHost=openSummary.querySelector(".staff-summary-rows");
+        if(rowsHost) rowsHost.innerHTML=root.__staffSummaryRows.map(row=>'<div class="staff-summary-row"><span>'+esc(row.label)+'</span><strong>'+esc(row.value)+'</strong></div>').join("");
       }
       const workload='<div class="mw-workload-rows"><div><span>Open operations</span><strong>'+open.length+'</strong></div><div><span>Due in 7 days</span><strong>'+upcoming.length+'</strong></div><div><span>Awaiting review</span><strong>'+counts.submitted+'</strong></div><div><span>Returned for correction</span><strong>'+tasks.filter(t=>rejected(statusOf(t))).length+'</strong></div></div>';
       host.innerHTML=
