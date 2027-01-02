@@ -108,3 +108,33 @@
 .ct-staff-team-state.is-error{border-color:rgba(255,100,120,.35);color:#ff9ba9}
 .ct-staff-team-state .ct-staff-team-button{margin-top:10px}
 @media(max-width:720px){.ct-staff-team-section-head{align-items:flex-start;flex-direction:column}.ct-staff-team-person{align-items:flex-start;flex-wrap:wrap}.ct-staff-team-contact-actions{width:100%;justify-content:flex-start;padding-left:53px}.ct-staff-team-identity{flex-direction:column}.ct-staff-team-status{align-self:flex-start}}
+
+
+/* Staff Teams multi-page workspace */
+.ct-staff-team-workspace{max-width:1700px}
+.ct-staff-team-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;margin-top:18px;min-height:560px}
+.ct-staff-team-nav{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--border,#30283b);border-radius:12px;background:linear-gradient(160deg,rgba(20,15,29,.92),rgba(9,8,13,.96));align-self:start;position:sticky;top:16px}
+.ct-staff-team-navitem{display:flex;align-items:center;width:100%;min-height:42px;padding:10px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text-secondary,#b8afc4);font:inherit;font-size:.82rem;font-weight:650;text-align:left;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.ct-staff-team-navitem:hover{background:rgba(183,140,255,.07);color:var(--text,#f3eff8)}
+.ct-staff-team-navitem.is-active{border-color:rgba(183,140,255,.3);background:rgba(135,91,190,.15);color:#decaff}
+.ct-staff-team-main{min-width:0;padding:clamp(14px,2vw,24px);border:1px solid var(--border,#30283b);border-radius:12px;background:linear-gradient(145deg,rgba(19,15,26,.76),rgba(8,7,11,.9))}
+.ct-staff-team-pagehead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--border,#30283b);margin-bottom:18px}
+.ct-staff-team-pagehead h2{margin:0;color:var(--text,#f3eff8);font-size:1.45rem}
+.ct-staff-team-pagehead p:not(.ct-employee-eyebrow){margin:6px 0 0;color:var(--text-secondary,#b8afc4);font-size:.82rem}
+.ct-staff-team-readonly{flex:0 0 auto;padding:6px 9px;border:1px solid rgba(120,210,160,.25);border-radius:20px;color:#8de0ae;font-size:.65rem;font-weight:800;letter-spacing:.1em}
+.ct-staff-team-view[hidden]{display:none!important}
+.ct-staff-team-view{display:grid;gap:14px}
+.ct-staff-team-view .ct-staff-team-section{margin:0}
+.ct-staff-team-quicklinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.ct-staff-team-quicklink{padding:12px;border:1px solid var(--border,#40344f);border-radius:8px;background:rgba(255,255,255,.025);color:var(--text,#f3eff8);font:inherit;font-size:.78rem;font-weight:700;text-align:left;cursor:pointer}
+.ct-staff-team-quicklink:hover{border-color:var(--primary,#b78cff);background:rgba(183,140,255,.08)}
+.ct-staff-team-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ct-staff-team-filter{min-width:170px;max-width:100%;padding:9px 11px;border:1px solid var(--border,#40344f);border-radius:7px;background:#111018;color:var(--text,#f3eff8);font:inherit;font-size:.78rem}
+.ct-staff-team-table-wrap{width:100%;overflow:auto;border:1px solid var(--border,#30283b);border-radius:8px}
+.ct-staff-team-table{width:100%;border-collapse:collapse;min-width:560px}
+.ct-staff-team-table th,.ct-staff-team-table td{padding:11px 12px;border-bottom:1px solid rgba(130,110,155,.15);text-align:left;font-size:.77rem;vertical-align:top}
+.ct-staff-team-table th{color:var(--text-secondary,#b8afc4);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.025)}
+.ct-staff-team-table td{color:var(--text,#f3eff8)}
+.ct-staff-team-table tr:last-child td{border-bottom:0}
+.ct-staff-team-stat small{color:var(--text-secondary,#b8afc4);font-size:.68rem}
+@media(max-width:850px){.ct-staff-team-layout{grid-template-columns:1fr}.ct-staff-team-nav{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.ct-staff-team-navitem{justify-content:center;text-align:center}.ct-staff-team-pagehead{align-items:flex-start}}
