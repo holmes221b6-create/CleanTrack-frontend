@@ -454,7 +454,11 @@
       const announcementVisual=node("div","ct-staff-team-announcement-preview");
       const notice=node("span","ct-staff-team-notice-lines");for(let i=0;i<3;i++)notice.append(node("i",""));
       announcementVisual.append(notice,node("span","ct-staff-team-megaphone","◀"));
-      moduleGrid.append(module("announcements","Announcements","Official team updates",announcementVisual));
+      const announcementsModule=module("announcements","Announcements","Official team updates",announcementVisual);
+      announcementsModule.classList.add("is-announcements-openable");announcementsModule.setAttribute("role","button");announcementsModule.setAttribute("tabindex","0");announcementsModule.setAttribute("aria-label","Open Team Channel announcements");
+      announcementsModule.addEventListener("click",()=>window.CleanTrackNavigation?.setActivePage?.("team-channel",{origin:"workspace"}));
+      announcementsModule.addEventListener("keydown",event=>{if(event.target===announcementsModule&&(event.key==="Enter"||event.key===" ")){event.preventDefault();window.CleanTrackNavigation?.setActivePage?.("team-channel",{origin:"workspace"});}});
+      moduleGrid.append(announcementsModule);
       overview.append(moduleGrid);
 
       const supervisorSection=section("Your Supervisor","Contact the person responsible for your team.");
