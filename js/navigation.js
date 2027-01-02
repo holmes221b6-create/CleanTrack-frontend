@@ -119,9 +119,13 @@
     }
 
     if (pageId === "personnel") {
-      window.__mechnarPersonnelReturnPage = activePage === "teams"
-        ? "teams"
-        : (activePage ? getDefaultPage(user.role) : getDefaultPage(user.role));
+      // A caller may explicitly preserve a contextual return destination.
+      // Otherwise, direct Personnel entry always returns to the role's main page.
+      const requestedReturn = options && options.returnPage;
+      window.__mechnarPersonnelReturnPage =
+        requestedReturn === "teams" || requestedReturn === getDefaultPage(user.role)
+          ? requestedReturn
+          : (activePage === "teams" ? "teams" : getDefaultPage(user.role));
     } else if (activePage !== pageId) {
       window.__mechnarPersonnelReturnPage = null;
     }
