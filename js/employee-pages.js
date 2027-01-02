@@ -390,8 +390,16 @@
       moduleGrid.append(opsModule);
 
       const activityVisual=node("div","ct-staff-team-activity-preview");
-      const recent=activity.slice(0,3);
-      recent.forEach(entry=>{const row=node("div","ct-staff-team-activity-preview-row");const dot=node("i","");dot.classList.add(/^(operation|task)\./i.test(String(entry.action||""))?"is-operation":"is-team");const label=String(entry.action||"Team event").replace(/^(operation|task|team)\./i,"").replace(/[._-]+/g," ").trim();row.append(dot,node("span","",label||"Team event"));activityVisual.append(row);});
+      const recent=activity.slice(0,9);
+      recent.forEach((entry,index)=>{
+        const mark=node("span","ct-staff-team-activity-bar");
+        const action=String(entry.action||"").toLowerCase();
+        const height=18+((index*17+recent.length*9)%42);
+        mark.style.height=height+"px";
+        mark.classList.toggle("is-operation",/^(operation|task)\./.test(action));
+        mark.title=(entry.actor_name||"System")+" · "+String(entry.action||"Team event").replace(/[._-]+/g," ");
+        activityVisual.append(mark);
+      });
       if(!recent.length)activityVisual.append(empty("No recorded team events"));
       const activityModule=module("activity","Team activity",activity.length+" recorded events · latest first",activityVisual);
       activityModule.classList.add("is-activity-openable");
