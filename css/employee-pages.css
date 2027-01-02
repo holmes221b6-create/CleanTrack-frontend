@@ -471,3 +471,12 @@
   letter-spacing:0;
   color:var(--text-secondary,#b8afc4);
 }
+
+/* Staff Teams title: minimal, unobtrusive label */
+.ct-staff-team-page .ct-staff-team-topbar h1{
+  font-size:.72rem;
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:.01em;
+  color:var(--text-muted,#8e849b);
+}
