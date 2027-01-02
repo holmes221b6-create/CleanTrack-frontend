@@ -303,6 +303,25 @@
       close.addEventListener("click",closePanel);overlay.addEventListener("click",e=>{if(e.target===overlay)closePanel();});document.addEventListener("keydown",keyHandler);requestAnimationFrame(()=>{overlay.classList.add("is-open");close.focus();});
     }
 
+    function openTeamPerformancePanel(team,weekly,trigger){
+      document.getElementById("ct-staff-team-performance-panel")?.remove();
+      const total=Number(team.total_operation_count)||0,done=Number(team.completed_operation_count)||0,late=Number(team.overdue_operation_count)||0,rate=team.completion_rate==null?null:Number(team.completion_rate);
+      const overlay=node("div","ct-staff-ops-panel-backdrop ct-staff-performance-backdrop");overlay.id="ct-staff-team-performance-panel";
+      const panel=node("section","ct-staff-ops-panel ct-staff-performance-panel");panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-labelledby","ct-staff-performance-title");
+      const head=node("header","ct-staff-ops-panel-head"),heading=node("div","ct-staff-ops-panel-heading");
+      const eyebrow=node("span","","TEAM WORKSPACE / PERFORMANCE"),title=node("h2","","Team performance");title.id="ct-staff-performance-title";heading.append(eyebrow,title,node("p","","Aggregate results across recorded team operations"));
+      const close=node("button","ct-staff-ops-panel-close","×");close.type="button";close.setAttribute("aria-label","Close team performance");head.append(heading,close);
+      const metrics=node("div","ct-staff-ops-panel-metrics");[[total,"TOTAL OPERATIONS"],[done,"COMPLETED"],[Math.max(0,total-done),"NOT COMPLETED"],[late,"OVERDUE"]].forEach(([v,l])=>{const m=node("div","ct-staff-ops-panel-metric");m.append(node("strong","",v),node("span","",l));metrics.append(m);});
+      const rateBox=node("section","ct-staff-performance-rate"),rateCopy=node("div","");rateCopy.append(node("span","","OVERALL TEAM COMPLETION RATE"),node("strong","",rate==null?"—":rate+"%"),node("small","",rate==null?"No completion rate has been recorded.":done+" of "+total+" operations completed"));
+      const track=node("div","ct-staff-performance-track"),fill=node("span","");fill.style.width=(rate==null?0:Math.max(0,Math.min(100,rate)))+"%";track.append(fill);rateBox.append(rateCopy,track);
+      const history=node("section","ct-staff-performance-history"),historyHead=node("div","ct-staff-performance-history-head");historyHead.append(node("h3","","Weekly performance"),node("span","","TEAM TOTALS"));
+      const wrap=node("div","ct-staff-performance-table"),tableEl=document.createElement("table"),thead=document.createElement("thead"),hr=document.createElement("tr");["Week","Created","Completed","On-time"].forEach(v=>{const th=document.createElement("th");th.textContent=v;hr.append(th);});thead.append(hr);tableEl.append(thead);
+      const tbody=document.createElement("tbody"),rows=Array.isArray(weekly)?weekly:[];rows.forEach(item=>{const tr=document.createElement("tr"),onTime=item.compliance_rate??item.on_time_rate;[item.week_start,item.tasks_created??item.operations_created??"—",item.tasks_completed??item.operations_completed??"—",onTime==null?"—":onTime+"%"].forEach(v=>{const td=document.createElement("td");td.textContent=v??"—";tr.append(td);});tbody.append(tr);});
+      if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No weekly performance history is available for this reporting period.";tr.append(td);tbody.append(tr);}tableEl.append(tbody);wrap.append(tableEl);history.append(historyHead,wrap);
+      panel.append(head,metrics,rateBox,history);overlay.append(panel);document.body.append(overlay);
+      const closePanel=()=>{overlay.classList.remove("is-open");document.removeEventListener("keydown",onKey);setTimeout(()=>overlay.remove(),180);if(trigger?.isConnected)trigger.focus();};
+      const onKey=e=>{if(e.key==="Escape")closePanel();};close.addEventListener("click",closePanel);overlay.addEventListener("click",e=>{if(e.target===overlay)closePanel();});document.addEventListener("keydown",onKey);requestAnimationFrame(()=>{overlay.classList.add("is-open");close.focus();});
+    }
     function renderAll(data){
       teamData=data;const t=data.team||{},operations=Array.isArray(data.operations)?data.operations:[],activity=Array.isArray(data.activity)?data.activity:[],performance=Array.isArray(data.performance)?data.performance:[];
       const overview=views.get("overview");overview.replaceChildren();
@@ -417,7 +436,11 @@
       const perfBars=node("div","ct-staff-team-performance-bars");
       performance.slice(-6).forEach(p=>{const bar=node("span","");const amount=Number(p.operations_completed)||0;bar.style.height=Math.max(5,Math.min(100,amount*12))+"%";perfBars.append(bar);});
       perfVisual.append(perfBars,perfNumber,perfCaption);
-      moduleGrid.append(module("performance","Team performance","Team totals only",perfVisual));
+      const performanceModule=module("performance","Team performance","Overall team completion rate",perfVisual);
+      performanceModule.classList.add("is-performance-openable");performanceModule.setAttribute("role","button");performanceModule.setAttribute("tabindex","0");performanceModule.setAttribute("aria-label","Open total team performance");
+      performanceModule.addEventListener("click",event=>{if(!event.target.closest("button,a,input,select"))openTeamPerformancePanel(t,performance,performanceModule);});
+      performanceModule.addEventListener("keydown",event=>{if(event.target===performanceModule&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openTeamPerformancePanel(t,performance,performanceModule);}});
+      moduleGrid.append(performanceModule);
 
       const placeVisual=node("div","ct-staff-team-location-preview");
       const hub=node("span","ct-staff-team-location-hub","⌂");placeVisual.append(hub);
