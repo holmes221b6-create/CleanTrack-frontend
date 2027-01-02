@@ -371,7 +371,13 @@
         tooltipRows.append(node("p","ct-staff-team-ops-tooltip-empty","No team operations are currently recorded."));
       }
       tooltip.append(tooltipRows);
-      if(operations.length>previewOperations.length)tooltip.append(node("div","ct-staff-team-ops-tooltip-more","+"+(operations.length-previewOperations.length)+" more operations"));
+      if(operations.length>previewOperations.length){
+        const more=node("button","ct-staff-team-ops-tooltip-more","+"+(operations.length-previewOperations.length)+" more operations");
+        more.type="button";
+        more.setAttribute("aria-label","Open all "+operations.length+" team operations");
+        more.addEventListener("click",event=>{event.stopPropagation();openTeamOperationsPanel();});
+        tooltip.append(more);
+      }
       opsModule.append(tooltip);
       tooltip.id="staff-team-operations-tooltip";
       opsModule.setAttribute("aria-describedby",tooltip.id);
