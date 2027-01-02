@@ -816,3 +816,6 @@
 
 /* Ensure the performance dialog itself owns the vertical scroll area. */
 .ct-staff-performance-backdrop{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}.ct-staff-performance-panel{display:block;flex:0 0 auto;overflow-x:hidden;overflow-y:auto!important;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ct-staff-performance-panel::-webkit-scrollbar{display:none}.ct-staff-performance-panel>*{flex-shrink:0}.ct-staff-performance-panel .ct-staff-performance-history{padding-bottom:8px}
+
+/* The location/zone illustration is the navigation control; the card stays informational. */
+.ct-staff-team-location-icon-link{display:flex;align-items:center;justify-content:center;gap:18px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:9px}.ct-staff-team-location-icon-link:hover .ct-staff-team-location-hub,.ct-staff-team-location-icon-link:focus-visible .ct-staff-team-location-hub{filter:brightness(1.13);box-shadow:0 0 0 4px rgba(85,208,198,.15),0 0 22px rgba(85,208,198,.28)}.ct-staff-team-location-icon-link:focus-visible{outline:2px solid #55d0c6;outline-offset:6px}
