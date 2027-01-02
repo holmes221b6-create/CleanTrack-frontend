@@ -441,3 +441,23 @@
   cursor:pointer;
 }
 .ct-staff-team-module[role="button"]{cursor:pointer}
+
+
+/* Staff Teams compact identity header */
+.ct-staff-team-page .ct-staff-team-topbar{
+  align-items:center;
+  padding:0 0 14px;
+  border-bottom:1px solid var(--border,#30283b);
+}
+.ct-staff-team-page .ct-staff-team-topbar h1{
+  margin:0;
+  font-size:clamp(1.05rem,1.5vw,1.3rem);
+  line-height:1.2;
+  letter-spacing:-.015em;
+}
+.ct-staff-team-page .ct-staff-team-topbar .ct-employee-desk-identity{
+  padding:0;
+  border:0;
+  background:transparent;
+  font-size:.88rem;
+}
