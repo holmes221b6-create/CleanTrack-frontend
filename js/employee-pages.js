@@ -391,7 +391,7 @@
 
       const activityVisual=node("div","ct-staff-team-activity-preview");
       const recent=activity.slice(0,3);
-      recent.forEach(entry=>{const row=node("div","ct-staff-team-activity-preview-row");const dot=node("i","");dot.classList.add(/^(operation|task)\\./i.test(String(entry.action||""))?"is-operation":"is-team");row.append(dot,node("span","",actionText(entry.action)));activityVisual.append(row);});
+      recent.forEach(entry=>{const row=node("div","ct-staff-team-activity-preview-row");const dot=node("i","");dot.classList.add(/^(operation|task)\./i.test(String(entry.action||""))?"is-operation":"is-team");const label=String(entry.action||"Team event").replace(/^(operation|task|team)\./i,"").replace(/[._-]+/g," ").trim();row.append(dot,node("span","",label||"Team event"));activityVisual.append(row);});
       if(!recent.length)activityVisual.append(empty("No recorded team events"));
       moduleGrid.append(module("activity","Team activity",activity.length+" recorded events · latest first",activityVisual));
 
