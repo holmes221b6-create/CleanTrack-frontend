@@ -2345,7 +2345,7 @@
       return;
     }
 
-    if (String(user?.role || "").toLowerCase() === "staff" && pageId === "personnel") {
+    if (["staff", "employee"].includes(String(user?.role || "").toLowerCase()) && pageId === "personnel") {
       if (window.MechnarStaffPersonnel && typeof window.MechnarStaffPersonnel.render === "function") {
         await window.MechnarStaffPersonnel.render(pageContent);
       } else {
