@@ -393,7 +393,15 @@
       const recent=activity.slice(0,3);
       recent.forEach(entry=>{const row=node("div","ct-staff-team-activity-preview-row");const dot=node("i","");dot.classList.add(/^(operation|task)\./i.test(String(entry.action||""))?"is-operation":"is-team");const label=String(entry.action||"Team event").replace(/^(operation|task|team)\./i,"").replace(/[._-]+/g," ").trim();row.append(dot,node("span","",label||"Team event"));activityVisual.append(row);});
       if(!recent.length)activityVisual.append(empty("No recorded team events"));
-      moduleGrid.append(module("activity","Team activity",activity.length+" recorded events · latest first",activityVisual));
+      const activityModule=module("activity","Team activity",activity.length+" recorded events · latest first",activityVisual);
+      activityModule.classList.add("is-activity-openable");
+      activityModule.setAttribute("role","button");
+      activityModule.setAttribute("tabindex","0");
+      activityModule.setAttribute("aria-label","Open team activity timeline");
+      activityModule.setAttribute("aria-controls","staff-team-activity-view");
+      activityModule.addEventListener("click",event=>{if(!event.target.closest("button,a,input,select"))openModule("activity");});
+      activityModule.addEventListener("keydown",event=>{if(event.target===activityModule&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openModule("activity");}});
+      moduleGrid.append(activityModule);
 
       const perfVisual=node("div","ct-staff-team-performance-preview");
       const perfNumber=node("strong","",t.completion_rate==null?"—":completion+"%");
@@ -468,7 +476,7 @@
       repaintOps();
       opsView.append(opsSection);
 
-      const activityView=views.get("activity");activityView.replaceChildren();
+      const activityView=views.get("activity");activityView.id="staff-team-activity-view";activityView.replaceChildren();
       const activitySection=section("Team activity","A chronological record of recorded events across your assigned team.");
       const activityToolbar=node("div","ct-staff-team-activity-toolbar");
       const activitySearch=node("input","ct-staff-team-filter");
