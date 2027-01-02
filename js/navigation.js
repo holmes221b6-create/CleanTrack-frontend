@@ -63,7 +63,7 @@
       { id: "my-tasks", label: "My Operations", icon: "☷" },
       { id: "qr-scanner", label: "QR Scanner", icon: "▦" },
       { id: "my-history", label: "My Activity", icon: "◷" },
-      { id: "my-team", label: "My Team", icon: "♧" },
+      { id: "teams", label: "Teams", icon: "♧" },
       { id: "team-channel", label: "Team Channel", icon: "▤" },
       { id: "personnel", label: "Personnel", icon: "♙" },
       { id: "meetings", label: "Meetings", icon: "◉" },
