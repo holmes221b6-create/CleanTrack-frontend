@@ -739,3 +739,15 @@
 /* The tooltip's "+ more operations" affordance opens the full operations panel. */
 .ct-staff-team-ops-tooltip-more{display:block;width:100%;margin-top:7px;padding:7px 8px;border:1px solid rgba(255,255,255,.13);border-radius:5px;background:#111722;color:#75d7ce;text-align:left;font:inherit;font-size:.66rem;font-weight:700;cursor:pointer}
 .ct-staff-team-ops-tooltip-more:hover,.ct-staff-team-ops-tooltip-more:focus-visible{background:#192332;border-color:rgba(117,215,206,.45);outline:none}
+
+
+/* Center the operations workspace rather than docking it to an edge. */
+.ct-staff-ops-panel-backdrop{justify-content:center;align-items:center;padding:24px}
+.ct-staff-ops-panel{width:min(920px,94vw);height:min(860px,88vh);max-height:88vh;border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 24px 90px rgba(0,0,0,.62);transform:translateY(12px) scale(.985)}
+.ct-staff-ops-panel-backdrop.is-open .ct-staff-ops-panel{transform:translateY(0) scale(1)}
+@media(max-width:620px){.ct-staff-ops-panel-backdrop{padding:12px}.ct-staff-ops-panel{width:100%;height:90vh;max-height:90vh;border-radius:10px;padding:18px 14px}}
+@media(min-width:701px){
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-identity{grid-template-columns:44px minmax(145px,220px) minmax(0,1fr) auto}
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-progress{width:100%;max-width:none;min-width:0;justify-self:stretch}
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-progress-track{width:100%;grid-template-columns:repeat(16,minmax(0,1fr))}
+}
