@@ -71,7 +71,8 @@
     }
     const overlay=document.createElement("div");
     overlay.id="staff-operations-summary-overlay";
-    overlay.innerHTML='<section id="staff-operations-summary-dialog" role="dialog" aria-modal="true" aria-labelledby="staff-operations-summary-title" tabindex="-1"><header class="staff-summary-heading"><div><div class="staff-summary-eyebrow">STAFF WORKSPACE</div><h2 id="staff-operations-summary-title">Operations Summary</h2><p class="staff-summary-subtitle">A breakdown of your assigned operations.</p></div><button type="button" class="staff-summary-close" aria-label="Close Operations Summary">×</button></header><div class="staff-summary-rows">'+rows.map(row=>'<div class="staff-summary-row"><span>'+esc(row.label)+'</span><strong>'+esc(row.value)+'</strong></div>').join("")+'</div><p class="staff-summary-note">Figures reflect the operations currently assigned to your account.</p></section>';
+    const rowMarkup=Array.isArray(rows)?rows.map(row=>'<div class="staff-summary-row"><span>'+esc(row.label)+'</span><strong>'+esc(row.value)+'</strong></div>').join(""):'<div class="staff-summary-loading" role="status">Loading your operations summary…</div>';
+    overlay.innerHTML='<section id="staff-operations-summary-dialog" role="dialog" aria-modal="true" aria-labelledby="staff-operations-summary-title" tabindex="-1"><header class="staff-summary-heading"><div><div class="staff-summary-eyebrow">STAFF WORKSPACE</div><h2 id="staff-operations-summary-title">Operations Summary</h2><p class="staff-summary-subtitle">A breakdown of your assigned operations.</p></div><button type="button" class="staff-summary-close" aria-label="Close Operations Summary">×</button></header><div class="staff-summary-rows">'+rowMarkup+'</div><p class="staff-summary-note">Figures reflect the operations currently assigned to your account.</p></section>';
     const close=()=>{overlay.remove();document.removeEventListener("keydown",onKeyDown);if(trigger?.isConnected)trigger.focus();};
     const onKeyDown=event=>{if(event.key==="Escape")close();};
     overlay.addEventListener("click",event=>{if(event.target===overlay)close();});
@@ -106,24 +107,18 @@
     const loading=root.querySelector("[data-staff-loading]");
     const host=root.querySelector("[data-staff-dashboard]");
     let staffSummaryRows=null;
-    let summaryRequested=false;
-    let summaryTrigger=null;
-    // Delegate from the Staff page root so the action remains reliable if
-    // the workspace shell or dashboard content is refreshed asynchronously.
-    root.addEventListener("click",event=>{
-      const trigger=event.target.closest("[data-staff-open-summary]");
-      if(!trigger || !root.contains(trigger)) return;
-      event.preventDefault();
-      event.stopPropagation();
-      summaryTrigger=trigger;
-      if(staffSummaryRows){
-        openOperationsSummary(staffSummaryRows,trigger);
-      }else{
-        summaryRequested=true;
-        trigger.disabled=true;
-        trigger.setAttribute("aria-busy","true");
-      }
-    },true);
+    let summaryOverlayOpen=false;
+    const summaryButton=root.querySelector("[data-staff-open-summary]");
+    // Open synchronously on the user's click. The dialog itself displays a
+    // loading state until the operations request has produced real figures.
+    if(summaryButton){
+      summaryButton.addEventListener("click",event=>{
+        event.preventDefault();
+        event.stopPropagation();
+        summaryOverlayOpen=true;
+        openOperationsSummary(staffSummaryRows,summaryButton);
+      });
+    }
     if (!currentApi?.get) { loading.textContent="MECHNAR data service is unavailable. Refresh and try again."; loading.className="mw-error"; return; }
     try {
       const [taskResponse, performanceResponse] = await Promise.all([
@@ -165,14 +160,11 @@
         {label:"Overdue",value:counts.overdue},
         {label:"Completed",value:counts.completed}
       ];
-      const summaryButtonReady=root.querySelector("[data-staff-open-summary]");
-      if(summaryButtonReady){
-        summaryButtonReady.disabled=false;
-        summaryButtonReady.removeAttribute("aria-busy");
-      }
-      if(summaryRequested && summaryTrigger?.isConnected){
-        summaryRequested=false;
-        openOperationsSummary(staffSummaryRows,summaryTrigger);
+      if(summaryOverlayOpen){
+        const rowsHost=document.querySelector("#staff-operations-summary-overlay .staff-summary-rows");
+        if(rowsHost){
+          rowsHost.innerHTML=staffSummaryRows.map(row=>'<div class="staff-summary-row"><span>'+esc(row.label)+'</span><strong>'+esc(row.value)+'</strong></div>').join("");
+        }
       }
       const workload='<div class="mw-workload-rows"><div><span>Open operations</span><strong>'+open.length+'</strong></div><div><span>Due in 7 days</span><strong>'+upcoming.length+'</strong></div><div><span>Awaiting review</span><strong>'+counts.submitted+'</strong></div><div><span>Returned for correction</span><strong>'+tasks.filter(t=>rejected(statusOf(t))).length+'</strong></div></div>';
       host.innerHTML=
