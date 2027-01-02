@@ -218,129 +218,111 @@
 
   function renderMyTeam(root,user) {
     const shell=document.createElement("section");
-    shell.className="ct-employee-page ct-staff-team-page";
+    shell.className="ct-employee-page ct-staff-team-page ct-staff-team-workspace";
     shell.innerHTML=
-      '<header class="ct-employee-page-header"><div class="ct-employee-page-copy"><p class="ct-employee-eyebrow">YOUR TEAM</p><h1>My Team</h1><p class="ct-employee-page-description">Your assigned team, Supervisor and the people you work with.</p></div><span class="ct-employee-desk-identity">'+esc(user?.name||user?.full_name||"Staff member")+'</span></header>'+
-      '<div class="ct-staff-team-content"><div class="ct-staff-team-state" role="status">Loading your team information…</div></div>';
+      '<header class="ct-employee-page-header"><div class="ct-employee-page-copy"><p class="ct-employee-eyebrow">TEAM SPACE</p><h1>Teams</h1><p class="ct-employee-page-description">Your assigned team, shared operations, activity and team-level information.</p></div><span class="ct-employee-desk-identity">'+esc(user?.name||user?.full_name||"Staff member")+'</span></header>'+
+      '<div class="ct-staff-team-layout"><nav class="ct-staff-team-nav" aria-label="Team pages"></nav><main class="ct-staff-team-main"><header class="ct-staff-team-pagehead"><div><p class="ct-employee-eyebrow">YOUR TEAM</p><h2 data-team-page-title>Overview</h2><p data-team-page-description>Your team at a glance.</p></div><span class="ct-staff-team-readonly">READ ONLY</span></header><div class="ct-staff-team-pagebody" data-team-pagebody><div class="ct-staff-team-state" role="status">Loading your team information…</div></div></main></div>';
     root.replaceChildren(shell);
-    const content=shell.querySelector(".ct-staff-team-content");
+    const nav=shell.querySelector(".ct-staff-team-nav"),body=shell.querySelector("[data-team-pagebody]");
+    const title=shell.querySelector("[data-team-page-title]"),description=shell.querySelector("[data-team-page-description]");
     const api=window.CleanTrackApi;
+    const pages=[
+      ["overview","Overview","Your team at a glance."],
+      ["members","Team members","The active people assigned to your team."],
+      ["operations","Team operations","Shared operations assigned to your team. Personal assignee details are not shown."],
+      ["activity","Team activity","Recorded team and operation events."],
+      ["performance","Team performance","Aggregate team progress based on recorded operation history."],
+      ["locations","Locations & zones","Work areas assigned to your team."],
+      ["announcements","Announcements","Official team instructions and updates."]
+    ];
+    const views=new Map();let activePage="overview",teamData=null;
     const safeUrl=value=>{try{const u=new URL(value,window.location.origin);return ["https:","http:"].includes(u.protocol)?u.href:""}catch(_){return ""}};
-    const avatar=(member)=>{
-      const src=safeUrl(member.avatar_url);
-      return src?'<img src="'+esc(src)+'" alt="">':'<span>'+esc((member.name||"?").trim().split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase())+'</span>';
+    const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;};
+    const section=(heading,sub)=>{const n=node("section","ct-staff-team-section");const h=node("div","ct-staff-team-section-head");h.append(node("h3","",heading));if(sub)h.append(node("p","",sub));n.append(h);return n;};
+    const empty=(text)=>node("p","ct-staff-team-empty",text);
+    const metric=(label,value,note)=>{const n=node("article","ct-staff-team-stat");n.append(node("strong","",value??"—"),node("span","",label));if(note)n.append(node("small","",note));return n;};
+    const date=value=>{if(!value)return "—";const d=new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleString();};
+    const status=value=>String(value||"Unknown").replaceAll("_"," ").replace(/\b\w/g,x=>x.toUpperCase());
+    const table=(headers,rows)=>{
+      const wrap=node("div","ct-staff-team-table-wrap"),t=node("table","ct-staff-team-table"),thead=node("thead"),tr=node("tr");
+      headers.forEach(x=>tr.append(node("th","",x)));thead.append(tr);t.append(thead);
+      const tb=node("tbody");
+      if(!rows.length){const r=node("tr"),td=node("td","ct-staff-team-muted","No records are available.");td.colSpan=headers.length;r.append(td);tb.append(r);}
+      rows.forEach(values=>{const r=node("tr");values.forEach(value=>r.append(node("td","",value??"—")));tb.append(r);});
+      t.append(tb);wrap.append(t);return wrap;
     };
-    const connectAndMessage=async member=>{
-      if(!member.email){window.alert("This team member does not have a work email recorded.");return;}
-      try{
-        const result=await api.post("supervisor/personnel/staff/contacts",{email:member.email});
-        const contact=result.contact;
-        if(!contact?.id)throw new Error("The contact connection could not be opened.");
-        window.__mechnarPendingPersonnelChatId=contact.id;
-        window.CleanTrackNavigation?.setActivePage?.("personnel");
-      }catch(error){window.alert(error?.message||"Could not open this contact. Try again.");}
+    const setPage=id=>{
+      const page=pages.find(x=>x[0]===id);if(!page)return;
+      activePage=id;title.textContent=page[1];description.textContent=page[2];
+      views.forEach((view,key)=>{view.hidden=key!==id;});
+      nav.querySelectorAll("button").forEach(b=>{const active=b.dataset.page===id;b.classList.toggle("is-active",active);b.setAttribute("aria-current",active?"page":"false");});
+      if(id==="announcements"){const channel=window.CleanTrackNavigation?.setActivePage;const link=body.querySelector("[data-open-team-channel]");if(link)link.onclick=()=>channel?.("team-channel");}
     };
-    const renderState=(message,error=false)=>{
-      content.replaceChildren();
-      const state=document.createElement("div");
-      state.className="ct-staff-team-state"+(error?" is-error":"");
-      state.setAttribute("role",error?"alert":"status");
-      state.textContent=message;
-      if(error){const retry=document.createElement("button");retry.type="button";retry.className="ct-staff-team-button";retry.textContent="Retry";retry.addEventListener("click",load);state.append(retry);}
-      content.append(state);
-    };
-    const section=(title,sub)=>{
-      const node=document.createElement("section");node.className="ct-staff-team-section";
-      const head=document.createElement("div");head.className="ct-staff-team-section-head";
-      const h=document.createElement("h2");h.textContent=title;head.append(h);
-      if(sub){const p=document.createElement("p");p.textContent=sub;head.append(p);}
-      node.append(head);return node;
-    };
-    const contactCard=(member,isSupervisor)=>{
-      const card=document.createElement("article");card.className="ct-staff-team-person"+(isSupervisor?" is-supervisor":"");
-      const face=document.createElement("div");face.className="ct-staff-team-avatar";face.innerHTML=avatar(member);
-      const info=document.createElement("div");info.className="ct-staff-team-person-info";
-      const name=document.createElement("strong");name.textContent=member.name||"Team member";
-      const role=document.createElement("span");role.textContent=isSupervisor?(member.is_team_leader?"Team Supervisor · Team Leader":"Team Supervisor"):(member.is_team_leader?"Team Leader":"Team Member");
-      info.append(name,role);
-      if(member.is_current_user){const you=document.createElement("small");you.textContent="You";info.append(you);}
-      const actions=document.createElement("div");actions.className="ct-staff-team-contact-actions";
-      if(member.email){const email=document.createElement("a");email.className="ct-staff-team-button";email.href="mailto:"+member.email;email.textContent="Email";actions.append(email);}
-      if(member.phone){const phone=document.createElement("a");phone.className="ct-staff-team-button";phone.href="tel:"+member.phone;phone.textContent="Call";actions.append(phone);}
-      if(!member.is_current_user){const message=document.createElement("button");message.type="button";message.className="ct-staff-team-button is-primary";message.textContent="Message";message.addEventListener("click",()=>connectAndMessage(member));actions.append(message);}
-      if(!actions.childElementCount){const muted=document.createElement("span");muted.className="ct-staff-team-muted";muted.textContent="No contact details available";actions.append(muted);}
+    pages.forEach(([id,label])=>{
+      const b=document.createElement("button");b.type="button";b.className="ct-staff-team-navitem";b.textContent=label;b.dataset.page=id;b.addEventListener("click",()=>setPage(id));nav.append(b);
+      const view=node("section","ct-staff-team-view");view.hidden=id!=="overview";views.set(id,view);body.append(view);
+    });
+    const renderError=message=>{body.replaceChildren();const state=node("div","ct-staff-team-state is-error",message);state.setAttribute("role","alert");const retry=node("button","ct-staff-team-button","Retry");retry.type="button";retry.onclick=load;state.append(retry);body.append(state);};
+    const contactCard=member=>{
+      const card=node("article","ct-staff-team-person"),face=node("div","ct-staff-team-avatar");
+      const src=safeUrl(member.avatar_url);if(src){const img=document.createElement("img");img.src=src;img.alt="";face.append(img);}else face.textContent=String(member.name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
+      const info=node("div","ct-staff-team-person-info");info.append(node("strong","",member.name||"Team member"),node("span","",member.role+(member.is_team_leader?" · Team Leader":"")));if(member.is_current_user)info.append(node("small","","You"));
+      const actions=node("div","ct-staff-team-contact-actions");
+      if(member.email){const a=node("a","ct-staff-team-button","Email");a.href="mailto:"+member.email;actions.append(a);}
+      if(member.phone){const a=node("a","ct-staff-team-button","Call");a.href="tel:"+member.phone;actions.append(a);}
+      if(!member.is_current_user&&member.email){const b=node("button","ct-staff-team-button is-primary","Message");b.type="button";b.onclick=async()=>{b.disabled=true;try{const result=await api.post("supervisor/personnel/staff/contacts",{email:member.email});if(!result.contact?.id)throw Error("The contact could not be opened.");window.__mechnarPendingPersonnelChatId=result.contact.id;window.CleanTrackNavigation?.setActivePage?.("personnel");}catch(e){window.alert(e.message||"Could not open this contact.");}finally{b.disabled=false;}};actions.append(b);}
       card.append(face,info,actions);return card;
     };
-    async function load(){
-      renderState("Loading your team information…");
-      try{
-        const data=await api.get("teams/staff/mine");
-        content.replaceChildren();
-        if(!data.team){
-          const empty=section("Team assignment","Your team will appear here once an Admin or Supervisor assigns you.");
-          const note=document.createElement("p");note.className="ct-staff-team-empty";note.textContent="You are not currently assigned to an active team. Contact your organisation's Admin or Supervisor for assistance.";
-          empty.append(note);content.append(empty);return;
-        }
-        const team=data.team;
-        const overview=section("Team overview","Your assigned team and its shared work areas.");
-        const identity=document.createElement("div");identity.className="ct-staff-team-identity";
-        const title=document.createElement("div");title.className="ct-staff-team-identity-copy";
-        const eyebrow=document.createElement("span");eyebrow.textContent="ASSIGNED TEAM";
-        const name=document.createElement("h2");name.textContent=team.name||"Your team";
-        const description=document.createElement("p");description.textContent=team.description||"No team description has been provided.";
-        title.append(eyebrow,name,description);
-        const badge=document.createElement("span");badge.className="ct-staff-team-status";badge.textContent=team.status==="active"?"Active":"Inactive";
-        identity.append(title,badge);overview.append(identity);
-        const stats=document.createElement("div");stats.className="ct-staff-team-stats";
-        [[ "Team members",team.member_count ],["Staff",team.staff_count],["Supervisors",team.supervisor_count],["Locations",team.location_count],["Zones",team.zone_count]].forEach(([label,value])=>{
-          const item=document.createElement("div");item.className="ct-staff-team-stat";
-          const val=document.createElement("strong");val.textContent=String(value??0);
-          const cap=document.createElement("span");cap.textContent=label;item.append(val,cap);stats.append(item);
-        });
-        overview.append(stats);content.append(overview);
+    function renderAll(data){
+      teamData=data;const t=data.team||{},operations=Array.isArray(data.operations)?data.operations:[],activity=Array.isArray(data.activity)?data.activity:[],performance=Array.isArray(data.performance)?data.performance:[];
+      const overview=views.get("overview");overview.replaceChildren();
+      const identity=node("section","ct-staff-team-identity"),copy=node("div","ct-staff-team-identity-copy");
+      copy.append(node("span","","ASSIGNED TEAM"),node("h2","",t.name||"Your team"),node("p","",t.description||"No team description has been provided."));
+      identity.append(copy,node("span","ct-staff-team-status",status(t.status)));overview.append(identity);
+      const stats=node("div","ct-staff-team-stats");
+      [["Members",t.member_count],["Staff",t.staff_count],["Supervisors",t.supervisor_count],["Operations",t.total_operation_count],["Active",t.active_operation_count],["Pending",t.pending_operation_count],["Overdue",t.overdue_operation_count],["Completed",t.completed_operation_count],["Completion rate",t.completion_rate==null?"—":t.completion_rate+"%"],["Locations",t.location_count],["Zones",t.zone_count]].forEach(x=>stats.append(metric(x[0],x[1])));overview.append(stats);
+      const supervisorSection=section("Your Supervisor","Contact the person responsible for your team.");
+      (data.supervisors||[]).forEach(member=>supervisorSection.append(contactCard(member)));
+      if(!(data.supervisors||[]).length)supervisorSection.append(empty("No active Supervisor is currently listed."));
+      overview.append(supervisorSection);
+      const quick=section("Team pages","Open a dedicated workspace page for each area.");
+      const quickGrid=node("div","ct-staff-team-quicklinks");
+      pages.slice(1).forEach(([id,label])=>{const b=node("button","ct-staff-team-quicklink",label+" →");b.type="button";b.onclick=()=>setPage(id);quickGrid.append(b);});quick.append(quickGrid);overview.append(quick);
 
-        const supervisors=Array.isArray(data.supervisors)?data.supervisors:[];
-        const supervisorSection=section("Your Supervisor","Contact the person responsible for your team.");
-        if(supervisors.length)supervisors.forEach(member=>supervisorSection.append(contactCard(member,true)));
-        else {const note=document.createElement("p");note.className="ct-staff-team-empty";note.textContent="No active Supervisor is currently listed in this team's membership.";supervisorSection.append(note);}
-        content.append(supervisorSection);
+      const members=views.get("members");members.replaceChildren();const roster=section("Team directory",(data.members||[]).length+" active people assigned to this team.");
+      const grid=node("div","ct-staff-team-roster");(data.members||[]).forEach(m=>grid.append(contactCard(m)));if(!grid.childElementCount)grid.append(empty("No active team members are listed."));roster.append(grid);members.append(roster);
 
-        const members=Array.isArray(data.members)?data.members:[];
-        const roster=section("Team members",members.length+" active people assigned to this team.");
-        const rosterGrid=document.createElement("div");rosterGrid.className="ct-staff-team-roster";
-        members.filter(member=>String(member.role||"").toLowerCase()==="staff").forEach(member=>rosterGrid.append(contactCard(member,false)));
-        if(!rosterGrid.childElementCount){const note=document.createElement("p");note.className="ct-staff-team-empty";note.textContent="No other active Staff members are currently listed.";rosterGrid.append(note);}
-        roster.append(rosterGrid);content.append(roster);
+      const opsView=views.get("operations");opsView.replaceChildren();const opsSection=section("Team operations",operations.length+" recorded operations · read-only");
+      const filter=node("input","ct-staff-team-filter");filter.type="search";filter.placeholder="Search operations…";filter.setAttribute("aria-label","Search team operations");
+      const statusFilter=document.createElement("select");statusFilter.className="ct-staff-team-filter";["All statuses","Pending","In progress","Submitted","Completed","Overdue","Cancelled"].forEach((label,i)=>{const o=node("option","",label);o.value=i?label.toLowerCase().replaceAll(" ","_"):"";statusFilter.append(o);});
+      const opTableHost=node("div","");const drawOps=()=>{const q=filter.value.trim().toLowerCase(),st=statusFilter.value;const rows=operations.filter(op=>(!q||String(op.title||"").toLowerCase().includes(q)||String(op.description||"").toLowerCase().includes(q))&&(!st||(st==="overdue"?op.overdue:st==="in_progress"?["in progress","in_progress","started","active"].includes(String(op.status||"").toLowerCase()):st==="pending"?["pending","created","assigned"].includes(String(op.status||"").toLowerCase()):st==="submitted"?String(op.status||"").toLowerCase()==="submitted":st==="completed"?op.completed:st==="cancelled"?["cancelled","canceled"].includes(String(op.status||"").toLowerCase()):true));return rows.map(op=>[op.title,status(op.status)+(op.overdue?" · Overdue":""),status(op.priority),date(op.due_at)]);};const repaintOps=()=>{opTableHost.replaceChildren(table(["Operation","Status","Priority","Due"],drawOps()));};filter.addEventListener("input",repaintOps);statusFilter.addEventListener("change",repaintOps);const controls=node("div","ct-staff-team-filters");controls.append(filter,statusFilter);opsSection.append(controls,opTableHost);repaintOps();opsView.append(opsSection);
 
-        const locations=Array.isArray(data.locations)?data.locations:[];
-        const zones=Array.isArray(data.zones)?data.zones:[];
-        const places=section("Assigned work areas","Locations and zones associated with your team.");
-        const placeGrid=document.createElement("div");placeGrid.className="ct-staff-team-place-grid";
-        locations.forEach(location=>{
-          const card=document.createElement("article");card.className="ct-staff-team-place";
-          const h=document.createElement("h3");h.textContent=location.name;
-          const address=document.createElement("p");address.textContent=location.address||"Address not provided";
-          const related=zones.filter(zone=>String(zone.location_id)===String(location.id));
-          const zoneLine=document.createElement("small");zoneLine.textContent=related.length?related.map(zone=>zone.name+(zone.floor_label?" · "+zone.floor_label:"")).join("  •  "):"No zones recorded";
-          card.append(h,address,zoneLine);placeGrid.append(card);
-        });
-        const unassigned=zones.filter(zone=>!locations.some(location=>String(location.id)===String(zone.location_id)));
-        if(unassigned.length){
-          const card=document.createElement("article");card.className="ct-staff-team-place";
-          const h=document.createElement("h3");h.textContent="Other assigned zones";const p=document.createElement("p");p.textContent=unassigned.map(zone=>zone.name).join(" · ");card.append(h,p);placeGrid.append(card);
-        }
-        if(!placeGrid.childElementCount){const note=document.createElement("p");note.className="ct-staff-team-empty";note.textContent="No locations or zones have been assigned to this team yet.";placeGrid.append(note);}
-        places.append(placeGrid);content.append(places);
+      const activityView=views.get("activity");activityView.replaceChildren();const activitySection=section("Team activity",activity.length+" recorded events");activitySection.append(table(["When","Person","Event","Details"],activity.map(a=>[date(a.created_at),a.actor_name||"System",status(a.action),a.details?.message||a.details?.task_title||a.details?.name||"—"])));activityView.append(activitySection);
 
-        const whatsapp=safeUrl(team.whatsapp_group_url);
-        if(whatsapp){
-          const channel=section("Team communication","Use your organisation's configured WhatsApp group for quick team coordination.");
-          const link=document.createElement("a");link.className="ct-staff-team-button is-primary";link.href=whatsapp;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open Team WhatsApp";
-          channel.append(link);content.append(channel);
-        }
-      }catch(error){renderState(error?.message||"Your team information could not be loaded.",true);}
+      const perfView=views.get("performance");perfView.replaceChildren();const perfSection=section("Team performance","Aggregate team metrics only. Individual performance and member rankings are not available here.");
+      const pstats=node("div","ct-staff-team-stats");pstats.append(metric("Total operations",t.total_operation_count),metric("Completed",t.completed_operation_count),metric("Overdue",t.overdue_operation_count),metric("Completion rate",t.completion_rate==null?"—":t.completion_rate+"%"));perfSection.append(pstats);
+      perfSection.append(table(["Week","Created","Completed","On-time"],performance.map(p=>[p.week_start,p.operations_created,p.operations_completed,p.on_time_rate==null?"—":p.on_time_rate+"%"])));
+      if(!performance.some(p=>p.operations_created||p.operations_completed))perfSection.append(empty("No operation history is available for the reporting period; no sample statistics are shown."));perfView.append(perfSection);
+
+      const locations=views.get("locations");locations.replaceChildren();const placeSection=section("Locations & zones","Only locations and zones assigned to your team are shown.");
+      const placeGrid=node("div","ct-staff-team-place-grid");(data.locations||[]).forEach(location=>{const card=node("article","ct-staff-team-place");card.append(node("h4","",location.name),node("p","",location.address||"Address not provided"));const related=(data.zones||[]).filter(z=>String(z.location_id)===String(location.id));card.append(node("small","",related.length?related.map(z=>z.name+(z.floor_label?" · "+z.floor_label:"")).join(" · "):"No zones recorded"));placeGrid.append(card);});
+      const unassigned=(data.zones||[]).filter(z=>!(data.locations||[]).some(l=>String(l.id)===String(z.location_id)));if(unassigned.length){const card=node("article","ct-staff-team-place");card.append(node("h4","","Other assigned zones"),node("p","",unassigned.map(z=>z.name).join(" · ")));placeGrid.append(card);}
+      if(!placeGrid.childElementCount)placeGrid.append(empty("No locations or zones are currently assigned."));placeSection.append(placeGrid);locations.append(placeSection);
+      const ann=views.get("announcements");ann.replaceChildren();const annSection=section("Team announcements","Official notices, pinned instructions, voice announcements and acknowledgements are managed in Team Channel.");
+      const openChannel=node("button","ct-staff-team-button is-primary","Open Team Channel →");openChannel.type="button";openChannel.dataset.openTeamChannel="true";openChannel.onclick=()=>window.CleanTrackNavigation?.setActivePage?.("team-channel");annSection.append(empty("Open Team Channel to read published team announcements and instructions."),openChannel);ann.append(annSection);
+      const whatsapp=safeUrl(t.whatsapp_group_url);if(whatsapp){const channel=node("a","ct-staff-team-button","Open team WhatsApp");channel.href=whatsapp;channel.target="_blank";channel.rel="noopener noreferrer";overview.append(channel);}
     }
-    load();
+    async function load(){
+      body.replaceChildren(node("div","ct-staff-team-state","Loading your team information…"));
+      try{
+        if(!api?.get)throw Error("MECHNAR data service is unavailable.");
+        const data=await api.get("teams/staff/mine");
+        if(!shell.isConnected)return;
+        if(!data.team){body.replaceChildren(empty("You are not currently assigned to an active team. Contact your organisation's Admin or Supervisor."));return;}
+        renderAll(data);setPage(activePage);
+      }catch(error){body.replaceChildren();const state=node("div","ct-staff-team-state is-error",error?.message||"Your team information could not be loaded.");state.setAttribute("role","alert");const retry=node("button","ct-staff-team-button","Retry");retry.type="button";retry.onclick=load;state.append(retry);body.append(state);}
+    }
+    setPage("overview");load();
   }
 
   function render(root,pageId,user) {
