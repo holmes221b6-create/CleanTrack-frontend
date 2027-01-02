@@ -193,8 +193,10 @@
     });
     if (socialIcons.childElementCount) {
       socialPanel.appendChild(socialIcons);
-      side.appendChild(socialPanel);
+    } else {
+      socialPanel.appendChild($("p", "ct-tc-muted", "No organisation social links have been added yet. An Admin can configure them in Organization Settings."));
     }
+    side.appendChild(socialPanel);
     workspace.append(main, side);
     page.appendChild(workspace);
     container.appendChild(page);
