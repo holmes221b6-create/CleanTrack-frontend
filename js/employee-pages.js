@@ -8,6 +8,7 @@
     "my-desk": { title: "My Desk", eyebrow: "EMPLOYEE HOME" },
     "qr-scanner": { title: "QR Scanner", eyebrow: "WORK VERIFICATION", description: "Scan an authorized operation, location or zone code." },
     "my-team": { title: "My Team", eyebrow: "TEAM DIRECTORY", description: "Your assigned team, Supervisor and permitted team information." },
+    "teams": { title: "Teams", eyebrow: "TEAM DIRECTORY", description: "Your assigned team, Supervisor and permitted team information." },
     "my-performance": { title: "My Performance", eyebrow: "PERSONAL PERFORMANCE", description: "Your own evidence-based work metrics and review history." }
   };
   const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
