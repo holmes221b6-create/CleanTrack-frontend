@@ -65,6 +65,7 @@
         #staff-operations-summary-dialog .staff-summary-row span{color:#c6bdce;font-size:14px}
         #staff-operations-summary-dialog .staff-summary-row strong{color:#fff;font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
         #staff-operations-summary-dialog .staff-summary-note{margin:18px 0 0;color:#8f8798;font-size:11px;line-height:1.5}
+        #staff-operations-summary-dialog .staff-summary-loading,#staff-operations-summary-dialog .staff-summary-error{padding:18px 2px;color:#bdb4c7;font-size:13px;line-height:1.5}#staff-operations-summary-dialog .staff-summary-error{color:#f0a2a2}
         @media(max-width:520px){#staff-operations-summary-overlay{padding:14px}#staff-operations-summary-dialog{padding:20px;border-radius:14px}#staff-operations-summary-dialog h2{font-size:20px}}
       `;
       document.head.appendChild(style);
@@ -87,12 +88,13 @@
   // is not a reliable owner for this action.
   if (!window.__MECHNAR_STAFF_SUMMARY_GLOBAL_HANDLER__) {
     window.__MECHNAR_STAFF_SUMMARY_GLOBAL_HANDLER__ = true;
-    document.addEventListener("click", event => {
+    window.addEventListener("click", event => {
       const origin = event.target instanceof Element ? event.target : null;
       const trigger = origin && origin.closest("[data-staff-open-summary]");
       if (!trigger) return;
       event.preventDefault();
       event.stopPropagation();
+      event.stopImmediatePropagation();
       const root = trigger.closest("[data-staff-workspace-root]");
       const rows = root && Array.isArray(root.__staffSummaryRows) ? root.__staffSummaryRows : null;
       openOperationsSummary(rows, trigger);
@@ -207,6 +209,11 @@
       }));
       bindNavigation(root);
     } catch(error) {
+      const summaryOverlay=document.getElementById("staff-operations-summary-overlay");
+      if(summaryOverlay && root.isConnected && summaryOverlay.isConnected){
+        const rowsHost=summaryOverlay.querySelector(".staff-summary-rows");
+        if(rowsHost) rowsHost.innerHTML='<div class="staff-summary-error" role="alert">The operations summary could not be loaded. '+esc(error?.message||"Check your connection and try again.")+'</div>';
+      }
       if (!root.isConnected) return;
       loading.className="mw-error";
       loading.innerHTML='<h2>Your Staff workspace could not load</h2><p>'+esc(error?.message||"The server did not return your assigned operations.")+'</p><button type="button" class="button button-secondary" data-staff-retry>Retry</button>';
