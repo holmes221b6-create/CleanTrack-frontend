@@ -325,7 +325,35 @@
       for(let i=0;i<dotCount;i++){const dot=node("span","ct-staff-team-ops-dot");const op=operations[i];dot.classList.toggle("is-overdue",!!op?.overdue);dot.classList.toggle("is-complete",!!op?.completed);opsVisual.append(dot);}
       const opsMeta=node("span","ct-staff-team-module-foot",total+" recorded · "+(t.overdue_operation_count||0)+" overdue");
       const opsBlock=node("div","ct-staff-team-visual-stack");opsBlock.append(opsVisual,opsMeta);
-      moduleGrid.append(module("operations","Team operations",total+" recorded operations",opsBlock));
+      const opsModule=module("operations","Team operations",total+" recorded operations",opsBlock,"has-ops-tooltip");
+      const tooltip=node("div","ct-staff-team-ops-tooltip");
+      tooltip.setAttribute("role","tooltip");
+      const tooltipHead=node("div","ct-staff-team-ops-tooltip-head");
+      tooltipHead.append(node("strong","","TEAM OPERATIONS"),node("span","",total+" total"));
+      tooltip.append(tooltipHead);
+      const tooltipRows=node("div","ct-staff-team-ops-tooltip-list");
+      const previewOperations=operations.slice(0,4);
+      if(previewOperations.length){
+        previewOperations.forEach(op=>{
+          const row=node("div","ct-staff-team-ops-tooltip-row");
+          const copy=node("div","ct-staff-team-ops-tooltip-copy");
+          copy.append(node("strong","",op.title||op.task_name||"Untitled operation"));
+          const meta=[status(op.status),op.priority?status(op.priority)+" priority":"",op.due_at?"Due "+date(op.due_at):""].filter(Boolean).join(" · ");
+          copy.append(node("small","",meta||"No further details recorded"));
+          const state=node("span","ct-staff-team-ops-tooltip-state",op.overdue?"OVERDUE":op.completed?"COMPLETED":status(op.status).toUpperCase());
+          if(op.overdue)state.classList.add("is-overdue");
+          if(op.completed)state.classList.add("is-complete");
+          row.append(copy,state);tooltipRows.append(row);
+        });
+      }else{
+        tooltipRows.append(node("p","ct-staff-team-ops-tooltip-empty","No team operations are currently recorded."));
+      }
+      tooltip.append(tooltipRows);
+      if(operations.length>previewOperations.length)tooltip.append(node("div","ct-staff-team-ops-tooltip-more","+"+(operations.length-previewOperations.length)+" more operations"));
+      opsModule.append(tooltip);
+      tooltip.id="staff-team-operations-tooltip";
+      opsModule.setAttribute("aria-describedby",tooltip.id);
+      moduleGrid.append(opsModule);
 
       const activityVisual=node("div","ct-staff-team-activity-preview");
       const recent=activity.slice(0,9);
