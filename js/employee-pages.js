@@ -399,8 +399,8 @@
       activityModule.setAttribute("tabindex","0");
       activityModule.setAttribute("aria-label","Open team activity timeline");
       activityModule.setAttribute("aria-controls","staff-team-activity-view");
-      activityModule.addEventListener("click",event=>{if(!event.target.closest("button,a,input,select"))openModule("activity");});
-      activityModule.addEventListener("keydown",event=>{if(event.target===activityModule&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openModule("activity");}});
+      activityModule.addEventListener("click",event=>{if(!event.target.closest("button,a,input,select"))openTeamActivityPanel(activitySection);});
+      activityModule.addEventListener("keydown",event=>{if(event.target===activityModule&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openTeamActivityPanel(activitySection);}});
       moduleGrid.append(activityModule);
 
       const perfVisual=node("div","ct-staff-team-performance-preview");
@@ -528,7 +528,21 @@
         });
       };
       activitySearch.addEventListener("input",paintActivity);
-      activitySection.append(activityToolbar,activityCount,activityResults);activityView.append(activitySection);paintActivity();
+      activitySection.append(activityToolbar,activityCount,activityResults);paintActivity();
+      const openTeamActivityPanel=content=>{
+        if(document.getElementById("ct-staff-team-activity-panel"))return;
+        const overlay=node("div","ct-staff-ops-panel-backdrop");overlay.id="ct-staff-team-activity-panel";
+        const panel=node("section","ct-staff-ops-panel ct-staff-activity-panel");panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-labelledby","ct-staff-activity-panel-title");
+        const head=node("header","ct-staff-ops-panel-head"),heading=node("div","ct-staff-ops-panel-heading");
+        heading.append(node("span","","TEAM WORKSPACE / ACTIVITY"),node("h2","","Team activity"),node("p","",activity.length+" recorded events · newest first"));
+        const close=node("button","ct-staff-ops-panel-close","×");close.type="button";close.setAttribute("aria-label","Close team activity");heading.querySelector("h2").id="ct-staff-activity-panel-title";head.append(heading,close);
+        const contentWrap=node("div","ct-staff-activity-panel-content");contentWrap.append(content);
+        panel.append(head,contentWrap);overlay.append(panel);document.body.append(overlay);
+        const closePanel=()=>{overlay.classList.remove("is-open");document.removeEventListener("keydown",keyHandler);setTimeout(()=>overlay.remove(),180);};
+        const keyHandler=e=>{if(e.key==="Escape")closePanel();};
+        close.addEventListener("click",closePanel);overlay.addEventListener("click",e=>{if(e.target===overlay)closePanel();});document.addEventListener("keydown",keyHandler);
+        requestAnimationFrame(()=>{overlay.classList.add("is-open");close.focus();});
+      };
 
       const perfView=views.get("performance");perfView.replaceChildren();const perfSection=section("Team performance","Aggregate team metrics only. Individual performance and member rankings are not available here.");
       const pstats=node("div","ct-staff-team-stats");pstats.append(metric("Total operations",t.total_operation_count),metric("Completed",t.completed_operation_count),metric("Overdue",t.overdue_operation_count),metric("Completion rate",t.completion_rate==null?"—":t.completion_rate+"%"));perfSection.append(pstats);
