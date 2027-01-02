@@ -2446,8 +2446,8 @@
           }));
         }
       } else if (role === "employee") {
-        if (window.CleanTrackAnnouncements && typeof window.CleanTrackAnnouncements.render === "function") {
-          await window.CleanTrackAnnouncements.render(pageContent, "team-channel");
+        if (window.MechnarSupervisorTeamChannel && typeof window.MechnarSupervisorTeamChannel.render === "function") {
+          await window.MechnarSupervisorTeamChannel.render(pageContent);
           if (window.MechnarOrgTools?.renderTeamPolicy) {
             const policySection = document.createElement("section");
             policySection.className = "ct-staff-team-policy";
