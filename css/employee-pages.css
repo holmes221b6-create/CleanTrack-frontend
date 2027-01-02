@@ -209,3 +209,93 @@
 .ct-staff-team-workspace:not(.is-team-overview) .ct-staff-team-layout{grid-template-columns:190px minmax(0,1fr)}
 @media(max-width:950px){.ct-staff-team-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-staff-team-summary-groups{grid-template-columns:1fr 2fr 1fr}.ct-staff-team-identity{grid-template-columns:60px minmax(120px,1fr) minmax(130px,1.2fr)}.ct-staff-team-identity .ct-staff-team-status{grid-column:2/-1}}
 @media(max-width:620px){.ct-staff-team-dashboard{grid-template-columns:1fr}.ct-staff-team-module{min-height:190px}.ct-staff-team-identity{grid-template-columns:54px 1fr;gap:12px}.ct-staff-team-emblem{width:52px;height:56px}.ct-staff-team-progress{grid-column:1/-1}.ct-staff-team-identity .ct-staff-team-status{grid-column:1/-1}.ct-staff-team-summary-groups{grid-template-columns:1fr}.ct-staff-team-summary-group{padding:6px 0;border-bottom:1px solid rgba(110,132,185,.15)}.ct-staff-team-summary-group:last-child{border:0}.ct-staff-team-summary-items{justify-content:space-evenly}}
+
+
+/* Layout correction: when overview navigation is hidden, the remaining main
+   region must span the full grid. Prevent inherited global button/text rules
+   from collapsing dashboard labels into narrow vertical columns. */
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-layout{
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  margin-top:0;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-main{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-pagebody,
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-view,
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-dashboard,
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  width:100%;
+  min-width:0;
+  writing-mode:horizontal-tb;
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:normal;
+  text-orientation:mixed;
+  font-family:inherit;
+  line-height:1.35;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module-head,
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module-title,
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module-sub{
+  display:block;
+  min-width:0;
+  writing-mode:horizontal-tb;
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:anywhere;
+  text-orientation:mixed;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module-arrow{
+  flex:0 0 auto;
+  line-height:1;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-items,
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-item{
+  min-width:0;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-item span{
+  white-space:normal;
+  word-break:normal;
+  overflow-wrap:anywhere;
+}
+@media(max-width:950px){
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-identity{
+    grid-template-columns:60px minmax(0,1fr);
+  }
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-progress{
+    grid-column:1/-1;
+  }
+}
+@media(max-width:620px){
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-dashboard{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
