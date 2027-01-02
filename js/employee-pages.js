@@ -281,6 +281,28 @@
       if(!member.is_current_user&&member.email){const b=node("button","ct-staff-team-button is-primary","Message");b.type="button";b.onclick=async()=>{b.disabled=true;try{const result=await api.post("supervisor/personnel/staff/contacts",{email:member.email});if(!result.contact?.id)throw Error("The contact could not be opened.");window.__mechnarPendingPersonnelChatId=result.contact.id;window.CleanTrackNavigation?.setActivePage?.("personnel",{returnPage:"teams"});}catch(e){window.alert(e.message||"Could not open this contact.");}finally{b.disabled=false;}};actions.append(b);}
       card.append(face,info,actions);return card;
     };
+    function openTeamOperationsPanel(){
+      const overlay=node("div","ct-staff-ops-panel-backdrop");overlay.id="ct-staff-team-operations-panel";
+      const panel=node("section","ct-staff-ops-panel");panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-labelledby","ct-staff-ops-panel-title");
+      const head=node("header","ct-staff-ops-panel-head"),heading=node("div","ct-staff-ops-panel-heading");
+      heading.append(node("span","","TEAM WORKSPACE / OPERATIONS"),node("h2","","Team operations"),node("p","",operations.length+" recorded operations · team-wide view"));
+      const close=node("button","ct-staff-ops-panel-close","×");close.type="button";close.setAttribute("aria-label","Close team operations");head.append(heading,close);
+      const metrics=node("div","ct-staff-ops-panel-metrics"),overdue=operations.filter(op=>op.overdue_calculated||op.overdue).length,done=operations.filter(op=>op.completed).length;
+      [[operations.length,"TOTAL"],[operations.length-done,"OPEN"],[overdue,"OVERDUE"],[done,"COMPLETED"]].forEach(([v,l])=>{const x=node("div","ct-staff-ops-panel-metric");x.append(node("strong","",v),node("span","",l));metrics.append(x);});
+      const controls=node("div","ct-staff-ops-panel-controls"),search=node("input","");search.type="search";search.placeholder="Search operations…";search.setAttribute("aria-label","Search team operations");
+      const select=document.createElement("select");select.setAttribute("aria-label","Filter operations");
+      [["All operations",""],["Open","open"],["Overdue","overdue"],["Completed","completed"]].forEach(([l,v])=>{const o=node("option","",l);o.value=v;select.append(o);});controls.append(search,select);
+      const list=node("div","ct-staff-ops-panel-list"),loc=new Map((data.locations||[]).map(x=>[String(x.id),x.name])),zones=new Map((data.zones||[]).map(x=>[String(x.id),x.name]));
+      const draw=()=>{list.replaceChildren();const q=search.value.trim().toLowerCase();const rows=operations.filter(op=>{const late=Boolean(op.overdue_calculated||op.overdue),complete=Boolean(op.completed),st=String(op.status||"").toLowerCase();if(select.value==="open"&&(complete||["cancelled","canceled"].includes(st)))return false;if(select.value==="overdue"&&!late)return false;if(select.value==="completed"&&!complete)return false;return !q||[op.title,op.description,op.task_type,loc.get(String(op.location_id)),zones.get(String(op.zone_id))].filter(Boolean).join(" ").toLowerCase().includes(q);});
+        if(!rows.length){list.append(node("p","ct-staff-ops-panel-empty","No operations match this search or filter."));return;}
+        rows.forEach((op,i)=>{const late=Boolean(op.overdue_calculated||op.overdue),card=node("article","ct-staff-ops-detail-card"),top=node("div","ct-staff-ops-detail-head"),title=node("div","ct-staff-ops-detail-title");title.append(node("span","","OPERATION "+String(i+1).padStart(2,"0")),node("h3","",op.title||"Untitled operation"));const badge=node("span","ct-staff-ops-detail-status",late?"OVERDUE":op.completed?"COMPLETED":status(op.status).toUpperCase());if(late)badge.classList.add("is-overdue");if(op.completed)badge.classList.add("is-complete");top.append(title,badge);card.append(top);if(op.description)card.append(node("p","ct-staff-ops-detail-description",op.description));
+          const grid=node("div","ct-staff-ops-detail-grid");[["STATUS",status(op.status)],["TYPE",op.task_type?status(op.task_type):"Not recorded"],["PRIORITY",op.priority?status(op.priority):"Not recorded"],["DUE DATE",op.due_at?date(op.due_at):"Not set"],["LOCATION",loc.get(String(op.location_id))||"Not assigned"],["ZONE",zones.get(String(op.zone_id))||"Not assigned"],["CREATED",op.created_at?date(op.created_at):"Not recorded"],["LAST UPDATED",op.updated_at?date(op.updated_at):"Not recorded"]].forEach(([l,v])=>{const f=node("div","ct-staff-ops-detail-field");f.append(node("span","",l),node("strong","",v));grid.append(f);});card.append(grid);list.append(card);});
+        list.append(node("p","ct-staff-ops-panel-count","Showing "+rows.length+" of "+operations.length+" operations"));};
+      search.addEventListener("input",draw);select.addEventListener("change",draw);draw();panel.append(head,metrics,controls,list);overlay.append(panel);document.body.append(overlay);
+      const closePanel=()=>{overlay.classList.remove("is-open");document.removeEventListener("keydown",keyHandler);setTimeout(()=>overlay.remove(),180);};const keyHandler=e=>{if(e.key==="Escape")closePanel();};
+      close.addEventListener("click",closePanel);overlay.addEventListener("click",e=>{if(e.target===overlay)closePanel();});document.addEventListener("keydown",keyHandler);requestAnimationFrame(()=>{overlay.classList.add("is-open");close.focus();});
+    }
+
     function renderAll(data){
       teamData=data;const t=data.team||{},operations=Array.isArray(data.operations)?data.operations:[],activity=Array.isArray(data.activity)?data.activity:[],performance=Array.isArray(data.performance)?data.performance:[];
       const overview=views.get("overview");overview.replaceChildren();
@@ -353,6 +375,12 @@
       opsModule.append(tooltip);
       tooltip.id="staff-team-operations-tooltip";
       opsModule.setAttribute("aria-describedby",tooltip.id);
+      opsModule.classList.add("is-ops-openable");
+      opsModule.setAttribute("role","button");
+      opsModule.setAttribute("tabindex","0");
+      opsModule.setAttribute("aria-label","Open all team operations");
+      opsModule.addEventListener("click",event=>{if(!event.target.closest("button,a,input,select"))openTeamOperationsPanel();});
+      opsModule.addEventListener("keydown",event=>{if(event.target===opsModule&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openTeamOperationsPanel();}});
       moduleGrid.append(opsModule);
 
       const activityVisual=node("div","ct-staff-team-activity-preview");
