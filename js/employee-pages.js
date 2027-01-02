@@ -455,15 +455,6 @@
       moduleGrid.append(module("announcements","Announcements","Official team updates",announcementVisual));
       overview.append(moduleGrid);
 
-      const summary=node("section","ct-staff-team-summary");
-      summary.append(node("p","ct-staff-team-summary-label","OVERVIEW · YOU ARE HERE"));
-      const metricGroups=node("div","ct-staff-team-summary-groups");
-      const group=(label,items)=>{const g=node("div","ct-staff-team-summary-group");g.append(node("span","ct-staff-team-summary-group-label",label));const row=node("div","ct-staff-team-summary-items");items.forEach(([name,value,highlight])=>{const item=node("div","ct-staff-team-summary-item");item.append(node("strong",highlight?"is-highlight":"",value==null?"—":value),node("span","",name));row.append(item);});g.append(row);metricGroups.append(g);};
-      group("CREW",[["Members",t.member_count],["Staff",t.staff_count],["Supervisors",t.supervisor_count]]);
-      group("MISSIONS",[["Operations",total],["Active",t.active_operation_count],["Pending",t.pending_operation_count],["Overdue",t.overdue_operation_count,true],["Completed",completed],["Completion rate",t.completion_rate==null?"—":completion+"%"]]);
-      group("TERRITORY",[["Locations",t.location_count],["Zones",t.zone_count]]);
-      summary.append(metricGroups);overview.append(summary);
-
       const supervisorSection=section("Your Supervisor","Contact the person responsible for your team.");
       (data.supervisors||[]).forEach(member=>supervisorSection.append(contactCard(member)));
       if(!(data.supervisors||[]).length)supervisorSection.append(empty("No active Supervisor is currently listed."));
