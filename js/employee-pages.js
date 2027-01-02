@@ -447,7 +447,7 @@
       const hub=node("span","ct-staff-team-location-hub","⌂");placeIconLink.append(hub);
       const branches=node("span","ct-staff-team-location-branches");
       for(let i=0;i<Math.min(3,(data.zones||[]).length);i++)branches.append(node("i",""));
-      placeIconLink.append(branches);placeIconLink.addEventListener("click",()=>setPage("locations"));
+      placeIconLink.append(branches);placeIconLink.addEventListener("click",()=>window.CleanTrackNavigation?.setActivePage?.("sites",{origin:"workspace"}));
       placeVisual.append(placeIconLink,node("span","ct-staff-team-location-caption",(data.locations||[]).length+" locations · "+(data.zones||[]).length+" zones"));
       moduleGrid.append(module("locations","Locations & zones",(data.locations||[]).length+" locations, "+(data.zones||[]).length+" zones",placeVisual));
 
