@@ -255,8 +255,11 @@
       const page=pages.find(x=>x[0]===id);if(!page)return;
       activePage=id;title.textContent=page[1];description.textContent=page[2];
       views.forEach((view,key)=>{view.hidden=key!==id;});
+      const overviewMode=id==="overview";
+      shell.classList.toggle("is-team-overview",overviewMode);
+      nav.hidden=overviewMode;
+      shell.querySelector(".ct-staff-team-pagehead").hidden=overviewMode;
       nav.querySelectorAll("button").forEach(b=>{const active=b.dataset.page===id;b.classList.toggle("is-active",active);b.setAttribute("aria-current",active?"page":"false");});
-      if(id==="announcements"){const channel=window.CleanTrackNavigation?.setActivePage;const link=body.querySelector("[data-open-team-channel]");if(link)link.onclick=()=>channel?.("team-channel");}
     };
     pages.forEach(([id,label])=>{
       const b=document.createElement("button");b.type="button";b.className="ct-staff-team-navitem";b.textContent=label;b.dataset.page=id;b.addEventListener("click",()=>setPage(id));nav.append(b);
@@ -276,11 +279,81 @@
     function renderAll(data){
       teamData=data;const t=data.team||{},operations=Array.isArray(data.operations)?data.operations:[],activity=Array.isArray(data.activity)?data.activity:[],performance=Array.isArray(data.performance)?data.performance:[];
       const overview=views.get("overview");overview.replaceChildren();
-      const identity=node("section","ct-staff-team-identity"),copy=node("div","ct-staff-team-identity-copy");
-      copy.append(node("span","","ASSIGNED TEAM"),node("h2","",t.name||"Your team"),node("p","",t.description||"No team description has been provided."));
-      identity.append(copy,node("span","ct-staff-team-status",status(t.status)));overview.append(identity);
-      const stats=node("div","ct-staff-team-stats");
-      [["Members",t.member_count],["Staff",t.staff_count],["Supervisors",t.supervisor_count],["Operations",t.total_operation_count],["Active",t.active_operation_count],["Pending",t.pending_operation_count],["Overdue",t.overdue_operation_count],["Completed",t.completed_operation_count],["Completion rate",t.completion_rate==null?"—":t.completion_rate+"%"],["Locations",t.location_count],["Zones",t.zone_count]].forEach(x=>stats.append(metric(x[0],x[1])));overview.append(stats);
+      const total=t.total_operation_count||0,completed=t.completed_operation_count||0;
+      const completion=t.completion_rate==null?0:Number(t.completion_rate)||0;
+      const identity=node("section","ct-staff-team-identity");
+      const emblem=node("div","ct-staff-team-emblem",(String(t.name||"T").trim()[0]||"T").toUpperCase());
+      const copy=node("div","ct-staff-team-identity-copy");
+      copy.append(node("span","","ASSIGNED TEAM"),node("h2","",t.name||"Your team"),node("p","",t.description||""));
+      const progress=node("div","ct-staff-team-progress");
+      const progressHead=node("div","ct-staff-team-progress-head");progressHead.append(node("span","","TEAM COMPLETION"),node("strong","",t.completion_rate==null?"—":completion+"%"));
+      const progressTrack=node("div","ct-staff-team-progress-track");
+      for(let i=0;i<16;i++){const seg=node("span","");seg.classList.toggle("is-filled",t.completion_rate!=null&&i<Math.round(completion/100*16));progressTrack.append(seg);}
+      progress.append(progressHead,progressTrack);
+      identity.append(emblem,copy,progress,node("span","ct-staff-team-status",status(t.status)));overview.append(identity);
+
+      const moduleGrid=node("div","ct-staff-team-dashboard");
+      const openModule=id=>setPage(id);
+      const module=(id,label,sub,visual,extraClass="")=>{
+        const b=node("button","ct-staff-team-module "+extraClass);
+        b.type="button";b.dataset.openTeamPage=id;b.setAttribute("aria-label","Open "+label);
+        const head=node("span","ct-staff-team-module-head");
+        const heading=node("span","ct-staff-team-module-title",label);
+        const arrow=node("span","ct-staff-team-module-arrow","↗");head.append(heading,arrow);
+        b.append(head,node("span","ct-staff-team-module-sub",sub),visual);b.addEventListener("click",()=>openModule(id));return b;
+      };
+      const memberVisual=node("div","ct-staff-team-member-preview");
+      (data.members||[]).slice(0,4).forEach(m=>{
+        const person=node("span","ct-staff-team-mini-person");
+        const avatar=node("span","ct-staff-team-mini-avatar",(String(m.name||"?").trim()[0]||"?").toUpperCase());
+        person.append(avatar,node("span","",m.name||"Team member"));memberVisual.append(person);
+      });
+      if(!memberVisual.childElementCount)memberVisual.append(empty("No active team members"));
+      moduleGrid.append(module("members","Team members",(data.members||[]).length+" active people",memberVisual));
+
+      const opsVisual=node("div","ct-staff-team-ops-preview");
+      const dotCount=Math.min(33,Math.max(1,operations.length));
+      for(let i=0;i<dotCount;i++){const dot=node("span","ct-staff-team-ops-dot");const op=operations[i];dot.classList.toggle("is-overdue",!!op?.overdue);dot.classList.toggle("is-complete",!!op?.completed);opsVisual.append(dot);}
+      const opsMeta=node("span","ct-staff-team-module-foot",total+" recorded · "+(t.overdue_operation_count||0)+" overdue");
+      const opsBlock=node("div","ct-staff-team-visual-stack");opsBlock.append(opsVisual,opsMeta);
+      moduleGrid.append(module("operations","Team operations",total+" recorded operations",opsBlock));
+
+      const activityVisual=node("div","ct-staff-team-activity-preview");
+      const recent=activity.slice(0,9);
+      recent.forEach((entry,index)=>{const mark=node("span","");mark.style.height=(18+((index*17+recent.length*9)%42))+"px";activityVisual.append(mark);});
+      if(!recent.length)activityVisual.append(empty("No recorded team events"));
+      moduleGrid.append(module("activity","Team activity",activity.length+" recorded team events",activityVisual));
+
+      const perfVisual=node("div","ct-staff-team-performance-preview");
+      const perfNumber=node("strong","",t.completion_rate==null?"—":completion+"%");
+      const perfCaption=node("span","","team completion rate");
+      const perfBars=node("div","ct-staff-team-performance-bars");
+      performance.slice(-6).forEach(p=>{const bar=node("span","");const amount=Number(p.operations_completed)||0;bar.style.height=Math.max(5,Math.min(100,amount*12))+"%";perfBars.append(bar);});
+      perfVisual.append(perfBars,perfNumber,perfCaption);
+      moduleGrid.append(module("performance","Team performance","Team totals only",perfVisual));
+
+      const placeVisual=node("div","ct-staff-team-location-preview");
+      const hub=node("span","ct-staff-team-location-hub","⌂");placeVisual.append(hub);
+      const branches=node("span","ct-staff-team-location-branches");
+      for(let i=0;i<Math.min(3,(data.zones||[]).length);i++)branches.append(node("i",""));
+      placeVisual.append(branches,node("span","ct-staff-team-location-caption",(data.locations||[]).length+" locations · "+(data.zones||[]).length+" zones"));
+      moduleGrid.append(module("locations","Locations & zones",(data.locations||[]).length+" locations, "+(data.zones||[]).length+" zones",placeVisual));
+
+      const announcementVisual=node("div","ct-staff-team-announcement-preview");
+      const notice=node("span","ct-staff-team-notice-lines");for(let i=0;i<3;i++)notice.append(node("i",""));
+      announcementVisual.append(notice,node("span","ct-staff-team-megaphone","◀"));
+      moduleGrid.append(module("announcements","Announcements","Official team updates",announcementVisual));
+      overview.append(moduleGrid);
+
+      const summary=node("section","ct-staff-team-summary");
+      summary.append(node("p","ct-staff-team-summary-label","OVERVIEW · YOU ARE HERE"));
+      const metricGroups=node("div","ct-staff-team-summary-groups");
+      const group=(label,items)=>{const g=node("div","ct-staff-team-summary-group");g.append(node("span","ct-staff-team-summary-group-label",label));const row=node("div","ct-staff-team-summary-items");items.forEach(([name,value,highlight])=>{const item=node("div","ct-staff-team-summary-item");item.append(node("strong",highlight?"is-highlight":"",value==null?"—":value),node("span","",name));row.append(item);});g.append(row);metricGroups.append(g);};
+      group("CREW",[["Members",t.member_count],["Staff",t.staff_count],["Supervisors",t.supervisor_count]]);
+      group("MISSIONS",[["Operations",total],["Active",t.active_operation_count],["Pending",t.pending_operation_count],["Overdue",t.overdue_operation_count,true],["Completed",completed],["Completion rate",t.completion_rate==null?"—":completion+"%"]]);
+      group("TERRITORY",[["Locations",t.location_count],["Zones",t.zone_count]]);
+      summary.append(metricGroups);overview.append(summary);
+
       const supervisorSection=section("Your Supervisor","Contact the person responsible for your team.");
       (data.supervisors||[]).forEach(member=>supervisorSection.append(contactCard(member)));
       if(!(data.supervisors||[]).length)supervisorSection.append(empty("No active Supervisor is currently listed."));
