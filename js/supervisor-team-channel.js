@@ -165,11 +165,51 @@
     const mediaContent = $("div", "ct-tc-media-content");
     mediaPanel.appendChild(mediaContent);
     side.append(pinnedPanel, mediaPanel);
+    if (isStaff) {
+      const socialPanel = $("section", "ct-tc-side-panel ct-tc-social-panel");
+      socialPanel.append($("div", "ct-tc-side-heading", "Connect with your team"),
+        $("p", "ct-tc-muted", "Share a Team Channel invitation with colleagues through your social apps."));
+      socialPanel.appendChild(button("＋ Invite via social media", "ct-tc-button ct-tc-secondary ct-tc-social-open", () => openSocialInvite()));
+      side.appendChild(socialPanel);
+    }
     workspace.append(main, side);
     page.appendChild(workspace);
     container.appendChild(page);
 
     const state = { items: [], teams: [], teamIds: new Set(), team: null, loading: false, mediaUrls: [] };
+    function openSocialInvite() {
+      const dialog = $("dialog", "ct-tc-dialog ct-tc-social-dialog");
+      const head = $("div", "ct-tc-dialog-head"), heading = $("div", "");
+      heading.append($("p", "ct-tc-eyebrow", "TEAM CONNECTIONS"), $("h2", "", "Invite through social media"), $("p", "ct-tc-muted", "Choose a platform to share a message and the Team Channel link."));
+      head.append(heading, button("×", "ct-tc-icon-button", () => dialog.close()));
+      const body = $("div", "ct-tc-social-options");
+      const teamName = state.team && state.team.name || state.teams.map(team => team.name).filter(Boolean).join(", ") || "our team";
+      const inviteText = "Join " + teamName + " on MECHNAR. Open the Team Channel here: " + window.location.href + ". Sign in with your authorized CleanTrack account to view team updates.";
+      const encoded = encodeURIComponent(inviteText), link = encodeURIComponent(window.location.href);
+      const platforms = [
+        ["WhatsApp", "Share in WhatsApp", "https://wa.me/?text=" + encoded],
+        ["Facebook", "Share on Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + link],
+        ["LinkedIn", "Share on LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + link],
+        ["X", "Share on X", "https://twitter.com/intent/tweet?text=" + encoded],
+        ["Instagram", "Copy invite for Instagram", ""]
+      ];
+      platforms.forEach(([name,label,url]) => {
+        const row = $("div", "ct-tc-social-option"), copy = $("div", "ct-tc-social-option-copy");
+        copy.append($("strong", "", name), $("small", "", name === "Instagram" ? "Copy the invitation, then paste it into a DM or story." : "Open the " + name + " sharing composer."));
+        const action = button(label, "ct-tc-button ct-tc-secondary", async () => {
+          if (name === "Instagram") {
+            try { if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(inviteText); else throw new Error("Clipboard unavailable"); notify("Invitation text copied. Paste it into Instagram.", false); }
+            catch (_) { notify("Copy was blocked by the browser. Please copy the Team Channel link manually.", true); }
+            window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer"); return;
+          }
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+        row.append(copy, action); body.appendChild(row);
+      });
+      dialog.append(head, body, $("p", "ct-tc-social-note", "Sharing sends a link to this Team Channel. Recipients still need an authorized CleanTrack account and team access. Social accounts are not connected to or stored by CleanTrack."));
+      document.body.appendChild(dialog); dialog.addEventListener("close", () => dialog.remove(), { once: true }); dialog.showModal();
+    }
+
     function notify(message, isError) {
       status.textContent = message;
       status.className = "ct-tc-status " + (isError ? "is-error" : "is-success");
@@ -179,7 +219,7 @@
       return state.items.filter(item =>
         item && item.audience_scope === "team" &&
         state.teamIds.has(String(item.team_id)) &&
-        (["published","draft","scheduled"].includes(item.status))
+        (isSupervisor ? ["published","draft","scheduled"].includes(item.status) : item.status === "published")
       );
     }
     function isMine(item) { return Number(item.created_by_id) === Number(user.id); }
@@ -360,7 +400,7 @@
           catch (error) { notify(errorText(error), true); }
         }));
       }
-      if (isMine(item)) {
+      if (isSupervisor && isMine(item)) {
         actions.appendChild(button(item.is_pinned ? "Unpin" : "Pin", "ct-tc-button ct-tc-secondary", async () => {
           try {
             await API.patch("announcements/" + item.id, {
@@ -381,7 +421,7 @@
           }));
         }
       }
-      if (item.status === "published" && (isMine(item) || item.receipt_summary || item.can_review_receipts)) {
+      if (isSupervisor && item.status === "published" && (isMine(item) || item.receipt_summary || item.can_review_receipts)) {
         actions.appendChild(button("View acknowledgements", "ct-tc-button ct-tc-secondary", () => showReceipts(item)));
       }
       card.appendChild(actions);
