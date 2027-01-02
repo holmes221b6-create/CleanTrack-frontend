@@ -167,9 +167,18 @@
     side.append(pinnedPanel, mediaPanel);
     if (isStaff) {
       const socialPanel = $("section", "ct-tc-side-panel ct-tc-social-panel");
-      socialPanel.append($("div", "ct-tc-side-heading", "Connect with your team"),
-        $("p", "ct-tc-muted", "Share a Team Channel invitation with colleagues through your social apps."));
-      socialPanel.appendChild(button("＋ Invite via social media", "ct-tc-button ct-tc-secondary ct-tc-social-open", () => openSocialInvite()));
+      socialPanel.append($("div", "ct-tc-side-heading", "Social connections"),
+        $("p", "ct-tc-muted", "Invite teammates or connect your own social account."));
+      const socialIcons = $("div", "ct-tc-social-icons");
+      [
+        ["Instagram","IG"],["Facebook","f"],["LinkedIn","in"],["WhatsApp","WA"],["X","X"]
+      ].forEach(([provider,mark]) => {
+        const icon = button(mark, "ct-tc-social-icon ct-tc-social-icon-"+provider.toLowerCase(), () => openSocialProvider(provider));
+        icon.setAttribute("aria-label", provider);
+        icon.title = provider;
+        socialIcons.appendChild(icon);
+      });
+      socialPanel.appendChild(socialIcons);
       side.appendChild(socialPanel);
     }
     workspace.append(main, side);
@@ -177,37 +186,50 @@
     container.appendChild(page);
 
     const state = { items: [], teams: [], teamIds: new Set(), team: null, loading: false, mediaUrls: [] };
-    function openSocialInvite() {
+    function openSocialProvider(provider) {
       const dialog = $("dialog", "ct-tc-dialog ct-tc-social-dialog");
       const head = $("div", "ct-tc-dialog-head"), heading = $("div", "");
-      heading.append($("p", "ct-tc-eyebrow", "TEAM CONNECTIONS"), $("h2", "", "Invite through social media"), $("p", "ct-tc-muted", "Choose a platform to share a message and the Team Channel link."));
+      heading.append($("p", "ct-tc-eyebrow", "SOCIAL CONNECTIONS"),
+        $("h2", "", provider),
+        $("p", "ct-tc-muted", "Invite colleagues through "+provider+" or connect your own account to MECHNAR."));
       head.append(heading, button("×", "ct-tc-icon-button", () => dialog.close()));
-      const body = $("div", "ct-tc-social-options");
+      const body = $("div", "ct-tc-social-actions");
       const teamName = state.team && state.team.name || state.teams.map(team => team.name).filter(Boolean).join(", ") || "our team";
-      const inviteText = "Join " + teamName + " on MECHNAR. Open the Team Channel here: " + window.location.href + ". Sign in with your authorized CleanTrack account to view team updates.";
-      const encoded = encodeURIComponent(inviteText), link = encodeURIComponent(window.location.href);
-      const platforms = [
-        ["WhatsApp", "Share in WhatsApp", "https://wa.me/?text=" + encoded],
-        ["Facebook", "Share on Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + link],
-        ["LinkedIn", "Share on LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + link],
-        ["X", "Share on X", "https://twitter.com/intent/tweet?text=" + encoded],
-        ["Instagram", "Copy invite for Instagram", ""]
-      ];
-      platforms.forEach(([name,label,url]) => {
-        const row = $("div", "ct-tc-social-option"), copy = $("div", "ct-tc-social-option-copy");
-        copy.append($("strong", "", name), $("small", "", name === "Instagram" ? "Copy the invitation, then paste it into a DM or story." : "Open the " + name + " sharing composer."));
-        const action = button(label, "ct-tc-button ct-tc-secondary", async () => {
-          if (name === "Instagram") {
-            try { if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(inviteText); else throw new Error("Clipboard unavailable"); notify("Invitation text copied. Paste it into Instagram.", false); }
-            catch (_) { notify("Copy was blocked by the browser. Please copy the Team Channel link manually.", true); }
-            window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer"); return;
-          }
-          window.open(url, "_blank", "noopener,noreferrer");
-        });
-        row.append(copy, action); body.appendChild(row);
+      const inviteText = "Join " + teamName + " on MECHNAR. Open the Team Channel here: " + window.location.href + ". Sign in with your authorized account to view team updates.";
+      const shareUrl = {
+        WhatsApp: "https://wa.me/?text="+encodeURIComponent(inviteText),
+        Facebook: "https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(window.location.href),
+        LinkedIn: "https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(window.location.href),
+        X: "https://twitter.com/intent/tweet?text="+encodeURIComponent(inviteText)
+      }[provider];
+      const invite = button("Invite teammates", "ct-tc-button ct-tc-primary", async () => {
+        if (provider === "Instagram") {
+          try {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+            await navigator.clipboard.writeText(inviteText);
+            notify("Invitation copied. Paste it into an Instagram DM or story.", false);
+          } catch (_) { notify("Clipboard access was blocked. Copy the Team Channel link manually.", true); }
+          window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+        } else {
+          window.open(shareUrl, "_blank", "noopener,noreferrer");
+        }
+        dialog.close();
       });
-      dialog.append(head, body, $("p", "ct-tc-social-note", "Sharing sends a link to this Team Channel. Recipients still need an authorized CleanTrack account and team access. Social accounts are not connected to or stored by CleanTrack."));
-      document.body.appendChild(dialog); dialog.addEventListener("close", () => dialog.remove(), { once: true }); dialog.showModal();
+      const connect = button("Connect account", "ct-tc-button ct-tc-secondary", async () => {
+        const integrations = window.CleanTrackSocialConnections;
+        if (integrations && typeof integrations.connect === "function") {
+          try { await integrations.connect(provider.toLowerCase()); dialog.close(); }
+          catch (error) { notify(errorText(error), true); }
+          return;
+        }
+        notify("Account linking for "+provider+" is not configured yet. MECHNAR needs the provider's OAuth app credentials and a secure backend callback before it can connect accounts.", true);
+      });
+      body.append(invite, connect);
+      dialog.append(head, body,
+        $("p", "ct-tc-social-note", "Inviting opens the selected social platform. Account connection is a separate OAuth permission flow; it will become active once the provider integration is configured. MECHNAR does not collect social passwords."));
+      document.body.appendChild(dialog);
+      dialog.addEventListener("close", () => dialog.remove(), { once: true });
+      dialog.showModal();
     }
 
     function notify(message, isError) {
