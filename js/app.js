@@ -2345,6 +2345,15 @@
       return;
     }
 
+    if (String(user?.role || "").toLowerCase() === "staff" && pageId === "personnel") {
+      if (window.MechnarStaffPersonnel && typeof window.MechnarStaffPersonnel.render === "function") {
+        await window.MechnarStaffPersonnel.render(pageContent);
+      } else {
+        pageContent.appendChild(Object.assign(document.createElement("p"), { textContent: "Personnel could not load. Refresh and try again." }));
+      }
+      return;
+    }
+
     if (String(user?.role || "").toLowerCase() === "supervisor" && pageId === "personnel") {
       if (window.MechnarPersonnel && typeof window.MechnarPersonnel.render === "function") {
         await window.MechnarPersonnel.render(pageContent);
