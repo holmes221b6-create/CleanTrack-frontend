@@ -638,3 +638,35 @@
   .ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-groups{grid-template-columns:1fr}
   .ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-group{padding:5px 0;border-bottom:1px solid rgba(120,140,180,.14)}
 }
+
+
+/* Keep team identity, completion and status visually grouped. */
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-identity{
+  grid-template-columns:44px minmax(145px,220px) minmax(150px,210px) auto;
+  justify-content:start;
+  align-items:center;
+  column-gap:14px;
+  row-gap:6px;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-identity-copy{
+  min-width:0;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-progress{
+  width:100%;
+  max-width:210px;
+  justify-self:start;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-status{
+  justify-self:start;
+  white-space:nowrap;
+}
+@media(max-width:700px){
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-identity{
+    grid-template-columns:42px minmax(0,1fr);
+    column-gap:10px;
+  }
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-progress,
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-status{
+    grid-column:2;
+  }
+}
