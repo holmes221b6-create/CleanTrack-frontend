@@ -243,3 +243,12 @@ html body dialog.ct-tc-dialog.ct-tc-compose-dialog[open]>.ct-tc-form{
 .ct-tc-social-actions .ct-tc-button{justify-content:center;min-height:42px}
 /* Staff-only social invitation panel. */
 .ct-tc-social-panel{border-color:rgba(154,131,208,.28);background:#0b0c13}.ct-tc-social-open{width:100%;margin-top:10px;justify-content:center}.ct-tc-social-dialog{width:min(560px,calc(100% - 28px))}.ct-tc-social-options{display:grid;gap:8px;padding:16px 18px}.ct-tc-social-option{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 12px;border:1px solid var(--tc-line);border-radius:9px;background:#0d0f16}.ct-tc-social-option-copy{display:grid;gap:3px;min-width:0}.ct-tc-social-option-copy strong{font-size:.82rem;color:var(--tc-text)}.ct-tc-social-option-copy small{font-size:.68rem;color:var(--tc-muted);line-height:1.4}.ct-tc-social-option .ct-tc-button{flex:0 0 auto;white-space:nowrap}.ct-tc-social-note{margin:0;padding:0 18px 18px;color:var(--tc-muted);font-size:.68rem;line-height:1.5}@media(max-width:520px){.ct-tc-social-option{align-items:flex-start;flex-direction:column}.ct-tc-social-option .ct-tc-button{width:100%}}
+
+/* Organisation-managed social destinations in Team Channel */
+.ct-tc-social-panel { display: grid; gap: 10px; }
+.ct-tc-social-panel .ct-tc-side-heading { margin-bottom: 0; }
+.ct-tc-social-icons { display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
+.ct-tc-social-icon { display:grid; place-items:center; width:38px; height:38px; padding:8px; border:1px solid rgba(171,157,235,.25); border-radius:11px; background:rgba(120,105,190,.10); color:#d7d0ff; text-decoration:none; transition:background .18s ease,border-color .18s ease,transform .18s ease; }
+.ct-tc-social-icon:hover { background:rgba(120,105,190,.22); border-color:rgba(171,157,235,.55); transform:translateY(-1px); }
+.ct-tc-social-icon svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.ct-tc-social-icon-facebook svg,.ct-tc-social-icon-x svg { stroke:none; }
