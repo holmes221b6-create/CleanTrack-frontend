@@ -299,3 +299,102 @@
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+
+/* Give the overview metrics the same framed instrument-panel treatment as
+   the six dashboard modules above, instead of a single flat statistics strip. */
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary{
+  display:block;
+  margin-top:10px;
+  padding:14px;
+  border:3px solid rgba(105,128,185,.3);
+  border-radius:25px;
+  background:rgba(10,17,39,.35);
+  box-shadow:none;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-label{
+  margin:2px 4px 12px;
+  color:#55d0c6;
+  font-size:.72rem;
+  font-weight:750;
+  letter-spacing:.16em;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-groups{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);
+  align-items:stretch;
+  gap:9px;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-group{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  min-width:0;
+  padding:12px 10px;
+  border:3px solid rgba(105,128,185,.43);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(16,27,57,.94),rgba(13,22,48,.92));
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-group-label{
+  margin:0 0 12px;
+  color:#9aafd7;
+  font-size:.67rem;
+  font-weight:750;
+  letter-spacing:.16em;
+  text-align:center;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-items{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(78px,1fr));
+  align-content:center;
+  align-items:center;
+  justify-items:center;
+  gap:14px 8px;
+  flex:1;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  width:100%;
+  min-width:0;
+  text-align:center;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-item strong{
+  color:#e6edff;
+  font-size:clamp(1.25rem,2vw,1.8rem);
+  font-weight:800;
+  line-height:1.05;
+  white-space:nowrap;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-item strong.is-highlight{
+  color:#ffb746;
+}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-item span{
+  color:#a2aec9;
+  font-size:.72rem;
+  line-height:1.25;
+  text-align:center;
+  overflow-wrap:normal;
+}
+@media(max-width:950px){
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-groups{
+    grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+  }
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-group:last-child{
+    grid-column:1/-1;
+  }
+}
+@media(max-width:620px){
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-groups{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-group:last-child{
+    grid-column:auto;
+  }
+  .ct-staff-team-workspace.is-team-overview .ct-staff-team-summary-items{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
