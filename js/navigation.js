@@ -65,6 +65,7 @@
       { id: "my-history", label: "My Activity", icon: "◷" },
       { id: "my-team", label: "My Team", icon: "♧" },
       { id: "team-channel", label: "Team Channel", icon: "▤" },
+      { id: "personnel", label: "Personnel", icon: "♙" },
       { id: "meetings", label: "Meetings", icon: "◉" },
       { id: "my-performance", label: "My Performance", icon: "▥" },
       { id: "incident-reports", label: "Report a Problem", icon: "⚠" },
