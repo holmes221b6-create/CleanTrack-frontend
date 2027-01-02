@@ -398,3 +398,46 @@
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
+
+
+/* Team roster names are direct Personnel profile links, not message actions. */
+.ct-staff-team-person-info.is-profile-link{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-width:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.ct-staff-team-person-info.is-profile-link strong,
+.ct-staff-team-person-info.is-profile-link span,
+.ct-staff-team-person-info.is-profile-link small{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.ct-staff-team-person-info.is-profile-link:hover strong,
+.ct-staff-team-person-info.is-profile-link:focus-visible strong{
+  color:#55d0c6;
+  text-decoration:underline;
+}
+.ct-staff-team-person-info.is-profile-link:focus-visible,
+.ct-staff-team-mini-person.is-profile-link:focus-visible{
+  outline:2px solid #55d0c6;
+  outline-offset:4px;
+  border-radius:6px;
+}
+.ct-staff-team-mini-person.is-profile-link{
+  border:0;
+  padding:0;
+  background:transparent;
+  font:inherit;
+  cursor:pointer;
+}
+.ct-staff-team-module[role="button"]{cursor:pointer}
