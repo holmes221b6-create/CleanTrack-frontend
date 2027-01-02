@@ -342,6 +342,53 @@
     content.appendChild(card);
   }
 
+
+  function makeSocialLinksCard(content) {
+    const card = el("section", "ct-org-card ct-org-social-links-card");
+    card.appendChild(cardHeading("◎", "Organization social links", "Add the official pages and groups your team should be able to reach. These icons appear in Team Channel for approved members."));
+    const form = el("form", "ct-org-form ct-org-social-links-form");
+    const fields = [
+      ["Instagram", "instagram", "https://www.instagram.com/your-company"],
+      ["Facebook", "facebook", "https://www.facebook.com/your-company"],
+      ["LinkedIn", "linkedin", "https://www.linkedin.com/company/your-company"],
+      ["WhatsApp", "whatsapp", "https://chat.whatsapp.com/your-group"],
+      ["X", "x", "https://x.com/your-company"]
+    ];
+    fields.forEach(([label, key, placeholder]) => {
+      form.appendChild(field(label + " URL", key, (organization.social_links || {})[key], "url", {
+        maxlength: 500, placeholder, inputmode: "url"
+      }));
+    });
+    const note = el("p", "ct-org-muted", "Leave a field empty to hide that platform. Use the organisation's public page, profile or group invite URL.");
+    const msg = el("p", "ct-org-status");
+    msg.hidden = true;
+    msg.setAttribute("role", "status");
+    const save = el("button", "ct-org-button ct-org-button-primary", "Save social links");
+    save.type = "submit";
+    if (organization.status === "archived") save.disabled = true;
+    form.append(note, save, msg);
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const links = Object.fromEntries(fields.map(([, key]) => [key, form.elements.namedItem(key).value.trim()]));
+      save.disabled = true;
+      save.textContent = "Saving…";
+      status(msg, "", false);
+      try {
+        const result = await API.patch("organizations/social-links", { links });
+        organization.social_links = result.links || links;
+        status(msg, result.message || "Social links saved.", false);
+        render(root);
+      } catch (error) {
+        status(msg, error.message || "Social links could not be saved.", true);
+        save.disabled = organization.status === "archived";
+        save.textContent = "Save social links";
+      }
+    });
+    card.appendChild(form);
+    content.appendChild(card);
+  }
+
   function makePoliciesCard(content) {
     const card = el("section", "ct-org-card");
     card.appendChild(cardHeading("§", "Organization policy notes", "Record the operating policies that your organization wants staff to follow. These notes are stored and audited; they do not automatically change task enforcement rules."));
@@ -477,6 +524,10 @@
     try {
       const response = await API.get("organizations/current");
       organization = response.organization || null;
+      if (organization) {
+        const social = await API.get("organizations/social-links").catch(() => ({ links: {} }));
+        organization.social_links = social.links || {};
+      }
       syncWorkspaceOrganization();
       if (!organization) {
         content.replaceChildren();
@@ -554,6 +605,7 @@
     content.appendChild(summary);
 
     makeProfileCard(content);
+    makeSocialLinksCard(content);
     makeAccessCard(content);
     makePoliciesCard(content);
     makeAuditCard(content);
