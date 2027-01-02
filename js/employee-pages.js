@@ -300,12 +300,15 @@
       const moduleGrid=node("div","ct-staff-team-dashboard");
       const openModule=id=>setPage(id);
       const module=(id,label,sub,visual,extraClass="")=>{
-        const b=node("button","ct-staff-team-module "+extraClass);
-        b.type="button";b.dataset.openTeamPage=id;b.setAttribute("aria-label","Open "+label);
+        const b=node("div","ct-staff-team-module "+extraClass);
+        b.dataset.openTeamPage=id;b.setAttribute("role","button");b.setAttribute("tabindex","0");b.setAttribute("aria-label","Open "+label);
         const head=node("span","ct-staff-team-module-head");
         const heading=node("span","ct-staff-team-module-title",label);
         const arrow=node("span","ct-staff-team-module-arrow","↗");head.append(heading,arrow);
-        b.append(head,node("span","ct-staff-team-module-sub",sub),visual);b.addEventListener("click",()=>openModule(id));return b;
+        b.append(head,node("span","ct-staff-team-module-sub",sub),visual);
+        b.addEventListener("click",event=>{if(event.target.closest(".is-profile-link"))return;openModule(id);});
+        b.addEventListener("keydown",event=>{if(event.target!==b)return;if(event.key==="Enter"||event.key===" "){event.preventDefault();openModule(id);}});
+        return b;
       };
       const memberVisual=node("div","ct-staff-team-member-preview");
       (data.members||[]).slice(0,4).forEach(m=>{
