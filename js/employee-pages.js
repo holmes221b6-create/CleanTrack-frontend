@@ -299,15 +299,14 @@
 
       const moduleGrid=node("div","ct-staff-team-dashboard");
       const openModule=id=>setPage(id);
+      // Dashboard modules are display panels, not navigation controls.
+      // Only the individual people inside the Team Members module are links.
       const module=(id,label,sub,visual,extraClass="")=>{
-        const b=node("div","ct-staff-team-module "+extraClass);
-        b.dataset.openTeamPage=id;b.setAttribute("role","button");b.setAttribute("tabindex","0");b.setAttribute("aria-label","Open "+label);
+        const b=node("section","ct-staff-team-module "+extraClass);
         const head=node("span","ct-staff-team-module-head");
         const heading=node("span","ct-staff-team-module-title",label);
-        const arrow=node("span","ct-staff-team-module-arrow","↗");head.append(heading,arrow);
+        head.append(heading);
         b.append(head,node("span","ct-staff-team-module-sub",sub),visual);
-        b.addEventListener("click",event=>{if(event.target.closest(".is-profile-link"))return;openModule(id);});
-        b.addEventListener("keydown",event=>{if(event.target!==b)return;if(event.key==="Enter"||event.key===" "){event.preventDefault();openModule(id);}});
         return b;
       };
       const memberVisual=node("div","ct-staff-team-member-preview");
@@ -368,10 +367,6 @@
       (data.supervisors||[]).forEach(member=>supervisorSection.append(contactCard(member)));
       if(!(data.supervisors||[]).length)supervisorSection.append(empty("No active Supervisor is currently listed."));
       overview.append(supervisorSection);
-      const quick=section("Team pages","Open a dedicated workspace page for each area.");
-      const quickGrid=node("div","ct-staff-team-quicklinks");
-      pages.slice(1).forEach(([id,label])=>{const b=node("button","ct-staff-team-quicklink",label+" →");b.type="button";b.onclick=()=>setPage(id);quickGrid.append(b);});quick.append(quickGrid);overview.append(quick);
-
       const members=views.get("members");members.replaceChildren();const roster=section("Team directory",(data.members||[]).length+" active people assigned to this team.");
       const grid=node("div","ct-staff-team-roster");(data.members||[]).forEach(m=>grid.append(contactCard(m)));if(!grid.childElementCount)grid.append(empty("No active team members are listed."));roster.append(grid);members.append(roster);
 
