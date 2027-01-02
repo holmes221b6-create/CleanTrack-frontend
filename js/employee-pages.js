@@ -220,8 +220,8 @@
     const shell=document.createElement("section");
     shell.className="ct-employee-page ct-staff-team-page ct-staff-team-workspace";
     shell.innerHTML=
-      '<header class="ct-employee-page-header"><div class="ct-employee-page-copy"><p class="ct-employee-eyebrow">TEAM SPACE</p><h1>Teams</h1><p class="ct-employee-page-description">Your assigned team, shared operations, activity and team-level information.</p></div><span class="ct-employee-desk-identity">'+esc(user?.name||user?.full_name||"Staff member")+'</span></header>'+
-      '<div class="ct-staff-team-layout"><nav class="ct-staff-team-nav" aria-label="Team pages"></nav><main class="ct-staff-team-main"><header class="ct-staff-team-pagehead"><div><p class="ct-employee-eyebrow">YOUR TEAM</p><h2 data-team-page-title>Overview</h2><p data-team-page-description>Your team at a glance.</p></div></header><div class="ct-staff-team-pagebody" data-team-pagebody><div class="ct-staff-team-state" role="status">Loading your team information…</div></div></main></div>';
+      '<header class="ct-employee-page-header ct-staff-team-topbar"><h1>Teams</h1><span class="ct-employee-desk-identity">'+esc(user?.name||user?.full_name||"Staff member")+'</span></header>'+
+      '<div class="ct-staff-team-layout"><nav class="ct-staff-team-nav" aria-label="Team pages"></nav><main class="ct-staff-team-main"><header class="ct-staff-team-pagehead"><div><p class="ct-employee-eyebrow">YOUR TEAM</p><h2 data-team-page-title>Overview</h2><p data-team-page-description>Your team at a glance.</p></div></header><div class="ct-staff-team-pagebody" data-team-pagebody><div class="ct-staff-team-state" role="status" aria-label="Loading team information"></div></div></main></div>';
     root.replaceChildren(shell);
     const nav=shell.querySelector(".ct-staff-team-nav"),body=shell.querySelector("[data-team-pagebody]");
     const title=shell.querySelector("[data-team-page-title]"),description=shell.querySelector("[data-team-page-description]");
