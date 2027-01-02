@@ -703,3 +703,35 @@
 .ct-staff-team-ops-tooltip-more{margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,.1);color:#7f8ba1;font-size:.58rem;text-align:right}
 @media(max-width:700px){.ct-staff-team-ops-tooltip{left:0;width:min(290px,calc(100vw - 36px))}}
 @media(prefers-reduced-motion:reduce){.ct-staff-team-ops-tooltip{transition:none}}
+
+
+/* Click-open Team Operations detail panel. */
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module.has-ops-tooltip.is-ops-openable{cursor:pointer}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module.has-ops-tooltip.is-ops-openable:focus-visible{outline:2px solid #55d0c6;outline-offset:3px}
+.ct-staff-ops-panel-backdrop{position:fixed;inset:0;z-index:10050;display:flex;justify-content:flex-end;background:rgba(0,0,0,.62);opacity:0;visibility:hidden;transition:opacity .16s ease,visibility .16s ease}
+.ct-staff-ops-panel-backdrop.is-open{opacity:1;visibility:visible}
+.ct-staff-ops-panel{display:flex;flex-direction:column;width:min(760px,94vw);height:100%;padding:24px;background:#080a10;color:#edf1f8;border-left:1px solid rgba(255,255,255,.14);box-shadow:-18px 0 55px #0008;transform:translateX(24px);transition:transform .18s ease;overflow:hidden}
+.ct-staff-ops-panel-backdrop.is-open .ct-staff-ops-panel{transform:translateX(0)}
+.ct-staff-ops-panel-head,.ct-staff-ops-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.ct-staff-ops-panel-head{padding-bottom:16px;border-bottom:1px solid #ffffff20}
+.ct-staff-ops-panel-heading>span{color:#63cfc5;font-size:.62rem;font-weight:750;letter-spacing:.15em}
+.ct-staff-ops-panel-heading h2{margin:6px 0 3px;color:#f4f6fb;font-size:1.4rem}
+.ct-staff-ops-panel-heading p{margin:0;color:#8995aa;font-size:.76rem}
+.ct-staff-ops-panel-close{width:34px;height:34px;border:1px solid #ffffff25;border-radius:7px;background:#111722;color:#dce4f1;font-size:1.4rem;cursor:pointer}
+.ct-staff-ops-panel-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px 0}
+.ct-staff-ops-panel-metric,.ct-staff-ops-detail-field{display:grid;gap:4px;padding:9px;border:1px solid #ffffff18;border-radius:6px;background:#0e131d}
+.ct-staff-ops-panel-metric strong{font-size:1.2rem}.ct-staff-ops-panel-metric span,.ct-staff-ops-detail-field span{color:#8995aa;font-size:.55rem;letter-spacing:.1em}
+.ct-staff-ops-panel-controls{display:flex;gap:9px;padding-bottom:12px}
+.ct-staff-ops-panel-controls input,.ct-staff-ops-panel-controls select{min-width:0;height:36px;padding:0 10px;border:1px solid #ffffff25;border-radius:6px;background:#101620;color:#e9eef7;font:inherit;font-size:.74rem}
+.ct-staff-ops-panel-controls input{flex:1}
+.ct-staff-ops-panel-list{flex:1;min-height:0;overflow:auto;padding:1px 5px 12px 0;display:grid;align-content:start;gap:10px;scrollbar-width:thin}
+.ct-staff-ops-detail-card{padding:14px;border:1px solid #ffffff20;border-radius:8px;background:#0d121b}
+.ct-staff-ops-detail-title>span{color:#71829f;font-size:.55rem;letter-spacing:.13em}.ct-staff-ops-detail-title h3{margin:4px 0 0;color:#f1f4fa;font-size:.95rem}
+.ct-staff-ops-detail-status{padding:4px 7px;border:1px solid #ffffff20;border-radius:4px;color:#aebbd0;font-size:.55rem;font-weight:750}
+.ct-staff-ops-detail-status.is-overdue{color:#ffb746}.ct-staff-ops-detail-status.is-complete{color:#55d0c6}
+.ct-staff-ops-detail-description{margin:10px 0 0;color:#aab5c8;font-size:.75rem;line-height:1.55;white-space:pre-wrap}
+.ct-staff-ops-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.ct-staff-ops-detail-field{min-width:0;background:#111925;border:0}.ct-staff-ops-detail-field strong{overflow-wrap:anywhere;color:#dce4f1;font-size:.66rem;font-weight:600}
+.ct-staff-ops-panel-empty,.ct-staff-ops-panel-count{margin:8px 0;color:#8b98ad;font-size:.72rem}.ct-staff-ops-panel-count{text-align:right}
+@media(max-width:620px){.ct-staff-ops-panel{width:100%;padding:18px 14px}.ct-staff-ops-panel-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-staff-ops-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ct-staff-ops-panel-backdrop,.ct-staff-ops-panel{transition:none}}
