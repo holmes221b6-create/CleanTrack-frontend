@@ -751,3 +751,12 @@
   .ct-staff-team-workspace.is-team-overview .ct-staff-team-progress{width:100%;max-width:none;min-width:0;justify-self:stretch}
   .ct-staff-team-workspace.is-team-overview .ct-staff-team-progress-track{width:100%;grid-template-columns:repeat(16,minmax(0,1fr))}
 }
+
+
+/* Place the Team Operations hover label above its module, not below it. */
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module.has-ops-tooltip{position:relative;z-index:2}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module.has-ops-tooltip:hover,
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module.has-ops-tooltip:focus-within{z-index:80}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-ops-tooltip{top:auto;bottom:calc(100% + 7px);transform:translateY(4px)}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module.has-ops-tooltip:hover .ct-staff-team-ops-tooltip,
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module.has-ops-tooltip:focus-within .ct-staff-team-ops-tooltip{transform:translateY(0)}
