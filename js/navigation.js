@@ -50,6 +50,7 @@
       { id: "handovers", label: "Shift Handover", icon: "⇄" },
       { id: "sites", label: "Sites & Zones", icon: "⌖" },
       { id: "team-channel", label: "Team Channel", icon: "▤" },
+      { id: "personnel", label: "Personnel", icon: "♙" },
       { id: "meetings", label: "Meetings", icon: "◉" },
       { id: "insights", label: "Insights", icon: "◫" },
       { id: "performance-analysis", label: "Performance Analysis", icon: "◫" },
