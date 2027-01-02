@@ -235,7 +235,7 @@
         const result=await api.post("supervisor/personnel/staff/contacts",{email:member.email});
         const contact=result.contact;
         if(!contact?.id)throw new Error("The contact connection could not be opened.");
-        window.__mechnarPendingPersonnelProfileId=contact.id;
+        window.__mechnarPendingPersonnelChatId=contact.id;
         window.CleanTrackNavigation?.setActivePage?.("personnel");
       }catch(error){window.alert(error?.message||"Could not open this contact. Try again.");}
     };
