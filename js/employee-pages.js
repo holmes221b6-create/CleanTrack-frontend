@@ -52,7 +52,7 @@
       const style=document.createElement("style");
       style.id="staff-operations-summary-styles";
       style.textContent=`
-        #staff-operations-summary-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,3,8,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-sizing:border-box}
+        #staff-operations-summary-overlay{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,3,8,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-sizing:border-box}
         #staff-operations-summary-dialog{width:min(560px,100%);max-height:min(760px,calc(100dvh - 48px));overflow:auto;box-sizing:border-box;padding:26px;border:1px solid rgba(177,139,215,.34);border-radius:18px;background:linear-gradient(145deg,#17121f 0%,#0b0910 72%);color:#f4f0f8;box-shadow:0 24px 90px rgba(0,0,0,.62)}
         #staff-operations-summary-dialog .staff-summary-heading{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px}
         #staff-operations-summary-dialog .staff-summary-heading>div{min-width:0}
