@@ -85,12 +85,19 @@
     window.speechSynthesis.speak(utterance);
   };
 
+  const SOCIAL_ICON_MARKUP = {};
+
   async function render(container) {
     container.replaceChildren();
     const user = AUTH && AUTH.getCurrentUser ? AUTH.getCurrentUser() : null;
     const role = String(user && user.role || "").toLowerCase();
     const isSupervisor = role === "supervisor";
     const isStaff = role === "employee";
+    let orgSocialLinks = {};
+    try {
+      const socialResponse = await API.get("organizations/social-links");
+      orgSocialLinks = socialResponse && socialResponse.links || {};
+    } catch (_) { orgSocialLinks = {}; }
     if (!user || (!isSupervisor && !isStaff)) {
       container.appendChild($("p", "ct-tc-muted", "The Team Channel is not available to this account."));
       return;
@@ -165,19 +172,26 @@
     const mediaContent = $("div", "ct-tc-media-content");
     mediaPanel.appendChild(mediaContent);
     side.append(pinnedPanel, mediaPanel);
-    if (isStaff) {
-      const socialPanel = $("section", "ct-tc-side-panel ct-tc-social-panel");
-      socialPanel.append($("div", "ct-tc-side-heading", "Social connections"),
-        $("p", "ct-tc-muted", "Invite teammates or connect your own social account."));
-      const socialIcons = $("div", "ct-tc-social-icons");
-      [
-        ["Instagram","IG"],["Facebook","f"],["LinkedIn","in"],["WhatsApp","WA"],["X","X"]
-      ].forEach(([provider,mark]) => {
-        const icon = button(mark, "ct-tc-social-icon ct-tc-social-icon-"+provider.toLowerCase(), () => openSocialProvider(provider));
-        icon.setAttribute("aria-label", provider);
-        icon.title = provider;
-        socialIcons.appendChild(icon);
-      });
+    const socialPanel = $("section", "ct-tc-side-panel ct-tc-social-panel");
+    socialPanel.append($("div", "ct-tc-side-heading", "Organisation links"));
+    const socialIcons = $("div", "ct-tc-social-icons");
+    const socialProviders = [
+      ["instagram", "Instagram"], ["facebook", "Facebook"], ["linkedin", "LinkedIn"],
+      ["whatsapp", "WhatsApp"], ["x", "X"]
+    ];
+    socialProviders.forEach(([key, label]) => {
+      const url = String(orgSocialLinks[key] || "").trim();
+      if (!url) return;
+      const link = $("a", "ct-tc-social-icon ct-tc-social-icon-" + key);
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", label);
+      link.title = label;
+      link.innerHTML = SOCIAL_ICON_MARKUP[key];
+      socialIcons.appendChild(link);
+    });
+    if (socialIcons.childElementCount) {
       socialPanel.appendChild(socialIcons);
       side.appendChild(socialPanel);
     }
@@ -186,51 +200,6 @@
     container.appendChild(page);
 
     const state = { items: [], teams: [], teamIds: new Set(), team: null, loading: false, mediaUrls: [] };
-    function openSocialProvider(provider) {
-      const dialog = $("dialog", "ct-tc-dialog ct-tc-social-dialog");
-      const head = $("div", "ct-tc-dialog-head"), heading = $("div", "");
-      heading.append($("p", "ct-tc-eyebrow", "SOCIAL CONNECTIONS"),
-        $("h2", "", provider),
-        $("p", "ct-tc-muted", "Invite colleagues through "+provider+" or connect your own account to MECHNAR."));
-      head.append(heading, button("×", "ct-tc-icon-button", () => dialog.close()));
-      const body = $("div", "ct-tc-social-actions");
-      const teamName = state.team && state.team.name || state.teams.map(team => team.name).filter(Boolean).join(", ") || "our team";
-      const inviteText = "Join " + teamName + " on MECHNAR. Open the Team Channel here: " + window.location.href + ". Sign in with your authorized account to view team updates.";
-      const shareUrl = {
-        WhatsApp: "https://wa.me/?text="+encodeURIComponent(inviteText),
-        Facebook: "https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(window.location.href),
-        LinkedIn: "https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(window.location.href),
-        X: "https://twitter.com/intent/tweet?text="+encodeURIComponent(inviteText)
-      }[provider];
-      const invite = button("Invite teammates", "ct-tc-button ct-tc-primary", async () => {
-        if (provider === "Instagram") {
-          try {
-            if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
-            await navigator.clipboard.writeText(inviteText);
-            notify("Invitation copied. Paste it into an Instagram DM or story.", false);
-          } catch (_) { notify("Clipboard access was blocked. Copy the Team Channel link manually.", true); }
-          window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
-        } else {
-          window.open(shareUrl, "_blank", "noopener,noreferrer");
-        }
-        dialog.close();
-      });
-      const connect = button("Connect account", "ct-tc-button ct-tc-secondary", async () => {
-        const integrations = window.CleanTrackSocialConnections;
-        if (integrations && typeof integrations.connect === "function") {
-          try { await integrations.connect(provider.toLowerCase()); dialog.close(); }
-          catch (error) { notify(errorText(error), true); }
-          return;
-        }
-        notify("Account linking for "+provider+" is not configured yet. MECHNAR needs the provider's OAuth app credentials and a secure backend callback before it can connect accounts.", true);
-      });
-      body.append(invite, connect);
-      dialog.append(head, body,
-        $("p", "ct-tc-social-note", "Inviting opens the selected social platform. Account connection is a separate OAuth permission flow; it will become active once the provider integration is configured. MECHNAR does not collect social passwords."));
-      document.body.appendChild(dialog);
-      dialog.addEventListener("close", () => dialog.remove(), { once: true });
-      dialog.showModal();
-    }
 
     function notify(message, isError) {
       status.textContent = message;
