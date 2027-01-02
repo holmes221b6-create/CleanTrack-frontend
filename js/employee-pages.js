@@ -347,7 +347,7 @@
     const config=pages[pageId];
     if (!config) return false;
     if (pageId==="my-desk") { renderDesk(root,user||{}); return true; }
-    if (pageId==="my-team") { renderMyTeam(root,user||{}); return true; }
+    if (pageId==="teams" || pageId==="my-team") { renderMyTeam(root,user||{}); return true; }
     const page=document.createElement("section");
     page.className="mw-shell";
     page.innerHTML='<header class="mw-welcome"><div class="mw-welcome-copy"><div class="mw-eyebrow">'+esc(config.eyebrow)+'</div><h1>'+esc(config.title)+'</h1><p>'+esc(config.description||"")+'</p></div></header><section class="mw-card">'+empty("This Staff workspace section is not connected yet.")+'</section>';
