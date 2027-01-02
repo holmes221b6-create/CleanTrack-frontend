@@ -670,3 +670,36 @@
     grid-column:2;
   }
 }
+
+
+/* Compact black hover preview for Team Operations on the Staff Teams overview. */
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module.has-ops-tooltip{overflow:visible;z-index:1}
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module.has-ops-tooltip:hover,
+.ct-staff-team-workspace.is-team-overview .ct-staff-team-module.has-ops-tooltip:focus-within{z-index:30}
+.ct-staff-team-ops-tooltip{
+  position:absolute;top:calc(100% + 7px);left:10px;
+  width:min(310px,calc(100vw - 48px));max-width:calc(100% - 20px);
+  padding:10px 11px;border:1px solid rgba(255,255,255,.13);border-radius:9px;
+  background:#080a10;color:#edf1f8;box-shadow:0 12px 28px rgba(0,0,0,.48);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px);
+  transition:opacity .14s ease,transform .14s ease,visibility .14s
+}
+.ct-staff-team-module.has-ops-tooltip:hover .ct-staff-team-ops-tooltip,
+.ct-staff-team-module.has-ops-tooltip:focus-within .ct-staff-team-ops-tooltip{
+  opacity:1;visibility:visible;transform:translateY(0)
+}
+.ct-staff-team-ops-tooltip-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ct-staff-team-ops-tooltip-head strong{color:#aab8d0;font-size:.58rem;letter-spacing:.12em}
+.ct-staff-team-ops-tooltip-head span{color:#8c9ab3;font-size:.61rem;white-space:nowrap}
+.ct-staff-team-ops-tooltip-list{display:grid;gap:6px;padding-top:7px}
+.ct-staff-team-ops-tooltip-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.ct-staff-team-ops-tooltip-copy{display:grid;gap:2px;min-width:0}
+.ct-staff-team-ops-tooltip-copy strong{overflow:hidden;color:#f0f3f8;font-size:.68rem;font-weight:650;text-overflow:ellipsis;white-space:nowrap}
+.ct-staff-team-ops-tooltip-copy small{overflow:hidden;color:#8e9ab0;font-size:.57rem;text-overflow:ellipsis;white-space:nowrap}
+.ct-staff-team-ops-tooltip-state{flex:0 0 auto;color:#aeb9cc;font-size:.52rem;font-weight:750;letter-spacing:.04em;white-space:nowrap}
+.ct-staff-team-ops-tooltip-state.is-overdue{color:#ffb746}
+.ct-staff-team-ops-tooltip-state.is-complete{color:#55d0c6}
+.ct-staff-team-ops-tooltip-empty{margin:7px 0 1px;color:#9aa5b8;font-size:.65rem}
+.ct-staff-team-ops-tooltip-more{margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,.1);color:#7f8ba1;font-size:.58rem;text-align:right}
+@media(max-width:700px){.ct-staff-team-ops-tooltip{left:0;width:min(290px,calc(100vw - 36px))}}
+@media(prefers-reduced-motion:reduce){.ct-staff-team-ops-tooltip{transition:none}}
