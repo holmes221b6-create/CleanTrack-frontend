@@ -118,6 +118,13 @@
       window.__mechnarNavigationOrigin = "workspace";
     }
 
+    if (pageId === "personnel") {
+      window.__mechnarPersonnelReturnPage = activePage === "teams"
+        ? "teams"
+        : (activePage ? getDefaultPage(user.role) : getDefaultPage(user.role));
+    } else if (activePage !== pageId) {
+      window.__mechnarPersonnelReturnPage = null;
+    }
     if (activePage && activePage !== pageId && !(options && options.fromHistory)) {
       pageHistory.push(activePage);
       if (pageHistory.length > 100) pageHistory.shift();
@@ -192,6 +199,20 @@
       setActivePage("workspace", { fromHistory: true, origin: "workspace" });
       updateBackButton();
       return true;
+    }
+    // Personnel has two distinct entry paths: from a Team member profile
+    // preview, or directly from the main page. Return to the actual origin.
+    if (activePage === "personnel") {
+      const user = auth.getCurrentUser();
+      const destination = window.__mechnarPersonnelReturnPage ||
+        getDefaultPage(user?.role);
+      window.__mechnarPersonnelReturnPage = null;
+      viewHistory.length = 0;
+      if (destination && destination !== "personnel") {
+        setActivePage(destination, { fromHistory: true, origin: destination === "teams" ? "teams" : "launcher" });
+        updateBackButton();
+        return true;
+      }
     }
     if (!viewHistory.length) {
       updateBackButton();
