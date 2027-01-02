@@ -443,10 +443,12 @@
       moduleGrid.append(performanceModule);
 
       const placeVisual=node("div","ct-staff-team-location-preview");
-      const hub=node("span","ct-staff-team-location-hub","⌂");placeVisual.append(hub);
+      const placeIconLink=node("button","ct-staff-team-location-icon-link");placeIconLink.type="button";placeIconLink.setAttribute("aria-label","Open team locations and zones");placeIconLink.title="Open Locations & zones";
+      const hub=node("span","ct-staff-team-location-hub","⌂");placeIconLink.append(hub);
       const branches=node("span","ct-staff-team-location-branches");
       for(let i=0;i<Math.min(3,(data.zones||[]).length);i++)branches.append(node("i",""));
-      placeVisual.append(branches,node("span","ct-staff-team-location-caption",(data.locations||[]).length+" locations · "+(data.zones||[]).length+" zones"));
+      placeIconLink.append(branches);placeIconLink.addEventListener("click",()=>setPage("locations"));
+      placeVisual.append(placeIconLink,node("span","ct-staff-team-location-caption",(data.locations||[]).length+" locations · "+(data.zones||[]).length+" zones"));
       moduleGrid.append(module("locations","Locations & zones",(data.locations||[]).length+" locations, "+(data.zones||[]).length+" zones",placeVisual));
 
       const announcementVisual=node("div","ct-staff-team-announcement-preview");
