@@ -2675,6 +2675,15 @@
       return;
     }
 
+    if (pageId === "teams" && ["staff", "employee"].includes(String(user?.role || "").toLowerCase())) {
+      if (window.MechnarEmployeePages?.render) {
+        window.MechnarEmployeePages.render(pageContent, "teams", user);
+      } else {
+        pageContent.textContent = "Your Teams page could not load. Refresh the application and try again.";
+      }
+      return;
+    }
+
     if (pageId === "teams") {
       try {
         const role = String(user?.role || "").toLowerCase();
