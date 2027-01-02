@@ -295,7 +295,38 @@
       const opsView=views.get("operations");opsView.replaceChildren();const opsSection=section("Team operations",operations.length+" recorded operations · read-only");
       const filter=node("input","ct-staff-team-filter");filter.type="search";filter.placeholder="Search operations…";filter.setAttribute("aria-label","Search team operations");
       const statusFilter=document.createElement("select");statusFilter.className="ct-staff-team-filter";["All statuses","Pending","In progress","Submitted","Completed","Overdue","Cancelled"].forEach((label,i)=>{const o=node("option","",label);o.value=i?label.toLowerCase().replaceAll(" ","_"):"";statusFilter.append(o);});
-      const opTableHost=node("div","");const drawOps=()=>{const q=filter.value.trim().toLowerCase(),st=statusFilter.value;const rows=operations.filter(op=>(!q||String(op.title||"").toLowerCase().includes(q)||String(op.description||"").toLowerCase().includes(q))&&(!st||(st==="overdue"?op.overdue:st==="in_progress"?["in progress","in_progress","started","active"].includes(String(op.status||"").toLowerCase()):st==="pending"?["pending","created","assigned"].includes(String(op.status||"").toLowerCase()):st==="submitted"?String(op.status||"").toLowerCase()==="submitted":st==="completed"?op.completed:st==="cancelled"?["cancelled","canceled"].includes(String(op.status||"").toLowerCase()):true));return rows.map(op=>[op.title,status(op.status)+(op.overdue?" · Overdue":""),status(op.priority),date(op.due_at)]);};const repaintOps=()=>{opTableHost.replaceChildren(table(["Operation","Status","Priority","Due"],drawOps()));};filter.addEventListener("input",repaintOps);statusFilter.addEventListener("change",repaintOps);const controls=node("div","ct-staff-team-filters");controls.append(filter,statusFilter);opsSection.append(controls,opTableHost);repaintOps();opsView.append(opsSection);
+      const opTableHost=node("div","");
+      const drawOps=()=>{
+        const q=filter.value.trim().toLowerCase();
+        const selectedStatus=statusFilter.value;
+        const rows=operations.filter(op=>{
+          const text=String(op.title||"").toLowerCase()+" "+String(op.description||"").toLowerCase();
+          if(q&&!text.includes(q))return false;
+          if(!selectedStatus)return true;
+          const current=String(op.status||"").toLowerCase().replaceAll(" ","_");
+          if(selectedStatus==="overdue")return Boolean(op.overdue);
+          if(selectedStatus==="in_progress")return ["in_progress","started","active"].includes(current);
+          if(selectedStatus==="pending")return ["pending","created","assigned"].includes(current);
+          if(selectedStatus==="submitted")return current==="submitted";
+          if(selectedStatus==="completed")return Boolean(op.completed);
+          if(selectedStatus==="cancelled")return ["cancelled","canceled"].includes(current);
+          return true;
+        });
+        return rows.map(op=>[
+          op.title||"Untitled operation",
+          status(op.status)+(op.overdue?" · Overdue":""),
+          status(op.priority),
+          date(op.due_at)
+        ]);
+      };
+      const repaintOps=()=>opTableHost.replaceChildren(table(["Operation","Status","Priority","Due"],drawOps()));
+      filter.addEventListener("input",repaintOps);
+      statusFilter.addEventListener("change",repaintOps);
+      const controls=node("div","ct-staff-team-filters");
+      controls.append(filter,statusFilter);
+      opsSection.append(controls,opTableHost);
+      repaintOps();
+      opsView.append(opsSection);
 
       const activityView=views.get("activity");activityView.replaceChildren();const activitySection=section("Team activity",activity.length+" recorded events");activitySection.append(table(["When","Person","Event","Details"],activity.map(a=>[date(a.created_at),a.actor_name||"System",status(a.action),a.details?.message||a.details?.task_title||a.details?.name||"—"])));activityView.append(activitySection);
 
