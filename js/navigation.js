@@ -118,23 +118,20 @@
       window.__mechnarNavigationOrigin = "workspace";
     }
 
-    if (pageId === "personnel") {
-      // A caller may explicitly preserve a contextual return destination.
-      // Otherwise, direct Personnel entry always returns to the role's main page.
-      const requestedReturn = options && options.returnPage;
-      window.__mechnarPersonnelReturnPage =
-        requestedReturn === "teams" || requestedReturn === getDefaultPage(user.role)
-          ? requestedReturn
-          : (activePage === "teams" ? "teams" : getDefaultPage(user.role));
-    } else if (activePage !== pageId) {
-      window.__mechnarPersonnelReturnPage = null;
-    }
+    // Every normal route transition records its actual source page. The
+    // global Back control therefore returns to the exact page the user left,
+    // regardless of whether the destination is Personnel or another module.
     if (activePage && activePage !== pageId && !(options && options.fromHistory)) {
-      pageHistory.push(activePage);
+      const returnToPage = activePage;
+      viewHistory.push(function () {
+        setActivePage(returnToPage, { fromHistory: true });
+      });
+      if (viewHistory.length > 100) viewHistory.shift();
+      pageHistory.push(returnToPage);
       if (pageHistory.length > 100) pageHistory.shift();
     }
     activePage = pageId;
-    if (!(options && options.fromHistory)) viewHistory.length = 0;
+    updateBackButton();
 
     window.dispatchEvent(
       new CustomEvent("cleantrack:navigate", {
@@ -203,20 +200,6 @@
       setActivePage("workspace", { fromHistory: true, origin: "workspace" });
       updateBackButton();
       return true;
-    }
-    // Personnel has two distinct entry paths: from a Team member profile
-    // preview, or directly from the main page. Return to the actual origin.
-    if (activePage === "personnel") {
-      const user = auth.getCurrentUser();
-      const destination = window.__mechnarPersonnelReturnPage ||
-        getDefaultPage(user?.role);
-      window.__mechnarPersonnelReturnPage = null;
-      viewHistory.length = 0;
-      if (destination && destination !== "personnel") {
-        setActivePage(destination, { fromHistory: true, origin: destination === "teams" ? "teams" : "launcher" });
-        updateBackButton();
-        return true;
-      }
     }
     if (!viewHistory.length) {
       updateBackButton();
