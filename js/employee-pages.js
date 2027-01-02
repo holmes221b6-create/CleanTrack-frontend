@@ -266,10 +266,15 @@
       const view=node("section","ct-staff-team-view");view.hidden=id!=="overview";views.set(id,view);body.append(view);
     });
     const renderError=message=>{const overview=views.get("overview");overview.replaceChildren();const state=node("div","ct-staff-team-state is-error",message);state.setAttribute("role","alert");const retry=node("button","ct-staff-team-button","Retry");retry.type="button";retry.onclick=load;state.append(retry);overview.append(state);setPage("overview");};
+    const openPersonnelProfile=member=>{
+      if(!member?.id)return;
+      window.__mechnarPendingPersonnelProfileId=member.id;
+      window.CleanTrackNavigation?.setActivePage?.("personnel");
+    };
     const contactCard=member=>{
       const card=node("article","ct-staff-team-person"),face=node("div","ct-staff-team-avatar");
       const src=safeUrl(member.avatar_url);if(src){const img=document.createElement("img");img.src=src;img.alt="";face.append(img);}else face.textContent=String(member.name||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
-      const info=node("div","ct-staff-team-person-info");info.append(node("strong","",member.name||"Team member"),node("span","",member.role+(member.is_team_leader?" · Team Leader":"")));if(member.is_current_user)info.append(node("small","","You"));
+      const info=node("button","ct-staff-team-person-info is-profile-link");info.type="button";info.setAttribute("aria-label","Open "+(member.name||"team member")+" profile in Personnel");info.append(node("strong","",member.name||"Team member"),node("span","",member.role+(member.is_team_leader?" · Team Leader":"")));if(member.is_current_user)info.append(node("small","","You"));info.addEventListener("click",()=>openPersonnelProfile(member));
       const actions=node("div","ct-staff-team-contact-actions");
       if(member.email){const a=node("a","ct-staff-team-button","Email");a.href="mailto:"+member.email;actions.append(a);}
       if(member.phone){const a=node("a","ct-staff-team-button","Call");a.href="tel:"+member.phone;actions.append(a);}
@@ -304,9 +309,11 @@
       };
       const memberVisual=node("div","ct-staff-team-member-preview");
       (data.members||[]).slice(0,4).forEach(m=>{
-        const person=node("span","ct-staff-team-mini-person");
+        const person=node("button","ct-staff-team-mini-person is-profile-link");
+        person.type="button";person.setAttribute("aria-label","Open "+(m.name||"team member")+" profile in Personnel");
         const avatar=node("span","ct-staff-team-mini-avatar",(String(m.name||"?").trim()[0]||"?").toUpperCase());
-        person.append(avatar,node("span","",m.name||"Team member"));memberVisual.append(person);
+        person.append(avatar,node("span","",m.name||"Team member"));
+        person.addEventListener("click",()=>openPersonnelProfile(m));memberVisual.append(person);
       });
       if(!memberVisual.childElementCount)memberVisual.append(empty("No active team members"));
       moduleGrid.append(module("members","Team members",(data.members||[]).length+" active people",memberVisual));
