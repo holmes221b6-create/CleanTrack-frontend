@@ -83,24 +83,6 @@
     overlay.querySelector("#staff-operations-summary-dialog").focus();
   }
 
-  // Bind once at document level: Staff page containers can be replaced or
-  // restored from the page cache, so a listener attached to a transient root
-  // is not a reliable owner for this action.
-  if (!window.__MECHNAR_STAFF_SUMMARY_GLOBAL_HANDLER__) {
-    window.__MECHNAR_STAFF_SUMMARY_GLOBAL_HANDLER__ = true;
-    window.addEventListener("click", event => {
-      const origin = event.target instanceof Element ? event.target : null;
-      const trigger = origin && origin.closest("[data-staff-open-summary]");
-      if (!trigger) return;
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-      const root = trigger.closest("[data-staff-workspace-root]");
-      const rows = root && Array.isArray(root.__staffSummaryRows) ? root.__staffSummaryRows : null;
-      openOperationsSummary(rows, trigger);
-    }, true);
-  }
-
   function empty(message) { return '<div class="mw-empty">' + esc(message) + '</div>'; }
   function recordRows(items, emptyText) {
     if (!items.length) return empty(emptyText);
@@ -127,6 +109,17 @@
     const loading=root.querySelector("[data-staff-loading]");
     const host=root.querySelector("[data-staff-dashboard]");
     root.__staffSummaryRows = null;
+    const summaryButton = root.querySelector("[data-staff-open-summary]");
+    if (summaryButton) {
+      // Bind to the actual button created by this render. This avoids
+      // delegation through window/document, which can be interrupted by the
+      // app's route-level capture handlers while the workspace is mounted.
+      summaryButton.onclick = function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openOperationsSummary(root.__staffSummaryRows, summaryButton);
+      };
+    }
     if (!currentApi?.get) { loading.textContent="MECHNAR data service is unavailable. Refresh and try again."; loading.className="mw-error"; return; }
     try {
       const [taskResponse, performanceResponse] = await Promise.all([
