@@ -88,22 +88,27 @@
   async function render(container) {
     container.replaceChildren();
     const user = AUTH && AUTH.getCurrentUser ? AUTH.getCurrentUser() : null;
-    if (!user || String(user.role || "").toLowerCase() !== "supervisor") {
-      container.appendChild($("p", "ct-tc-muted", "The Supervisor Team Channel is not available to this account."));
+    const role = String(user && user.role || "").toLowerCase();
+    const isSupervisor = role === "supervisor";
+    const isStaff = role === "employee";
+    if (!user || (!isSupervisor && !isStaff)) {
+      container.appendChild($("p", "ct-tc-muted", "The Team Channel is not available to this account."));
       return;
     }
 
     const page = $("section", "ct-team-channel");
     const header = $("header", "ct-tc-header");
     const intro = $("div", "ct-tc-intro");
-    intro.append($("p", "ct-tc-eyebrow", "SUPERVISOR · TEAM COMMUNICATION"),
+    intro.append($("p", "ct-tc-eyebrow", isSupervisor ? "SUPERVISOR · TEAM COMMUNICATION" : "YOUR WORKSPACE · TEAM COMMUNICATION"),
       $("h1", "", "Team Channel"),
       $("p", "ct-tc-subtitle", "A focused space for your team’s instructions, updates and acknowledgements."));
     const headerActions = $("div", "ct-tc-header-actions");
     const historyButton = button("Announcement history", "ct-tc-button ct-tc-secondary", () => openHistory());
-    const newPost = button("+ New announcement", "ct-tc-button ct-tc-primary", () => openComposer());
+    const newPost = isSupervisor ? button("+ New announcement", "ct-tc-button ct-tc-primary", () => openComposer()) : null;
     const refresh = button("↻ Refresh", "ct-tc-button ct-tc-secondary", () => load());
-    headerActions.append(historyButton, newPost, refresh);
+    headerActions.append(historyButton);
+    if (newPost) headerActions.append(newPost);
+    headerActions.append(refresh);
     header.append(intro, headerActions);
     page.appendChild(header);
 
