@@ -461,3 +461,13 @@
   background:transparent;
   font-size:.88rem;
 }
+
+
+/* Reduce the Staff Teams page title to a quiet section label. */
+.ct-staff-team-page .ct-staff-team-topbar h1{
+  font-size:.92rem;
+  font-weight:650;
+  line-height:1.25;
+  letter-spacing:0;
+  color:var(--text-secondary,#b8afc4);
+}
