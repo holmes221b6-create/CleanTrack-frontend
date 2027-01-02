@@ -106,16 +106,24 @@
     const loading=root.querySelector("[data-staff-loading]");
     const host=root.querySelector("[data-staff-dashboard]");
     let staffSummaryRows=null;
-    const summaryButton=root.querySelector("[data-staff-open-summary]");
-    if(summaryButton){
-      summaryButton.addEventListener("click",event=>{
-        if(!staffSummaryRows){
-          console.warn("MECHNAR Staff Operations Summary is not ready yet.");
-          return;
-        }
-        openOperationsSummary(staffSummaryRows,event.currentTarget);
-      });
-    }
+    let summaryRequested=false;
+    let summaryTrigger=null;
+    // Delegate from the Staff page root so the action remains reliable if
+    // the workspace shell or dashboard content is refreshed asynchronously.
+    root.addEventListener("click",event=>{
+      const trigger=event.target.closest("[data-staff-open-summary]");
+      if(!trigger || !root.contains(trigger)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      summaryTrigger=trigger;
+      if(staffSummaryRows){
+        openOperationsSummary(staffSummaryRows,trigger);
+      }else{
+        summaryRequested=true;
+        trigger.disabled=true;
+        trigger.setAttribute("aria-busy","true");
+      }
+    },true);
     if (!currentApi?.get) { loading.textContent="MECHNAR data service is unavailable. Refresh and try again."; loading.className="mw-error"; return; }
     try {
       const [taskResponse, performanceResponse] = await Promise.all([
@@ -157,6 +165,15 @@
         {label:"Overdue",value:counts.overdue},
         {label:"Completed",value:counts.completed}
       ];
+      const summaryButtonReady=root.querySelector("[data-staff-open-summary]");
+      if(summaryButtonReady){
+        summaryButtonReady.disabled=false;
+        summaryButtonReady.removeAttribute("aria-busy");
+      }
+      if(summaryRequested && summaryTrigger?.isConnected){
+        summaryRequested=false;
+        openOperationsSummary(staffSummaryRows,summaryTrigger);
+      }
       const workload='<div class="mw-workload-rows"><div><span>Open operations</span><strong>'+open.length+'</strong></div><div><span>Due in 7 days</span><strong>'+upcoming.length+'</strong></div><div><span>Awaiting review</span><strong>'+counts.submitted+'</strong></div><div><span>Returned for correction</span><strong>'+tasks.filter(t=>rejected(statusOf(t))).length+'</strong></div></div>';
       host.innerHTML=
         '<section class="mw-command-layout staff-command-layout">' +
