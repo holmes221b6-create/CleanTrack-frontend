@@ -85,7 +85,7 @@
     window.speechSynthesis.speak(utterance);
   };
 
-  const SOCIAL_ICON_MARKUP = {};
+  const SOCIAL_ICON_MARKUP = {"instagram":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"18\" cy=\"6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg>","facebook":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.8 1 14.3 1 11 1 9 3 9 6.6V9H6v4h3v8z\" fill=\"currentColor\" stroke=\"none\"/></svg>","linkedin":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7 10v7M7 7v.2M11 17v-7h3v1c.5-.8 1.2-1.2 2.2-1.2 2 0 2.8 1.2 2.8 3.4V17\"/></svg>","whatsapp":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z\"/><path d=\"M9 8.5c.5 2.5 2 4 4.5 5l1-1 2 1c-.3 1.5-1.3 2-2.5 1.8-3.7-.8-6.3-3.4-7-7-.2-1.2.4-2.2 1.8-2.5l1 2Z\"/></svg>","x":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 3h4.5l11.5 18h-4.5L4 3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M20 3 4 21\" stroke=\"currentColor\" stroke-width=\"2.2\"/></svg>"};
 
   async function render(container) {
     container.replaceChildren();
@@ -93,15 +93,15 @@
     const role = String(user && user.role || "").toLowerCase();
     const isSupervisor = role === "supervisor";
     const isStaff = role === "employee";
+    if (!user || (!isSupervisor && !isStaff)) {
+      container.appendChild($("p", "ct-tc-muted", "The Team Channel is not available to this account."));
+      return;
+    }
     let orgSocialLinks = {};
     try {
       const socialResponse = await API.get("organizations/social-links");
       orgSocialLinks = socialResponse && socialResponse.links || {};
     } catch (_) { orgSocialLinks = {}; }
-    if (!user || (!isSupervisor && !isStaff)) {
-      container.appendChild($("p", "ct-tc-muted", "The Team Channel is not available to this account."));
-      return;
-    }
 
     const page = $("section", "ct-team-channel");
     const header = $("header", "ct-tc-header");
