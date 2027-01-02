@@ -819,3 +819,6 @@
 
 /* The location/zone illustration is the navigation control; the card stays informational. */
 .ct-staff-team-location-icon-link{display:flex;align-items:center;justify-content:center;gap:18px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:9px}.ct-staff-team-location-icon-link:hover .ct-staff-team-location-hub,.ct-staff-team-location-icon-link:focus-visible .ct-staff-team-location-hub{filter:brightness(1.13);box-shadow:0 0 0 4px rgba(85,208,198,.15),0 0 22px rgba(85,208,198,.28)}.ct-staff-team-location-icon-link:focus-visible{outline:2px solid #55d0c6;outline-offset:6px}
+
+/* Announcements overview card opens the real Team Channel route. */
+.ct-staff-team-module.is-announcements-openable{cursor:pointer}.ct-staff-team-module.is-announcements-openable:hover{border-color:rgba(99,207,197,.42)}.ct-staff-team-module.is-announcements-openable:focus-visible{outline:2px solid #8d83e8;outline-offset:3px}
